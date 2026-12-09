@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aara Live</title>
+<meta name="theme-color" content="#1b1450">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="art/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <radialGradient id="hg"><stop offset="0" stop-color="#fff6c2"/><stop offset=".55" stop-color="#ffd257" stop-opacity=".8"/><stop offset="1" stop-color="#ffb627" stop-opacity="0"/></radialGradient>
+  <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b87a45"/><stop offset="1" stop-color="#94592a"/></linearGradient>
+  <linearGradient id="tl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18a5a7"/><stop offset="1" stop-color="#0b6e70"/></linearGradient>
+  <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc94d"/><stop offset="1" stop-color="#f29e0c"/></linearGradient>
+  <radialGradient id="mb" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#4fb0ff"/><stop offset=".6" stop-color="#1565c0"/><stop offset="1" stop-color="#0d3c91"/></radialGradient>
+  <symbol id="fe" viewBox="0 0 40 120"><path d="M20 118 C20 80 20 40 20 6" stroke="#e8d9a0" stroke-width="2.5" fill="none"/><path d="M20 4 C38 22 38 70 20 96 C2 70 2 22 20 4Z" fill="currentColor"/><ellipse cx="20" cy="38" rx="13" ry="16" fill="#c9a227"/><ellipse cx="20" cy="38" rx="11" ry="14" fill="#0b6e4f"/><ellipse cx="20" cy="38" rx="7" ry="9" fill="#1d4fd8"/><ellipse cx="20" cy="38" rx="3.5" ry="5" fill="#0b0b3b"/></symbol>
+ </defs>
+</svg>
+
+<!-- SETUP -->
+<section id="setup" class="scr col-wrap"><div class="col">
+ <h1>Set up Aara</h1>
+ <p class="small">For the grown-up. Takes one minute. Nothing leaves this phone.</p>
+ <h2>Choose Aara</h2>
+ <div class="pick" id="gpick"><button data-g="girl" aria-pressed="false"><div class="hero" data-av="girl"></div>Girl Aara</button><button data-g="boy" aria-pressed="false"><div class="hero" data-av="boy"></div>Boy Aara</button></div>
+ <h2>Child's first name</h2>
+ <input id="nm" type="text" maxlength="20" autocomplete="off" placeholder="e.g. Diya">
+ <p class="small">Aara uses this name in the story. Leave empty for "friend".</p>
+ <h2>What does your child love?</h2>
+ <div class="chips" id="ints"><button data-i="dance" aria-pressed="false">Dancing</button><button data-i="animals" aria-pressed="false">Animals</button><button data-i="trains" aria-pressed="false">Trains</button><button data-i="colouring" aria-pressed="false">Colouring</button></div>
+ <p class="small">Changes the dance break. Level: ages 4–5 (counting to 10, colours, shapes, letter sounds).</p>
+ <div class="row"><button id="setupNext">Next</button></div>
+</div></section>
+
+<!-- CONSENT -->
+<section id="consent" class="scr"><div class="col">
+ <h1>How should Aara hear your child?</h1>
+ <p>Aara asks short questions like "how many feathers?". Your child can answer out loud or tap big pictures. Aara never records, saves or sends your child's voice, and no AI ever talks to your child: every reply is pre-written.</p>
+ <button class="opt" data-c="local" aria-pressed="false"><b>On this phone only</b><span>Uses on-device speech if your phone supports it. If not, Aara falls back to taps.</span></button>
+ <button class="opt" data-c="cloud" aria-pressed="false"><b>Allow online speech</b><span>If on-device is not available, Chrome sends the short answer audio to Google (or the Claude app's dictation in this preview) to turn it into text. Nothing is kept by Aara.</span></button>
+ <button class="opt" data-c="tap" aria-pressed="false"><b>No microphone, taps only</b><span>Your child taps the pictures on the phone or a remote.</span></button>
+ <p class="small">You can change this anytime: press and hold the gear on the home screen for 2 seconds.</p>
+ <div class="row"><button id="consentOk">I agree, continue</button><button class="ghost" id="consentBack">Back</button></div>
+</div></section>
+
+<!-- HOME -->
+<section id="home" class="scr"><div class="col">
+ <div class="hero" id="homeHero" style="height:230px"></div>
+ <h1 id="hello">Aara is ready</h1>
+ <p>Episode 1: <b>Mayil's Lost Feathers</b>. About 7 minutes. Counting to 10, the colour blue, circles, a letter sound, and lots of moving. Numbers, colour, shape and letter change every time.</p>
+ <div class="row"><button id="play" style="font-size:24px;padding:14px 34px">Play episode</button><button class="ghost" id="gear" aria-label="Parent settings: press and hold">Settings (hold)</button></div>
+ <div class="box"><b>Show it on the TV</b><br>Chrome menu (three dots) → Cast → pick your TV, or turn on your phone's Screen mirroring / Smart View. Put the phone near your child so it can hear them.</div>
+ <div class="box" id="lastSum" hidden></div>
+ <div class="box small"><span class="ph">PLACEHOLDER</span> This is a prototype. The drawings of Aara and Mayil are simple shapes and the voices are your phone's robot voice. Real artwork and recorded voices will replace them.</div>
+</div></section>
+
+<!-- STAGE -->
+<section id="stage" class="scr" aria-live="polite">
+ <svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1d74"/><stop offset=".7" stop-color="#7a3f9e"/><stop offset="1" stop-color="#f08a5d"/></linearGradient></defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1300" cy="150" r="60" fill="#fff3c4" opacity=".8"/>
+  <path d="M0 620 Q300 520 620 600 T1600 560 V900 H0Z" fill="#14695f"/>
+  <path d="M0 700 Q400 640 800 700 T1600 690 V900 H0Z" fill="#0f5249"/>
+  <g id="tree" class="sc"><ellipse cx="800" cy="708" rx="240" ry="24" fill="#0b3f38" opacity=".6"/><path d="M762 712 Q776 620 776 520 Q776 470 770 430 L830 430 Q824 470 824 520 Q824 620 838 712 Q870 714 900 722 L700 722 Q730 714 762 712Z" fill="#6b4226" stroke="#2e1a0e" stroke-width="5"/><g stroke="#6b4226" stroke-linecap="round" fill="none"><path d="M790 440 Q740 380 660 340" stroke-width="22"/><path d="M810 440 Q860 370 950 330" stroke-width="22"/><path d="M800 440 Q802 360 790 280" stroke-width="20"/></g><g stroke="#3e2415" stroke-width="3" fill="none" opacity=".8"><path d="M792 700 Q786 610 794 520"/><path d="M812 690 Q818 610 810 540"/><path d="M780 600 Q770 580 776 560"/></g><g fill="#14472b"><circle cx="695" cy="288" r="74"/><circle cx="842" cy="304" r="65"/><circle cx="605" cy="344" r="71"/><circle cx="694" cy="374" r="77"/><circle cx="935" cy="276" r="82"/><circle cx="660" cy="306" r="89"/><circle cx="809" cy="326" r="83"/><circle cx="626" cy="329" r="81"/><circle cx="721" cy="191" r="89"/><circle cx="789" cy="322" r="89"/><circle cx="886" cy="360" r="75"/><circle cx="920" cy="269" r="91"/><circle cx="952" cy="204" r="67"/><circle cx="687" cy="368" r="76"/><circle cx="851" cy="242" r="78"/><circle cx="754" cy="252" r="81"/><circle cx="834" cy="357" r="83"/><circle cx="972" cy="348" r="93"/><circle cx="869" cy="216" r="89"/><circle cx="986" cy="357" r="80"/><circle cx="886" cy="225" r="88"/><circle cx="829" cy="239" r="65"/></g><g fill="#2a7a45"><circle cx="695" cy="288" r="66"/><circle cx="842" cy="304" r="57"/><circle cx="605" cy="344" r="63"/><circle cx="694" cy="374" r="69"/><circle cx="935" cy="276" r="74"/><circle cx="660" cy="306" r="81"/><circle cx="809" cy="326" r="75"/><circle cx="626" cy="329" r="73"/><circle cx="721" cy="191" r="81"/><circle cx="789" cy="322" r="81"/><circle cx="886" cy="360" r="67"/><circle cx="920" cy="269" r="83"/><circle cx="952" cy="204" r="59"/><circle cx="687" cy="368" r="68"/><circle cx="851" cy="242" r="70"/><circle cx="754" cy="252" r="73"/><circle cx="834" cy="357" r="75"/><circle cx="972" cy="348" r="85"/><circle cx="869" cy="216" r="81"/><circle cx="986" cy="357" r="72"/><circle cx="886" cy="225" r="80"/><circle cx="829" cy="239" r="57"/></g><g fill="#3f9e5c"><circle cx="856" cy="294" r="25"/><circle cx="840" cy="224" r="26"/><circle cx="688" cy="267" r="38"/><circle cx="613" cy="249" r="25"/><circle cx="816" cy="215" r="38"/><circle cx="894" cy="236" r="40"/><circle cx="693" cy="184" r="34"/><circle cx="609" cy="199" r="31"/><circle cx="783" cy="194" r="25"/><circle cx="860" cy="213" r="39"/><circle cx="869" cy="220" r="31"/><circle cx="756" cy="252" r="34"/></g><g fill="#6cc785" opacity=".7"><circle cx="848" cy="284" r="11"/><circle cx="832" cy="214" r="12"/><circle cx="680" cy="257" r="17"/><circle cx="605" cy="239" r="11"/><circle cx="808" cy="205" r="17"/><circle cx="886" cy="226" r="18"/><circle cx="685" cy="174" r="15"/><circle cx="601" cy="189" r="14"/><circle cx="775" cy="184" r="11"/><circle cx="852" cy="203" r="18"/><circle cx="861" cy="210" r="14"/><circle cx="748" cy="242" r="15"/></g><g stroke="#6b4226" stroke-width="12" stroke-linecap="round"><path d="M700 360 Q690 380 680 390"/><path d="M910 350 Q925 370 935 380"/></g><g fill="#ffb300" stroke="#a65f00" stroke-width="2.5"><ellipse cx="690" cy="400" rx="13" ry="18"/><ellipse cx="935" cy="392" rx="13" ry="18"/><ellipse cx="860" cy="360" rx="12" ry="17"/></g><g fill="#2e7d32"><path d="M690 382 q10 -14 22 -8 q-8 10 -22 8z"/><path d="M935 374 q10 -14 22 -8 q-8 10 -22 8z"/><path d="M860 342 q10 -14 22 -8 q-8 10 -22 8z"/></g><g fill="#14472b"><circle cx="400" cy="690" r="55"/><circle cx="445" cy="662" r="62"/><circle cx="500" cy="668" r="59"/><circle cx="542" cy="692" r="51"/><circle cx="470" cy="698" r="63"/></g><g fill="#2f8f4e"><circle cx="400" cy="690" r="48"/><circle cx="445" cy="662" r="55"/><circle cx="500" cy="668" r="52"/><circle cx="542" cy="692" r="44"/><circle cx="470" cy="698" r="56"/></g><g fill="#4fb36b"><circle cx="388" cy="676" r="22"/><circle cx="433" cy="648" r="25"/><circle cx="488" cy="654" r="23"/><circle cx="530" cy="678" r="20"/><circle cx="458" cy="684" r="25"/></g><g fill="#ff6fa3"><circle cx="410" cy="680" r="7"/><circle cx="450" cy="650" r="7"/><circle cx="495" cy="660" r="7"/><circle cx="535" cy="684" r="7"/><circle cx="475" cy="696" r="7"/><circle cx="435" cy="700" r="7"/></g><g fill="#fff3a0"><circle cx="410" cy="680" r="2.5"/><circle cx="450" cy="650" r="2.5"/><circle cx="495" cy="660" r="2.5"/><circle cx="535" cy="684" r="2.5"/><circle cx="475" cy="696" r="2.5"/><circle cx="435" cy="700" r="2.5"/></g><g fill="#14472b"><circle cx="1070" cy="692" r="55"/><circle cx="1115" cy="664" r="62"/><circle cx="1170" cy="670" r="59"/><circle cx="1212" cy="694" r="51"/><circle cx="1140" cy="700" r="63"/></g><g fill="#2f8f4e"><circle cx="1070" cy="692" r="48"/><circle cx="1115" cy="664" r="55"/><circle cx="1170" cy="670" r="52"/><circle cx="1212" cy="694" r="44"/><circle cx="1140" cy="700" r="56"/></g><g fill="#4fb36b"><circle cx="1058" cy="678" r="22"/><circle cx="1103" cy="650" r="25"/><circle cx="1158" cy="656" r="23"/><circle cx="1200" cy="680" r="20"/><circle cx="1128" cy="686" r="25"/></g><g fill="#ff6fa3"><circle cx="1080" cy="682" r="7"/><circle cx="1120" cy="652" r="7"/><circle cx="1165" cy="662" r="7"/><circle cx="1205" cy="686" r="7"/><circle cx="1145" cy="698" r="7"/><circle cx="1105" cy="702" r="7"/></g><g fill="#fff3a0"><circle cx="1080" cy="682" r="2.5"/><circle cx="1120" cy="652" r="2.5"/><circle cx="1165" cy="662" r="2.5"/><circle cx="1205" cy="686" r="2.5"/><circle cx="1145" cy="698" r="2.5"/><circle cx="1105" cy="702" r="2.5"/></g></g>
+  <g id="gate" class="sc" opacity="0"><rect x="560" y="430" width="24" height="260" fill="#c98a2b"/><rect x="1016" y="430" width="24" height="260" fill="#c98a2b"/><path d="M572 440 Q800 300 1028 440" stroke="#c98a2b" stroke-width="22" fill="none"/><g stroke="#8a5a1a" stroke-width="10">
+   <line x1="640" y1="470" x2="640" y2="690"/><line x1="720" y1="440" x2="720" y2="690"/><line x1="880" y1="440" x2="880" y2="690"/><line x1="960" y1="470" x2="960" y2="690"/></g></g>
+  <g id="pond" class="sc" opacity="0"><ellipse cx="800" cy="760" rx="420" ry="90" fill="#2f8fc9"/><ellipse cx="800" cy="750" rx="380" ry="70" fill="#4fb3e8"/><g fill="#f49ac1"><circle cx="620" cy="745" r="16"/><circle cx="980" cy="765" r="14"/></g></g>
+  <g fill="#ffb627"><circle cx="420" cy="660" r="10"/><circle cx="1180" cy="640" r="10"/><circle cx="1380" cy="690" r="12"/></g>
+ </svg>
+ <svg id="aara" viewBox="0 0 200 322"></svg>
+ <svg id="mayil" viewBox="0 0 220 272"><ellipse cx="118" cy="264" rx="46" ry="6" fill="#0005"/><g class="tail" id="tail"></g>
+  <g stroke="#d9922a" stroke-width="6" stroke-linecap="round" fill="none"><path d="M110 210 L106 252"/><path d="M126 210 L128 252"/><path d="M106 252 L92 260 M106 252 L106 263 M106 252 L119 260"/><path d="M128 252 L115 260 M128 252 L130 263 M128 252 L143 260"/></g>
+  <ellipse cx="116" cy="172" rx="44" ry="50" fill="url(#mb)" stroke="#0a2a66" stroke-width="2"/>
+  <path d="M86 150 Q66 192 98 228 Q132 222 132 182 Q118 150 86 150Z" fill="#2e7d32" stroke="#1b4d20" stroke-width="2"/>
+  <g stroke="#1b5e20" stroke-width="2" fill="none"><path d="M88 170 q8 6 16 0 q8 6 16 0"/><path d="M90 186 q8 6 16 0 q8 6 16 0"/><path d="M94 202 q8 6 16 0 q8 6 14 0"/></g><path d="M98 222 Q112 226 124 210" stroke="#8d6e63" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M100 142 Q92 98 110 74 Q128 64 134 84 Q130 112 130 142Z" fill="url(#mb)" stroke="#0a2a66" stroke-width="2"/>
+  <g stroke="#0d47a1" stroke-width="2.5"><path d="M118 50 L106 24"/><path d="M121 48 L114 20"/><path d="M124 48 L124 18"/><path d="M127 48 L134 20"/><path d="M130 50 L142 24"/></g>
+  <g fill="#1de9b6" stroke="#0a6466" stroke-width="1"><ellipse cx="106" cy="22" rx="4" ry="5"/><ellipse cx="114" cy="18" rx="4" ry="5"/><ellipse cx="124" cy="16" rx="4" ry="5"/><ellipse cx="134" cy="18" rx="4" ry="5"/><ellipse cx="142" cy="22" rx="4" ry="5"/></g>
+  <circle cx="122" cy="70" r="24" fill="url(#mb)" stroke="#0a2a66" stroke-width="2"/>
+  <path d="M118 58 Q130 54 142 62" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M120 80 Q130 84 140 78" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M142 66 L164 71 L142 76Z" fill="#f4a024" stroke="#8a5a1a" stroke-width="1.5"/><path d="M142 71 L160 71" stroke="#8a5a1a" stroke-width="1"/>
+  <g class="eyes"><ellipse cx="131" cy="68" rx="7" ry="8" fill="#fff" stroke="#0a2a66" stroke-width="1.5"/><circle cx="133" cy="69" r="4.2" fill="#111"/><circle cx="134.5" cy="67" r="1.6" fill="#fff"/></g>
+  <ellipse cx="114" cy="78" rx="5" ry="3" fill="#ff7b9c" opacity=".6"/></svg>
+ <div id="board"></div>
+ <div id="move"></div>
+ <div id="choices"></div>
+ <div id="cap"></div>
+ <div id="hud"><span id="ear">Aara is listening… <span id="heard"></span></span><span><span class="ph">PLACEHOLDER art + voice</span> <span id="micmode" class="ph" style="background:#0008"></span></span><span><button id="micbtn">Tap so Aara can hear</button> <button class="ghost" id="pauseBtn">Pause</button></span></div>
+ <div id="pausecard"><div><h1>Paused</h1><div class="row" style="justify-content:center"><button id="resumeBtn">Keep playing</button><button class="ghost" id="quitBtn">End episode</button></div></div></div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary" class="scr"><div class="col">
+ <h1>Today with Aara</h1>
+ <div id="sumBody"></div>
+ <div class="box"><b>Try today at home</b><br>Count 5 spoons at dinner. Find 3 blue things. Draw circles in the sand or on paper. Hunt for things that start with today's letter.</div>
+ <p class="small">No voice was recorded or saved. Only this summary is kept, on this phone.</p>
+ <div class="row"><button id="homeBtn">Back to home</button></div>
+</div></section>
+
+<script src="js/core.js"></script>
+<script src="js/art.js"></script>
+<script src="js/speech.js"></script>
+<script src="js/variants.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

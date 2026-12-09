@@ -1,0 +1,595 @@
+{
+ "id": "ep01",
+ "title": "Mayil's Lost Feathers",
+ "ages": "4-5",
+ "sidekick": "mayil",
+ "minutes": 7,
+ "nodes": [
+  {
+   "id": "hello",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "a",
+     "Namaste, {name}! I'm Aara. See the light around my head? That's my halo. It glows brighter every time you play with me!"
+    ],
+    [
+     "a",
+     "I live in a big, happy garden. And I have a best friend. Can you guess who? Here he comes!"
+    ],
+    [
+     "enter"
+    ],
+    [
+     "m",
+     "Hello, hello! I'm Mayil, the peacock! Aara and I do everything together. Aara helps me, and I help Aara."
+    ],
+    [
+     "a",
+     "Mayil is very curious. He asks lots of questions, just like you!"
+    ],
+    [
+     "m",
+     "And I love to dance! When I open my tail feathers, it's like a big rainbow fan!"
+    ],
+    [
+     "move",
+     "Wave!",
+     "Wave hello to Mayil",
+     5,
+     "Let's say hello to Mayil. Wave your hands high, high, high!"
+    ],
+    [
+     "a",
+     "Ooh, my halo is glowing. Thank you, {name}!"
+    ]
+   ]
+  },
+  {
+   "id": "problem",
+   "skill": "Joining in",
+   "scene": "tree",
+   "steps": [
+    [
+     "m",
+     "Oh no! Aara, look! A big wind came whooshing through the garden, and it blew away all my tail feathers!"
+    ],
+    [
+     "a",
+     "Oh, Mayil! Without your feathers, you can't do your rainbow dance."
+    ],
+    [
+     "ask",
+     {
+      "prompt": "{name}, will you help us find Mayil's feathers? Say yes!",
+      "right": [
+       "yes",
+       "yeah",
+       "yep",
+       "yah",
+       "ya",
+       "ok",
+       "okay",
+       "sure",
+       "haan",
+       "han",
+       "aamaa",
+       "help"
+      ],
+      "wrongw": [
+       "no",
+       "nope",
+       "nahi"
+      ],
+      "choices": [
+       {
+        "pic": "yes",
+        "lab": "Yes!",
+        "ok": true
+       }
+      ],
+      "onRight": [
+       [
+        "a",
+        "Yay! Thank you, {name}!"
+       ],
+       [
+        "m",
+        "With a friend like you, we'll find them for sure!"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Say yes, nice and loud! Or tap the big yes."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "Hmm, Mayil looks so sad. Let's help, just a little bit!"
+       ]
+      ],
+      "tries": 1
+     }
+    ]
+   ]
+  },
+  {
+   "id": "count5",
+   "skill": "Counting to {num}",
+   "scene": "tree",
+   "board": "fN",
+   "steps": [
+    [
+     "a",
+     "Look, up in the big tree. Feathers!"
+    ],
+    [
+     "m",
+     "I tried to count them, but I got so excited, I lost count! Let's count together. Point at each one."
+    ],
+    [
+     "ask",
+     {
+      "prompt": "{name}, how many feathers can you see?",
+      "right": [
+       "five",
+       "5",
+       "fife",
+       "phive"
+      ],
+      "wrongw": [
+       "one",
+       "two",
+       "three",
+       "four",
+       "six",
+       "seven",
+       "eight",
+       "nine",
+       "ten",
+       "hundred",
+       "1",
+       "2",
+       "3",
+       "4",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10",
+       "100"
+      ],
+      "choices": [
+       {
+        "pic": "n3",
+        "lab": "3"
+       },
+       {
+        "pic": "n5",
+        "lab": "5",
+        "ok": true
+       },
+       {
+        "pic": "n7",
+        "lab": "7"
+       }
+      ],
+      "onRight": [
+       [
+        "a",
+        "{Num}! Yes! Let's clap {num} times. {numcount}!"
+       ],
+       [
+        "m",
+        "{Num} feathers back! Thank you! My tail is growing!"
+       ],
+       [
+        "get",
+        "{n}"
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Let's count slowly together. {numcount}! How many?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Count with your finger. One, two... how many? Say it, or tap a picture."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {num}! {numcount}. Great counting together!"
+       ],
+       [
+        "get",
+        "{n}"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "id": "colour",
+   "skill": "Colour: {col}",
+   "scene": "tree",
+   "board": "fcol",
+   "steps": [
+    [
+     "m",
+     "Look, Aara! I found one stuck in this bush. I'm a good finder!"
+    ],
+    [
+     "a",
+     "Well done, Mayil!"
+    ],
+    [
+     "m",
+     "But it's getting dark, and I'm not sure of the colour. Is it purple? Hmm, I don't think so."
+    ],
+    [
+     "ask",
+     {
+      "prompt": "{name}, can you help Mayil? What colour is this feather?",
+      "right": [
+       "blue",
+       "blu",
+       "bloo",
+       "neela",
+       "neelam",
+       "nila"
+      ],
+      "wrongw": [
+       "red",
+       "yellow",
+       "green",
+       "purple",
+       "pink",
+       "orange",
+       "black"
+      ],
+      "choices": [
+       {
+        "pic": "cblue",
+        "lab": "Blue",
+        "ok": true
+       },
+       {
+        "pic": "cred",
+        "lab": "Red"
+       },
+       {
+        "pic": "cyellow",
+        "lab": "Yellow"
+       }
+      ],
+      "onRight": [
+       [
+        "a",
+        "{Col}! {colLike}!"
+       ],
+       [
+        "m",
+        "Of course! {colMayil} Thank you, {name}!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Look again. {colHint}"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {colOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {col}! {colLike}."
+       ],
+       [
+        "get",
+        1
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "id": "flap",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "move",
+     "Flap!",
+     "Flap your wings like Mayil",
+     8,
+     "Whoosh! The wind is back. Quick, flap your wings like Mayil to blow the feathers to us!"
+    ],
+    [
+     "m",
+     "It worked! More feathers are flying in. And they landed by the garden gate!"
+    ]
+   ]
+  },
+  {
+   "id": "shape",
+   "skill": "Shape: {shape}",
+   "scene": "gate",
+   "board": "lock",
+   "steps": [
+    [
+     "a",
+     "Oh no, the garden gate is locked! To open it, we need to name the shape on the lock."
+    ],
+    [
+     "m",
+     "I see a clue! {shapeClue}"
+    ],
+    [
+     "ask",
+     {
+      "prompt": "Good clue, Mayil! {name}, what shape is it?",
+      "right": [
+       "circle",
+       "circles",
+       "round",
+       "gol",
+       "vattam",
+       "ring",
+       "o"
+      ],
+      "wrongw": [
+       "square",
+       "triangle",
+       "star",
+       "banana",
+       "rectangle",
+       "heart"
+      ],
+      "choices": [
+       {
+        "pic": "scircle",
+        "lab": "Circle",
+        "ok": true
+       },
+       {
+        "pic": "ssquare",
+        "lab": "Square"
+       },
+       {
+        "pic": "stri",
+        "lab": "Triangle"
+       }
+      ],
+      "onRight": [
+       [
+        "a",
+        "A {shape}! You and Mayil make a great team."
+       ],
+       [
+        "move",
+        "{Shape}!",
+        "Draw a big {shape} in the air",
+        4,
+        "Draw a big {shape} in the air with your finger!"
+       ],
+       [
+        "a",
+        "Click! The gate is open."
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Look again. {shapeHint} Is it {shapeOpts}?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {shapeOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's a {shape}! {shapeHint} Click! The gate is open."
+       ],
+       [
+        "get",
+        1
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "id": "letter",
+   "skill": "Letter sound: {Let}",
+   "scene": "pond",
+   "board": "Lt",
+   "steps": [
+    [
+     "a",
+     "Inside the gate there's a pond, and a sign with a big letter. This is the letter {Let}."
+    ],
+    [
+     "m",
+     "{letMayil}"
+    ],
+    [
+     "a",
+     "Yes! {Let} is the sound at the start of {lw1}, {lw2} and {lw3}. {letAct}"
+    ],
+    [
+     "move",
+     "{letBig}",
+     "{letSmall}",
+     4,
+     ""
+    ],
+    [
+     "ask",
+     {
+      "prompt": "Now, which one starts like {lw1} and {lw2}? {letOpts}?",
+      "right": [
+       "mango",
+       "mangoes",
+       "mangos",
+       "maango",
+       "mam"
+      ],
+      "wrongw": [
+       "ball",
+       "sun",
+       "bal",
+       "son"
+      ],
+      "choices": [
+       {
+        "pic": "pmango",
+        "lab": "Mango",
+        "ok": true
+       },
+       {
+        "pic": "pball",
+        "lab": "Ball"
+       },
+       {
+        "pic": "psun",
+        "lab": "Sun"
+       }
+      ],
+      "onRight": [
+       [
+        "a",
+        "{Pic}! {Pic} starts with {Let}, just like {lw1}!"
+       ],
+       [
+        "m",
+        "And look, a feather was hiding next to the {pic}!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Listen carefully. {lw1}, {lw2}... which one starts the same way? {letOpts}?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "{letOpts}? Which one starts like {lw1}?"
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "{Pic}! {Pic} starts with {Let}, like {lw1} and {lw2}. And a feather was hiding next to it!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "id": "count10",
+   "skill": "Counting to 10",
+   "scene": "pond",
+   "board": "f10",
+   "steps": [
+    [
+     "a",
+     "The last feathers are floating in the pond. Mayil, let's count all your feathers to ten. {name}, jump every time we count!"
+    ],
+    [
+     "count",
+     10
+    ],
+    [
+     "m",
+     "Ten feathers! My tail is all back! Thank you for counting with me!"
+    ],
+    [
+     "move",
+     "10!",
+     "Show ten fingers and wiggle them",
+     4,
+     "Show me ten fingers! Wiggle, wiggle!"
+    ]
+   ]
+  },
+  {
+   "id": "dance",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "m",
+     "Now I can dance again! Will you dance with me, {name}?"
+    ],
+    [
+     "dance",
+     20
+    ],
+    [
+     "a",
+     "Wow! My halo is shining as bright as the sun!"
+    ]
+   ]
+  },
+  {
+   "id": "bye",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "a",
+     "We found all ten feathers, {name}! Mayil can dance again, because you helped."
+    ],
+    [
+     "m",
+     "Thank you, {name}! You're a great friend. Come back tomorrow?"
+    ],
+    [
+     "move",
+     "High five!",
+     "Give the screen a high five",
+     3,
+     "Bye-bye! Give the screen a big high five!"
+    ]
+   ]
+  }
+ ]
+}

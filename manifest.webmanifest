@@ -1,0 +1,11 @@
+{
+ "name": "Aara Live",
+ "short_name": "Aara",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "landscape",
+ "background_color": "#1b1450",
+ "theme_color": "#1b1450",
+ "icons": [{"src": "art/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
+}

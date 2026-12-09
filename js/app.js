@@ -1,0 +1,123 @@
+/* Aara Live: screens and episode player. Classic script: shares globals with the other files in js/. */
+'use strict';
+/* ---------- setup / consent / home ---------- */
+$$('[data-av]').forEach(d=>d.innerHTML=`<svg viewBox="0 0 200 322" style="--g:.6">${aaraSVG(d.dataset.av)}</svg>`);
+function paintSetup(){$$('#gpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===S.g));$$('#ints button').forEach(b=>b.setAttribute('aria-pressed',S.ints.includes(b.dataset.i)))}
+$('#gpick').onclick=e=>{const b=e.target.closest('button');if(b){S.g=b.dataset.g;paintSetup()}};
+$('#ints').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;S.ints=S.ints.includes(i)?S.ints.filter(x=>x!==i):[...S.ints,i];paintSetup()};
+$('#setupNext').onclick=()=>{if(!S.g){S.g='girl'}S.name=$('#nm').value.replace(/[^\p{L} .'-]/gu,'').slice(0,20);save();paintConsent();show('consent')};
+function paintConsent(){$$('.opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.consent))}
+$$('.opt').forEach(b=>b.onclick=()=>{S.consent=b.dataset.c;paintConsent()});
+$('#consentBack').onclick=()=>show('setup');
+$('#consentOk').onclick=()=>{if(!S.consent)S.consent='tap';save();goHome()};
+function goHome(){
+ $('#homeHero').innerHTML=`<svg viewBox="0 0 200 322" style="--g:.7">${aaraSVG(S.g)}</svg>`;
+ $('#hello').textContent=`Aara is ready for ${nm()}`;
+ const L=S.last;$('#lastSum').hidden=!L;if(L)$('#lastSum').innerHTML=`<b>Last time</b> (${esc(L.date)}): ${esc(L.got)} of ${esc(L.of)} questions, ${esc(L.mins)} min.`;
+ show('home');
+}
+let holdT;const gear=$('#gear');
+gear.onpointerdown=()=>{holdT=setTimeout(()=>{paintSetup();$('#nm').value=S.name;show('setup')},2000)};
+['pointerup','pointerleave','pointercancel'].forEach(ev=>gear.addEventListener(ev,()=>clearTimeout(holdT)));
+
+/* ---------- player ---------- */
+let feathers=0,log=[],t0=0,actx=null;
+const glow=v=>$('#aara').style.setProperty('--g',v);
+const baseGlow=()=>.3+feathers*.05;
+function burst(){const a=$('#aara');a.classList.remove('burst');void a.offsetWidth;a.classList.add('burst');glow(Math.min(1,baseGlow()+.2))}
+function getF(n){feathers=Math.min(10,feathers+n);tail(feathers);glow(baseGlow())}
+function flashTail(i){const u=document.querySelectorAll('#tail use')[i];if(u){u.style.opacity=.3;setTimeout(()=>u.style.opacity=1,350)}}
+function fly(){const el=$('#board .fl svg');if(!el){getF(1);return}
+ const r=el.getBoundingClientRect(),m=$('#mayil').getBoundingClientRect(),c=el.cloneNode(true);
+ Object.assign(c.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:0,transition:'transform .8s cubic-bezier(.5,-0.3,.5,1.2), opacity .8s',zIndex:5,animation:'none'});
+ el.parentNode.style.visibility='hidden';el.parentNode.classList.remove('fl');$('#stage').appendChild(c);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transform=`translate(${m.left+m.width*.45-r.left-r.width/2}px,${m.top+m.height*.45-r.top-r.height/2}px) scale(.5) rotate(-30deg)`;c.style.opacity=.2}));
+ setTimeout(()=>{c.parentNode&&c.parentNode.removeChild(c);getF(1)},800)}
+async function moveBreak(big,small,secs,line){
+ if(line)await say('a',line);
+ const m=$('#move');m.style.display='block';$('#aara').classList.add('moving');
+ for(let s=secs;s>0;s--){await gate();m.innerHTML=`${esc(big)}<small>${esc(small)} · ${s}</small>`;glow(Math.min(1,baseGlow()+.1+(secs-s)/secs*.4));await sleep(1000)}
+ m.style.display='none';$('#aara').classList.remove('moving');burst();await sleep(400);
+}
+function beat(secs){try{
+ actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+ const A=actx,t0=A.currentTime+.05,bpm=120,b=60/bpm,e8=b/2,beats=Math.ceil((secs+3)/b);
+ const out=A.createGain(),cmp=A.createDynamicsCompressor();out.gain.value=.55;out.connect(cmp).connect(A.destination);
+ const nb=A.createBuffer(1,A.sampleRate*.5,A.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+ const env=(g,t,a,d,v)=>{g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+d)};
+ const tone=(type,f,t,d,v,f2)=>{const o=A.createOscillator(),g=A.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d*.6);env(g,t,.005,d,v);o.connect(g).connect(out);o.start(t);o.stop(t+d+.05)};
+ const noise=(t,d,v,hp)=>{const s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();s.buffer=nb;f.type='highpass';f.frequency.value=hp;env(g,t,.002,d,v);s.connect(f).connect(g).connect(out);s.start(t);s.stop(t+d+.05)};
+ const mid=m=>440*Math.pow(2,(m-69)/12);
+ const bass=[48,48,45,45,41,41,43,43];            // C, A, F, G roots, two beats each half-bar
+ const mel=[76,79,81,79,76,74,72,74, 76,79,81,84,81,79,76,79, 72,74,76,79,81,79,76,74, 72,72,74,76,74,72,74,0];
+ for(let i=0;i<beats;i++){const t=t0+i*b,bar=Math.floor(i/4);
+  tone('sine',150,t,.28,.9,45);                       // kick every beat
+  if(i%2===1){noise(t,.16,.5,1500);tone('triangle',190,t,.1,.25)} // clap on 2 and 4
+  noise(t+e8,.04,.18,7000);noise(t,.03,.1,7000);       // hi-hats
+  if(i%4===3)tone('sine',220,t+e8,.18,.35,110);        // dhol-style tom pickup
+  const r=bass[(Math.floor(i/2))%8];tone('square',mid(r-12),t,.22,.16);tone('square',mid(r-12),t+e8,.12,.1);
+  if(bar>=1)for(const k of [0,1]){const n=mel[(i*2+k)%mel.length];if(n)tone('triangle',mid(n),t+k*e8,e8*.9,.22)}
+ }
+ const end=t0+beats*b;tone('sine',523,end,.5,.3);tone('sine',659,end,.5,.25);tone('sine',784,end,.6,.25);
+}catch(e){}}
+async function runSteps(steps,node){
+ for(const s of steps){
+  await gate();const k=s[0];
+  if(k==='a'||k==='m')await say(k,s[1]);
+  else if(k==='move')await moveBreak(s[1],s[2],s[3],s[4]);
+  else if(k==='get')getF(+s[1]);
+  else if(k==='enter'){$('#mayil').classList.remove('out');await sleep(1700)}
+  else if(k==='count'){const have=feathers;for(let i=0;i<s[1];i++){await gate();if(i<have)flashTail(i);else fly();await say('a',['One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'][i]+'! Jump!')}}
+  else if(k==='dance'){const line=INT[S.ints[0]]||INT.dance;beat(s[1]);$('#stage').classList.add('dancing');try{await moveBreak('Dance!',"Dance with Aara and Mayil",s[1],line)}finally{$('#stage').classList.remove('dancing')}}
+  else if(k==='ask')await ask(s[1],node);
+ }
+}
+async function ask(q,node){
+ const tries=q.tries||2;let wrongs=0,silences=0,result='helped';
+ await say('a',q.prompt);
+ for(;;){
+  const r=await listen(q,9000);
+  if(r.kind==='right'){burst();result=wrongs+silences?'second':'first';if(r.tap)result+='-tap';await runSteps(q.onRight,node);break}
+  if(r.kind==='wrong'){wrongs++;if(wrongs>=tries){await runSteps(q.reveal,node);break}await runSteps(q.onWrong,node)}
+  else{silences++;if(silences>=2||(r.kind==='unclear'&&silences>=2)){await runSteps(q.reveal,node);break}
+   if(r.kind==='unclear')await say('a',"Oh, I didn't catch that. Say it again, or tap a picture!");else await runSteps(q.onSilence,node)}
+ }
+ if(node.skill)log.push({skill:node.skill,result});
+}
+async function play(){
+ quit=false;paused=false;feathers=0;log=[];t0=Date.now();tail(0);
+ $('#aara').innerHTML=aaraSVG(S.g);glow(.3);$('#mayil').classList.add('out');show('stage');
+ try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
+ await setupEars();
+ $('#micmode').textContent=ears==='native'?(local?'Mic: on-device':'Mic: Chrome online'):ears==='dict'?'Mic: dictation (tap the mic button)':(S.consent==='tap'?'Mic: off (taps only)':'Mic: not available here (taps only)');
+ try{
+  for(const node of makeRun()){
+   $$('#scene .sc').forEach(g=>g.setAttribute('opacity',g.id===node.scene?1:0));
+   $('#board').innerHTML=boardFor(node);$('#board').className=node.board==='fcol'?'atbush':node.board==='f10'?'onpond':'';
+   await runSteps(node.steps,node);
+  }
+  finish(true);
+ }catch(e){if(e!=='quit')console.error(e);finish(false)}
+}
+function finish(done){
+ window.speechSynthesis&&speechSynthesis.cancel();listener=null;if(dict&&dictOn)dict.stop().catch(()=>{});$('#micbtn').style.display='none';
+ try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}
+ const mins=Math.max(1,Math.round((Date.now()-t0)/60000)),got=log.filter(l=>l.result.startsWith('first')).length;
+ const label={first:'Got it first try',second:'Got it on the second try',helped:'Needed help (Aara showed the answer)','first-tap':'Got it first try (tapped)','second-tap':'Got it on the second try (tapped)'};
+ const ok={first:1,'first-tap':1,second:.5,'second-tap':.5,helped:0};
+ $('#sumBody').innerHTML=`<p><b>${esc(nm())}</b> ${done?'finished':'played part of'} <b>Mayil's Lost Feathers</b> in about ${mins} min and found ${feathers} of 10 feathers.</p>`+
+  log.map(l=>`<div class="box" style="display:flex;justify-content:space-between;gap:12px;margin:8px 0"><b>${esc(l.skill)}</b><span style="color:${ok[l.result]===1?'#7CFFB2':ok[l.result]?'#ffd257':'#ffab91'}">${esc(label[l.result])}</span></div>`).join('')+
+  `<p class="small">Voice: ${ears==='native'?(local?'on-device speech':'Chrome online speech'):ears==='dict'?'Claude dictation (preview)':'taps only'}.</p>`;
+ S.last={date:new Date().toLocaleDateString(),got,of:log.length,mins};save();show('summary');
+}
+$('#play').onclick=()=>{if(S.consent==='cloud'&&dictReady){dict=dictReady;startDict()}try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}window.speechSynthesis&&speechSynthesis.speak(new SpeechSynthesisUtterance(''));play()};
+$('#pauseBtn').onclick=()=>{paused=true;interrupted=true;window.speechSynthesis&&speechSynthesis.cancel();$('#pausecard').style.display='grid'};
+$('#resumeBtn').onclick=()=>{paused=false;$('#pausecard').style.display='none';resumeR&&resumeR()};
+$('#quitBtn').onclick=()=>{quit=true;curEnd&&curEnd({kind:'silence'});paused=false;$('#pausecard').style.display='none';resumeR&&resumeR()};
+$('#homeBtn').onclick=goHome;
+
+const EP_URL='content/episodes/ep01-mayils-lost-feathers.json';
+$('#play').disabled=true;
+fetch(EP_URL).then(r=>r.json()).then(d=>{EP=d.nodes;$('#play').disabled=false}).catch(()=>{$('#play').textContent='Could not load episode'});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(S.g&&S.consent)goHome();else{paintSetup();show('setup')}

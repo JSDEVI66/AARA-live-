@@ -1,0 +1,70 @@
+/* Aara Live: voice out (TTS placeholder) and ears (speech recognition, dictation, taps). Classic script: shares globals with the other files in js/. */
+'use strict';
+/* ---------- voice out (PLACEHOLDER: replace with recorded clips) ---------- */
+let voice=null;
+const pickVoice=()=>{const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]IN/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null};
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+let interrupted=false,paused=false,quit=false,resumeR=null;
+function speak(who,text){return new Promise(res=>{
+ if(!('speechSynthesis' in window))return setTimeout(res,600+text.length*55);
+ const u=new SpeechSynthesisUtterance(text);if(voice)u.voice=voice;u.lang=voice?voice.lang:'en-IN';
+ u.rate=who==='m'?1.05:.92;u.pitch=who==='m'?1.9:(S.g==='boy'?.95:1.3);
+ let done=false;const fin=()=>{if(!done){done=true;clearTimeout(t);res()}};
+ u.onend=fin;u.onerror=fin;const t=setTimeout(fin,2000+text.length*95);speechSynthesis.cancel();speechSynthesis.speak(u);
+})}
+const gate=async()=>{while(paused)await new Promise(r=>resumeR=r);if(quit)throw 'quit'};
+async function say(who,text){
+ text=fill(text);
+ do{await gate();interrupted=false;
+  $('#cap').innerHTML=`<span class="who">${who==='m'?'Mayil':'Aara'}:</span> ${esc(text)}`;
+  const el=who==='m'?$('#mayil'):$('#aara');el.classList.add('talk');
+  await speak(who,text);el.classList.remove('talk');
+ }while(interrupted);
+ await sleep(250);
+}
+
+/* ---------- ears: Web Speech (on-device first), dictation, or taps ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let curEnd=null,ears='tap',local=false,dict=null,dictOn=false,listener=null;
+let dictReady=null;const dictP=(window.claude&&claude.use)?claude.use('dictation').catch(()=>null):Promise.resolve(null);dictP.then(d=>{dictReady=d});
+async function setupEars(){
+ ears='tap';local=false;if(S.consent==='tap')return;
+ if(S.consent==='cloud'&&dictReady){dict=dictReady;ears='dict';return}
+ if(SR){
+  if(SR.available){try{const st=await SR.available({langs:['en-IN'],processLocally:true});
+   if(st==='available')local=true;else if((st==='downloadable'||st==='downloading')&&SR.install)local=!!(await SR.install({langs:['en-IN'],processLocally:true}))}catch(e){}}
+  if(local||S.consent==='cloud'){ears='native';return}
+ }
+
+}
+function wireDict(){
+ if(!dict||wireDict.done)return;wireDict.done=1;
+ const hand=({text})=>{if(listener)listener(text,false)};
+ dict.onPartial(hand);dict.onFinal(({text})=>{if(listener)listener(text,true)});
+ dict.onState(({state})=>{dictOn=state==='listening';$('#micbtn').style.display=(ears==='dict'&&!dictOn&&!quit)?'inline-block':'none'});
+}
+function startDict(){if(!dict)return;wireDict();dict.start().catch(e=>{if(e&&(e.message||e)==='not_granted'){ears='tap';$('#micbtn').style.display='none'}})}
+$('#micbtn').onclick=startDict;
+
+const norm=t=>' '+t.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ')+' ';
+function judge(text,q){const t=norm(text);if(q.right.some(w=>t.includes(' '+w+' ')))return 'right';if(q.wrongw.some(w=>t.includes(' '+w+' ')))return 'wrong';return 'unclear'}
+
+function listen(q,ms){return new Promise(res=>{
+ let over=false,rec=null;const st=$('#stage');st.classList.add('listen');$('#heard').textContent='';
+ const end=r=>{if(over)return;over=true;clearTimeout(t);listener=null;st.classList.remove('listen');if(rec)try{rec.abort()}catch(e){}$('#choices').innerHTML='';res(r)};
+ const t=setTimeout(()=>end({kind:'silence'}),ms);
+ $('#choices').innerHTML=q.choices.map((c,i)=>`<button data-i="${i}" aria-label="${esc(c.lab)}">${PIC[c.pic]}<span class="lab">${esc(c.lab)}</span></button>`).join('');
+ $('#choices').onclick=e=>{const b=e.target.closest('button');if(b)end({kind:q.choices[+b.dataset.i].ok?'right':'wrong',tap:1})};
+ const onText=(text,final)=>{const k=judge(text,q);$('#heard').textContent='"'+text.slice(-30)+'"';if(k==='right'||final)end({kind:k})};
+ const t1=Date.now();curEnd=end;
+ if(ears==='dict'){listener=(x,f)=>{if(Date.now()-t1>900)onText(x,f)}}
+ else if(ears==='native'){
+  rec=new SR();rec.lang='en-IN';rec.interimResults=true;rec.maxAlternatives=5;rec.continuous=false;if(local)rec.processLocally=true;
+  rec.onresult=e=>{const r=e.results[e.results.length-1];const all=[...r].map(a=>a.transcript).join(' | ');onText(all,r.isFinal)};
+  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='language-not-supported'){ears='tap';rec=null;$('#micmode').textContent='Mic: blocked here (taps only)'}};
+  rec.onend=()=>{if(!over&&rec&&ears==='native')try{rec.start()}catch(e){}};
+  try{rec.start()}catch(e){}
+ }
+})}
+
+
