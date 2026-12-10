@@ -1,0 +1,774 @@
+{
+ "id": "ep04",
+ "title": "Jumbo's Balloon Party",
+ "ages": "6-7",
+ "sidekick": "jumbo",
+ "minutes": 9,
+ "level": {
+  "goal": 20,
+  "choices": 3,
+  "wait": 9000,
+  "shapes": [
+   "circle",
+   "square",
+   "triangle",
+   "star",
+   "heart",
+   "oval",
+   "rectangle",
+   "diamond",
+   "pentagon",
+   "hexagon"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "hello",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "a",
+     [
+      "Hi, {name}! I'm Aara. Today is a big day. My halo is ready to shine!",
+      "Hello, {name}! It's Aara! Get ready, because today is party day!"
+     ]
+    ],
+    [
+     "a",
+     [
+      "Do you feel the ground shaking? Boom... boom... boom. My friend is coming! Here he comes!",
+      "Listen! Stomp, stomp, stomp. Someone big is coming! Here he comes!"
+     ]
+    ],
+    [
+     "enter"
+    ],
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "m",
+     [
+      "Hello, hello! I'm Jumbo the elephant! Today is my birthday party!",
+      "Toot toot! It's me, Jumbo! And guess what? It's my party today!"
+     ]
+    ],
+    [
+     "a",
+     "Jumbo is big and strong, and he has the best memory in the garden. Well, almost!"
+    ],
+    [
+     "move",
+     "Stomp!",
+     "Stomp like Jumbo",
+     6,
+     "Let's stomp like Jumbo! Big, heavy stomps! Boom, boom, boom!"
+    ],
+    [
+     "a",
+     "{praise} The ground is shaking!"
+    ]
+   ]
+  },
+  {
+   "id": "problem",
+   "skill": "Joining in",
+   "scene": "tree",
+   "steps": [
+    [
+     "m",
+     "I blew up twenty balloons for my party. With my trunk! But then my trunk got tickly..."
+    ],
+    [
+     "sfx",
+     "whoosh"
+    ],
+    [
+     "m",
+     [
+      "AH... AH... ACHOO! Oh no! My sneeze blew all the balloons away!",
+      "AH-CHOO! Oh no, no, no! My balloons! They flew everywhere!"
+     ]
+    ],
+    [
+     "a",
+     "Oh, Jumbo! A party needs balloons!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, will you help us find all twenty balloons? Say yes!",
+       "Will you be our balloon detective, {name}? Say yes!"
+      ],
+      "right": [
+       "yes",
+       "yeah",
+       "yep",
+       "yah",
+       "ya",
+       "ok",
+       "okay",
+       "sure",
+       "help",
+       "yay"
+      ],
+      "wrongw": [
+       "no",
+       "nope"
+      ],
+      "choices": [
+       {
+        "pic": "yes",
+        "lab": "Yes!",
+        "ok": true
+       }
+      ],
+      "onRight": [
+       [
+        "a",
+        "{praise} Balloon hunt, let's go!"
+       ],
+       [
+        "m",
+        "Toot toot! Thank you!"
+       ]
+      ],
+      "onWrong": [],
+      "onSilence": [
+       [
+        "a",
+        "Say yes, nice and loud! Or tap the big yes."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "Jumbo's party is in trouble. Let's help him, just a bit!"
+       ]
+      ],
+      "tries": 1
+     }
+    ]
+   ]
+  },
+  {
+   "id": "pickhunt",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "choose",
+     {
+      "key": "hunt",
+      "prompt": [
+       "Where should we look first, {name}? Up in the big tree, or down in the flower bushes?",
+       "Tree or flowers, {name}? Where did the balloons float?"
+      ],
+      "opts": [
+       {
+        "id": "tree",
+        "pic": "ptree",
+        "lab": "Tree",
+        "words": [
+         "tree",
+         "trees",
+         "big",
+         "up"
+        ],
+        "then": [
+         [
+          "a",
+          [
+           "The big tree! Good thinking!",
+           "Up in the tree! Let's look!"
+          ]
+         ]
+        ]
+       },
+       {
+        "id": "bush",
+        "pic": "pbush",
+        "lab": "Flowers",
+        "words": [
+         "flower",
+         "flowers",
+         "bush",
+         "bushes",
+         "down"
+        ],
+        "then": [
+         [
+          "a",
+          [
+           "The flower bushes! Great idea!",
+           "Down in the flowers! Let's look!"
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "id": "add_tree",
+   "route": "hunt:tree",
+   "kind": "add",
+   "skill": "Adding: {addA} + {addB}",
+   "scene": "tree",
+   "board": "add",
+   "steps": [
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "a",
+     [
+      "Look, up in the tree! Balloons caught in the branches!",
+      "Up in the branches! Balloons!"
+     ]
+    ],
+    [
+     "m",
+     "There are {addA} balloons here, and {addB} more over there. Can you add them up for me? My trunk is busy!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, {addA} balloons and {addB} more. How many altogether?",
+       "{addA} plus {addB}. How many balloons is that, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{AddS}! {praise} {addA} plus {addB} makes {addS}!"
+       ],
+       [
+        "m",
+        "{AddS} balloons back! Toot toot!"
+       ],
+       [
+        "get",
+        "{n_sum}"
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Try counting on. Start at {addA}, then count {addB} more. {addCount}. How many?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {addOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {addS}! Start at {addA} and count on: {addCount}. {addA} plus {addB} makes {addS}!"
+       ],
+       [
+        "get",
+        "{n_sum}"
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "add_bush",
+   "route": "hunt:bush",
+   "kind": "add",
+   "skill": "Adding: {addA} + {addB}",
+   "scene": "tree",
+   "board": "add",
+   "steps": [
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "a",
+     [
+      "Look, in the flower bushes! Balloons!",
+      "Balloons, stuck in the flowers!"
+     ]
+    ],
+    [
+     "m",
+     "There are {addA} balloons here, and {addB} more over there. Can you add them up for me? My trunk is busy!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, {addA} balloons and {addB} more. How many altogether?",
+       "{addA} plus {addB}. How many balloons is that, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{AddS}! {praise} {addA} plus {addB} makes {addS}!"
+       ],
+       [
+        "m",
+        "{AddS} balloons back! Toot toot!"
+       ],
+       [
+        "get",
+        "{n_sum}"
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Try counting on. Start at {addA}, then count {addB} more. {addCount}. How many?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {addOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {addS}! Start at {addA} and count on: {addCount}. {addA} plus {addB} makes {addS}!"
+       ],
+       [
+        "get",
+        "{n_sum}"
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ],
+   "pos": "atbush2"
+  },
+  {
+   "id": "mix",
+   "kind": "mix",
+   "skill": "Mixing colors: {mixA} + {mixB}",
+   "scene": "tree",
+   "steps": [
+    [
+     "m",
+     "Oh no, one balloon popped! It was my special {mixC} balloon!"
+    ],
+    [
+     "a",
+     "Don't worry! I have paint. But only {mixA} paint and {mixB} paint."
+    ],
+    [
+     "m",
+     "I can spray the paint with my trunk! But which color will we get?"
+    ],
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, if we mix {mixA} and {mixB}, what color do we get?",
+       "{mixA} plus {mixB}. What color will it make, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{MixC}! {praise} {mixA} and {mixB} make {mixC}!"
+       ],
+       [
+        "m",
+        "Spray! Swoosh! A brand-new {mixC} balloon!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Hmm, not quite. Think about it. {mixA} and {mixB} together make... {mixLike}."
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {mixOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "{mixA} and {mixB} make {mixC}! {mixLike}. Swoosh! A new balloon!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ],
+   "board": "mix"
+  },
+  {
+   "id": "stomp",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "move",
+     "Stomp!",
+     "Stomp to the gate",
+     8,
+     [
+      "Let's stomp to the garden gate! Boom, boom, boom!",
+      "Follow Jumbo! Big stomps, all the way to the gate!"
+     ]
+    ],
+    [
+     "m",
+     "I remember! More balloons flew over the gate!"
+    ]
+   ]
+  },
+  {
+   "id": "sides",
+   "kind": "sides",
+   "skill": "Sides of {aSide}",
+   "scene": "gate",
+   "board": "sides",
+   "steps": [
+    [
+     "a",
+     [
+      "This gate has a super lock. To open it, count the sides of the shape!",
+      "A tricky lock! It opens when we say how many sides the shape has."
+     ]
+    ],
+    [
+     "m",
+     "That's {aSide}! But how many sides? I forgot. My memory isn't that good after all!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, how many sides does {aSide} have?",
+       "Count the sides, {name}. How many?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{SideN}! {praise} {aSide} has {sideN} sides. {sideCount}!"
+       ],
+       [
+        "a",
+        "Three, two, one... open!"
+       ],
+       [
+        "sfx",
+        "pop"
+       ],
+       [
+        "m",
+        "And a balloon was tied to the gate!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Let's count each side with our finger. Go slowly. How many?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {sideOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It has {sideN} sides! {sideCount}. Three, two, one... open!"
+       ],
+       [
+        "sfx",
+        "pop"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "cross",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "a",
+     "Behind the gate is a pond, and the last balloons are floating above it!"
+    ],
+    [
+     "choose",
+     {
+      "key": "cross",
+      "prompt": [
+       "How should we cross the pond, {name}? Jump on the stepping stones, or ride in a little boat?",
+       "Stepping stones or a boat? Which one, {name}?"
+      ],
+      "opts": [
+       {
+        "id": "stones",
+        "pic": "pstones",
+        "lab": "Stones",
+        "words": [
+         "stone",
+         "stones",
+         "stepping",
+         "jump",
+         "jumping"
+        ],
+        "then": [
+         [
+          "move",
+          "Jump!",
+          "Jump from stone to stone",
+          6,
+          "Stepping stones! Ready? Big jump! Hop, hop, hop!"
+         ]
+        ]
+       },
+       {
+        "id": "boat",
+        "pic": "pboat",
+        "lab": "Boat",
+        "words": [
+         "boat",
+         "boats",
+         "ride",
+         "row",
+         "ship"
+        ],
+        "then": [
+         [
+          "move",
+          "Row!",
+          "Row your arms",
+          6,
+          "A boat! All aboard! Row your arms, row, row, row!"
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "m",
+     [
+      "We made it! {praise}",
+      "Splash! Elephants love water!"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "first",
+   "kind": "first",
+   "skill": "First letter: {Fw}",
+   "scene": "pond",
+   "board": "fw",
+   "steps": [
+    [
+     "a",
+     "Look, a sign with a picture! To get the balloon on the sign, we need to know the first letter of the word."
+    ],
+    [
+     "m",
+     "It's {fw}! {Fw}! I love saying {fw}. But what letter does it start with?"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, what letter does {fw} start with?",
+       "{Fw}. What's the first letter, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{fLet}! {praise} {Fw} starts with {fLet}!"
+       ],
+       [
+        "m",
+        "{fLet}! Here's the balloon! Toot toot!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Say it slowly with me. {fw}... What's the very first sound?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {fOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "{Fw} starts with {fLet}! Say it with me. {fLet}! And here's the balloon."
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "count20",
+   "skill": "Counting by twos to 20",
+   "scene": "pond",
+   "board": "f10",
+   "pos": "sky",
+   "where": "up in the sky",
+   "steps": [
+    [
+     "a",
+     [
+      "Look up, {name}! The last balloons are floating over the pond!",
+      "There they are! The last balloons, up in the sky!"
+     ]
+    ],
+    [
+     "count2",
+     20,
+     "Jump"
+    ],
+    [
+     "m",
+     [
+      "Twenty balloons! My party is saved! Thank you!",
+      "All twenty! This is the best birthday ever!"
+     ]
+    ],
+    [
+     "move",
+     "20!",
+     "Ten fingers, two times",
+     5,
+     "Show me ten fingers... and ten again! Twenty!"
+    ]
+   ]
+  },
+  {
+   "id": "dance",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "m",
+     [
+      "Party time! Dance with me, {name}!",
+      "It's my birthday dance! Ready, {name}?"
+     ]
+    ],
+    [
+     "a",
+     "Three, two, one... dance party!"
+    ],
+    [
+     "dance",
+     20
+    ],
+    [
+     "a",
+     [
+      "Wow! My halo is shining as bright as the sun!",
+      "What moves! My halo is super bright!"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "bye",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "a",
+     [
+      "We found all twenty balloons, {name}! Jumbo's party is saved!",
+      "Twenty balloons, one happy elephant! You did it, {name}!"
+     ]
+    ],
+    [
+     "m",
+     [
+      "Thank you, {name}! I will never forget you. Elephants never forget!",
+      "You're the best balloon detective ever! See you tomorrow?"
+     ]
+    ],
+    [
+     "move",
+     "High five!",
+     "Give the screen a high five",
+     3,
+     "Bye-bye! Give the screen a big high five!"
+    ]
+   ]
+  }
+ ]
+}

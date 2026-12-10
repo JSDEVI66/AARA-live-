@@ -1,0 +1,933 @@
+{
+ "id": "ep03",
+ "title": "Ballu's Banana Hunt",
+ "ages": "5-6",
+ "sidekick": "ballu",
+ "minutes": 8,
+ "level": {
+  "goal": 15,
+  "choices": 3,
+  "wait": 9000,
+  "nums": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "shapes": [
+   "circle",
+   "square",
+   "triangle",
+   "star",
+   "heart",
+   "oval",
+   "rectangle",
+   "diamond"
+  ],
+  "afterMin": 5,
+  "afterMax": 13
+ },
+ "nodes": [
+  {
+   "id": "hello",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "a",
+     [
+      "Hi, {name}! I'm Aara. See my halo? Help me today and it will shine super bright!",
+      "Hello, {name}! It's Aara! My halo is ready to glow. Are you?"
+     ]
+    ],
+    [
+     "a",
+     [
+      "My best friend lives in this big tree. He swings from branch to branch... here he comes!",
+      "Listen! Whoosh, whoosh... someone is swinging through the trees! Here he comes!"
+     ]
+    ],
+    [
+     "enter"
+    ],
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "m",
+     [
+      "Ta-da! I'm Ballu the monkey! I love bananas, and I love jokes!",
+      "Hello, hello! Ballu the monkey is here! Want to hear a joke?"
+     ]
+    ],
+    [
+     "m",
+     "Why did the banana go to the doctor? Because it wasn't peeling well!"
+    ],
+    [
+     "a",
+     "Ha ha! Ballu, you're so silly!"
+    ],
+    [
+     "move",
+     "Swing!",
+     "Swing your arms like Ballu",
+     6,
+     "Let's swing like Ballu! Swing your arms, left, right, left, right!"
+    ],
+    [
+     "a",
+     "{praise} My halo is glowing already!"
+    ]
+   ]
+  },
+  {
+   "id": "problem",
+   "skill": "Joining in",
+   "scene": "tree",
+   "steps": [
+    [
+     "sfx",
+     "whoosh"
+    ],
+    [
+     "m",
+     [
+      "Uh oh! I was juggling all my bananas, and the wind blew them everywhere! Fifteen bananas, gone!",
+      "Oh no! I tried to juggle fifteen bananas at once. Bad idea! They bounced away everywhere!"
+     ]
+    ],
+    [
+     "a",
+     "Oh, Ballu! Your banana party needs all fifteen bananas!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, will you help us find Ballu's bananas? Say yes!",
+       "We need a super helper. Will you help, {name}? Say yes!"
+      ],
+      "right": [
+       "yes",
+       "yeah",
+       "yep",
+       "yah",
+       "ya",
+       "ok",
+       "okay",
+       "sure",
+       "help",
+       "yay"
+      ],
+      "wrongw": [
+       "no",
+       "nope"
+      ],
+      "choices": [
+       {
+        "pic": "yes",
+        "lab": "Yes!",
+        "ok": true
+       }
+      ],
+      "onRight": [
+       [
+        "a",
+        "{praise} Banana hunt, here we go!"
+       ],
+       [
+        "m",
+        "Banana hunt! Banana hunt! Woo-hoo!"
+       ]
+      ],
+      "onWrong": [],
+      "onSilence": [
+       [
+        "a",
+        "Say yes, nice and loud! Or tap the big yes."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "Ballu looks so hungry. Let's help him, just a bit!"
+       ]
+      ],
+      "tries": 1
+     }
+    ]
+   ]
+  },
+  {
+   "id": "pickhunt",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "choose",
+     {
+      "key": "hunt",
+      "prompt": [
+       "Where should we look first, {name}? Up in the big tree, or down in the flower bushes?",
+       "Tree or flowers, {name}? Where did the bananas bounce?"
+      ],
+      "opts": [
+       {
+        "id": "tree",
+        "pic": "ptree",
+        "lab": "Tree",
+        "words": [
+         "tree",
+         "trees",
+         "big",
+         "up"
+        ],
+        "then": [
+         [
+          "a",
+          [
+           "The big tree! Good thinking!",
+           "Up in the tree! Let's look!"
+          ]
+         ]
+        ]
+       },
+       {
+        "id": "bush",
+        "pic": "pbush",
+        "lab": "Flowers",
+        "words": [
+         "flower",
+         "flowers",
+         "bush",
+         "bushes",
+         "down"
+        ],
+        "then": [
+         [
+          "a",
+          [
+           "The flower bushes! Great idea!",
+           "Down in the flowers! Let's look!"
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "id": "count_tree",
+   "route": "hunt:tree",
+   "kind": "count5",
+   "skill": "Counting to {num}",
+   "scene": "tree",
+   "board": "fN",
+   "steps": [
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "a",
+     [
+      "Up in the branches! A whole bunch of bananas!",
+      "Look up! Bananas hanging in the tree!"
+     ]
+    ],
+    [
+     "m",
+     [
+      "So many! I counted them, but I got distracted by a butterfly. Help me count!",
+      "I tried to count, but I kept eating them! Just kidding! Help me count, point at each one."
+     ]
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, how many bananas can you see?",
+       "Ready, {name}? How many bananas?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Num}! {praise} Let's clap {num} times. {numcount}!"
+       ],
+       [
+        "m",
+        [
+         "{Num} bananas! That's bananas!",
+         "{Num}! You're a counting champ!"
+        ]
+       ],
+       [
+        "get",
+        "{n}"
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Let's count slowly together. {numcount}! How many?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Count with your finger. One, two... how many? Say it, or tap a picture."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {num}! {numcount}. Great counting together!"
+       ],
+       [
+        "get",
+        "{n}"
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "count_bush",
+   "route": "hunt:bush",
+   "kind": "count5",
+   "skill": "Counting to {num}",
+   "scene": "tree",
+   "board": "fN",
+   "steps": [
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "a",
+     [
+      "Peek in the flowers! Bananas hiding!",
+      "Look closely at the flowers! Bananas!"
+     ]
+    ],
+    [
+     "m",
+     [
+      "So many! I counted them, but I got distracted by a butterfly. Help me count!",
+      "I tried to count, but I kept eating them! Just kidding! Help me count, point at each one."
+     ]
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, how many bananas can you see?",
+       "Ready, {name}? How many bananas?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Num}! {praise} Let's clap {num} times. {numcount}!"
+       ],
+       [
+        "m",
+        [
+         "{Num} bananas! That's bananas!",
+         "{Num}! You're a counting champ!"
+        ]
+       ],
+       [
+        "get",
+        "{n}"
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Let's count slowly together. {numcount}! How many?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Count with your finger. One, two... how many? Say it, or tap a picture."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {num}! {numcount}. Great counting together!"
+       ],
+       [
+        "get",
+        "{n}"
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ],
+   "pos": "atbush2"
+  },
+  {
+   "id": "colour",
+   "kind": "colour",
+   "obj": "ball",
+   "skill": "Color: {col}",
+   "scene": "tree",
+   "board": "fcol",
+   "pos": "atbush",
+   "steps": [
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "m",
+     [
+      "Hey! My bouncy ball is stuck in the bush, and a banana is hiding under it!",
+      "Look! My favorite ball is in the bush. And a banana is underneath!"
+     ]
+    ],
+    [
+     "m",
+     "Is my ball {colGuess}? No, no, that's not right."
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, what color is Ballu's ball?",
+       "You have super eyes, {name}. What color is the ball?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Col}! {colLike}! {praise}"
+       ],
+       [
+        "m",
+        "Of course! {colMayil} And here's my banana!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Look again. {colHint}"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {colOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {col}! {colLike}. And there's the banana!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "swing",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "move",
+     "Swing!",
+     "Swing to the gate",
+     8,
+     [
+      "Let's swing through the trees to the garden gate! Swing, swing, swing!",
+      "Ballu's way is the fastest way! Swing your arms, all the way to the gate!"
+     ]
+    ],
+    [
+     "m",
+     "Ooh, I see bananas behind the gate!"
+    ]
+   ]
+  },
+  {
+   "id": "shape",
+   "kind": "shape",
+   "skill": "Shape: {shape}",
+   "scene": "gate",
+   "board": "lock",
+   "steps": [
+    [
+     "a",
+     [
+      "The gate is locked with a magic shape lock. Name the shape to open it!",
+      "A shape lock! Say the shape, and the gate will open."
+     ]
+    ],
+    [
+     "m",
+     "Here's a clue! {shapeClue}"
+    ],
+    [
+     "ask",
+     {
+      "prompt": "Good clue, Ballu! {name}, what shape is it?",
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{praise} {AShape}!"
+       ],
+       [
+        "move",
+        "{Shape}!",
+        "Draw {aShape} in the air",
+        4,
+        "Draw a big {shape} in the air with your finger!"
+       ],
+       [
+        "a",
+        "Three, two, one... open!"
+       ],
+       [
+        "sfx",
+        "pop"
+       ],
+       [
+        "m",
+        "And a banana was stuck in the lock!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Look again. {shapeHint} Is it {shapeOpts}?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {shapeOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {aShape}! {shapeHint} Three, two, one... open!"
+       ],
+       [
+        "sfx",
+        "pop"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "cross",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "a",
+     "Behind the gate is a pond, and the last bananas are across it!"
+    ],
+    [
+     "choose",
+     {
+      "key": "cross",
+      "prompt": [
+       "How should we cross the pond, {name}? Jump on the stepping stones, or ride in a little boat?",
+       "Stepping stones or a boat? Which one, {name}?"
+      ],
+      "opts": [
+       {
+        "id": "stones",
+        "pic": "pstones",
+        "lab": "Stones",
+        "words": [
+         "stone",
+         "stones",
+         "stepping",
+         "jump",
+         "jumping"
+        ],
+        "then": [
+         [
+          "move",
+          "Jump!",
+          "Jump from stone to stone",
+          6,
+          "Stepping stones! Ready? Big jump! Hop, hop, hop!"
+         ]
+        ]
+       },
+       {
+        "id": "boat",
+        "pic": "pboat",
+        "lab": "Boat",
+        "words": [
+         "boat",
+         "boats",
+         "ride",
+         "row",
+         "ship"
+        ],
+        "then": [
+         [
+          "move",
+          "Row!",
+          "Row your arms",
+          6,
+          "A boat! All aboard! Row your arms, row, row, row!"
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "m",
+     [
+      "We made it! {praise}",
+      "Phew! Across the pond!"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "after",
+   "kind": "after",
+   "skill": "Number after {aftA}",
+   "scene": "pond",
+   "board": "after",
+   "steps": [
+    [
+     "a",
+     [
+      "Look, a number sign! It says {aftA}. But the next number is missing!",
+      "A number puzzle! First comes {aftA}... then what?"
+     ]
+    ],
+    [
+     "m",
+     "I'll count up to it! {aftCount}... wait, where was I?"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, what number comes after {aftA}?",
+       "Which number comes right after {aftA}, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{AftB}! {praise} {AftA}, {aftB}!"
+       ],
+       [
+        "m",
+        "{AftB}! And a banana fell from the sign! Bonk!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Count with me. {aftCount}... What comes after {aftA}?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {aftOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {aftB}! {AftA}, {aftB}. And a banana fell from the sign!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "letterid",
+   "kind": "letterid",
+   "skill": "Letter name: {Let}",
+   "scene": "pond",
+   "board": "Lt",
+   "steps": [
+    [
+     "a",
+     [
+      "Look, a big letter on a rock!",
+      "Ooh, a letter, carved on a rock!"
+     ]
+    ],
+    [
+     "m",
+     [
+      "I know this one... it's... a banana! No? Ha ha! {name}, what is it really?",
+      "It looks like... a monkey doing yoga! Just joking. {name}, what letter is it?"
+     ]
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, what letter is this?",
+       "Which letter is it, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{praise} It's the letter {Let}!"
+       ],
+       [
+        "m",
+        "{Let}! You're so clever, {name}!"
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Look again carefully. Is it {letIdOpts}?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {letIdOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's the letter {Let}! Say it with me. {Let}!"
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "letter",
+   "kind": "letter",
+   "skill": "Letter sound: {Let}",
+   "scene": "pond",
+   "board": "Lt",
+   "steps": [
+    [
+     "m",
+     "{letMayil}"
+    ],
+    [
+     "a",
+     "Yes! {Let} is the sound at the start of {lw1}, {lw2} and {lw3}. {letAct}"
+    ],
+    [
+     "move",
+     "{letBig}",
+     "{letSmall}",
+     4,
+     ""
+    ],
+    [
+     "ask",
+     {
+      "prompt": "Which one starts like {lw1} and {lw2}? {letOpts}?",
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Pic}! {praise} {Pic} starts with {Let}, just like {lw1}!"
+       ],
+       [
+        "m",
+        "And a banana was hiding next to the {pic}!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Listen carefully. {lw1}, {lw2}... which one starts the same way? {letOpts}?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "{letOpts}? Which one starts like {lw1}?"
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "{Pic}! {Pic} starts with {Let}, like {lw1} and {lw2}. And a banana was hiding next to it!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "count15",
+   "skill": "Counting to 15",
+   "scene": "pond",
+   "board": "f10",
+   "where": "in the pond",
+   "steps": [
+    [
+     "a",
+     [
+      "Look, {name}! The last bananas are floating in the pond!",
+      "Splash! The last bananas are bobbing in the pond!"
+     ]
+    ],
+    [
+     "count",
+     15,
+     "Clap"
+    ],
+    [
+     "m",
+     [
+      "Fifteen bananas! My banana party is back on! Thank you!",
+      "All fifteen! You're the best banana finder in the world!"
+     ]
+    ],
+    [
+     "move",
+     "15!",
+     "Ten fingers, then five more",
+     5,
+     "Show me ten fingers... and now five more! Fifteen!"
+    ]
+   ]
+  },
+  {
+   "id": "dance",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "m",
+     [
+      "Banana party time! Dance with me, {name}!",
+      "Let's do the monkey dance! Ready, {name}?"
+     ]
+    ],
+    [
+     "a",
+     "Three, two, one... dance party!"
+    ],
+    [
+     "dance",
+     20
+    ],
+    [
+     "a",
+     [
+      "Wow! My halo is shining as bright as the sun!",
+      "What moves! My halo is super bright!"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "bye",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "a",
+     [
+      "We found all fifteen bananas, {name}! You did it!",
+      "Fifteen bananas, one happy monkey! Thank you, {name}!"
+     ]
+    ],
+    [
+     "m",
+     [
+      "One more joke! What do you call two bananas? A pair of slippers! Bye, {name}!",
+      "Thank you, {name}! You're top banana! Come back tomorrow?"
+     ]
+    ],
+    [
+     "move",
+     "High five!",
+     "Give the screen a high five",
+     3,
+     "Bye-bye! Give the screen a big high five!"
+    ]
+   ]
+  }
+ ]
+}

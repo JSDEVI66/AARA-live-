@@ -18,7 +18,7 @@ let interrupted=false,paused=false,quit=false,resumeR=null;
 function speak(who,text){return new Promise(res=>{
  if(!('speechSynthesis' in window))return setTimeout(res,600+text.length*55);
  const u=new SpeechSynthesisUtterance(text.replace(/&/g,' and '));const vv=who==='m'?mvoice:voice;if(vv)u.voice=vv;u.lang=vv?vv.lang:'en-US';
- u.rate=who==='m'?1.08:.88;u.pitch=who==='m'?(S.mv?1.05:(mvoice&&mvoice!==voice?1.15:1.4)):(S.g==='boy'?.95:1.2);
+ u.rate=who==='m'?1.08*SK.rate:.88;u.pitch=who==='m'?Math.min(2,(S.mv?1.05:(mvoice&&mvoice!==voice?1.15:1.4))*SK.pitch):(S.g==='boy'?.95:1.2);
  let done=false;const fin=()=>{if(!done){done=true;clearTimeout(t);res()}};
  u.onend=fin;u.onerror=fin;const t=setTimeout(fin,2000+text.length*95);speechSynthesis.cancel();speechSynthesis.speak(u);
 })}
@@ -26,7 +26,7 @@ const gate=async()=>{while(paused)await new Promise(r=>resumeR=r);if(quit)throw 
 async function say(who,text){
  text=fill(text);
  do{await gate();interrupted=false;
-  $('#cap').innerHTML=`<span class="who">${who==='m'?'Pip':'Aara'}:</span> ${esc(text)}`;
+  $('#cap').innerHTML=`<span class="who">${who==='m'?SK.name:'Aara'}:</span> ${esc(text)}`;
   const el=who==='m'?$('#mayil'):$('#aara');el.classList.add('talk');
   await speak(who,text);el.classList.remove('talk');
  }while(interrupted);

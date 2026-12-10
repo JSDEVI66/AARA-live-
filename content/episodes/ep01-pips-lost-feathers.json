@@ -794,7 +794,8 @@
      4,
      "Show me ten fingers! Wiggle, wiggle!"
     ]
-   ]
+   ],
+   "where": "in the pond"
   },
   {
    "id": "dance",
@@ -853,5 +854,22 @@
     ]
    ]
   }
- ]
+ ],
+ "level": {
+  "goal": 10,
+  "choices": 3,
+  "wait": 9000,
+  "nums": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "shapes": [
+   "circle",
+   "square",
+   "triangle",
+   "star"
+  ]
+ }
 }

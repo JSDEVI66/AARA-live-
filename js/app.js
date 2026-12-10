@@ -2,12 +2,13 @@
 'use strict';
 /* ---------- setup / consent / home ---------- */
 $$('[data-av]').forEach(d=>d.innerHTML=`<svg viewBox="0 0 200 322" style="--g:.6">${aaraSVG(d.dataset.av)}</svg>`);
-function paintSetup(){$$('#gpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===S.g));$$('#ints button').forEach(b=>b.setAttribute('aria-pressed',S.ints.includes(b.dataset.i)))}
+function paintSetup(){$$('#lvl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===(S.lv||'4-5')));$$('#gpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===S.g));$$('#ints button').forEach(b=>b.setAttribute('aria-pressed',S.ints.includes(b.dataset.i)))}
 const setV=()=>{const a=$('#vA'),m=$('#vM');if(a&&a.value){S.av=a.value;voice=ALLV.find(x=>x.name===S.av)||voice}if(m&&m.value){S.mv=m.value;mvoice=ALLV.find(x=>x.name===S.mv)||mvoice}};
 $('#vA').onchange=$('#vM').onchange=()=>{setV();save()};
 $('#tA').onclick=()=>{setV();speak('a',"Hi! I'm Aara. Shall we play?")};
-$('#tM').onclick=()=>{setV();speak('m',"Hello hello! I'm Pip the peacock!")};
+$('#tM').onclick=()=>{setV();speak('m',`Hello hello! I'm ${SK.name} the ${SK.kind}!`)};
 $('#gpick').onclick=e=>{const b=e.target.closest('button');if(b){S.g=b.dataset.g;delete S.av;if(window.speechSynthesis)pickVoice();paintSetup()}};
+$('#lvl').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.lv=b.dataset.l;const ep=EPS.find(x=>x.lv===S.lv);if(ep)S.ep=ep.file;paintSetup()};
 $('#ints').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;S.ints=S.ints.includes(i)?S.ints.filter(x=>x!==i):[...S.ints,i];paintSetup()};
 $('#setupNext').onclick=()=>{if(!S.g){S.g='girl'}S.name=$('#nm').value.replace(/[^\p{L} .'&,-]/gu,'').replace(/\s+/g,' ').slice(0,40);save();paintConsent();show('consent')};
 function paintConsent(){$$('.opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.consent))}
@@ -17,6 +18,7 @@ $('#consentOk').onclick=()=>{if(!S.consent)S.consent='tap';save();goHome()};
 function goHome(){
  $('#homeHero').innerHTML=`<svg viewBox="0 0 200 322" style="--g:.7">${aaraSVG(S.g)}</svg>`;
  $('#hello').textContent=`Aara is ready for ${nm()}`;
+ paintEps();
  const L=S.last;$('#lastSum').hidden=!L;if(L)$('#lastSum').innerHTML=`<b>Last time</b> (${esc(L.date)}): ${esc(L.got)} of ${esc(L.of)} questions, ${esc(L.mins)} min.`;
  show('home');
 }
@@ -27,10 +29,10 @@ gear.onpointerdown=()=>{holdT=setTimeout(()=>{paintSetup();$('#nm').value=S.name
 /* ---------- player ---------- */
 let feathers=0,log=[],t0=0,actx=null,ROUTE={};
 const glow=v=>$('#aara').style.setProperty('--g',v);
-const baseGlow=()=>.3+feathers*.05;
+const baseGlow=()=>.3+feathers*(.5/GOAL);
 function burst(){const st=$('#stage'),r=$('#aara').getBoundingClientRect();for(let i=0;i<14;i++){const s=document.createElement('span'),a=i/14*6.283,d=80+Math.random()*90;s.className='spark';s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height*.28)+'px';s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');st.appendChild(s);setTimeout(()=>s.parentNode&&s.parentNode.removeChild(s),1000)}const a=$('#aara');a.classList.remove('burst');void a.offsetWidth;a.classList.add('burst');glow(Math.min(1,baseGlow()+.2))}
-function getF(n){feathers=Math.min(10,feathers+n);tail(feathers);glow(baseGlow())}
-function flashTail(i){const u=document.querySelectorAll('#tail use')[i];if(u){u.style.color='#ffd257';u.style.filter='drop-shadow(0 0 6px #fff)';setTimeout(()=>{u.style.color='#2ec4b6';u.style.filter=''},700)}}
+function getF(n){feathers=Math.min(GOAL,feathers+n);tail(feathers);glow(baseGlow())}
+function flashTail(i){const u=$$('#mayil #tail > *')[i];if(u){const c=u.style.color;if(SK.meter==='fan')u.style.color='#ffd257';u.style.filter='drop-shadow(0 0 6px #fff) brightness(1.3)';setTimeout(()=>{u.style.color=c;u.style.filter=''},700)}}
 function fly(){const el=$('#board .fl svg');if(!el){getF(1);return}
  const r=el.getBoundingClientRect(),m=$('#mayil').getBoundingClientRect(),c=el.cloneNode(true);
  Object.assign(c.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:0,transition:'transform .8s cubic-bezier(.5,-0.3,.5,1.2), opacity .8s',zIndex:5,animation:'none'});
@@ -46,7 +48,7 @@ async function moveBreak(big,small,secs,line){
 async function choose(c,node){
  const q={right:c.opts[0].words,wrongw:c.opts[1].words,choices:c.opts.map((o,i)=>({pic:o.pic,lab:o.lab,ok:i===0}))};
  await say('a',c.prompt);let r,tries=0;
- for(;;){r=await listen(q,9000);if(r.kind==='right'||r.kind==='wrong')break;
+ for(;;){r=await listen(q,WAIT());if(r.kind==='right'||r.kind==='wrong')break;
   if(++tries>=2){r={kind:Math.random()<.5?'right':'wrong'};await say('a',"Hmm, let me pick... this one!");break}
   await say('a',"Which one? Say it, or tap a picture!")}
  const o=c.opts[r.kind==='right'?0:1];ROUTE[c.key]=o.id;burst();sfx('ding');await runSteps(o.then,node);
@@ -91,8 +93,11 @@ async function runSteps(steps,node){
   else if(k==='sfx')sfx(s[1]);
   else if(k==='choose')await choose(s[1],node);
   else if(k==='enter'){$('#mayil').classList.remove('out');await sleep(1700)}
-  else if(k==='count'){const have=feathers;if(have>0&&have<s[1])await say('a',`Pip has ${NUMW[have]} feathers in his tail, and ${NUMW[s[1]-have]} more in the pond. Let's count them all together, up to ${NUMW[s[1]]}! Jump every time!`);else await say('a',`Let's count to ${NUMW[s[1]]}! Jump every time!`);for(let i=0;i<s[1];i++){await gate();if(i<have)flashTail(i);else fly();await say('a',['One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'][i]+'! Jump!')}}
-  else if(k==='dance'){const line=INT[S.ints[0]]||INT.dance;beat(s[1]);$('#stage').classList.add('dancing');try{await moveBreak('Dance!',"Dance with Aara and Pip",s[1],line)}finally{$('#stage').classList.remove('dancing')}}
+  else if(k==='count'||k==='count2'){const to=s[1],by=k==='count2'?2:1,have=Math.min(feathers,to),where=node.where||'over there',act=s[2]||'Jump';
+   if(have>0&&have<to)await say('a',`${SK.name} has ${NUMW[have]} ${have===1?SK.item:SK.items}, and ${NUMW[to-have]} more ${where}. Let's count them all together${by===2?', by twos':''}, up to ${NUMW[to]}! ${act} every time!`);
+   else await say('a',`Let's count${by===2?' by twos':''} to ${NUMW[to]}! ${act} every time!`);
+   for(let i=by;i<=to;i+=by){await gate();for(let j=i-by;j<i;j++){if(j<have)flashTail(j);else fly()}await say('a',cap(NUMW[i])+'! '+act+'!')}}
+  else if(k==='dance'){const line=INT[S.ints[0]]||INT.dance;beat(s[1]);$('#stage').classList.add('dancing');try{await moveBreak('Dance!',`Dance with Aara and ${SK.name}`,s[1],line)}finally{$('#stage').classList.remove('dancing')}}
   else if(k==='ask')await ask(s[1],node);
  }
 }
@@ -100,7 +105,7 @@ async function ask(q,node){
  const tries=q.tries||2;let wrongs=0,silences=0,result='helped';
  await say('a',q.prompt);
  for(;;){
-  const r=await listen(q,9000);
+  const r=await listen(q,WAIT());
   if(r.kind==='right'){burst();sfx('ding');result=wrongs+silences?'second':'first';if(r.tap)result+='-tap';await runSteps(q.onRight,node);break}
   if(r.kind==='wrong'){wrongs++;if(wrongs>=tries){sfx('chime');await runSteps(q.reveal,node);break}await runSteps(q.onWrong,node)}
   else{silences++;if(silences>=2){sfx('chime');await runSteps(q.reveal,node);break}
@@ -109,7 +114,7 @@ async function ask(q,node){
  if(node.skill)log.push({skill:node.skill,result});
 }
 async function play(){
- quit=false;paused=false;feathers=0;log=[];t0=Date.now();tail(0);
+ quit=false;paused=false;feathers=0;log=[];t0=Date.now();useSide(EPD.sidekick);GOAL=(EPD.level&&EPD.level.goal)||10;tail(0);
  $('#aara').innerHTML=aaraSVG(S.g);glow(.3);$('#mayil').classList.add('out');show('stage');
  try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
  await setupEars();
@@ -131,7 +136,7 @@ function finish(done){
  const mins=Math.max(1,Math.round((Date.now()-t0)/60000)),got=log.filter(l=>l.result.startsWith('first')).length;
  const label={first:'Got it first try',second:'Got it on the second try',helped:'Needed help (Aara showed the answer)','first-tap':'Got it first try (tapped)','second-tap':'Got it on the second try (tapped)'};
  const ok={first:1,'first-tap':1,second:.5,'second-tap':.5,helped:0};
- $('#sumBody').innerHTML=`<p><b>${esc(nm())}</b> ${done?'finished':'played part of'} <b>Pip's Lost Feathers</b> in about ${mins} min and found ${feathers} of 10 feathers.</p>`+
+ $('#sumBody').innerHTML=`<p><b>${esc(nm())}</b> ${done?'finished':'played part of'} <b>${esc(EPD.title)}</b> in about ${mins} min and found ${feathers} of ${GOAL} ${esc(SK.items)}.</p><p class="small">Ages ${esc(EPD.ages)}. Numbers, colors, shapes and letters change every time.</p>`+
   log.map(l=>`<div class="box" style="display:flex;justify-content:space-between;gap:12px;margin:8px 0"><b>${esc(l.skill)}</b><span style="color:${ok[l.result]===1?'#7CFFB2':ok[l.result]?'#ffd257':'#ffab91'}">${esc(label[l.result])}</span></div>`).join('')+
   `<p class="small">Voice: ${ears==='native'?(local?'on-device speech':'Chrome online speech'):ears==='dict'?'Claude dictation (preview)':'taps only'}.</p>`;
  S.last={date:new Date().toLocaleDateString(),got,of:log.length,mins};save();show('summary');
@@ -142,8 +147,16 @@ $('#resumeBtn').onclick=()=>{paused=false;$('#pausecard').style.display='none';r
 $('#quitBtn').onclick=()=>{quit=true;curEnd&&curEnd({kind:'silence'});paused=false;$('#pausecard').style.display='none';resumeR&&resumeR()};
 $('#homeBtn').onclick=goHome;
 
-const EP_URL='content/episodes/ep01-pips-lost-feathers.json';
-$('#play').disabled=true;
-fetch(EP_URL).then(r=>r.json()).then(d=>{EP=d.nodes;$('#play').disabled=false}).catch(()=>{$('#play').textContent='Could not load episode'});
+const EPS=[
+ {lv:'3-4',file:'ep02-bunnys-lost-carrots.json',title:"Bunny's Lost Carrots",sk:'bunny',about:'Counting to 5, four colors, easy shapes, naming pictures, lots of hopping.'},
+ {lv:'4-5',file:'ep01-pips-lost-feathers.json',title:"Pip's Lost Feathers",sk:'pip',about:'Counting to 10, colors, shapes, letter names and sounds.'},
+ {lv:'5-6',file:'ep03-ballus-banana-hunt.json',title:"Ballu's Banana Hunt",sk:'ballu',about:'Counting to 15, what comes next, more shapes, letters and their sounds.'},
+ {lv:'6-7',file:'ep04-jumbos-balloon-party.json',title:"Jumbo's Balloon Party",sk:'jumbo',about:'Adding, mixing colors, sides of shapes, first letters, counting by twos.'}];
+const WAIT=()=>(EPD.level&&EPD.level.wait)||9000;
+function curEp(){return EPS.find(x=>x.file===S.ep)||EPS.find(x=>x.lv===S.lv)||EPS[1]}
+function paintEps(){const c=curEp();$('#eps').innerHTML=EPS.map((e,i)=>`<button data-e="${i}" aria-pressed="${e===c}"><span class="ek">${sideSVG(e.sk)}</span><b>${esc(e.title)}</b><span class="small">Ages ${e.lv.replace('-','–')}${e.lv===(S.lv||'4-5')?' · your level':''}</span><span class="small">${esc(e.about)}</span></button>`).join('');loadEp(c)}
+$('#eps').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.ep=EPS[+b.dataset.e].file;save();paintEps()};
+function loadEp(e){$('#play').disabled=true;$('#play').textContent='Play episode';
+ fetch('content/episodes/'+e.file).then(r=>r.json()).then(d=>{if(curEp()!==e)return;EPD=d;SK=SIDE[d.sidekick]||SIDE.pip;$('#play').disabled=false;$('#play').textContent='Play: '+d.title}).catch(()=>{$('#play').textContent='Could not load episode'})}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(S.g&&S.consent)goHome();else{paintSetup();show('setup')}

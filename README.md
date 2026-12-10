@@ -1,6 +1,6 @@
 # Aara Live
 
-A TV-first learning episode for ages 4–5. Aara, a glowing child guide, and a sidekick friend (Pip the peacock in episode 1) ask short questions; the child answers out loud or taps big pictures. Every line is pre-written: no AI talks to the child. Cast from a phone to the TV.
+TV-first learning episodes for ages 3–7. Aara, a glowing child guide, and an animal friend ask short questions; the child answers out loud or taps big pictures. Every line is pre-written: no AI talks to the child. Cast from a phone to the TV.
 
 ## Run it
 - Live: https://jsdevi66.github.io/AARA-live-/
@@ -12,7 +12,8 @@ A TV-first learning episode for ages 4–5. Aara, a glowing child guide, and a s
 | `index.html` | Screens: setup, consent, home, stage, summary |
 | `css/app.css` | Look and layout |
 | `js/core.js` | Settings (localStorage `aara.v1`), helpers |
-| `js/art.js` | **Placeholder** SVG art for Aara, Pip, props |
+| `js/art.js` | **Placeholder** SVG art for Aara and props |
+| `js/sidekicks.js` | **Placeholder** art for the friends (Pip, Bunny, Ballu, Jumbo), their items and the collected-items meter |
 | `js/speech.js` | **Placeholder** voice (browser TTS) and speech recognition (on-device first, Google online only with parent consent, taps always) |
 | `js/variants.js` | New number, colour, shape and letter every replay |
 | `js/app.js` | Episode player, movement breaks, dance beat, parent summary |
@@ -21,7 +22,18 @@ A TV-first learning episode for ages 4–5. Aara, a glowing child guide, and a s
 | `sw.js`, `manifest.webmanifest` | Installable app (PWA), works offline |
 
 ## Writing an episode
-Copy `content/episodes/ep01-pips-lost-feathers.json`. Each node has `steps`: `["a", line]` Aara, `["m", line]` sidekick, `["move", big, small, seconds, line]`, `["ask", {...}]`, `["count", 10]`, `["dance", seconds]`, `["get", n]`. Tokens: `{name}` and per-run tokens like `{num}`, `{col}`, `{shape}`, `{Let}` (see `js/variants.js`).
+Copy `content/episodes/ep01-pips-lost-feathers.json`. Each node has `steps`: `["a", line]` Aara, `["m", line]` sidekick, `["move", big, small, seconds, line]`, `["ask", {...}]`, `["count", 10, "Clap"]`, `["count2", 20]` (by twos), `["dance", seconds]`, `["get", n]`. Tokens: `{name}` and per-run tokens like `{num}`, `{col}`, `{shape}`, `{Let}` (see `js/variants.js`).
 
 ## Rules
 No generative AI talking to children. No voice is recorded or stored. No brand names or film songs. Ages 4–5: short lines, movement every minute, nobody gets stuck.
+
+## Episodes by age
+
+| Age | Episode | Friend | Skills |
+|---|---|---|---|
+| 3–4 | `ep02-bunnys-lost-carrots.json` | Bunny the rabbit | Count to 5, 4 colors, 3 shapes, naming pictures, 2 choices, longer wait |
+| 4–5 | `ep01-pips-lost-feathers.json` | Pip the peacock | Count to 10, colors, shapes, letter names and sounds |
+| 5–6 | `ep03-ballus-banana-hunt.json` | Ballu the monkey | Count to 15, number after, 8 shapes, letter names and sounds |
+| 6–7 | `ep04-jumbos-balloon-party.json` | Jumbo the elephant | Adding, color mixing, sides of shapes, first letters, counting by twos to 20 |
+
+Each episode's `level` sets the difficulty (`nums`, `choices`, `cols`, `shapes`, `goal`, `wait` in ms). Question kinds (`kind` on a node): `count5`, `colour`, `shape`, `letterid`, `letter`, `pic`, `after`, `add`, `mix`, `sides`, `first`.

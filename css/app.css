@@ -80,3 +80,8 @@ h1{font-size:40px;line-height:1.05;margin:0 0 6px;text-wrap:balance}h2{font-size
 .talk #mouth{animation:yak .25s infinite alternate;transform-box:fill-box;transform-origin:top}@keyframes yak{to{transform:scaleY(.55)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:600px) and (orientation:portrait){#aara{height:34%;bottom:30%}#mayil{height:26%;bottom:30%}#board{width:80%;top:12%;height:30%}#choices{bottom:15%}}
+
+/* episode picker */
+.eps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.eps button{background:var(--card);color:var(--ink);border:3px solid transparent;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.eps button[aria-pressed=true]{border-color:var(--gold);background:#3a2f8f}.eps .ek svg{height:110px}.eps b{font-size:18px}
+@media(max-width:420px){.eps{grid-template-columns:1fr}}

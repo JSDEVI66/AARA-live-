@@ -1,0 +1,697 @@
+{
+ "id": "ep02",
+ "title": "Bunny's Lost Carrots",
+ "ages": "3-4",
+ "sidekick": "bunny",
+ "minutes": 6,
+ "level": {
+  "goal": 5,
+  "choices": 2,
+  "wait": 12000,
+  "nums": [
+   2,
+   3
+  ],
+  "cols": [
+   "red",
+   "blue",
+   "yellow",
+   "green"
+  ],
+  "shapes": [
+   "circle",
+   "square",
+   "triangle"
+  ],
+  "pics": [
+   "ball",
+   "sun",
+   "fish",
+   "boat"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "hello",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "a",
+     [
+      "Hi, {name}! I'm Aara. See my halo? It glows when we play!",
+      "Hello, {name}! It's me, Aara! Look, my halo is glowing!"
+     ]
+    ],
+    [
+     "a",
+     [
+      "My friend is coming. Listen... hop, hop, hop! Here she comes!",
+      "Who is that? Hop, hop, hop! Here she comes!"
+     ]
+    ],
+    [
+     "enter"
+    ],
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "m",
+     [
+      "Hi, hi! I'm Bunny! I love carrots!",
+      "Hello! I'm Bunny! Crunch, crunch, I love carrots!"
+     ]
+    ],
+    [
+     "a",
+     "Bunny loves to hop. Can you hop too?"
+    ],
+    [
+     "move",
+     "Hop!",
+     "Hop like Bunny",
+     6,
+     "Hop like Bunny! Hop, hop, hop!"
+    ],
+    [
+     "a",
+     "{praise} Good hopping!"
+    ]
+   ]
+  },
+  {
+   "id": "problem",
+   "skill": "Joining in",
+   "scene": "tree",
+   "steps": [
+    [
+     "sfx",
+     "whoosh"
+    ],
+    [
+     "m",
+     [
+      "Oh no! I tripped! My carrots rolled away!",
+      "Oops! My basket fell! My carrots rolled away!"
+     ]
+    ],
+    [
+     "a",
+     "Oh no, Bunny! Your yummy carrots!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, will you help find the carrots? Say yes!",
+       "Can you help Bunny, {name}? Say yes!"
+      ],
+      "right": [
+       "yes",
+       "yeah",
+       "yep",
+       "yah",
+       "ya",
+       "ok",
+       "okay",
+       "sure",
+       "help",
+       "yay"
+      ],
+      "wrongw": [
+       "no",
+       "nope"
+      ],
+      "choices": [
+       {
+        "pic": "yes",
+        "lab": "Yes!",
+        "ok": true
+       }
+      ],
+      "onRight": [
+       [
+        "a",
+        "{praise} Let's find the carrots!"
+       ],
+       [
+        "m",
+        "Yay! Carrot hunt!"
+       ]
+      ],
+      "onWrong": [],
+      "onSilence": [
+       [
+        "a",
+        "Say yes, nice and loud! Or tap the big yes."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "Bunny looks sad. Let's help her, just a little!"
+       ]
+      ],
+      "tries": 1
+     }
+    ]
+   ]
+  },
+  {
+   "id": "pickhunt",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "choose",
+     {
+      "key": "hunt",
+      "prompt": [
+       "Where should we look, {name}? The big tree, or the flowers?",
+       "Tree or flowers, {name}? Where are the carrots?"
+      ],
+      "opts": [
+       {
+        "id": "tree",
+        "pic": "ptree",
+        "lab": "Tree",
+        "words": [
+         "tree",
+         "trees",
+         "big",
+         "up"
+        ],
+        "then": [
+         [
+          "a",
+          [
+           "The big tree! Good thinking!",
+           "Up in the tree! Let's look!"
+          ]
+         ]
+        ]
+       },
+       {
+        "id": "bush",
+        "pic": "pbush",
+        "lab": "Flowers",
+        "words": [
+         "flower",
+         "flowers",
+         "bush",
+         "bushes",
+         "down"
+        ],
+        "then": [
+         [
+          "a",
+          [
+           "The flower bushes! Great idea!",
+           "Down in the flowers! Let's look!"
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "id": "count_tree",
+   "route": "hunt:tree",
+   "kind": "count5",
+   "skill": "Counting to {num}",
+   "scene": "tree",
+   "board": "fN",
+   "steps": [
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "a",
+     [
+      "Look, by the big tree! Carrots!",
+      "Look! Under the tree! Carrots!"
+     ]
+    ],
+    [
+     "m",
+     [
+      "Let's count them! Point at each one.",
+      "How many? Point with your finger!"
+     ]
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, how many carrots?",
+       "How many carrots, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Num}! {praise} Let's clap {num} times. {numcount}!"
+       ],
+       [
+        "m",
+        [
+         "{Num} carrots! Yummy!",
+         "{Num}! Thank you!"
+        ]
+       ],
+       [
+        "get",
+        "{n}"
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Let's count slowly together. {numcount}! How many?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Count with your finger. One, two... how many? Say it, or tap a picture."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {num}! {numcount}. Great counting together!"
+       ],
+       [
+        "get",
+        "{n}"
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "count_bush",
+   "route": "hunt:bush",
+   "kind": "count5",
+   "skill": "Counting to {num}",
+   "scene": "tree",
+   "board": "fN",
+   "steps": [
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "a",
+     [
+      "Look, in the flowers! Carrots!",
+      "Peek in the flowers! Carrots!"
+     ]
+    ],
+    [
+     "m",
+     [
+      "Let's count them! Point at each one.",
+      "How many? Point with your finger!"
+     ]
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, how many carrots?",
+       "How many carrots, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Num}! {praise} Let's clap {num} times. {numcount}!"
+       ],
+       [
+        "m",
+        [
+         "{Num} carrots! Yummy!",
+         "{Num}! Thank you!"
+        ]
+       ],
+       [
+        "get",
+        "{n}"
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Let's count slowly together. {numcount}! How many?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Count with your finger. One, two... how many? Say it, or tap a picture."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {num}! {numcount}. Great counting together!"
+       ],
+       [
+        "get",
+        "{n}"
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ],
+   "pos": "atbush2"
+  },
+  {
+   "id": "colour",
+   "kind": "colour",
+   "skill": "Color: {col}",
+   "scene": "tree",
+   "board": "fcol",
+   "pos": "atbush",
+   "steps": [
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "m",
+     [
+      "Look! A carrot in the bush! It's a magic carrot!",
+      "I found one! A magic carrot! It's not orange!"
+     ]
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, what color is the magic carrot?",
+       "What color is it, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Col}! {praise}"
+       ],
+       [
+        "m",
+        "A {col} carrot! Magic!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Look again. {colHint}"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {colOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {col}! {colLike}."
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "hop",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "move",
+     "Hop!",
+     "Hop to the gate",
+     8,
+     [
+      "Let's hop to the gate! Hop, hop, hop!",
+      "Follow Bunny! Hop, hop, hop, to the gate!"
+     ]
+    ],
+    [
+     "m",
+     "We're at the gate!"
+    ]
+   ]
+  },
+  {
+   "id": "shape",
+   "kind": "shape",
+   "skill": "Shape: {shape}",
+   "scene": "gate",
+   "board": "lock",
+   "steps": [
+    [
+     "a",
+     "Oh! The gate is locked. Say the shape, and it opens!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, what shape is it?",
+       "What shape is on the lock?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{AShape}! {praise}"
+       ],
+       [
+        "move",
+        "{Shape}!",
+        "Draw a {shape} in the air",
+        4,
+        "Draw a {shape} in the air with your finger!"
+       ],
+       [
+        "a",
+        "Three, two, one... open!"
+       ],
+       [
+        "sfx",
+        "pop"
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Look again. {shapeHint} Is it {shapeOpts}?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {shapeOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {aShape}! {shapeHint} Three, two, one... open!"
+       ],
+       [
+        "sfx",
+        "pop"
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "picture",
+   "kind": "pic",
+   "skill": "Naming: {pname}",
+   "scene": "pond",
+   "board": "pic",
+   "steps": [
+    [
+     "a",
+     "Look, a pond! And what's this?"
+    ],
+    [
+     "m",
+     [
+      "Ooh! I know it... um... I forgot! Can you help?",
+      "What is it? I don't know!"
+     ]
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, what is this?",
+       "What is it, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Pname}! {praise} {pHint}"
+       ],
+       [
+        "m",
+        "{Pname}! You're so smart!"
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Look again. {pHint}"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {picOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "{Pname}! {pHint} Say it with me. {Pname}!"
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "count5",
+   "skill": "Counting to 5",
+   "scene": "pond",
+   "board": "f10",
+   "where": "in the pond",
+   "steps": [
+    [
+     "a",
+     [
+      "Splash! More carrots, floating in the pond!",
+      "Look! Carrots in the pond!"
+     ]
+    ],
+    [
+     "count",
+     5,
+     "Hop"
+    ],
+    [
+     "m",
+     [
+      "Five carrots! All my carrots! Thank you!",
+      "All five! Crunch, crunch! Thank you!"
+     ]
+    ],
+    [
+     "move",
+     "5!",
+     "Show five fingers",
+     4,
+     "Show me five fingers! Wiggle, wiggle!"
+    ]
+   ]
+  },
+  {
+   "id": "dance",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "m",
+     [
+      "Let's have a bunny dance! Ready, {name}?",
+      "Carrot party! Dance with me, {name}!"
+     ]
+    ],
+    [
+     "a",
+     "Three, two, one... dance party!"
+    ],
+    [
+     "dance",
+     15
+    ],
+    [
+     "a",
+     [
+      "Wow! My halo is shining as bright as the sun!",
+      "What moves! My halo is super bright!"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "bye",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "a",
+     [
+      "We found all the carrots, {name}! You helped Bunny!",
+      "You did it, {name}! Bunny is so happy!"
+     ]
+    ],
+    [
+     "m",
+     [
+      "Thank you, {name}! Come play again?",
+      "Bye-bye, {name}! Hop back soon!"
+     ]
+    ],
+    [
+     "move",
+     "High five!",
+     "Give the screen a high five",
+     3,
+     "Bye-bye! Give me a high five!"
+    ]
+   ]
+  }
+ ]
+}
