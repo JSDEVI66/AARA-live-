@@ -25,7 +25,8 @@
    "diamond"
   ],
   "afterMin": 5,
-  "afterMax": 13
+  "afterMax": 13,
+  "addMax": 10
  },
  "nodes": [
   {
@@ -43,8 +44,8 @@
     [
      "a",
      [
-      "My best friend lives in this big tree. He swings from branch to branch... here he comes!",
-      "Listen! Whoosh, whoosh... someone is swinging through the trees! Here he comes!"
+      "My best friend lives here in the jungle. He swings from vine to vine... here he comes!",
+      "Listen! Whoosh, whoosh... someone is swinging through the jungle! Here he comes!"
      ]
     ],
     [
@@ -210,8 +211,8 @@
     [
      "a",
      [
-      "Look, a number sign on the tree! It says {aftA}. But the next number is missing!",
-      "A number puzzle on the tree! First comes {aftA}... then what?"
+      "Look, a number sign on a vine! It says {aftA}. But the next number is missing!",
+      "A number puzzle, hanging on a vine! First comes {aftA}... then what?"
      ]
     ],
     [
@@ -235,7 +236,7 @@
        ],
        [
         "m",
-        "{AftB}! And a banana fell from the tree! Bonk!"
+        "{AftB}! And a banana fell from the vine! Bonk!"
        ],
        [
         "get",
@@ -257,7 +258,7 @@
       "reveal": [
        [
         "a",
-        "It's {aftB}! {AftA}, {aftB}. And a banana fell from the tree!"
+        "It's {aftB}! {AftA}, {aftB}. And a banana fell from the vine!"
        ],
        [
         "get",
@@ -279,47 +280,50 @@
      {
       "key": "hunt",
       "prompt": [
-       "Where should we look first, {name}? Up in the big tree, or down in the flower bushes?",
-       "Tree or flowers, {name}? Where did the bananas bounce?"
+       "Where should we look first, {name}? Up the tall palm tree, or under the big jungle leaves?",
+       "Palm tree or big leaves, {name}? Where did the bananas bounce?"
       ],
       "opts": [
        {
         "id": "tree",
-        "pic": "ptree",
-        "lab": "Tree",
+        "pic": "ppalm",
+        "lab": "Palm tree",
         "words": [
+         "palm",
          "tree",
          "trees",
-         "big",
-         "up"
+         "up",
+         "top",
+         "coconut"
         ],
         "then": [
          [
           "a",
           [
-           "The big tree! Good thinking!",
-           "Up in the tree! Let's look!"
+           "The tall palm tree! Good thinking!",
+           "Up the palm tree! Let's climb!"
           ]
          ]
         ]
        },
        {
         "id": "bush",
-        "pic": "pbush",
-        "lab": "Flowers",
+        "pic": "pleaves",
+        "lab": "Big leaves",
         "words": [
-         "flower",
-         "flowers",
-         "bush",
-         "bushes",
+         "leaves",
+         "leaf",
+         "big",
+         "plants",
+         "under",
          "down"
         ],
         "then": [
          [
           "a",
           [
-           "The flower bushes! Great idea!",
-           "Down in the flowers! Let's look!"
+           "Under the big leaves! Great idea!",
+           "Down in the jungle leaves! Let's look!"
           ]
          ]
         ]
@@ -344,8 +348,8 @@
     [
      "a",
      [
-      "Up in the branches! A whole bunch of bananas!",
-      "Look up! Bananas hanging in the tree!"
+      "Way up the palm tree! A whole bunch of bananas!",
+      "Look up! Bananas hanging by the coconuts!"
      ]
     ],
     [
@@ -424,8 +428,8 @@
     [
      "a",
      [
-      "Peek in the flowers! Bananas hiding!",
-      "Look closely at the flowers! Bananas!"
+      "Peek under the big leaves! Bananas hiding!",
+      "Look closely under the leaves! Bananas!"
      ]
     ],
     [
@@ -535,8 +539,8 @@
     [
      "m",
      [
-      "Hey! My bouncy ball is stuck in the bush, and a banana is hiding under it!",
-      "Look! My favorite ball is in the bush. And a banana is underneath!"
+      "Hey! My bouncy ball is stuck in the vines, and a banana is hiding under it!",
+      "Look! My favorite ball is in the vines. And a banana is underneath!"
      ]
     ],
     [
@@ -602,16 +606,78 @@
     [
      "move",
      "Swing!",
-     "Swing to the gate",
+     "Swing to the bamboo gate",
      8,
      [
-      "Let's swing through the trees to the garden gate! Swing, swing, swing!",
+      "Let's swing through the jungle to the bamboo gate! Swing, swing, swing!",
       "Ballu's way is the fastest way! Swing your arms, all the way to the gate!"
      ]
     ],
     [
      "m",
-     "Ooh, I see bananas behind the gate!"
+     "Ooh, I see bananas behind the bamboo gate!"
+    ]
+   ]
+  },
+  {
+   "id": "addsimple",
+   "kind": "add",
+   "skill": "Adding: {addA} + {addB}",
+   "scene": "tree",
+   "board": "add",
+   "steps": [
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "m",
+     "Monkey math time! {addA} bananas in my left hand, and {addB} in my right hand!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, {addA} bananas and {addB} more. How many in all?",
+       "{addA} plus {addB}. How many bananas, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{AddS}! {praise} {addA} and {addB} make {addS}!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Let's count them all together. {addCount}... How many?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {addOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {addS}! Start at {addA}, and count on: {addCount}. {addA} and {addB} make {addS}!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
     ]
    ]
   },
@@ -625,7 +691,7 @@
     [
      "a",
      [
-      "The gate is locked with a magic shape lock. Name the shape to open it!",
+      "The bamboo gate is locked with a magic shape lock. Name the shape to open it!",
       "A shape lock! Say the shape, and the gate will open."
      ]
     ],
@@ -707,56 +773,56 @@
    "steps": [
     [
      "a",
-     "Behind the gate is a pond, and the last bananas are across it!"
+     "Behind the gate is a river, and the last bananas are across it!"
     ],
     [
      "choose",
      {
       "key": "cross",
       "prompt": [
-       "How should we cross the pond, {name}? Jump on the stepping stones, or ride in a little boat?",
-       "Stepping stones or a boat? Which one, {name}?"
+       "How should we cross the river, {name}? Swing across on a vine, or float on a log raft?",
+       "Vine swing or log raft, {name}? Which one?"
       ],
       "opts": [
        {
-        "id": "stones",
-        "pic": "pstones",
-        "lab": "Stones",
+        "id": "vine",
+        "pic": "pvine",
+        "lab": "Vine",
         "words": [
-         "stone",
-         "stones",
-         "stepping",
-         "jump",
-         "jumping"
+         "vine",
+         "vines",
+         "swing",
+         "swinging",
+         "rope"
         ],
         "then": [
          [
           "move",
-          "Jump!",
-          "Jump from stone to stone",
+          "Swing!",
+          "Hold the vine and swing",
           6,
-          "Stepping stones! Ready? Big jump! Hop, hop, hop!"
+          "Grab a vine! Hold on tight, and swing! Wheee, across the river!"
          ]
         ]
        },
        {
-        "id": "boat",
-        "pic": "pboat",
-        "lab": "Boat",
+        "id": "raft",
+        "pic": "praft",
+        "lab": "Log raft",
         "words": [
-         "boat",
-         "boats",
-         "ride",
-         "row",
-         "ship"
+         "raft",
+         "log",
+         "logs",
+         "float",
+         "boat"
         ],
         "then": [
          [
           "move",
-          "Row!",
-          "Row your arms",
+          "Paddle!",
+          "Paddle with your arms",
           6,
-          "A boat! All aboard! Row your arms, row, row, row!"
+          "A log raft! Paddle, paddle, paddle with your arms!"
          ]
         ]
        }
@@ -767,7 +833,7 @@
      "m",
      [
       "We made it! {praise}",
-      "Phew! Across the pond!"
+      "Phew! Across the river!"
      ]
     ]
    ]
@@ -911,13 +977,13 @@
    "skill": "Counting to 15",
    "scene": "pond",
    "board": "f10",
-   "where": "in the pond",
+   "where": "in the river",
    "steps": [
     [
      "a",
      [
-      "Look, {name}! The last bananas are floating in the pond!",
-      "Splash! The last bananas are bobbing in the pond!"
+      "Look, {name}! The last bananas are floating in the river!",
+      "Splash! The last bananas are bobbing in the river!"
      ]
     ],
     [
@@ -969,5 +1035,6 @@
     ]
    ]
   }
- ]
+ ],
+ "theme": "jungle"
 }

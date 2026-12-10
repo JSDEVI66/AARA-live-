@@ -541,6 +541,68 @@
    ]
   },
   {
+   "id": "addsimple",
+   "kind": "add",
+   "skill": "Adding: {addA} + {addB}",
+   "scene": "tree",
+   "board": "add",
+   "steps": [
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "m",
+     "Look! {addA} feathers on this side, and {addB} more on that side! Can you add them up for me?"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, {addA} feathers and {addB} more. How many in all?",
+       "{addA} plus {addB}. How many feathers is that, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{AddS}! {praise} {addA} and {addB} make {addS}!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Let's count them all together. {addCount}... How many?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {addOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {addS}! Start at {addA}, and count on: {addCount}. {addA} and {addB} make {addS}!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
    "id": "shape",
    "kind": "shape",
    "skill": "Shape: {shape}",
@@ -635,49 +697,50 @@
      {
       "key": "cross",
       "prompt": [
-       "How should we cross, {name}? Jump on the stepping stones, or ride in a little boat?",
-       "Stepping stones or a boat? Which one, {name}?"
+       "How should we cross the pond, {name}? Fly on a feather glider, or hop on the lily pads?",
+       "Feather glider or lily pads, {name}? Which one?"
       ],
       "opts": [
        {
-        "id": "stones",
-        "pic": "pstones",
-        "lab": "Stones",
+        "id": "glider",
+        "pic": "pglider",
+        "lab": "Glider",
         "words": [
-         "stone",
-         "stones",
-         "stepping",
-         "jump",
-         "jumping"
+         "glider",
+         "fly",
+         "flying",
+         "feather",
+         "glide"
         ],
         "then": [
          [
           "move",
-          "Jump!",
-          "Jump from stone to stone",
+          "Glide!",
+          "Arms out wide like wings",
           6,
-          "Stepping stones! Ready? Big jump! Hop, hop, hop!"
+          "A feather glider! Arms out wide... we're flying! Wheee!"
          ]
         ]
        },
        {
-        "id": "boat",
-        "pic": "pboat",
-        "lab": "Boat",
+        "id": "lily",
+        "pic": "plily",
+        "lab": "Lily pads",
         "words": [
-         "boat",
-         "boats",
-         "ride",
-         "row",
-         "ship"
+         "lily",
+         "lilies",
+         "pads",
+         "pad",
+         "hop",
+         "frog"
         ],
         "then": [
          [
           "move",
-          "Row!",
-          "Row your arms",
+          "Hop!",
+          "Hop from pad to pad",
           6,
-          "A boat! All aboard! Row your arms, row, row, row!"
+          "Lily pads! Hop like a frog, from pad to pad! Hop, hop, hop!"
          ]
         ]
        }
@@ -921,6 +984,8 @@
    "square",
    "triangle",
    "star"
-  ]
- }
+  ],
+  "addMax": 5
+ },
+ "theme": "meadow"
 }

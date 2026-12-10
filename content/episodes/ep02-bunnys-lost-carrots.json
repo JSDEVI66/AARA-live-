@@ -28,7 +28,8 @@
    "sun",
    "fish",
    "boat"
-  ]
+  ],
+  "oneMore": true
  },
  "nodes": [
   {
@@ -196,7 +197,7 @@
     [
      "m",
      [
-      "Look! A carrot in the bush! It's a magic carrot!",
+      "Look! A carrot by the fence! It's a magic carrot!",
       "I see one already! A magic carrot! It's not orange!"
      ]
     ],
@@ -265,47 +266,50 @@
      {
       "key": "hunt",
       "prompt": [
-       "Where should we look, {name}? The big tree, or the flowers?",
-       "Tree or flowers, {name}? Where are the carrots?"
+       "Where should we look, {name}? The carrot patch, or Bunny's burrow?",
+       "Carrot patch or burrow, {name}? Where are the carrots?"
       ],
       "opts": [
        {
         "id": "tree",
-        "pic": "ptree",
-        "lab": "Tree",
+        "pic": "ppatch",
+        "lab": "Carrot patch",
         "words": [
-         "tree",
-         "trees",
-         "big",
-         "up"
+         "patch",
+         "carrot",
+         "carrots",
+         "garden",
+         "veggie",
+         "veggies",
+         "dirt"
         ],
         "then": [
          [
           "a",
           [
-           "The big tree! Good thinking!",
-           "Up in the tree! Let's look!"
+           "The carrot patch! Good thinking!",
+           "To the carrot patch! Let's look!"
           ]
          ]
         ]
        },
        {
         "id": "bush",
-        "pic": "pbush",
-        "lab": "Flowers",
+        "pic": "pburrow",
+        "lab": "Burrow",
         "words": [
-         "flower",
-         "flowers",
-         "bush",
-         "bushes",
-         "down"
+         "burrow",
+         "hole",
+         "home",
+         "den",
+         "tunnel"
         ],
         "then": [
          [
           "a",
           [
-           "The flower bushes! Great idea!",
-           "Down in the flowers! Let's look!"
+           "Bunny's burrow! Great idea!",
+           "Down the burrow! Let's peek inside!"
           ]
          ]
         ]
@@ -330,8 +334,8 @@
     [
      "a",
      [
-      "Look, by the big tree! Carrots!",
-      "Look! Under the tree! Carrots!"
+      "Look, in the carrot patch! Carrots!",
+      "Look! Between the leafy rows! Carrots!"
      ]
     ],
     [
@@ -410,8 +414,8 @@
     [
      "a",
      [
-      "Look, in the flowers! Carrots!",
-      "Peek in the flowers! Carrots!"
+      "Look, inside the burrow! Carrots!",
+      "Peek in the burrow! Carrots!"
      ]
     ],
     [
@@ -484,7 +488,7 @@
     [
      "move",
      "Hop!",
-     "Hop to the gate",
+     "Hop to the garden gate",
      8,
      [
       "Let's hop to the gate! Hop, hop, hop!",
@@ -575,7 +579,7 @@
    "steps": [
     [
      "a",
-     "Look, a pond! And what's this?"
+     "Look, a little stream! And what's this?"
     ],
     [
      "m",
@@ -628,6 +632,68 @@
    ]
   },
   {
+   "id": "addsimple",
+   "kind": "add",
+   "skill": "One more: {addA} + 1",
+   "scene": "pond",
+   "board": "add",
+   "steps": [
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "m",
+     "I have {addA} carrots... and look, here comes one more!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, {addA} carrots and one more. How many now?",
+       "{addA} and one more. How many carrots, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{AddS}! {praise} {addA} and {addB} make {addS}!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Let's count them all together. {addCount}... How many?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {addOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {addS}! Start at {addA}, and count on: {addCount}. {addA} and {addB} make {addS}!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
    "id": "peekaboo",
    "skill": null,
    "scene": "pond",
@@ -661,13 +727,13 @@
    "skill": "Counting to 5",
    "scene": "pond",
    "board": "f10",
-   "where": "in the pond",
+   "where": "in the stream",
    "steps": [
     [
      "a",
      [
-      "Splash! More carrots, floating in the pond!",
-      "Look! Carrots in the pond!"
+      "Splash! More carrots, floating in the stream!",
+      "Look! Carrots in the stream!"
      ]
     ],
     [
@@ -740,5 +806,6 @@
     ]
    ]
   }
- ]
+ ],
+ "theme": "veggie"
 }

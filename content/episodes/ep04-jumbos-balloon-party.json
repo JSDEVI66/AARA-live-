@@ -57,7 +57,7 @@
     ],
     [
      "a",
-     "Jumbo is big and strong, and he has the best memory in the garden. Well, almost!"
+     "Jumbo is big and strong, and he has the best memory on the riverbank. Well, almost!"
     ],
     [
      "move",
@@ -238,47 +238,47 @@
      {
       "key": "hunt",
       "prompt": [
-       "Where should we look first, {name}? Up in the big tree, or down in the flower bushes?",
-       "Tree or flowers, {name}? Where did the balloons float?"
+       "Where should we look first, {name}? In the party tent, or in the tall grass?",
+       "Party tent or tall grass, {name}? Where did the balloons float?"
       ],
       "opts": [
        {
         "id": "tree",
-        "pic": "ptree",
-        "lab": "Tree",
+        "pic": "ptent",
+        "lab": "Party tent",
         "words": [
-         "tree",
-         "trees",
-         "big",
-         "up"
+         "tent",
+         "party",
+         "inside",
+         "stripes",
+         "striped"
         ],
         "then": [
          [
           "a",
           [
-           "The big tree! Good thinking!",
-           "Up in the tree! Let's look!"
+           "The party tent! Good thinking!",
+           "Into the party tent! Let's look!"
           ]
          ]
         ]
        },
        {
         "id": "bush",
-        "pic": "pbush",
-        "lab": "Flowers",
+        "pic": "pgrass",
+        "lab": "Tall grass",
         "words": [
-         "flower",
-         "flowers",
-         "bush",
-         "bushes",
-         "down"
+         "grass",
+         "tall",
+         "field",
+         "reeds"
         ],
         "then": [
          [
           "a",
           [
-           "The flower bushes! Great idea!",
-           "Down in the flowers! Let's look!"
+           "The tall grass! Great idea!",
+           "Into the tall grass! Let's look!"
           ]
          ]
         ]
@@ -303,8 +303,8 @@
     [
      "a",
      [
-      "Look, up in the tree! Balloons caught in the branches!",
-      "Up in the branches! Balloons!"
+      "Look, on top of the party tent! Balloons caught on the flag!",
+      "On the party tent! Balloons!"
      ]
     ],
     [
@@ -377,8 +377,8 @@
     [
      "a",
      [
-      "Look, in the flower bushes! Balloons!",
-      "Balloons, stuck in the flowers!"
+      "Look, in the tall grass! Balloons!",
+      "Balloons, stuck in the tall grass!"
      ]
     ],
     [
@@ -474,16 +474,16 @@
     [
      "move",
      "Stomp!",
-     "Stomp to the gate",
+     "Stomp to the balloon arch",
      8,
      [
-      "Let's stomp to the garden gate! Boom, boom, boom!",
+      "Let's stomp to the balloon arch! Boom, boom, boom!",
       "Follow Jumbo! Big stomps, all the way to the gate!"
      ]
     ],
     [
      "m",
-     "I remember! More balloons flew over the gate!"
+     "I remember! More balloons flew over the balloon arch!"
     ]
    ]
   },
@@ -497,7 +497,7 @@
     [
      "a",
      [
-      "This gate has a super lock. To open it, count the sides of the shape!",
+      "The balloon arch has a super lock. To open it, count the sides of the shape!",
       "A tricky lock! It opens when we say how many sides the shape has."
      ]
     ],
@@ -530,7 +530,7 @@
        ],
        [
         "m",
-        "And a balloon was tied to the gate!"
+        "And a balloon was tied to the arch!"
        ],
        [
         "get",
@@ -575,56 +575,55 @@
    "steps": [
     [
      "a",
-     "Behind the gate is a pond, and the last balloons are floating above it!"
+     "Past the arch is the river, and the last balloons are floating above it!"
     ],
     [
      "choose",
      {
       "key": "cross",
       "prompt": [
-       "How should we cross the pond, {name}? Jump on the stepping stones, or ride in a little boat?",
-       "Stepping stones or a boat? Which one, {name}?"
+       "How should we cross the river, {name}? Ride on Jumbo's back, or walk across a trunk bridge?",
+       "Jumbo ride or trunk bridge, {name}? Which one?"
       ],
       "opts": [
        {
-        "id": "stones",
-        "pic": "pstones",
-        "lab": "Stones",
+        "id": "ride",
+        "pic": "pride",
+        "lab": "Jumbo ride",
         "words": [
-         "stone",
-         "stones",
-         "stepping",
-         "jump",
-         "jumping"
+         "ride",
+         "back",
+         "jumbo",
+         "riding",
+         "elephant"
         ],
         "then": [
          [
           "move",
-          "Jump!",
-          "Jump from stone to stone",
+          "Ride!",
+          "Bounce like you're riding Jumbo",
           6,
-          "Stepping stones! Ready? Big jump! Hop, hop, hop!"
+          "Climb on Jumbo's back! Bounce, bounce, splash, splash, all the way across!"
          ]
         ]
        },
        {
-        "id": "boat",
-        "pic": "pboat",
-        "lab": "Boat",
+        "id": "bridge",
+        "pic": "pbridge",
+        "lab": "Trunk bridge",
         "words": [
-         "boat",
-         "boats",
-         "ride",
-         "row",
-         "ship"
+         "bridge",
+         "trunk",
+         "walk",
+         "across"
         ],
         "then": [
          [
           "move",
-          "Row!",
-          "Row your arms",
+          "Tiptoe!",
+          "Tiptoe with arms out to balance",
           6,
-          "A boat! All aboard! Row your arms, row, row, row!"
+          "Jumbo makes a bridge with his trunk! Arms out, and tiptoe carefully... across!"
          ]
         ]
        }
@@ -741,12 +740,12 @@
    "scene": "pond",
    "board": "f10",
    "pos": "sky",
-   "where": "up in the sky",
+   "where": "up over the river",
    "steps": [
     [
      "a",
      [
-      "Look up, {name}! The last balloons are floating over the pond!",
+      "Look up, {name}! The last balloons are floating over the river!",
       "There they are! The last balloons, up in the sky!"
      ]
     ],
@@ -817,5 +816,6 @@
     ]
    ]
   }
- ]
+ ],
+ "theme": "party"
 }

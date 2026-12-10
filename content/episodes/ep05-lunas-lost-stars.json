@@ -25,7 +25,8 @@
    "diamond"
   ],
   "afterMin": 4,
-  "afterMax": 11
+  "afterMax": 11,
+  "addMax": 10
  },
  "nodes": [
   {
@@ -86,8 +87,8 @@
     [
      "m",
      [
-      "I was sliding down a rainbow with my bag of twelve stars, and whoops! The bag opened! The stars fell into the garden!",
-      "I was polishing my twelve stars, and I sneezed a sparkly sneeze! Ah-choo! The stars flew all over the garden!"
+      "I was sliding down a rainbow with my bag of twelve stars, and whoops! The bag opened! The stars fell all over Cloud Meadow!",
+      "I was polishing my twelve stars, and I sneezed a sparkly sneeze! Ah-choo! The stars flew all over Cloud Meadow!"
      ]
     ],
     [
@@ -188,47 +189,46 @@
      {
       "key": "hunt",
       "prompt": [
-       "Where should we look first, {name}? Up in the big tree, or down in the flower bushes?",
-       "Tree or flowers, {name}? Where did the stars land?"
+       "Where should we look first, {name}? In the fluffy clouds, or on the rainbow?",
+       "Clouds or rainbow, {name}? Where did the stars land?"
       ],
       "opts": [
        {
         "id": "tree",
-        "pic": "ptree",
-        "lab": "Tree",
+        "pic": "pclouds",
+        "lab": "Clouds",
         "words": [
-         "tree",
-         "trees",
-         "big",
-         "up"
+         "cloud",
+         "clouds",
+         "fluffy",
+         "white"
         ],
         "then": [
          [
           "a",
           [
-           "The big tree! Good thinking!",
-           "Up in the tree! Let's look!"
+           "The fluffy clouds! Good thinking!",
+           "Into the clouds! Let's look!"
           ]
          ]
         ]
        },
        {
         "id": "bush",
-        "pic": "pbush",
-        "lab": "Flowers",
+        "pic": "prainbow",
+        "lab": "Rainbow",
         "words": [
-         "flower",
-         "flowers",
-         "bush",
-         "bushes",
-         "down"
+         "rainbow",
+         "colors",
+         "colours",
+         "arch"
         ],
         "then": [
          [
           "a",
           [
-           "The flower bushes! Great idea!",
-           "Down in the flowers! Let's look!"
+           "The rainbow! Great idea!",
+           "Along the rainbow! Let's look!"
           ]
          ]
         ]
@@ -253,8 +253,8 @@
     [
      "a",
      [
-      "Look, up in the branches! Stars twinkling!",
-      "Up in the tree! The stars are glowing!"
+      "Look, in the fluffy clouds! Stars twinkling!",
+      "Inside the clouds! The stars are glowing!"
      ]
     ],
     [
@@ -333,8 +333,8 @@
     [
      "a",
      [
-      "Peek in the flowers! Stars hiding!",
-      "Look, the flowers are sparkling! Stars!"
+      "Look along the rainbow! Stars hiding!",
+      "Look, the rainbow is sparkling! Stars!"
      ]
     ],
     [
@@ -414,8 +414,8 @@
     [
      "m",
      [
-      "Look, a star in the bush! My stars come in every color.",
-      "I found one! A rainbow star, stuck in the bush!"
+      "Look, a star on the rainbow! My stars come in every color.",
+      "I found one! A star, stuck on the rainbow!"
      ]
     ],
     [
@@ -481,16 +481,78 @@
     [
      "move",
      "Gallop!",
-     "Gallop to the gate",
+     "Gallop to the moon gate",
      8,
      [
-      "Let's gallop to the garden gate! Clip-clop, clip-clop!",
+      "Let's gallop to the moon gate! Clip-clop, clip-clop!",
       "Ride with Luna! Gallop, gallop, all the way to the gate!"
      ]
     ],
     [
      "m",
-     "I can see stars shining behind the gate!"
+     "I can see stars shining behind the moon gate!"
+    ]
+   ]
+  },
+  {
+   "id": "addsimple",
+   "kind": "add",
+   "skill": "Adding: {addA} + {addB}",
+   "scene": "tree",
+   "board": "add",
+   "steps": [
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "m",
+     "My horn found {addA} stars here, and {addB} more over there! Can you add them up?"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, {addA} stars and {addB} more. How many in all?",
+       "{addA} plus {addB}. How many stars, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{AddS}! {praise} {addA} and {addB} make {addS}!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Let's count them all together. {addCount}... How many?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {addOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {addS}! Start at {addA}, and count on: {addCount}. {addA} and {addB} make {addS}!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
     ]
    ]
   },
@@ -504,7 +566,7 @@
     [
      "a",
      [
-      "The gate has a magic lock. Name the shape to open it!",
+      "The moon gate has a magic lock. Name the shape to open it!",
       "A shape lock! Say the shape, and the gate will open."
      ]
     ],
@@ -586,56 +648,56 @@
    "steps": [
     [
      "a",
-     "Behind the gate is a pond, and the last stars are on the other side!"
+     "Behind the moon gate is the Star Lake, and the last stars are on the other side!"
     ],
     [
      "choose",
      {
       "key": "cross",
       "prompt": [
-       "How should we cross the pond, {name}? Jump on the stepping stones, or ride in a little boat?",
-       "Stepping stones or a boat? Which one, {name}?"
+       "How should we cross the Star Lake, {name}? Slide down a rainbow, or hop across the clouds?",
+       "Rainbow slide or cloud hops, {name}? Which one?"
       ],
       "opts": [
        {
-        "id": "stones",
-        "pic": "pstones",
-        "lab": "Stones",
+        "id": "slide",
+        "pic": "pslide",
+        "lab": "Rainbow slide",
         "words": [
-         "stone",
-         "stones",
-         "stepping",
-         "jump",
-         "jumping"
+         "slide",
+         "rainbow",
+         "sliding",
+         "down"
         ],
         "then": [
          [
           "move",
-          "Jump!",
-          "Jump from stone to stone",
+          "Slide!",
+          "Arms up, and wheee!",
           6,
-          "Stepping stones! Ready? Big jump! Hop, hop, hop!"
+          "A rainbow slide! Arms up high... wheee! Down we go!"
          ]
         ]
        },
        {
-        "id": "boat",
-        "pic": "pboat",
-        "lab": "Boat",
+        "id": "cloudhop",
+        "pic": "pcloudhop",
+        "lab": "Cloud hops",
         "words": [
-         "boat",
-         "boats",
-         "ride",
-         "row",
-         "ship"
+         "cloud",
+         "clouds",
+         "hop",
+         "hops",
+         "hopping",
+         "jump"
         ],
         "then": [
          [
           "move",
-          "Row!",
-          "Row your arms",
+          "Hop!",
+          "Hop from cloud to cloud",
           6,
-          "A boat! All aboard! Row your arms, row, row, row!"
+          "Cloud hops! Soft and bouncy! Hop, hop, hop!"
          ]
         ]
        }
@@ -646,7 +708,7 @@
      "m",
      [
       "We made it! {praise}",
-      "Across the pond! Magic!"
+      "Across the Star Lake! Magic!"
      ]
     ]
    ]
@@ -888,12 +950,12 @@
    "skill": "Counting to 12",
    "scene": "pond",
    "board": "f10",
-   "where": "in the pond",
+   "where": "in the Star Lake",
    "steps": [
     [
      "a",
      [
-      "Look, {name}! The last stars are floating in the pond, twinkling!",
+      "Look, {name}! The last stars are floating in the Star Lake, twinkling!",
       "Splash! The last stars are shining in the water!"
      ]
     ],
@@ -971,5 +1033,6 @@
     ]
    ]
   }
- ]
+ ],
+ "theme": "sky"
 }

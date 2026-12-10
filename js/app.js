@@ -114,7 +114,7 @@ async function ask(q,node){
  if(node.skill)log.push({skill:node.skill,result});
 }
 async function play(){
- quit=false;paused=false;feathers=0;log=[];t0=Date.now();useSide(EPD.sidekick);GOAL=(EPD.level&&EPD.level.goal)||10;tail(0);
+ quit=false;paused=false;feathers=0;log=[];t0=Date.now();useSide(EPD.sidekick);applyTheme(EPD.theme);GOAL=(EPD.level&&EPD.level.goal)||10;tail(0);
  $('#aara').innerHTML=aaraSVG(S.g);glow(.3);$('#mayil').classList.add('out');show('stage');
  try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
  await setupEars();
