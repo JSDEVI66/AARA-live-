@@ -747,6 +747,81 @@
    ]
   },
   {
+   "id": "cross",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "m",
+     [
+      "My cozy burrow is across the stream! Let's take the carrots home!",
+      "Home time! My burrow is on the other side of the stream!"
+     ]
+    ],
+    [
+     "choose",
+     {
+      "key": "cross",
+      "prompt": [
+       "How should we cross the stream, {name}? Row a little boat, or hop on the stepping stones?",
+       "Boat or stones, {name}? Which one?"
+      ],
+      "opts": [
+       {
+        "id": "boat",
+        "pic": "pboat",
+        "lab": "Boat",
+        "words": [
+         "boat",
+         "row",
+         "rowing",
+         "sail"
+        ],
+        "then": [
+         [
+          "move",
+          "Row!",
+          "Pull the oars, like Bunny",
+          6,
+          "A little boat! Hold the oars like Bunny... pull, and row! Row, row, row!"
+         ]
+        ]
+       },
+       {
+        "id": "stones",
+        "pic": "pstones",
+        "lab": "Stones",
+        "words": [
+         "stones",
+         "stone",
+         "rocks",
+         "rock",
+         "hop",
+         "jump"
+        ],
+        "then": [
+         [
+          "move",
+          "Hop!",
+          "Hop on each stone and count",
+          6,
+          "Stepping stones! Let's count and hop! One, two, three, four, five!"
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "m",
+     [
+      "We made it! {praise}",
+      "Home sweet home! Thank you, {name}!"
+     ]
+    ]
+   ]
+  },
+  {
    "id": "stretch",
    "skill": null,
    "scene": "pond",
