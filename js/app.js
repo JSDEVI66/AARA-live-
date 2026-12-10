@@ -26,7 +26,7 @@ const glow=v=>$('#aara').style.setProperty('--g',v);
 const baseGlow=()=>.3+feathers*.05;
 function burst(){const a=$('#aara');a.classList.remove('burst');void a.offsetWidth;a.classList.add('burst');glow(Math.min(1,baseGlow()+.2))}
 function getF(n){feathers=Math.min(10,feathers+n);tail(feathers);glow(baseGlow())}
-function flashTail(i){const u=document.querySelectorAll('#tail use')[i];if(u){u.style.opacity=.3;setTimeout(()=>u.style.opacity=1,350)}}
+function flashTail(i){const u=document.querySelectorAll('#tail use')[i];if(u){u.style.color='#ffd257';u.style.filter='drop-shadow(0 0 6px #fff)';setTimeout(()=>{u.style.color='#2ec4b6';u.style.filter=''},700)}}
 function fly(){const el=$('#board .fl svg');if(!el){getF(1);return}
  const r=el.getBoundingClientRect(),m=$('#mayil').getBoundingClientRect(),c=el.cloneNode(true);
  Object.assign(c.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:0,transition:'transform .8s cubic-bezier(.5,-0.3,.5,1.2), opacity .8s',zIndex:5,animation:'none'});
@@ -67,7 +67,7 @@ async function runSteps(steps,node){
   else if(k==='move')await moveBreak(s[1],s[2],s[3],s[4]);
   else if(k==='get')getF(+s[1]);
   else if(k==='enter'){$('#mayil').classList.remove('out');await sleep(1700)}
-  else if(k==='count'){const have=feathers;for(let i=0;i<s[1];i++){await gate();if(i<have)flashTail(i);else fly();await say('a',['One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'][i]+'! Jump!')}}
+  else if(k==='count'){const have=feathers;if(have>0&&have<s[1])await say('a',`Mayil has ${NUMW[have]} feathers in his tail, and ${NUMW[s[1]-have]} more in the pond. Let's count them all together, up to ${NUMW[s[1]]}! Jump every time!`);else await say('a',`Let's count to ${NUMW[s[1]]}! Jump every time!`);for(let i=0;i<s[1];i++){await gate();if(i<have)flashTail(i);else fly();await say('a',['One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'][i]+'! Jump!')}}
   else if(k==='dance'){const line=INT[S.ints[0]]||INT.dance;beat(s[1]);$('#stage').classList.add('dancing');try{await moveBreak('Dance!',"Dance with Aara and Mayil",s[1],line)}finally{$('#stage').classList.remove('dancing')}}
   else if(k==='ask')await ask(s[1],node);
  }
