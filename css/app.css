@@ -111,7 +111,7 @@ image.fpose{display:none}image.fpose.on{display:inline}#mayil:has(image.fpose){o
 #stage::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 30%,rgba(255,236,190,.18),transparent 60%),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(10,6,30,.38) 100%)}
 #aara,#mayil{z-index:2}#board,#choices,#cap,#move{z-index:3}
 #aara{bottom:13%!important}#mayil{bottom:13%!important}
-#aara:has(image.pose),#mayil:has(image.fpose){filter:drop-shadow(0 10px 8px rgba(10,6,30,.35)) drop-shadow(0 0 22px rgba(255,226,160,.18))}
+#aara:has(image.pose),#mayil:has(image.fpose){filter:drop-shadow(0 2px 2px rgba(10,6,30,.3)) drop-shadow(0 0 22px rgba(255,226,160,.18))}
 #mayil:has(image.fpose){animation:breathe 3s ease-in-out infinite}
 .ground-shadow{fill:#0a0620;opacity:.38}
 
@@ -144,3 +144,8 @@ image.fpose{display:none}image.fpose.on{display:inline}#mayil:has(image.fpose){o
 /* Tukku transforms: spin, flash, bounce */
 #stage.xform #mayil{animation:xform 1.8s cubic-bezier(.4,0,.3,1) both!important}
 @keyframes xform{0%{transform:none;filter:none}35%{transform:scale(.6) rotate(540deg);filter:brightness(2.2) drop-shadow(0 0 30px #fff)}70%{transform:scale(1.15) rotate(720deg);filter:brightness(1.4)}100%{transform:none;filter:none}}
+
+/* grounded: a solid spot under each character's feet, plus a tight contact shadow; no whole-body bobbing */
+#mayil{animation:breathe 3s ease-in-out infinite}
+.pad{position:absolute;z-index:1;pointer-events:none;transition:opacity .4s;opacity:0}.pad svg{width:100%;height:100%;display:block}
+.pad .contact{position:absolute;left:20%;right:20%;top:46%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,10,30,.6),rgba(20,10,30,0))}
