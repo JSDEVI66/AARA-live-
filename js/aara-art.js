@@ -1,17 +1,21 @@
-/* Aara Live: final Girl Aara art (9 poses, art/aara/girl-*.webp). Boy Aara still uses the placeholder SVG in js/art.js.
+/* Aara Live: final Aara art, girl and boy (art/aara/girl-*.webp, boy-*.webp). The SVG in js/art.js is only a fallback.
    Poses are picked from what is happening on stage: talking flips talk/neutral, listening thinks, right answers cheer,
    dance parties dance, greetings wave, hints explain, and she blinks now and then. No jumping: only pose swaps and a gentle sway. */
 'use strict';
 const POSES=['neutral','talk','blink','wave','think','explain','cheer','dance','happy'];
 const aaraPlaceholder=aaraSVG;
 // The art is 525x760; the stage frame is 200x322. Draw it a little wider than the frame and let it overflow.
+// Poses each Aara has. A missing pose borrows a close one.
+const ART={girl:{x:-11,w:222,poses:POSES},boy:{x:-6,w:212,poses:POSES}};
+const POSE_ALT={wave:'explain',cheer:'happy'};
+let artG='girl';
 aaraSVG=function(g){
- if(g!=='girl')return aaraPlaceholder(g);
+ const A=ART[g];if(!A)return aaraPlaceholder(g);artG=g;
  return `<g id="halo"><circle cx="100" cy="78" r="78" fill="url(#hg)"/></g><ellipse cx="100" cy="318" rx="50" ry="6" fill="#0005"/>`+
-  POSES.map(p=>`<image class="pose${p==='neutral'?' on':''}" data-p="${p}" href="art/aara/girl-${p}.webp" x="-11" y="0" width="222" height="322"/>`).join('');
+  A.poses.map(p=>`<image class="pose${p==='neutral'?' on':''}" data-p="${p}" href="art/aara/${g}-${p}.webp" x="${A.x}" y="0" width="${A.w}" height="322"/>`).join('');
 };
 let poseNow='neutral',poseUntil=0,flap=0,nextBlink=Date.now()+3000,lastBurst=0;
-function setPose(p){if(p===poseNow)return;const a=$('#aara');if(!a)return;const ims=a.querySelectorAll('image.pose');if(!ims.length)return;
+function setPose(p){if(!ART[artG].poses.includes(p))p=POSE_ALT[p]||'neutral';if(p===poseNow)return;const a=$('#aara');if(!a)return;const ims=a.querySelectorAll('image.pose');if(!ims.length)return;
  ims.forEach(i=>i.classList.toggle('on',i.dataset.p===p));poseNow=p}
 function poseTick(){
  const a=$('#aara'),st=$('#stage');if(!a||!st||!st.classList.contains('on')||!a.querySelector('image.pose'))return;
