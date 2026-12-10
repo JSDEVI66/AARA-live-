@@ -3,7 +3,7 @@
 A TV-first learning episode for ages 4–5. Aara, a glowing child guide, and a sidekick friend (Mayil the peacock in episode 1) ask short questions; the child answers out loud or taps big pictures. Every line is pre-written: no AI talks to the child. Cast from a phone to the TV.
 
 ## Run it
-- Live: https://jsdevi66.github.io/aara-live-/
+- Live: https://jsdevi66.github.io/AARA-live-/
 - Local: `python3 -m http.server` in this folder, then open http://localhost:8000 (the episode is fetched, so opening the file directly won't work).
 
 ## Folders
