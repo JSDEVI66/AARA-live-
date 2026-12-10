@@ -1,6 +1,6 @@
 /* Aara Live: "High five!" at the end of every show. Tap the big hand or say "high five" to tell us you liked it.
    Counts stay on this device only (S.hi5 per episode, in localStorage); no names, no voice, nothing sent anywhere.
-   Parents see the counts in settings (hold the gear) and on the summary. */
+   Parents see the counts in Settings and on the summary. */
 'use strict';
 PIC.hi5=svgw('<path d="M34 92 Q16 66 18 44 Q18 36 25 38 L28 54 L28 22 Q30 14 37 16 L38 48 L41 12 Q44 4 50 10 L49 48 L55 16 Q60 10 64 18 L60 52 Q70 40 78 46 Q72 70 58 92Z" fill="#ffd8b5" stroke="#a0522d" stroke-width="4" stroke-linejoin="round"/><g fill="#ffd257"><path d="M84 14 l3 8 l8 1 l-6 5 l2 8 l-7 -4 l-7 4 l2 -8 l-6 -5 l8 -1Z"/><circle cx="12" cy="24" r="4"/></g>');
 const _finish11=finish;
