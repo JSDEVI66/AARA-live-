@@ -605,7 +605,7 @@
     ],
     [
      "a",
-     "Here comes Eight in the ambulance! Wee-woo, wee-woo! Eight drives carefully to the park."
+     "Here comes Eight, never late! Eight drives the ambulance, carefully, to the park. Wee-woo!"
     ],
     [
      "move",
@@ -634,7 +634,7 @@
    "steps": [
     [
      "a",
-     "At the clinic, Doctor Nine looks at the knee. 'Just a little scrape! You will be fine.'"
+     "At the clinic... Doctor Nine, you'll be fine! Doctor Nine looks at the knee. 'Just a little scrape!'"
     ],
     [
      "a",
@@ -653,7 +653,7 @@
       "onRight": [
        [
         "a",
-        "Ten! {praise} Nurse Ten puts on a bandage with stars on it!"
+        "Ten! {praise} Nurse Ten, all better again! She puts on a bandage with stars on it!"
        ],
        [
         "m",
@@ -728,7 +728,7 @@
    "steps": [
     [
      "a",
-     "Ding dong! It's Eleven, the delivery helper, with a box of ice pops for everyone!"
+     "Ding dong! Eleven's here, give a cheer! Eleven is the delivery helper, with a box of ice pops!"
     ],
     [
      "m",
@@ -791,6 +791,83 @@
    "pool": [
     3,
     4,
+    6
+   ]
+  },
+  {
+   "id": "lineup",
+   "kind": "q7",
+   "gen": "fixed",
+   "skill": "Counting the helpers",
+   "scene": "pond",
+   "steps": [
+    [
+     "a",
+     "Let's line up all the helpers we met today! Eight the driver, Doctor Nine, Nurse Ten, and Eleven with the ice pops."
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, how many helpers did we meet?",
+       "Count the helpers, {name}. How many?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "Four helpers! {praise} Thank you, helpers!"
+       ],
+       [
+        "move",
+        "Thank you!",
+        "Clap for the helpers",
+        3,
+        "Let's clap for the helpers! Thank you, thank you!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Point and count: Eight, Nine, Ten, Eleven. One, two, three..."
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {qopts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "Four helpers! Eight, Nine, Ten and Eleven."
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ],
+   "show": [
+    8,
+    9,
+    10,
+    11
+   ],
+   "ans": 4,
+   "pool": [
+    3,
+    5,
     6
    ]
   },
