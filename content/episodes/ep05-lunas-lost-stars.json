@@ -431,7 +431,7 @@
     ],
     [
      "m",
-     "Is it {colGuess}? Hmm, no, I don't think so."
+     "Is it {colGuess}? Let me think. no, I don't think so."
     ],
     [
      "ask",
@@ -684,9 +684,9 @@
          [
           "move",
           "Slide!",
-          "Arms up, and wheee!",
+          "Arms up, and wohoo!",
           6,
-          "A rainbow slide! Arms up high... wheee! Down we go!"
+          "A rainbow slide! Arms up high... wohoo! Down we go!"
          ]
         ]
        },
@@ -804,7 +804,7 @@
      "a",
      [
       "Look, a big glowing letter by the water!",
-      "Ooh, a letter, shining on a rock!"
+      "Oh, a letter, shining on a rock!"
      ]
     ],
     [

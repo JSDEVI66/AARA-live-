@@ -189,3 +189,10 @@ image.fpose{display:none}image.fpose.on{display:inline}#mayil:has(image.fpose){o
 
 /* end-of-show high five */
 #choices.hi5 button{transform:scale(1.5);animation:hi5p 1s ease-in-out infinite}@keyframes hi5p{50%{transform:scale(1.62) rotate(-6deg)}}
+/* Number Town: a number that is talking bounces and its mouth opens */
+#board .ntc.speaking,#ntspk .ntc.speaking{animation:nttalk .32s ease-in-out infinite alternate!important}
+@keyframes nttalk{from{transform:translateY(0) scale(1,1)}to{transform:translateY(-6%) scale(1.04,.97)}}
+.ntc8.speaking{animation:nttalk8 .32s infinite alternate}@keyframes nttalk8{to{transform:translateY(-4px)}}
+.ntc .ntmo{display:none}.ntc.speaking .ntmo,.ntc8.speaking .ntmo{display:inline;animation:ntjaw .16s infinite alternate;transform-box:fill-box;transform-origin:50% 0}.ntc.speaking .ntsm,.ntc8.speaking .ntsm{display:none}
+@keyframes ntjaw{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+#ntspk{position:absolute;left:3%;bottom:6%;height:30%;z-index:6;opacity:0;transform:translateY(30%);transition:.25s}#ntspk.on{opacity:1;transform:none}

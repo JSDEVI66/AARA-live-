@@ -198,13 +198,13 @@
        ],
        [
         "m",
-        "Hmm, the popped balloon had a tiny bite mark. Clue number one!"
+        "Let me think. the popped balloon had a tiny bite mark. Clue number one!"
        ]
       ],
       "onWrong": [
        [
         "a",
-        "Hmm, not quite. Think about it. {mixA} and {mixB} together make... {mixLike}."
+        "Let me think. not quite. Think about it. {mixA} and {mixB} together make... {mixLike}."
        ]
       ],
       "onSilence": [
@@ -224,7 +224,7 @@
        ],
        [
         "m",
-        "Hmm, the popped balloon had a tiny bite mark. Clue number one!"
+        "Let me think. the popped balloon had a tiny bite mark. Clue number one!"
        ]
       ],
       "tries": 2
@@ -943,7 +943,7 @@
     ],
     [
      "a",
-     "Psst... Squeak is whispering something. He says there's a secret door under the party tent... and it's locked!"
+     "Hey, listen... Squeak is whispering something. He says there's a secret door under the party tent... and it's locked!"
     ],
     [
      "m",

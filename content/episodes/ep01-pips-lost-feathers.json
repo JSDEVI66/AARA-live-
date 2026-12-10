@@ -83,14 +83,14 @@
      "m",
      [
       "Whoa, whoa, whoa! A big wind! Aara, help! It blew away all my tail feathers!",
-      "Ah... ah... ACHOO! Oh no! I sneezed so hard, all my tail feathers flew away!",
+      "A big sneeze, achoo! Oh no! I sneezed so hard, all my tail feathers flew away!",
       "I was dancing so fast, I spun round and round, and whoosh! My feathers flew everywhere!"
      ]
     ],
     [
      "m",
      [
-      "And now my tail looks like a little broom! And my bottom is cold! Brrr!",
+      "And now my tail looks like a little broom! And my bottom is cold! So cold!",
       "Look at me! No feathers! I look like a chicken in pajamas!"
      ]
     ],
@@ -154,7 +154,7 @@
       "reveal": [
        [
         "a",
-        "Hmm, Pip looks so sad. Let's help him, just a little bit!"
+        "Let me think. Pip looks so sad. Let's help him, just a little bit!"
        ]
       ],
       "tries": 1
@@ -173,14 +173,14 @@
      "a",
      [
       "Look, a sign on the tree with a big letter!",
-      "Ooh, look! A big letter, carved on the tree!"
+      "Oh, look! A big letter, carved on the tree!"
      ]
     ],
     [
      "m",
      [
-      "I know this one... it's... hmm, I forgot! {name}, can you help?",
-      "Ooh, ooh, I know it! Wait... no, I don't! {name}, do you know?"
+      "I know this one... it's... let me think, I forgot! {name}, can you help?",
+      "Oh, oh, I know it! Wait... no, I don't! {name}, do you know?"
      ]
     ],
     [
@@ -385,7 +385,7 @@
      "a",
      [
       "Look, in the flower bushes! Feathers peeking out!",
-      "Psst... look closely at the flowers. Feathers!"
+      "Hey, listen... look closely at the flowers. Feathers!"
      ]
     ],
     [
@@ -495,7 +495,7 @@
      "m",
      [
       "Look, Aara! I found one stuck in this bush. I'm a good finder!",
-      "Ooh! Something is peeking out of this bush. A feather!"
+      "Oh! Something is peeking out of this bush. A feather!"
      ]
     ],
     [
@@ -504,7 +504,7 @@
     ],
     [
      "m",
-     "But it's getting dark, and I'm not sure of the color. Is it {colGuess}? Hmm, I don't think so."
+     "But it's getting dark, and I'm not sure of the color. Is it {colGuess}? Let me think. I don't think so."
     ],
     [
      "ask",
@@ -580,7 +580,7 @@
      "m",
      [
       "It worked! More feathers flew in... and they landed by the garden gate!",
-      "Wheee! The feathers are flying... all the way to the garden gate!"
+      "Wohoo! The feathers are flying... all the way to the garden gate!"
      ]
     ],
     [
@@ -770,7 +770,7 @@
           "Glide!",
           "Arms out wide like wings",
           6,
-          "A feather glider! Arms out wide... we're flying! Wheee!"
+          "A feather glider! Arms out wide... we're flying! Wohoo!"
          ]
         ]
        },
@@ -985,7 +985,7 @@
    "steps": [
     [
      "m",
-     "Hmm, Aara... I counted again. I think one feather is still missing!"
+     "Let me think. Aara... I counted again. I think one feather is still missing!"
     ],
     [
      "a",

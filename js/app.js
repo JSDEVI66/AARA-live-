@@ -49,7 +49,7 @@ async function choose(c,node){
  const q={right:c.opts[0].words,wrongw:c.opts[1].words,choices:c.opts.map((o,i)=>({pic:o.pic,lab:o.lab,ok:i===0}))};
  await say('a',c.prompt);let r,tries=0;
  for(;;){r=await listen(q,WAIT());if(r.kind==='right'||r.kind==='wrong')break;
-  if(++tries>=2){r={kind:Math.random()<.5?'right':'wrong'};await say('a',"Hmm, let me pick... this one!");break}
+  if(++tries>=2){r={kind:Math.random()<.5?'right':'wrong'};await say('a',"Let me pick... this one!");break}
   await say('a',"Which one? Say it, or tap a picture!")}
  const o=c.opts[r.kind==='right'?0:1];ROUTE[c.key]=o.id;burst();sfx('ding');await runSteps(o.then,node);
 }
@@ -58,6 +58,7 @@ function sfx(name){try{
  const tone=(f,st,d,v,type='sine',f2)=>{const o=A.createOscillator(),g=A.createGain();o.type=type;o.frequency.setValueAtTime(f,t+st);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+st+d);g.gain.setValueAtTime(.0001,t+st);g.gain.exponentialRampToValueAtTime(v,t+st+.01);g.gain.exponentialRampToValueAtTime(.0001,t+st+d);o.connect(g).connect(out);o.start(t+st);o.stop(t+st+d+.05)};
  if(name==='ding'){tone(988,0,.25,.5);tone(1319,.1,.45,.45)}
  else if(name==='chime'){[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.4,.3,'triangle'))}
+ else if(name==='siren'){for(let i=0;i<4;i++)tone(i%2?740:988,i*.32,.3,.25,'triangle')}
  else if(name==='pop'){tone(400,0,.12,.6,'sine',1200)}
  else if(name==='whoosh'){const n=A.createBuffer(1,A.sampleRate*1.2,A.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   const s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();s.buffer=n;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(2500,t+.6);f.frequency.exponentialRampToValueAtTime(400,t+1.1);

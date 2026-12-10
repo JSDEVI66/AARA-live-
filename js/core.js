@@ -12,4 +12,4 @@ const show=id=>{$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));window
 const nm=()=>S.name.trim()||'friend';
 const alt=t=>Array.isArray(t)?t[Math.floor(Math.random()*t.length)]:t;
 const PRAISE=['Wow!','Super!','Yay!','Hooray!','Amazing!','Fantastic!',"You're a star!",'Brilliant!','Woohoo!'];
-const fill=t=>alt(t).replace(/\{praise\}/g,()=>alt(PRAISE)).replace(/\{name\}/g,nm());
+const fill=t=>alt(t).replace(/\{praise\}/g,()=>alt(PRAISE)).replace(/(^|[.!?]\s+)\{name\}/g,(m,p)=>p+nm().charAt(0).toUpperCase()+nm().slice(1)).replace(/\{name\}/g,nm());

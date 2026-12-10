@@ -134,5 +134,5 @@ beat=function(secs){const k=Object.keys(SIDE).find(x=>SIDE[x]===SK);if(k!=='rust
 /* ---------- sing-alongs (original) ---------- */
 Object.assign(SONGS,{
  rusty:["Rusty, Rusty, on the way,","rescue pup will save the day!","Sniff it out and climb up high,","wag your tail and wave goodbye!"],
- tukku:["Beep, boop, robot feet,","walking, walking down the street!","Spin around and count to three,","Tukku's a car! Vroom, vroom, wheee!"]
+ tukku:["Beep, boop, robot feet,","walking, walking down the street!","Spin around and count to three,","Tukku's a car! Vroom, vroom, woohoo!"]
 });
