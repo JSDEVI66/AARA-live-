@@ -5,7 +5,7 @@ let voice=null,mvoice=null,ALLV=[];
 const pickVoice=()=>{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
  const score=x=>(/en[-_]US/i.test(x.lang)?40:/en[-_]GB/i.test(x.lang)?15:/en[-_]IN/i.test(x.lang)?10:0)+(/natural|neural|online|premium|enhanced/i.test(x.name)?30:0)+(/google/i.test(x.name)?20:0)+(x.localService?0:5);
  const s=v.sort((a,b)=>score(b)-score(a));voice=s[0]||null;
- // Mayil gets a different voice from Aara when the device has one with the same accent quality
+ // Pip gets a different voice from Aara when the device has one with the same accent quality
  mvoice=s.find(x=>x!==voice&&x.lang===(voice&&voice.lang))||s.find(x=>x!==voice&&score(x)>=score(voice)-25)||voice;
  const FEM=/female|zira|heera|neerja|swara|aria|jenny|samantha|veena|karen|moira|tessa|fiona|susan|hazel|libby|sonia|natasha|emma|\bava\b|michelle|clara|salli|joanna|kendra|kimberly|ivy|raveena|aditi|kajal|ana\b|sara|nicole|catherine|linda/i,MAL=/\bmale|david|mark|ravi|prabhat|guy|ryan|george|daniel|alex|fred|rishi|thomas|brian|matthew|joey|justin|christopher|eric|roger|kabir|james|william|richard|liam/i;
  const want=S.g==='boy'?MAL:FEM,gv=s.find(x=>want.test(x.name)&&!(S.g!=='boy'&&MAL.test(x.name)));if(gv){voice=gv;if(mvoice===gv)mvoice=s.find(x=>x!==gv)||gv}
@@ -26,7 +26,7 @@ const gate=async()=>{while(paused)await new Promise(r=>resumeR=r);if(quit)throw 
 async function say(who,text){
  text=fill(text);
  do{await gate();interrupted=false;
-  $('#cap').innerHTML=`<span class="who">${who==='m'?'Mayil':'Aara'}:</span> ${esc(text)}`;
+  $('#cap').innerHTML=`<span class="who">${who==='m'?'Pip':'Aara'}:</span> ${esc(text)}`;
   const el=who==='m'?$('#mayil'):$('#aara');el.classList.add('talk');
   await speak(who,text);el.classList.remove('talk');
  }while(interrupted);

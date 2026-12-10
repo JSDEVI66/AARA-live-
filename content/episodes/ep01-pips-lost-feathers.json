@@ -1,8 +1,8 @@
 {
  "id": "ep01",
- "title": "Mayil's Lost Feathers",
+ "title": "Pip's Lost Feathers",
  "ages": "4-5",
- "sidekick": "mayil",
+ "sidekick": "pip",
  "minutes": 7,
  "nodes": [
   {
@@ -35,13 +35,13 @@
     [
      "m",
      [
-      "Hello, hello! I'm Mayil, the peacock! Aara and I do everything together!",
-      "Ta-da! It's me, Mayil! Aara's best friend, and the best dancer in the whole garden!"
+      "Hello, hello! I'm Pip, the peacock! Aara and I do everything together!",
+      "Ta-da! It's me, Pip! Aara's best friend, and the best dancer in the whole garden!"
      ]
     ],
     [
      "a",
-     "Mayil is very curious. He asks lots of questions, just like you!"
+     "Pip is very curious. He asks lots of questions, just like you!"
     ],
     [
      "m",
@@ -53,9 +53,9 @@
     [
      "move",
      "Wave!",
-     "Wave hello to Mayil",
+     "Wave hello to Pip",
      5,
-     "Let's say hello to Mayil. Wave your hands high, high, high!"
+     "Let's say hello to Pip. Wave your hands high, high, high!"
     ],
     [
      "a",
@@ -83,7 +83,7 @@
     [
      "a",
      [
-      "Oh no, Mayil! Without your feathers, you can't do your rainbow dance!",
+      "Oh no, Pip! Without your feathers, you can't do your rainbow dance!",
       "Oh dear! No feathers means no rainbow dance!"
      ]
     ],
@@ -91,7 +91,7 @@
      "ask",
      {
       "prompt": [
-       "{name}, will you help us find Mayil's feathers? Say yes!",
+       "{name}, will you help us find Pip's feathers? Say yes!",
        "We need a super helper. {name}, will you help? Say yes!"
       ],
       "right": [
@@ -140,7 +140,7 @@
       "reveal": [
        [
         "a",
-        "Hmm, Mayil looks so sad. Let's help him, just a little bit!"
+        "Hmm, Pip looks so sad. Let's help him, just a little bit!"
        ]
       ],
       "tries": 1
@@ -391,7 +391,7 @@
     ],
     [
      "a",
-     "Well done, Mayil!"
+     "Well done, Pip!"
     ],
     [
      "m",
@@ -401,7 +401,7 @@
      "ask",
      {
       "prompt": [
-       "{name}, can you help Mayil? What color is this feather?",
+       "{name}, can you help Pip? What color is this feather?",
        "{name}, you have super eyes. What color is it?"
       ],
       "right": [],
@@ -460,10 +460,10 @@
     [
      "move",
      "Flap!",
-     "Flap your wings like Mayil",
+     "Flap your wings like Pip",
      8,
      [
-      "Whoosh! The wind is back! Quick, flap your wings like Mayil!",
+      "Whoosh! The wind is back! Quick, flap your wings like Pip!",
       "Here comes the wind again! Flap, flap, flap your wings, super fast!"
      ]
     ],
@@ -497,14 +497,14 @@
     [
      "ask",
      {
-      "prompt": "Good clue, Mayil! {name}, what shape is it?",
+      "prompt": "Good clue, Pip! {name}, what shape is it?",
       "right": [],
       "wrongw": [],
       "choices": [],
       "onRight": [
        [
         "a",
-        "{praise} A {shape}! You and Mayil make a great team."
+        "{praise} A {shape}! You and Pip make a great team."
        ],
        [
         "move",
@@ -833,7 +833,7 @@
     [
      "a",
      [
-      "We found all ten feathers, {name}! Mayil can dance again, because you helped.",
+      "We found all ten feathers, {name}! Pip can dance again, because you helped.",
       "You did it, {name}! Ten feathers, one happy peacock!"
      ]
     ],

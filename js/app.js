@@ -6,7 +6,7 @@ function paintSetup(){$$('#gpick button').forEach(b=>b.setAttribute('aria-presse
 const setV=()=>{const a=$('#vA'),m=$('#vM');if(a&&a.value){S.av=a.value;voice=ALLV.find(x=>x.name===S.av)||voice}if(m&&m.value){S.mv=m.value;mvoice=ALLV.find(x=>x.name===S.mv)||mvoice}};
 $('#vA').onchange=$('#vM').onchange=()=>{setV();save()};
 $('#tA').onclick=()=>{setV();speak('a',"Hi! I'm Aara. Shall we play?")};
-$('#tM').onclick=()=>{setV();speak('m',"Hello hello! I'm Mayil the peacock!")};
+$('#tM').onclick=()=>{setV();speak('m',"Hello hello! I'm Pip the peacock!")};
 $('#gpick').onclick=e=>{const b=e.target.closest('button');if(b){S.g=b.dataset.g;delete S.av;if(window.speechSynthesis)pickVoice();paintSetup()}};
 $('#ints').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;S.ints=S.ints.includes(i)?S.ints.filter(x=>x!==i):[...S.ints,i];paintSetup()};
 $('#setupNext').onclick=()=>{if(!S.g){S.g='girl'}S.name=$('#nm').value.replace(/[^\p{L} .'&,-]/gu,'').replace(/\s+/g,' ').slice(0,40);save();paintConsent();show('consent')};
@@ -91,8 +91,8 @@ async function runSteps(steps,node){
   else if(k==='sfx')sfx(s[1]);
   else if(k==='choose')await choose(s[1],node);
   else if(k==='enter'){$('#mayil').classList.remove('out');await sleep(1700)}
-  else if(k==='count'){const have=feathers;if(have>0&&have<s[1])await say('a',`Mayil has ${NUMW[have]} feathers in his tail, and ${NUMW[s[1]-have]} more in the pond. Let's count them all together, up to ${NUMW[s[1]]}! Jump every time!`);else await say('a',`Let's count to ${NUMW[s[1]]}! Jump every time!`);for(let i=0;i<s[1];i++){await gate();if(i<have)flashTail(i);else fly();await say('a',['One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'][i]+'! Jump!')}}
-  else if(k==='dance'){const line=INT[S.ints[0]]||INT.dance;beat(s[1]);$('#stage').classList.add('dancing');try{await moveBreak('Dance!',"Dance with Aara and Mayil",s[1],line)}finally{$('#stage').classList.remove('dancing')}}
+  else if(k==='count'){const have=feathers;if(have>0&&have<s[1])await say('a',`Pip has ${NUMW[have]} feathers in his tail, and ${NUMW[s[1]-have]} more in the pond. Let's count them all together, up to ${NUMW[s[1]]}! Jump every time!`);else await say('a',`Let's count to ${NUMW[s[1]]}! Jump every time!`);for(let i=0;i<s[1];i++){await gate();if(i<have)flashTail(i);else fly();await say('a',['One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'][i]+'! Jump!')}}
+  else if(k==='dance'){const line=INT[S.ints[0]]||INT.dance;beat(s[1]);$('#stage').classList.add('dancing');try{await moveBreak('Dance!',"Dance with Aara and Pip",s[1],line)}finally{$('#stage').classList.remove('dancing')}}
   else if(k==='ask')await ask(s[1],node);
  }
 }
@@ -131,7 +131,7 @@ function finish(done){
  const mins=Math.max(1,Math.round((Date.now()-t0)/60000)),got=log.filter(l=>l.result.startsWith('first')).length;
  const label={first:'Got it first try',second:'Got it on the second try',helped:'Needed help (Aara showed the answer)','first-tap':'Got it first try (tapped)','second-tap':'Got it on the second try (tapped)'};
  const ok={first:1,'first-tap':1,second:.5,'second-tap':.5,helped:0};
- $('#sumBody').innerHTML=`<p><b>${esc(nm())}</b> ${done?'finished':'played part of'} <b>Mayil's Lost Feathers</b> in about ${mins} min and found ${feathers} of 10 feathers.</p>`+
+ $('#sumBody').innerHTML=`<p><b>${esc(nm())}</b> ${done?'finished':'played part of'} <b>Pip's Lost Feathers</b> in about ${mins} min and found ${feathers} of 10 feathers.</p>`+
   log.map(l=>`<div class="box" style="display:flex;justify-content:space-between;gap:12px;margin:8px 0"><b>${esc(l.skill)}</b><span style="color:${ok[l.result]===1?'#7CFFB2':ok[l.result]?'#ffd257':'#ffab91'}">${esc(label[l.result])}</span></div>`).join('')+
   `<p class="small">Voice: ${ears==='native'?(local?'on-device speech':'Chrome online speech'):ears==='dict'?'Claude dictation (preview)':'taps only'}.</p>`;
  S.last={date:new Date().toLocaleDateString(),got,of:log.length,mins};save();show('summary');
@@ -142,7 +142,7 @@ $('#resumeBtn').onclick=()=>{paused=false;$('#pausecard').style.display='none';r
 $('#quitBtn').onclick=()=>{quit=true;curEnd&&curEnd({kind:'silence'});paused=false;$('#pausecard').style.display='none';resumeR&&resumeR()};
 $('#homeBtn').onclick=goHome;
 
-const EP_URL='content/episodes/ep01-mayils-lost-feathers.json';
+const EP_URL='content/episodes/ep01-pips-lost-feathers.json';
 $('#play').disabled=true;
 fetch(EP_URL).then(r=>r.json()).then(d=>{EP=d.nodes;$('#play').disabled=false}).catch(()=>{$('#play').textContent='Could not load episode'});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});

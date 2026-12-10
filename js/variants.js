@@ -13,12 +13,13 @@ const SHAPES={circle:{w:['circle','circles','round','gol','vattam','ring'],clue:
  square:{w:['square','squares','box'],clue:'It has four sides, all the same, and four corners.',hint:'It has four corners, like a window.',svg:'<rect x="14" y="14" width="72" height="72" fill="#7e57c2"/>'},
  triangle:{w:['triangle','triangles'],clue:'It has three sides and three pointy corners.',hint:'It has three corners, like a slice of pizza.',svg:'<path d="M50 10 L90 88 H10Z" fill="#26a69a"/>'},
  star:{w:['star','stars','nakshatra'],clue:'It has five points, like the stars at night.',hint:"It's pointy, like the stars at night.",svg:'<path d="M50 6 L61 38 L95 38 L67 58 L78 92 L50 71 L22 92 L33 58 L5 38 L39 38Z" fill="#ffca28"/>'}};
-const LETS={M:{say:['m','em','emm','aim'],pic:'mango',w:['Mayil','moon','milk'],may:'M! My name starts with M! M for Mayil!',act:'Press your lips together and hum, like when food is yummy!',big:'Hum!',small:'Lips together and hum'},
+const LETS={P:{say:['p','pee','pea'],pic:'pizza',w:['Pip','panda','pillow'],may:'P! My name starts with P! P for Pip!',act:'Press your lips together and puff, like blowing out a candle!',big:'Puff!',small:'Puff like a candle'},
+ M:{say:['m','em','emm','aim'],pic:'mango',w:['moon','milk','mouse'],may:'M! Like the moon in the sky!',act:'Press your lips together and hum, like when food is yummy!',big:'Hum!',small:'Lips together and hum'},
  B:{say:['b','be','bee','bea'],pic:'ball',w:['banana','boat','bubble'],may:'B! Like my bright blue body!',act:'Press your lips together and pop them, like a bubble!',big:'Pop!',small:'Pop your lips like a bubble'},
  S:{say:['s','es','ess'],pic:'sun',w:['snake','star','sock'],may:'S! Like the stars in the sky!',act:'Now make a long hiss, like a snake!',big:'Hiss!',small:'Hiss like a snake'},
  F:{say:['f','ef','eff'],pic:'fish',w:['feather','fan','five'],may:'F! F for feather, like my feathers!',act:'Touch your top teeth to your lip and blow softly, like a fan!',big:'Blow!',small:'Blow softly like a fan'},
  T:{pic:'tree',say:['t','tee','tea','ti'],w:['tail','tiger','toy'],may:'T! T for tail, like my tail!',act:'Tap your tongue behind your top teeth. Tap, tap, tap!',big:'Tap!',small:'Tap your tongue'}};
-const PICW={mango:['mango','mangoes','mangos','maango'],ball:['ball','balls','bal'],sun:['sun','son','sunny'],fish:['fish','fishes','meen'],tree:['tree','trees','maram']};
+const PICW={pizza:['pizza','pizzas','peetza'],mango:['mango','mangoes','mangos','maango'],ball:['ball','balls','bal'],sun:['sun','son','sunny'],fish:['fish','fishes','meen'],tree:['tree','trees','maram']};
 const pick=(a,not)=>{const b=a.filter(x=>x!==not);return b[Math.floor(Math.random()*b.length)]};
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const cap=t=>t[0].toUpperCase()+t.slice(1);

@@ -1,6 +1,6 @@
 // Aara Live service worker: works offline after the first visit. Bump VERSION when files change.
-const VERSION='aara-v9';
-const FILES=['./','index.html','css/app.css','js/core.js','js/art.js','js/speech.js','js/variants.js','js/app.js','content/episodes/ep01-mayils-lost-feathers.json','manifest.webmanifest','art/icon.svg'];
+const VERSION='aara-v10';
+const FILES=['./','index.html','css/app.css','js/core.js','js/art.js','js/speech.js','js/variants.js','js/app.js','content/episodes/ep01-pips-lost-feathers.json','manifest.webmanifest','art/icon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION).map(k=>caches.delete(k)))));self.clients.claim()});
 // Network first, so new versions show up; cache when offline.
