@@ -93,3 +93,24 @@ image.pose{display:none}image.pose.on{display:inline}
 
 /* final friend art */
 image.fpose{display:none}image.fpose.on{display:inline}#mayil:has(image.fpose){overflow:visible}
+
+/* friends dance on the beat of their own music */
+#stage.dancing #mayil{animation:mDance var(--bt,.5s) ease-in-out infinite alternate!important}
+#stage.dancing #aara:has(image.pose){animation-duration:calc(var(--bt,.5s)*2)!important}
+
+/* crossing props react to the child's choice */
+#propg .pp{transform-box:fill-box;transform-origin:center;animation:popin .5s cubic-bezier(.3,1.6,.5,1) backwards}@keyframes popin{from{transform:scale(0)}}
+#propg .pmove{animation:pmove 6s ease-in-out forwards}@keyframes pmove{from{transform:translateX(-620px)}to{transform:translateX(560px)}}
+#propg .pfly{animation:pfly 6s ease-in-out forwards}@keyframes pfly{from{transform:translate(-700px,120px)}50%{transform:translate(0,-40px)}to{transform:translate(700px,60px)}}
+#propg .pswing{transform-origin:800px 0;animation:pswing 1.4s ease-in-out infinite alternate}@keyframes pswing{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+#propg .pdraw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:pdraw 2s ease-out forwards}@keyframes pdraw{to{stroke-dashoffset:0}}
+#propg .pring{transform-box:fill-box;transform-origin:center;opacity:0;animation:pring 1.4s ease-out infinite}@keyframes pring{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(1.4)}}
+
+/* make the 3D-style characters sit in the scene: shared ground line, contact shadows, soft-focus background, warm light */
+#scene{filter:blur(1.4px) saturate(.88) brightness(.96)}
+#stage::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 30%,rgba(255,236,190,.18),transparent 60%),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(10,6,30,.38) 100%)}
+#aara,#mayil{z-index:2}#board,#choices,#cap,#move{z-index:3}
+#aara{bottom:13%!important}#mayil{bottom:13%!important}
+#aara:has(image.pose),#mayil:has(image.fpose){filter:drop-shadow(0 10px 8px rgba(10,6,30,.35)) drop-shadow(0 0 22px rgba(255,226,160,.18))}
+#mayil:has(image.fpose){animation:breathe 3s ease-in-out infinite}
+.ground-shadow{fill:#0a0620;opacity:.38}

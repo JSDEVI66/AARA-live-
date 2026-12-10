@@ -438,35 +438,6 @@
    "pos": "atbush2"
   },
   {
-   "id": "dance",
-   "skill": null,
-   "scene": "tree",
-   "steps": [
-    [
-     "m",
-     [
-      "My balloons are coming back! Let's do a party warm-up dance!",
-      "Party warm-up! Dance with me, {name}!"
-     ]
-    ],
-    [
-     "a",
-     "Three, two, one... dance party!"
-    ],
-    [
-     "dance",
-     20
-    ],
-    [
-     "a",
-     [
-      "Wow! My halo is shining as bright as the sun!",
-      "What moves! My halo is super bright!"
-     ]
-    ]
-   ]
-  },
-  {
    "id": "stomp",
    "skill": null,
    "scene": "tree",
@@ -706,6 +677,17 @@
    ]
   },
   {
+   "id": "singalong",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "sing",
+     {}
+    ]
+   ]
+  },
+  {
    "id": "trumpet",
    "skill": null,
    "scene": "pond",
@@ -785,6 +767,35 @@
      "Hip hip, hooray! Arms up!",
      5,
      "Hip hip, hooray! Hip hip, hooray!"
+    ]
+   ]
+  },
+  {
+   "id": "dance",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "m",
+     [
+      "My balloons are coming back! Let's do a party warm-up dance!",
+      "Party warm-up! Dance with me, {name}!"
+     ]
+    ],
+    [
+     "a",
+     "Three, two, one... dance party!"
+    ],
+    [
+     "dance",
+     20
+    ],
+    [
+     "a",
+     [
+      "Wow! My halo is shining as bright as the sun!",
+      "What moves! My halo is super bright!"
+     ]
     ]
    ]
   },

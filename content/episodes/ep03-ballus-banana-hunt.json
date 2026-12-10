@@ -495,35 +495,6 @@
    "pos": "atbush2"
   },
   {
-   "id": "dance",
-   "skill": null,
-   "scene": "tree",
-   "steps": [
-    [
-     "m",
-     [
-      "Time for a monkey dance break! Dance with me, {name}!",
-      "Monkey dance break! Ready, {name}?"
-     ]
-    ],
-    [
-     "a",
-     "Three, two, one... dance party!"
-    ],
-    [
-     "dance",
-     20
-    ],
-    [
-     "a",
-     [
-      "Wow! My halo is shining as bright as the sun!",
-      "What moves! My halo is super bright!"
-     ]
-    ]
-   ]
-  },
-  {
    "id": "colour",
    "kind": "colour",
    "obj": "ball",
@@ -973,6 +944,17 @@
    ]
   },
   {
+   "id": "singalong",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "sing",
+     {}
+    ]
+   ]
+  },
+  {
    "id": "count15",
    "skill": "Counting to 15",
    "scene": "pond",
@@ -1004,6 +986,35 @@
      "Ten fingers, then five more",
      5,
      "Show me ten fingers... and now five more! Fifteen!"
+    ]
+   ]
+  },
+  {
+   "id": "dance",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "m",
+     [
+      "Time for a monkey dance break! Dance with me, {name}!",
+      "Monkey dance break! Ready, {name}?"
+     ]
+    ],
+    [
+     "a",
+     "Three, two, one... dance party!"
+    ],
+    [
+     "dance",
+     20
+    ],
+    [
+     "a",
+     [
+      "Wow! My halo is shining as bright as the sun!",
+      "What moves! My halo is super bright!"
+     ]
     ]
    ]
   },

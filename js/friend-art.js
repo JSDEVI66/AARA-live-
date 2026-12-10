@@ -23,7 +23,7 @@ function fTick(){
  if(fWasOut&&!out){fUntil=now+2600;setFPose('wave')}fWasOut=out;
  hookBurst();if(burstAt>fBurst){fBurst=burstAt;fUntil=now+1200;setFPose('cheer');return}
  if(now<fUntil)return;fFlap++;
- if(st.classList.contains('dancing')){setFPose(fFlap%8<4?'dance':'cheer');return}
+ if(st.classList.contains('dancing')){const bt=typeof BEATMS!=='undefined'?BEATMS:500;setFPose(Math.floor(Date.now()/(bt*2))%2?'cheer':'dance');return}
  if($('#aara').classList.contains('moving')){setFPose(fFlap%8<4?'dance':'happy');return}
  if(m.classList.contains('talk')){const line=cap.replace(/^[^:]*:\s*/,'');
   if(/^(hello|hi|ta-da|toot|bye|thank you|see you)/i.test(line)){setFPose(fFlap%4<2?'wave':'talk');return}

@@ -757,6 +757,17 @@
    ]
   },
   {
+   "id": "singalong",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "sing",
+     {}
+    ]
+   ]
+  },
+  {
    "id": "letter",
    "kind": "letter",
    "skill": "Letter sound: {Let}",

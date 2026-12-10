@@ -26,7 +26,7 @@ function poseTick(){
  hookBurst();if(burstAt>lastBurst){lastBurst=burstAt;poseUntil=now+1300;setPose('cheer');return}
  if(now<poseUntil)return;
  flap++;
- if(st.classList.contains('dancing')){setPose(flap%8<4?'dance':'cheer');return}
+ if(st.classList.contains('dancing')){const bt=typeof BEATMS!=='undefined'?BEATMS:500;setPose(Math.floor(Date.now()/(bt*2)+1)%2?'cheer':'dance');return}
  if(a.classList.contains('moving')){
   if(/wave|high five/i.test(mv))setPose(flap%6<3?'wave':'happy');
   else if(/draw|tap|puff|hum|pop|hiss|blow|show/i.test(mv))setPose('explain');

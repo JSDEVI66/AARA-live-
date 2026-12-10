@@ -180,6 +180,17 @@
    ]
   },
   {
+   "id": "singalong",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "sing",
+     {}
+    ]
+   ]
+  },
+  {
    "id": "pickhunt",
    "skill": null,
    "scene": "tree",
@@ -783,35 +794,6 @@
    ]
   },
   {
-   "id": "dance",
-   "skill": null,
-   "scene": "pond",
-   "steps": [
-    [
-     "m",
-     [
-      "Let's have a sparkle dance! Ready, {name}?",
-      "Unicorn dance party! Dance with me, {name}!"
-     ]
-    ],
-    [
-     "a",
-     "Three, two, one... dance party!"
-    ],
-    [
-     "dance",
-     20
-    ],
-    [
-     "a",
-     [
-      "Wow! My halo is shining as bright as the sun!",
-      "What moves! My halo is super bright!"
-     ]
-    ]
-   ]
-  },
-  {
    "id": "letterid",
    "kind": "letterid",
    "skill": "Letter name: {Let}",
@@ -1002,6 +984,35 @@
      "Lie down like you are looking at the sky",
      4,
      "Now pretend to lie down and look up at the sky. So pretty."
+    ]
+   ]
+  },
+  {
+   "id": "dance",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "m",
+     [
+      "Let's have a sparkle dance! Ready, {name}?",
+      "Unicorn dance party! Dance with me, {name}!"
+     ]
+    ],
+    [
+     "a",
+     "Three, two, one... dance party!"
+    ],
+    [
+     "dance",
+     20
+    ],
+    [
+     "a",
+     [
+      "Wow! My halo is shining as bright as the sun!",
+      "What moves! My halo is super bright!"
+     ]
     ]
    ]
   },

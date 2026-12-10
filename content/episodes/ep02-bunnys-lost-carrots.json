@@ -83,28 +83,6 @@
    ]
   },
   {
-   "id": "bunnyhop",
-   "skill": null,
-   "scene": "tree",
-   "steps": [
-    [
-     "a",
-     [
-      "Before we start, it's Bunny's favorite thing... the bunny hop dance!",
-      "First, a bunny dance! Bunny loves to dance in the morning!"
-     ]
-    ],
-    [
-     "dance",
-     12
-    ],
-    [
-     "m",
-     "Yay! That was hoppy fun!"
-    ]
-   ]
-  },
-  {
    "id": "problem",
    "skill": "Joining in",
    "scene": "tree",
@@ -723,6 +701,17 @@
    ]
   },
   {
+   "id": "singalong",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "sing",
+     {}
+    ]
+   ]
+  },
+  {
    "id": "count5",
    "skill": "Counting to 5",
    "scene": "pond",
@@ -775,6 +764,32 @@
     [
      "m",
      "Ahh, that feels nice."
+    ]
+   ]
+  },
+  {
+   "id": "dance",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "a",
+     [
+      "Last of all... the bunny hop dance party!",
+      "And now, the best part! Bunny's dance party!"
+     ]
+    ],
+    [
+     "m",
+     "Hop, hop, hooray! Dance with me!"
+    ],
+    [
+     "dance",
+     15
+    ],
+    [
+     "a",
+     "What great hopping! My halo is shining so bright!"
     ]
    ]
   },
