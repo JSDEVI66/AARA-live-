@@ -6,6 +6,8 @@ const ITEM={
  carrot:c=>`<g fill="#43a047"><path d="M20 32 Q8 8 12 2 Q22 14 20 32Z"/><path d="M20 32 Q32 6 36 10 Q26 18 20 32Z"/><path d="M20 32 Q18 0 22 0 Q26 16 20 32Z"/></g><path d="M7 36 Q20 26 33 36 L22 114 Q20 119 18 114Z" fill="${c}" stroke="#0003" stroke-width="2"/><g stroke="#0003" stroke-width="2.5" stroke-linecap="round"><path d="M12 52 h7"/><path d="M23 68 h6"/><path d="M15 86 h5"/></g>`,
  banana:c=>`<path d="M16 10 Q2 62 28 110 Q36 114 34 104 Q16 62 26 12Z" fill="${c}" stroke="#9c7a00" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 22 Q12 62 28 100" stroke="#fff6" stroke-width="3" fill="none"/><path d="M15 12 L18 2 L27 4 L26 12Z" fill="#6b4226"/>`,
  star:c=>`<path d="M20 40 L25.5 54 L40 54 L28.5 63 L33 78 L20 69 L7 78 L11.5 63 L0 54 L14.5 54Z" fill="${c}" stroke="#fff8" stroke-width="1.5" stroke-linejoin="round"/><circle cx="16" cy="56" r="2.5" fill="#fff" opacity=".7"/>`,
+ badge:c=>`<circle cx="20" cy="60" r="18" fill="${c}" stroke="#fff" stroke-width="3"/><g fill="#fff"><ellipse cx="20" cy="66" rx="7" ry="6"/><circle cx="12" cy="56" r="3"/><circle cx="17" cy="52" r="3"/><circle cx="23" cy="52" r="3"/><circle cx="28" cy="56" r="3"/></g>`,
+ gear:c=>`<g transform="translate(20 60)"><g fill="${c}" stroke="#37474f" stroke-width="1.5">${[0,45,90,135,180,225,270,315].map(a=>`<rect x="-4" y="-20" width="8" height="9" rx="1.5" transform="rotate(${a})"/>`).join('')}<circle r="14"/></g><circle r="5" fill="#eceff1" stroke="#37474f" stroke-width="1.5"/></g>`,
  balloon:c=>`<ellipse cx="20" cy="34" rx="18" ry="24" fill="${c}"/><path d="M16 58 L24 58 L20 64Z" fill="${c}"/><path d="M20 64 Q13 80 22 94 Q29 106 18 118" stroke="#555" stroke-width="1.6" fill="none"/><ellipse cx="13" cy="25" rx="4" ry="8" fill="#fff" opacity=".5"/>`
 };
 const SIDE={
@@ -71,7 +73,11 @@ const SIDE={
   <g class="eyes"><ellipse cx="97" cy="90" rx="7" ry="8.5" fill="#1c2633"/><ellipse cx="127" cy="90" rx="7" ry="8.5" fill="#1c2633"/><circle cx="99" cy="87" r="2.4" fill="#fff"/><circle cx="129" cy="87" r="2.4" fill="#fff"/></g>
   <path d="M90 116 Q95 123 101 119" stroke="#4b5d73" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M134 116 Q129 123 123 119" stroke="#4b5d73" stroke-width="2.2" fill="none" stroke-linecap="round"/>
   <path d="M102 108 Q97 150 106 166 Q112 178 124 172 Q131 167 126 161 Q116 160 116 150 Q118 130 122 108Z" fill="#8fa6bf" stroke="#4b5d73" stroke-width="2"/><g stroke="#4b5d73" stroke-width="1.5" opacity=".55"><path d="M104 128 h14 M104 140 h13 M105 152 h11"/></g>
-  <g fill="#ff9fb4" opacity=".45"><ellipse cx="86" cy="106" rx="6" ry="4"/><ellipse cx="138" cy="106" rx="6" ry="4"/></g></g>`}
+  <g fill="#ff9fb4" opacity=".45"><ellipse cx="86" cy="106" rx="6" ry="4"/><ellipse cx="138" cy="106" rx="6" ry="4"/></g></g>`},
+ rusty:{dance:"Dance like a rescue pup! Wag your tail, spin around, and give a happy woof!",name:'Rusty',kind:'rescue pup',item:'badge',items:'badges',he:'he',his:'his',him:'him',meter:'float',nostring:1,col:()=>'#2e9a48',pitch:.95,rate:1.05,
+  svg:`<ellipse cx="112" cy="264" rx="46" ry="6" fill="#0005"/><g id="tail"></g><ellipse cx="112" cy="190" rx="44" ry="50" fill="#c8874a"/><g id="mhead"><circle cx="112" cy="96" r="40" fill="#c8874a"/><g class="eyes"><circle cx="98" cy="92" r="7" fill="#222"/><circle cx="126" cy="92" r="7" fill="#222"/></g></g>`},
+ tukku:{dance:"Dance like a robot! Stiff arms, beep boop, then spin like a wheel!",name:'Tukku',kind:'robot',item:'gear',items:'gears',he:'he',his:'his',him:'him',meter:'float',nostring:1,col:i=>['#ffb300','#90a4ae','#29b6f6'][i%3],pitch:1.25,rate:1,
+  svg:`<ellipse cx="112" cy="264" rx="46" ry="6" fill="#0005"/><g id="tail"></g><ellipse cx="112" cy="190" rx="44" ry="50" fill="#90a4ae"/><g id="mhead"><circle cx="112" cy="96" r="40" fill="#90a4ae"/><g class="eyes"><circle cx="98" cy="92" r="7" fill="#222"/><circle cx="126" cy="92" r="7" fill="#222"/></g></g>`}
 };
 let SK=SIDE.pip,GOAL=10;
 const itemSVG=(c,i=0)=>svgw(ITEM[SK.item](c||SK.col(i)),'0 0 40 120');

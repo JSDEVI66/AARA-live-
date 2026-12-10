@@ -1,0 +1,922 @@
+{
+ "id": "ep06",
+ "title": "Rusty's Big Rescue",
+ "ages": "6-7",
+ "sidekick": "rusty",
+ "minutes": 10,
+ "theme": "town",
+ "level": {
+  "goal": 20,
+  "choices": 3,
+  "wait": 9000
+ },
+ "nodes": [
+  {
+   "id": "hello",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "a",
+     [
+      "Hi, {name}! It's Aara. Today we're on a real rescue mission. My halo is switched on!",
+      "Hey, {name}! Aara here. Are you ready for a rescue mission? My halo is ready!"
+     ]
+    ],
+    [
+     "a",
+     [
+      "Hear that siren? Woo-woo! Someone fast is on the way!",
+      "Listen... paws running and a siren! Here comes the rescue team!"
+     ]
+    ],
+    [
+     "enter"
+    ],
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "m",
+     [
+      "Rescue pup Rusty, reporting for duty! Ready to roll!",
+      "Woof! I'm Rusty, the rescue pup! No job too big, no pup too small!"
+     ]
+    ],
+    [
+     "move",
+     "Salute!",
+     "Stand tall and salute like Rusty",
+     5,
+     "Rescue team, stand tall... and salute! Like Rusty!"
+    ],
+    [
+     "a",
+     "{praise} You're officially on the team!"
+    ]
+   ]
+  },
+  {
+   "id": "problem",
+   "skill": "Joining in",
+   "scene": "tree",
+   "steps": [
+    [
+     "sfx",
+     "whoosh"
+    ],
+    [
+     "m",
+     [
+      "Uh oh! A rescue call! A kitten called Mittens is stuck way up in the big tree!",
+      "Rescue alert! Mittens the kitten climbed the big tree, and now she can't get down!"
+     ]
+    ],
+    [
+     "m",
+     "And a gust of wind just blew twenty rescue badges out of my pack. I need all of them to finish the mission!"
+    ],
+    [
+     "a",
+     "Mittens needs us, and Rusty needs his badges!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, will you join the rescue team? Say yes!",
+       "Are you in, {name}? Rescue team, say yes!"
+      ],
+      "right": [
+       "yes",
+       "yeah",
+       "yep",
+       "yah",
+       "ya",
+       "ok",
+       "okay",
+       "sure",
+       "help",
+       "yay"
+      ],
+      "wrongw": [
+       "no",
+       "nope"
+      ],
+      "choices": [
+       {
+        "pic": "yes",
+        "lab": "Yes!",
+        "ok": true
+       }
+      ],
+      "onRight": [
+       [
+        "a",
+        "{praise} Rescue team, go!"
+       ],
+       [
+        "m",
+        "Woof woof! Let's roll!"
+       ]
+      ],
+      "onWrong": [],
+      "onSilence": [
+       [
+        "a",
+        "Say yes, nice and loud! Or tap the big yes."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "Let's help, just a little bit!"
+       ]
+      ],
+      "tries": 1
+     }
+    ]
+   ]
+  },
+  {
+   "id": "time",
+   "kind": "q7",
+   "gen": "time",
+   "skill": "Telling time: {Qa}",
+   "scene": "tree",
+   "steps": [
+    [
+     "a",
+     "First, look at the clock on the rescue station. Rescue teams always check the time."
+    ],
+    [
+     "m",
+     "The short hand points to the hour. I always forget which hand is which!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, what time does the clock say?",
+       "What time is it, {name}? Look at the short hand."
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Qa}! {praise} The short hand points to {qh}, and the long hand points straight up to twelve."
+       ],
+       [
+        "m",
+        "{Qa}! Rescue time! Woof!"
+       ],
+       [
+        "get",
+        2
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "The short red hand points to the hour. Which number is it pointing at?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {qopts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {qa}! The short hand is on {qh}, and the long hand is up on twelve."
+       ],
+       [
+        "get",
+        2
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "pickhunt",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "choose",
+     {
+      "key": "hunt",
+      "prompt": [
+       "Where should we look for the badges, {name}? The fire station, or the playground?",
+       "Fire station or playground, {name}? Where did the wind blow them?"
+      ],
+      "opts": [
+       {
+        "id": "tree",
+        "pic": "pstation",
+        "lab": "Fire station",
+        "words": [
+         "fire",
+         "station",
+         "firehouse",
+         "fire station"
+        ],
+        "then": [
+         [
+          "a",
+          [
+           "The fire station! Good thinking, rescuer!",
+           "To the fire station! Let's look!"
+          ]
+         ]
+        ]
+       },
+       {
+        "id": "bush",
+        "pic": "pplay",
+        "lab": "Playground",
+        "words": [
+         "playground",
+         "slide",
+         "park",
+         "play"
+        ],
+        "then": [
+         [
+          "a",
+          [
+           "The playground! Great idea!",
+           "To the playground! Let's look!"
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "id": "sub_tree",
+   "kind": "q7",
+   "gen": "sub",
+   "skill": "Taking away: {qx} - {qy}",
+   "scene": "tree",
+   "steps": [
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "a",
+     [
+      "Look, by the fire station door! Badges!",
+      "Badges, next to the big red door!"
+     ]
+    ],
+    [
+     "m",
+     "I packed {qx} badges here... but {qy} of them fell in a muddy puddle! Those ones are too muddy to wear."
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, {qx} badges, take away {qy}. How many clean badges are left?",
+       "{qx} take away {qy}. How many are left, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Qa}! {praise} {qx} take away {qy} leaves {qa}."
+       ],
+       [
+        "m",
+        "Woof! {Qa} shiny badges, back in my rescue pack!"
+       ],
+       [
+        "get",
+        3
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Count back with me. Start at {qx}, and go back {qy} steps. How many?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {qopts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {qa}! {qx} take away {qy} leaves {qa}. Look at the clean ones!"
+       ],
+       [
+        "get",
+        3
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ],
+   "route": "hunt:tree"
+  },
+  {
+   "id": "sub_bush",
+   "kind": "q7",
+   "gen": "sub",
+   "skill": "Taking away: {qx} - {qy}",
+   "scene": "tree",
+   "steps": [
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "a",
+     [
+      "Look, under the slide! Badges!",
+      "Badges, stuck by the playground slide!"
+     ]
+    ],
+    [
+     "m",
+     "I packed {qx} badges here... but {qy} of them fell in a muddy puddle! Those ones are too muddy to wear."
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, {qx} badges, take away {qy}. How many clean badges are left?",
+       "{qx} take away {qy}. How many are left, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Qa}! {praise} {qx} take away {qy} leaves {qa}."
+       ],
+       [
+        "m",
+        "Woof! {Qa} shiny badges, back in my rescue pack!"
+       ],
+       [
+        "get",
+        3
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Count back with me. Start at {qx}, and go back {qy} steps. How many?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {qopts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {qa}! {qx} take away {qy} leaves {qa}. Look at the clean ones!"
+       ],
+       [
+        "get",
+        3
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ],
+   "route": "hunt:bush",
+   "pos": "atbush2"
+  },
+  {
+   "id": "sniff",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "m",
+     "My nose says Mittens went this way! Sniff like a rescue pup!"
+    ],
+    [
+     "move",
+     "Sniff!",
+     "Nose down and sniff, like Rusty",
+     6,
+     [
+      "Get down low like Rusty... sniff, sniff, sniff! Follow the trail to the gate!",
+      "Noses to the ground! Sniff, sniff! This way to the gate!"
+     ]
+    ],
+    [
+     "m",
+     "Good sniffing! We're at the rescue gate."
+    ]
+   ]
+  },
+  {
+   "id": "pattern",
+   "kind": "q7",
+   "gen": "pattern",
+   "skill": "Patterns: what comes next",
+   "scene": "gate",
+   "steps": [
+    [
+     "a",
+     "The rescue gate has a secret light code. The lights blink in a pattern!"
+    ],
+    [
+     "m",
+     "{qseq}... and then? My nose can't smell colors!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, what color comes next in the pattern?",
+       "What's the next color, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Qa}! {praise} You cracked the code!"
+       ],
+       [
+        "sfx",
+        "pop"
+       ],
+       [
+        "m",
+        "The gate is open! And a badge was hanging on it!"
+       ],
+       [
+        "get",
+        2
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Say the pattern out loud and listen for the part that repeats. {qseq}..."
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {qopts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {qa}! The pattern repeats. {qseq}, {qa}! The gate opens."
+       ],
+       [
+        "sfx",
+        "pop"
+       ],
+       [
+        "get",
+        2
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "bigger",
+   "kind": "q7",
+   "gen": "bigger",
+   "skill": "Bigger number: {qx} or {qy}",
+   "scene": "gate",
+   "steps": [
+    [
+     "a",
+     "To reach Mittens, we need the tallest rescue ladder."
+    ],
+    [
+     "m",
+     "One ladder has {qx} steps. The other has {qy} steps. Which number is bigger?"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, which number is bigger, {qx} or {qy}?",
+       "Bigger number, {name}: {qx} or {qy}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Qa}! {praise} Look at the tens. {qt} is more than {qlt}."
+       ],
+       [
+        "m",
+        "The {qa}-step ladder it is! Woof!"
+       ],
+       [
+        "get",
+        2
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Look at the first number in each one. That's the tens. Which has more tens?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {qopts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "{Qa} is bigger! It has more tens. Grab that ladder!"
+       ],
+       [
+        "get",
+        2
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "cross",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "a",
+     [
+      "Mittens' tree is across the creek!",
+      "The big tree is just across the creek!"
+     ]
+    ],
+    [
+     "choose",
+     {
+      "key": "cross",
+      "prompt": [
+       "How should we cross the creek, {name}? Ride the rescue zip line, or walk the rope bridge?",
+       "Zip line or rope bridge, {name}? Which one?"
+      ],
+      "opts": [
+       {
+        "id": "zipline",
+        "pic": "pzipline",
+        "lab": "Zip line",
+        "words": [
+         "zip",
+         "zipline",
+         "zip line",
+         "line",
+         "fly"
+        ],
+        "then": [
+         [
+          "move",
+          "Zip!",
+          "Hold on tight with both hands",
+          6,
+          "The rescue zip line! Both hands up, hold on tight... zzzzip!"
+         ]
+        ]
+       },
+       {
+        "id": "ropebridge",
+        "pic": "propebridge",
+        "lab": "Rope bridge",
+        "words": [
+         "bridge",
+         "rope",
+         "walk",
+         "rope bridge"
+        ],
+        "then": [
+         [
+          "move",
+          "Balance!",
+          "Arms out, walk carefully",
+          6,
+          "The rope bridge! Arms out to balance... step, step, wobble... step!"
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "m",
+     [
+      "We made it across! {praise}",
+      "Rescue team crossed the creek!"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "read",
+   "kind": "q7",
+   "gen": "read",
+   "skill": "Reading: {Qa}",
+   "scene": "pond",
+   "steps": [
+    [
+     "a",
+     "Look, a note on the tree! It says one word."
+    ],
+    [
+     "m",
+     "I can sniff, but I can't read yet. Can you read it for me?"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, read the word. Which picture is it?",
+       "What does the word say, {name}? Tap the picture or say it."
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Qa}! {praise} You read it!"
+       ],
+       [
+        "m",
+        "{Qa}! That's Mittens' clue! And a badge was tucked behind the note!"
+       ],
+       [
+        "get",
+        2
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Sound it out slowly: {qsound}. What word is it?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {qopts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It says {qa}! {qsound}. {Qa}!"
+       ],
+       [
+        "get",
+        2
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "singalong",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "sing",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "skip5",
+   "kind": "q7",
+   "gen": "skip5",
+   "skill": "Counting by fives",
+   "scene": "pond",
+   "steps": [
+    [
+     "a",
+     "The ladder has a number on every fifth step!"
+    ],
+    [
+     "m",
+     "{qseq}... I need the next number to climb higher!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, what comes next? Count by fives.",
+       "Count by fives, {name}. What's the next number?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Qa}! {praise} Counting by fives, just like the fingers on your hand!"
+       ],
+       [
+        "m",
+        "Up I go! Woof!"
+       ],
+       [
+        "get",
+        2
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Fives go 5, 10, 15, 20... add five more each time."
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {qopts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {qa}! Add five each time. {qseq}, {qa}!"
+       ],
+       [
+        "get",
+        2
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "rescue",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "a",
+     "Time to rescue Mittens! Let's climb the ladder together!"
+    ],
+    [
+     "move",
+     "Climb!",
+     "Climb the ladder: hands and knees up high",
+     6,
+     [
+      "Climb, climb, climb! Hand over hand, all the way up!",
+      "Up the ladder! Right hand, left hand, climb, climb!"
+     ]
+    ],
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "m",
+     [
+      "Got you, Mittens! You're safe now!",
+      "Mittens is safe! Gentle hug... got her!"
+     ]
+    ],
+    [
+     "a",
+     "Meow! Mittens says thank you, {name}!"
+    ]
+   ]
+  },
+  {
+   "id": "countbadges",
+   "skill": "Counting by fives to 50",
+   "scene": "pond",
+   "board": "f10",
+   "pos": "sky",
+   "where": "floating down from the tree",
+   "steps": [
+    [
+     "a",
+     [
+      "Look, {name}! The last badges are floating down from the tree!",
+      "There they are! The rest of the badges!"
+     ]
+    ],
+    [
+     "countby",
+     50,
+     5,
+     "Jump"
+    ],
+    [
+     "m",
+     [
+      "All twenty badges! Mission complete!",
+      "Every badge is back! Rescue complete! Woof!"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "dance",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "m",
+     [
+      "Mission complete means... rescue dance party!",
+      "Rescue team, it's dance time! Dance with me, {name}!"
+     ]
+    ],
+    [
+     "a",
+     "Three, two, one... dance party!"
+    ],
+    [
+     "dance",
+     20
+    ],
+    [
+     "a",
+     [
+      "What a rescue team! My halo is shining so bright!",
+      "Amazing moves! My halo is glowing like a siren!"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "bye",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "a",
+     [
+      "Mittens is safe, and all twenty badges are back. You did it, {name}!",
+      "Mission complete, {name}! You're a real rescuer!"
+     ]
+    ],
+    [
+     "m",
+     [
+      "Thanks, partner! Rescue team, see you next time!",
+      "You were awesome, {name}! Woof! See you tomorrow?"
+     ]
+    ],
+    [
+     "move",
+     "High five!",
+     "Give the screen a high five",
+     3,
+     "Rescue team high five! Bye-bye!"
+    ]
+   ]
+  }
+ ]
+}

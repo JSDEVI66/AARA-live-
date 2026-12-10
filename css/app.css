@@ -140,3 +140,7 @@ image.fpose{display:none}image.fpose.on{display:inline}#mayil:has(image.fpose){o
 #stage.xglide #mayil{animation:xglideM 5s ease-in-out forwards,xrow 1.1s ease-in-out infinite!important}
 #stage.xglide #mayil>*{transform-origin:50% 90%}
 @keyframes xrow{0%,100%{rotate:-9deg}50%{rotate:9deg}}
+
+/* Tukku transforms: spin, flash, bounce */
+#stage.xform #mayil{animation:xform 1.8s cubic-bezier(.4,0,.3,1) both!important}
+@keyframes xform{0%{transform:none;filter:none}35%{transform:scale(.6) rotate(540deg);filter:brightness(2.2) drop-shadow(0 0 30px #fff)}70%{transform:scale(1.15) rotate(720deg);filter:brightness(1.4)}100%{transform:none;filter:none}}

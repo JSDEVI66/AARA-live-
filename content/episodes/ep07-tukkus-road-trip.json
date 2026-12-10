@@ -1,0 +1,862 @@
+{
+ "id": "ep07",
+ "title": "Tukku's Road Trip",
+ "ages": "6-7",
+ "sidekick": "tukku",
+ "minutes": 10,
+ "theme": "road",
+ "level": {
+  "goal": 20,
+  "choices": 3,
+  "wait": 9000
+ },
+ "nodes": [
+  {
+   "id": "hello",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "a",
+     [
+      "Hi, {name}! It's Aara. Today we're going on a road trip!",
+      "Hello, {name}! Aara here. Buckle up, it's road trip day!"
+     ]
+    ],
+    [
+     "a",
+     [
+      "Do you hear beeping? Beep, boop, beep! My friend is coming!",
+      "Listen! Clank, clank, beep! Here comes someone shiny!"
+     ]
+    ],
+    [
+     "enter"
+    ],
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "m",
+     [
+      "Beep boop! Hello! I'm Tukku! I'm a robot... and I can turn into a little car! Watch this!",
+      "Greetings, human friend! I'm Tukku! Robot by day... car by... also day! Watch!"
+     ]
+    ],
+    [
+     "m",
+     "Tukku... transform!"
+    ],
+    [
+     "sfx",
+     "whoosh"
+    ],
+    [
+     "m",
+     [
+      "Huh? Nothing happened. Beep... boop... uh oh.",
+      "Wait. I'm still a robot. That's not right."
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "problem",
+   "skill": "Joining in",
+   "scene": "tree",
+   "steps": [
+    [
+     "m",
+     "I drove down the bumpy road, and twenty gears bounced right out of me! Without my gears, I can't transform."
+    ],
+    [
+     "a",
+     "Oh no! A car with no gears can't go!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, will you help Tukku find his twenty gears? Say yes!",
+       "Can you be Tukku's road trip buddy, {name}? Say yes!"
+      ],
+      "right": [
+       "yes",
+       "yeah",
+       "yep",
+       "yah",
+       "ya",
+       "ok",
+       "okay",
+       "sure",
+       "help",
+       "yay"
+      ],
+      "wrongw": [
+       "no",
+       "nope"
+      ],
+      "choices": [
+       {
+        "pic": "yes",
+        "lab": "Yes!",
+        "ok": true
+       }
+      ],
+      "onRight": [
+       [
+        "a",
+        "{praise} Road trip, here we go!"
+       ],
+       [
+        "m",
+        "Beep boop! Thank you! Vroom... well, soon!"
+       ]
+      ],
+      "onWrong": [],
+      "onSilence": [
+       [
+        "a",
+        "Say yes, nice and loud! Or tap the big yes."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "Let's help, just a little bit!"
+       ]
+      ],
+      "tries": 1
+     }
+    ]
+   ]
+  },
+  {
+   "id": "robotwalk",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "m",
+     "Until I can be a car, I'll walk like a robot. Walk with me!"
+    ],
+    [
+     "move",
+     "Beep boop!",
+     "Stiff arms and robot steps",
+     6,
+     [
+      "Stiff arms, stiff legs... robot walk! Beep, boop, beep, boop!",
+      "Walk like a robot! Clank, clank, beep! Turn your head... zzzt!"
+     ]
+    ],
+    [
+     "m",
+     "Excellent robot walking!"
+    ]
+   ]
+  },
+  {
+   "id": "lr",
+   "kind": "q7",
+   "gen": "lr",
+   "skill": "Left and right: {Qa}",
+   "scene": "tree",
+   "steps": [
+    [
+     "a",
+     "We're at a crossroads, and there's a sign!"
+    ],
+    [
+     "m",
+     "My map says follow the arrow. But I mix up left and right!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, which way does the arrow point? Left or right?",
+       "Left or right, {name}? Which way is the arrow pointing?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Qa}! {praise} Point {qa} with me!"
+       ],
+       [
+        "move",
+        "{Qa}!",
+        "Point {qa} and lean {qa}",
+        3,
+        "Everybody point {qa}! Lean {qa}... whoa! Turning {qa}!"
+       ],
+       [
+        "m",
+        "Turning {qa}! And look, a gear on the sign post!"
+       ],
+       [
+        "get",
+        2
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Here's a trick: hold up both hands. Your left hand makes an L with your thumb and finger!"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {qopts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It points {qa}! Hold up your hands. The left hand makes an L."
+       ],
+       [
+        "get",
+        2
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "pickhunt",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "choose",
+     {
+      "key": "hunt",
+      "prompt": [
+       "Where should we look for gears, {name}? The garage, or the car wash?",
+       "Garage or car wash, {name}? Where did the gears roll?"
+      ],
+      "opts": [
+       {
+        "id": "tree",
+        "pic": "pgarage",
+        "lab": "Garage",
+        "words": [
+         "garage",
+         "shop",
+         "workshop",
+         "fix"
+        ],
+        "then": [
+         [
+          "a",
+          [
+           "The garage! Robots love garages!",
+           "Into the garage! Let's look!"
+          ]
+         ]
+        ]
+       },
+       {
+        "id": "bush",
+        "pic": "pwash",
+        "lab": "Car wash",
+        "words": [
+         "wash",
+         "car wash",
+         "bubbles",
+         "soap"
+        ],
+        "then": [
+         [
+          "a",
+          [
+           "The car wash! Bubbles!",
+           "To the car wash! Let's look!"
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "id": "add_tree",
+   "kind": "q7",
+   "gen": "add2",
+   "skill": "Story problem: {qx} + {qy}",
+   "scene": "tree",
+   "steps": [
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "a",
+     [
+      "Look, on the garage shelf! Gears!",
+      "Gears, next to the toolbox!"
+     ]
+    ],
+    [
+     "m",
+     "{qx} gears were in one pile, and then I found {qy} more. Robots count fast, but I want to check!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, {qx} gears and {qy} more. How many gears altogether?",
+       "{qx} plus {qy}, {name}. How many?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Qa}! {praise} {qx} plus {qy} makes {qa}."
+       ],
+       [
+        "m",
+        "{Qa} gears! Beep boop! My lights are getting brighter!"
+       ],
+       [
+        "get",
+        3
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Here's a trick: make ten first! {qx} plus {qten} makes ten. Then add the {qleft} left over."
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {qopts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {qa}! {qx} plus {qten} makes ten, and {qleft} more makes {qa}."
+       ],
+       [
+        "get",
+        3
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ],
+   "route": "hunt:tree"
+  },
+  {
+   "id": "add_bush",
+   "kind": "q7",
+   "gen": "add2",
+   "skill": "Story problem: {qx} + {qy}",
+   "scene": "tree",
+   "steps": [
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "a",
+     [
+      "Look, in the bubbles! Gears!",
+      "Gears, all soapy in the car wash!"
+     ]
+    ],
+    [
+     "m",
+     "{qx} gears were in one pile, and then I found {qy} more. Robots count fast, but I want to check!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, {qx} gears and {qy} more. How many gears altogether?",
+       "{qx} plus {qy}, {name}. How many?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Qa}! {praise} {qx} plus {qy} makes {qa}."
+       ],
+       [
+        "m",
+        "{Qa} gears! Beep boop! My lights are getting brighter!"
+       ],
+       [
+        "get",
+        3
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Here's a trick: make ten first! {qx} plus {qten} makes ten. Then add the {qleft} left over."
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {qopts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {qa}! {qx} plus {qten} makes ten, and {qleft} more makes {qa}."
+       ],
+       [
+        "get",
+        3
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ],
+   "route": "hunt:bush",
+   "pos": "atbush2"
+  },
+  {
+   "id": "spell",
+   "kind": "q7",
+   "gen": "spell",
+   "skill": "Spelling: first letter of {Qw}",
+   "scene": "tree",
+   "steps": [
+    [
+     "a",
+     "Tukku's map has a word with a missing letter!"
+    ],
+    [
+     "m",
+     "My printer ran out of ink. Beep. The word is {qw}, but the first letter is missing!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, what letter is missing at the start of {qw}?",
+       "{Qw}. Which letter goes first, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{qa}! {praise} {qa} for {qw}!"
+       ],
+       [
+        "m",
+        "{qa}! Map fixed! And a gear rolled out of the map!"
+       ],
+       [
+        "get",
+        2
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Say it slowly: {qw}. What sound do you hear first?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {qopts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {qa}! {Qw} starts with {qa}."
+       ],
+       [
+        "get",
+        2
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "transform",
+   "skill": null,
+   "scene": "gate",
+   "steps": [
+    [
+     "a",
+     "We're at the tunnel! Tukku, how many gears do you have now?"
+    ],
+    [
+     "m",
+     "Lots of them! Beep! I think I have enough to try again. Count down with me, {name}!"
+    ],
+    [
+     "a",
+     "Three... two... one..."
+    ],
+    [
+     "m",
+     "Tukku... TRANSFORM!"
+    ],
+    [
+     "transform"
+    ],
+    [
+     "m",
+     [
+      "Vroom vroom! I did it! I'm a car! Well, a very small one.",
+      "Beep beep! Car mode! Vroom! I'm back!"
+     ]
+    ],
+    [
+     "move",
+     "Transform!",
+     "Spin around, then drive like a car",
+     6,
+     [
+      "Your turn! Spin around... and transform into a car! Hands on the wheel. Vroom!",
+      "Spin around and transform! Now steer your car! Vroom, vroom!"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "skip10",
+   "kind": "q7",
+   "gen": "skip10",
+   "skill": "Counting by tens",
+   "scene": "gate",
+   "steps": [
+    [
+     "a",
+     "The tunnel door has a number lock. It counts by tens!"
+    ],
+    [
+     "m",
+     "{qseq}... and then? Robots love tens!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, what comes next? Count by tens.",
+       "Count by tens, {name}. What's next?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Qa}! {praise} Counting by tens!"
+       ],
+       [
+        "sfx",
+        "pop"
+       ],
+       [
+        "m",
+        "The tunnel is open! Vroom! And there was a gear in the lock!"
+       ],
+       [
+        "get",
+        2
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Tens go 10, 20, 30, 40... add ten more each time."
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {qopts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {qa}! Add ten each time. {qseq}, {qa}!"
+       ],
+       [
+        "sfx",
+        "pop"
+       ],
+       [
+        "get",
+        2
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "cross",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "a",
+     [
+      "Past the tunnel is a river, and the last gears are on the other side!",
+      "A river! The rest of the gears are across it!"
+     ]
+    ],
+    [
+     "choose",
+     {
+      "key": "cross",
+      "prompt": [
+       "How should we cross the river, {name}? Drive onto the ferry boat, or zoom over the ramp?",
+       "Ferry or ramp, {name}? Which one?"
+      ],
+      "opts": [
+       {
+        "id": "ferry",
+        "pic": "pferry",
+        "lab": "Ferry",
+        "words": [
+         "ferry",
+         "boat",
+         "float",
+         "sail"
+        ],
+        "then": [
+         [
+          "move",
+          "Steer!",
+          "Steer the wheel left and right",
+          6,
+          "The ferry! Park on the deck, and steer the big wheel! Left... right... toot toot!"
+         ]
+        ]
+       },
+       {
+        "id": "ramp",
+        "pic": "pramp",
+        "lab": "Ramp",
+        "words": [
+         "ramp",
+         "jump",
+         "zoom",
+         "fly"
+        ],
+        "then": [
+         [
+          "move",
+          "Zoom!",
+          "Crouch down, then jump high",
+          6,
+          "The ramp! Crouch down low... rev your engine... and JUMP! Wheee!"
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "m",
+     [
+      "We made it! {praise}",
+      "Across the river! Vroom!"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "singalong",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "sing",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "read",
+   "kind": "q7",
+   "gen": "read",
+   "skill": "Reading: {Qa}",
+   "scene": "pond",
+   "steps": [
+    [
+     "a",
+     "Look, a road sign with a word on it!"
+    ],
+    [
+     "m",
+     "My eyes see letters, but my reading chip needs an update. Can you read it?"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, what does the sign say? Tap the picture or say it.",
+       "Read the sign, {name}. Which picture?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Qa}! {praise} Great reading!"
+       ],
+       [
+        "m",
+        "{Qa}! Reading chip... updated! And a gear was stuck on the sign!"
+       ],
+       [
+        "get",
+        2
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Sound it out slowly: {qsound}. What word is it?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {qopts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It says {qa}! {qsound}. {Qa}!"
+       ],
+       [
+        "get",
+        2
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "countgears",
+   "skill": "Counting by tens to 100",
+   "scene": "pond",
+   "board": "f10",
+   "pos": "sky",
+   "where": "rolling down the riverbank",
+   "steps": [
+    [
+     "a",
+     [
+      "Look, {name}! The last gears are rolling down the riverbank!",
+      "There they are! The rest of the gears!"
+     ]
+    ],
+    [
+     "countby",
+     100,
+     10,
+     "Clap"
+    ],
+    [
+     "m",
+     [
+      "All twenty gears! I'm fully charged! Beep boop hooray!",
+      "Every gear is back! Power at one hundred percent!"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "dance",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "m",
+     [
+      "Fully charged means... robot dance party!",
+      "Activate... dance mode! Dance with me, {name}!"
+     ]
+    ],
+    [
+     "a",
+     "Three, two, one... dance party!"
+    ],
+    [
+     "dance",
+     20
+    ],
+    [
+     "a",
+     [
+      "Wow! My halo is shining like headlights!",
+      "What moves! My halo is super bright!"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "bye",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "a",
+     [
+      "All twenty gears found, and Tukku can transform again. You did it, {name}!",
+      "Road trip complete, {name}! Tukku is a car again!"
+     ]
+    ],
+    [
+     "m",
+     [
+      "Thank you, {name}! Beep beep! Next time, I'll drive you somewhere awesome!",
+      "You're the best co-pilot ever! Beep boop, see you soon!"
+     ]
+    ],
+    [
+     "move",
+     "High five!",
+     "Give the screen a high five",
+     3,
+     "Robot high five! Bye-bye!"
+    ]
+   ]
+  }
+ ]
+}
