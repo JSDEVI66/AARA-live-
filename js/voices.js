@@ -1,0 +1,33 @@
+/* Aara Live: friends speak with pre-recorded voice clips (made with Kokoro, an open voice model, ahead of time; nothing is generated live).
+   A line is split at {name} and {praise}: recorded pieces play from audio/<friend>/<hash>.mp3, only the child's name uses the device voice.
+   Lines without a clip fall back to the device voice. Classic script, loaded after speech.js users (last). */
+'use strict';
+const CLIPS={};let curAudio=null;
+const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
+function skKey(){return Object.keys(SIDE).find(x=>SIDE[x]===SK||SIDE[x]===Object.getPrototypeOf(SK))||''}
+function loadClips(k){if(!k||CLIPS[k])return;CLIPS[k]={};fetch(`audio/${k}/index.json`).then(r=>r.ok?r.json():[]).then(a=>{a.forEach(h=>CLIPS[k][h]=1)}).catch(()=>{})}
+function playClip(src){return new Promise(res=>{const a=new Audio(src);curAudio=a;let done=false;const fin=()=>{if(!done){done=true;curAudio=null;res()}};
+ a.onended=fin;a.onerror=fin;a.play().catch(fin);setTimeout(fin,15000)})}
+function speakName(t){return new Promise(res=>{if(!('speechSynthesis' in window))return setTimeout(res,500);
+ const u=new SpeechSynthesisUtterance(t);if(mvoice)u.voice=mvoice;u.lang=mvoice?mvoice.lang:'en-US';u.rate=1;u.pitch=1.05;
+ let d=false;const f=()=>{if(!d){d=true;res()}};u.onend=f;u.onerror=f;setTimeout(f,1500+t.length*90);speechSynthesis.cancel();speechSynthesis.speak(u)})}
+const _say9=say;
+say=async function(who,text){
+ const k=who==='m'?skKey():'',C=CLIPS[k];
+ if(!C||!Object.keys(C).length)return _say9(who,text);
+ const raw=alt(text),parts=raw.split(/(\{name\}|\{praise\})/).map(p=>p==='{praise}'?{praise:alt(PRAISE)}:p==='{name}'?{name:1}:{t:p.trim()}).filter(p=>!p.t||/[A-Za-z0-9]/.test(p.t)||p.name||p.praise);
+ const statics=parts.filter(p=>p.t||p.praise);
+ if(!statics.every(p=>C[fnv(p.t||p.praise)]))return _say9(who,raw);
+ const pr=parts.filter(p=>p.praise).map(p=>p.praise);let pi=0;const full=raw.replace(/\{praise\}/g,()=>pr[pi++]||'').replace(/\{name\}/g,nm());
+ do{await gate();interrupted=false;
+  $('#cap').innerHTML=`<span class="who">${SK.name}:</span> ${esc(full)}`;
+  const el=$('#mayil');el.classList.add('talk');
+  for(const p of parts){if(interrupted||quit)break;
+   if(p.name)await speakName(nm());else await playClip(`audio/${k}/${fnv(p.t||p.praise)}.mp3`)}
+  el.classList.remove('talk');
+ }while(interrupted);
+ await sleep(250);
+};
+const _useSide9=useSide;
+useSide=function(k){_useSide9(k);loadClips(k)};
+document.addEventListener('click',e=>{if(e.target&&(e.target.id==='pauseBtn'||e.target.id==='quitBtn')&&curAudio){curAudio.pause();curAudio.onended&&curAudio.onended()}},true);
