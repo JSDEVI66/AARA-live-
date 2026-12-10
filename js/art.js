@@ -6,7 +6,7 @@ function aaraSVG(g){
  const back=G?`<ellipse cx="100" cy="98" rx="58" ry="56" fill="#1a0f0a"/>
   <path d="M50 108 Q40 150 48 196" stroke="#1a0f0a" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M150 108 Q160 150 152 196" stroke="#1a0f0a" stroke-width="16" fill="none" stroke-linecap="round"/>
   <g fill="#ffb627"><path d="M40 196 l8 -6 l8 6 l-8 12z"/><path d="M144 196 l8 -6 l8 6 l-8 12z"/></g>
-  <g fill="#fffbe8" stroke="#e6dcc0" stroke-width="1">${[0,1,2,3,4,5,6].map(i=>{const a=(-20+i*14)*Math.PI/180;return `<circle cx="${100+60*Math.cos(a)}" cy="${80+60*Math.sin(a)}" r="5"/>`}).join('')}</g>`
+  <g transform="translate(146 66)"><g fill="#ff6fa3">${[0,72,144,216,288].map(a=>`<circle cx="${9*Math.cos(a*Math.PI/180)}" cy="${9*Math.sin(a*Math.PI/180)}" r="7"/>`).join('')}</g><circle r="5" fill="#ffd257"/></g>`
   :`<ellipse cx="100" cy="94" rx="53" ry="51" fill="#1a0f0a"/>`;
  const fringe=G?'<path d="M50 100 Q54 46 100 44 Q146 46 150 100 Q140 72 120 66 Q106 82 88 70 Q66 74 50 100Z" fill="#241510"/><path d="M70 60 Q90 50 112 54" stroke="#4a3328" stroke-width="3" fill="none" stroke-linecap="round"/>'
   :'<path d="M48 102 Q46 44 100 40 Q154 44 152 102 Q144 74 128 68 L122 82 L111 66 L99 82 L88 66 L80 80 Q62 78 48 102Z" fill="#241510"/><path d="M72 56 Q92 46 116 50" stroke="#4a3328" stroke-width="3" fill="none" stroke-linecap="round"/>';
@@ -14,11 +14,11 @@ function aaraSVG(g){
   <path d="M48 262 Q100 278 152 262" stroke="#ffb627" stroke-width="9" fill="none"/><path d="M47 270 Q100 286 153 270" stroke="#d81b60" stroke-width="3" fill="none"/>
   <g stroke="#0a6466" stroke-width="2.5" fill="none"><path d="M84 204 L76 258"/><path d="M100 206 L100 262"/><path d="M116 204 L124 258"/></g>
   <path d="M70 160 Q100 150 130 160 L134 198 Q100 208 66 198Z" fill="url(#gd)" stroke="${ol}" stroke-width="2"/><path d="M88 156 Q100 168 112 156" stroke="#d81b60" stroke-width="3" fill="none"/>`
-  :`<path d="M66 160 Q100 150 134 160 L142 268 Q100 278 58 268Z" fill="url(#gd)" stroke="${ol}" stroke-width="2"/>
-  <path d="M60 258 Q100 268 140 258" stroke="#c97c00" stroke-width="6" fill="none"/><path d="M90 155 L100 170 L110 155" stroke="#c97c00" stroke-width="4" fill="none"/>
-  <path d="M100 170 V226" stroke="#c97c00" stroke-width="3"/><g fill="#fff3c4" stroke="#c97c00"><circle cx="100" cy="184" r="3.2"/><circle cx="100" cy="200" r="3.2"/><circle cx="100" cy="216" r="3.2"/></g>`;
+  :`<path d="M68 222 L132 222 L136 266 L104 266 L100 246 L96 266 L64 266Z" fill="url(#tl)" stroke="${ol}" stroke-width="2"/>
+  <path d="M66 160 Q100 150 134 160 L136 228 Q100 234 64 228Z" fill="url(#gd)" stroke="${ol}" stroke-width="2"/>
+  <path d="M88 156 Q100 168 112 156" stroke="#c97c00" stroke-width="4" fill="none"/><circle cx="100" cy="192" r="15" fill="#fff8ec" stroke="#c97c00" stroke-width="2"/><path d="M100 181 L103 189 L111 189 L105 194 L107 202 L100 197 L93 202 L95 194 L89 189 L97 189Z" fill="#ffb627"/>`;
  const legs=G?`<g stroke="#8d5524" stroke-width="13" stroke-linecap="round"><line x1="84" y1="272" x2="82" y2="306"/><line x1="116" y1="272" x2="118" y2="306"/></g>`
-  :`<g stroke="#f3ead8" stroke-width="16" stroke-linecap="round"><line x1="84" y1="266" x2="82" y2="304"/><line x1="116" y1="266" x2="118" y2="304"/></g>`;
+  :`<g stroke="#8d5524" stroke-width="13" stroke-linecap="round"><line x1="84" y1="266" x2="82" y2="306"/><line x1="116" y1="266" x2="118" y2="306"/></g>`;
  const arm=(x1,x2,id)=>`<g id="${id?'arm':'armL'}"><path d="M${x1} 170 Q${x1+(x2-x1)*.2} 200 ${x2} 226" stroke="${sk}" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="${x2}" cy="230" r="9.5" fill="#a0632e" stroke="${ol}" stroke-width="1.5"/></g>`;
  const sleeves=G?`<g fill="url(#gd)" stroke="${ol}" stroke-width="2"><circle cx="68" cy="168" r="14"/><circle cx="132" cy="168" r="14"/></g>`
   :`<g fill="url(#gd)" stroke="${ol}" stroke-width="2"><path d="M60 162 L72 160 L70 196 L56 196Z"/><path d="M140 162 L128 160 L130 196 L144 196Z"/></g>`;
@@ -29,7 +29,7 @@ function aaraSVG(g){
  <rect x="91" y="138" width="18" height="22" fill="#8d5524"/>
  <g id="head"><circle cx="52" cy="106" r="9" fill="#a0632e" stroke="${ol}" stroke-width="1.5"/><circle cx="148" cy="106" r="9" fill="#a0632e" stroke="${ol}" stroke-width="1.5"/>
  <circle cx="100" cy="100" r="48" fill="${sk}" stroke="${ol}" stroke-width="2"/>${fringe}
- ${G?'<circle cx="100" cy="84" r="3.2" fill="#e53935"/>':''}
+ 
  <g stroke="#241510" stroke-width="3" stroke-linecap="round" fill="none"><path d="M74 88 Q82 83 90 87"/><path d="M110 87 Q118 83 126 88"/></g>
  <g class="eyes"><ellipse cx="82" cy="104" rx="8" ry="10" fill="#2b1408"/><ellipse cx="118" cy="104" rx="8" ry="10" fill="#2b1408"/>
  <g fill="#fff"><circle cx="85" cy="100" r="3.2"/><circle cx="121" cy="100" r="3.2"/><circle cx="79" cy="108" r="1.6"/><circle cx="115" cy="108" r="1.6"/></g></g>

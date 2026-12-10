@@ -11,7 +11,7 @@ const COLS={blue:{hex:'#1e63d6',w:['blue','blu','bloo','neela','neelam','nila'],
  green:{hex:'#43a047',w:['green','hara','pachai','pacha'],like:'Like a leaf',hint:"It's the color of the leaves on the tree.",may:'Green, just like my wing.'}};
 const SHAPES={circle:{w:['circle','circles','round','gol','vattam','ring'],clue:'It has no corners at all. It goes round and round.',hint:"It's round, like a ball.",svg:'<circle cx="50" cy="50" r="38" fill="#ff7043"/>'},
  square:{w:['square','squares','box'],clue:'It has four sides, all the same, and four corners.',hint:'It has four corners, like a window.',svg:'<rect x="14" y="14" width="72" height="72" fill="#7e57c2"/>'},
- triangle:{w:['triangle','triangles'],clue:'It has three sides and three pointy corners.',hint:'It has three corners, like a samosa.',svg:'<path d="M50 10 L90 88 H10Z" fill="#26a69a"/>'},
+ triangle:{w:['triangle','triangles'],clue:'It has three sides and three pointy corners.',hint:'It has three corners, like a slice of pizza.',svg:'<path d="M50 10 L90 88 H10Z" fill="#26a69a"/>'},
  star:{w:['star','stars','nakshatra'],clue:'It has five points, like the stars at night.',hint:"It's pointy, like the stars at night.",svg:'<path d="M50 6 L61 38 L95 38 L67 58 L78 92 L50 71 L22 92 L33 58 L5 38 L39 38Z" fill="#ffca28"/>'}};
 const LETS={M:{say:['m','em','emm','aim'],pic:'mango',w:['Mayil','moon','milk'],may:'M! My name starts with M! M for Mayil!',act:'Press your lips together and hum, like when food is yummy!',big:'Hum!',small:'Lips together and hum'},
  B:{say:['b','be','bee','bea'],pic:'ball',w:['banana','boat','bubble'],may:'B! Like my bright blue body!',act:'Press your lips together and pop them, like a bubble!',big:'Pop!',small:'Pop your lips like a bubble'},
