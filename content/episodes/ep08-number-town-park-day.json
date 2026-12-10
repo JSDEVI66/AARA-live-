@@ -36,6 +36,9 @@
      "In Number Town, the numbers are people! They live in little houses, and they go to the park, just like you."
     ],
     [
+     "theme"
+    ],
+    [
      "enter"
     ],
     [
@@ -49,6 +52,13 @@
       "Pip here! Number Town is my favorite! Let's collect gold stars!"
      ]
     ]
+   ],
+   "show": [
+    1,
+    2,
+    3,
+    4,
+    5
    ]
   },
   {
@@ -1042,6 +1052,7 @@
       ],
       "hook": "Number Town, Number Town, come on down to Number Town!",
       "hookcall": "Everybody, sing the Number Town song!",
+      "theme": 1,
       "tune": {
        "bpm": 112,
        "chords": [

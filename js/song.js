@@ -20,7 +20,7 @@ function backing(bpm,chords){ // returns stop(); schedules 2 bars ahead
     if(i===0||i===2)ch.forEach(n=>tone('sine',midiHz(n),t+b/2,b*.4,.07))}
    next+=4*b;bar++}
    setTimeout(fill,500)};
-  fill();return()=>{live=false;out.gain.setTargetAtTime(.0001,A.currentTime,.3)}}catch(e){return()=>{}}}
+  fill();return Object.assign(()=>{live=false;out.gain.setTargetAtTime(.0001,A.currentTime,.3)},{mute:v=>out.gain.setTargetAtTime(v?.0001:.32,A.currentTime,.1)})}catch(e){return Object.assign(()=>{},{mute:()=>{}})}}
 function bell(tune,bpm){ // tune: [[midi,eighths],...] -> plays, returns ms
  try{const A=songCtx(),e=60/bpm/2;let t=A.currentTime+.05;
   for(const [n,d] of tune){if(n){for(const [m,v,ty] of [[n,.22,'triangle'],[n+12,.06,'sine']]){const o=A.createOscillator(),g=A.createGain();o.type=ty;o.frequency.value=midiHz(m);
@@ -40,7 +40,9 @@ sing=async function(o){
    await turn(o.lines[i],T.lines[i],'Listen to the tune!');
    await say('m',o.lines[i]);
    await turn(o.lines[i],T.lines[i],'Your turn! Sing!');
-   if(o.hook&&i%2===1){await say('m',o.hookcall||'Everybody, sing the Number Town song!');await say('m',o.hook);await turn(o.hook,T.hook,'Everybody!');await turn(o.hook,T.hook,'One more time!')}
+   if(o.hook&&i%2===1){await say('m',o.hookcall||'Everybody, sing the Number Town song!');
+    if(o.theme&&typeof playTheme==='function'&&await themeReady()){stop.mute(1);await playTheme();stop.mute(0);continue}
+    await say('m',o.hook);await turn(o.hook,T.hook,'Everybody!');await turn(o.hook,T.hook,'One more time!')}
   }
  }finally{stop()}
  burst();sfx('chime');await say('a',"{praise} What a beautiful singer you are!");
