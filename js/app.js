@@ -7,7 +7,7 @@ const setV=()=>{const a=$('#vA'),m=$('#vM');if(a&&a.value){S.av=a.value;voice=AL
 $('#vA').onchange=$('#vM').onchange=()=>{setV();save()};
 $('#tA').onclick=()=>{setV();speak('a',"Hi! I'm Aara. Shall we play?")};
 $('#tM').onclick=()=>{setV();speak('m',"Hello hello! I'm Mayil the peacock!")};
-$('#gpick').onclick=e=>{const b=e.target.closest('button');if(b){S.g=b.dataset.g;paintSetup()}};
+$('#gpick').onclick=e=>{const b=e.target.closest('button');if(b){S.g=b.dataset.g;delete S.av;if(window.speechSynthesis)pickVoice();paintSetup()}};
 $('#ints').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;S.ints=S.ints.includes(i)?S.ints.filter(x=>x!==i):[...S.ints,i];paintSetup()};
 $('#setupNext').onclick=()=>{if(!S.g){S.g='girl'}S.name=$('#nm').value.replace(/[^\p{L} .'&,-]/gu,'').replace(/\s+/g,' ').slice(0,40);save();paintConsent();show('consent')};
 function paintConsent(){$$('.opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.consent))}

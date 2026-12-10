@@ -395,7 +395,7 @@
     ],
     [
      "m",
-     "But it's getting dark, and I'm not sure of the colour. Is it purple? Hmm, I don't think so."
+     "But it's getting dark, and I'm not sure of the colour. Is it {colGuess}? Hmm, I don't think so."
     ],
     [
      "ask",
@@ -630,19 +630,76 @@
    ]
   },
   {
-   "id": "letter",
-   "kind": "letter",
-   "skill": "Letter sound: {Let}",
+   "id": "letterid",
+   "kind": "letterid",
+   "skill": "Letter name: {Let}",
    "scene": "pond",
    "board": "Lt",
    "steps": [
     [
      "a",
      [
-      "Look, a sign with a big letter. This is the letter {Let}.",
-      "Ooh, a big letter on a sign! It's the letter {Let}."
+      "Look, a sign with a big letter!",
+      "Ooh, look! A big letter on a sign!"
      ]
     ],
+    [
+     "m",
+     [
+      "I know this one... it's... hmm, I forgot! {name}, can you help?",
+      "Ooh, ooh, I know it! Wait... no, I don't! {name}, do you know?"
+     ]
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, what letter is this?",
+       "Which letter is it, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{praise} It's the letter {Let}!"
+       ],
+       [
+        "m",
+        "{Let}! Of course! You're so clever, {name}!"
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Look again carefully. Is it {letIdOpts}?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {letIdOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's the letter {Let}! Say it with me. {Let}!"
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "letter",
+   "kind": "letter",
+   "skill": "Letter sound: {Let}",
+   "scene": "pond",
+   "board": "Lt",
+   "steps": [
     [
      "m",
      "{letMayil}"

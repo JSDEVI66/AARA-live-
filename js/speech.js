@@ -7,6 +7,8 @@ const pickVoice=()=>{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x
  const s=v.sort((a,b)=>score(b)-score(a));voice=s[0]||null;
  // Mayil gets a different voice from Aara when the device has one with the same accent quality
  mvoice=s.find(x=>x!==voice&&x.lang===(voice&&voice.lang))||s.find(x=>x!==voice&&score(x)>=score(voice)-25)||voice;
+ const FEM=/female|zira|heera|neerja|swara|aria|jenny|samantha|veena|karen|moira|tessa|fiona|susan|hazel|libby|sonia|natasha|emma|\bava\b|michelle|clara|salli|joanna|kendra|kimberly|ivy|raveena|aditi|kajal|ana\b|sara|nicole|catherine|linda/i,MAL=/\bmale|david|mark|ravi|prabhat|guy|ryan|george|daniel|alex|fred|rishi|thomas|brian|matthew|joey|justin|christopher|eric|roger|kabir|james|william|richard|liam/i;
+ const want=S.g==='boy'?MAL:FEM,gv=s.find(x=>want.test(x.name)&&!(S.g!=='boy'&&MAL.test(x.name)));if(gv){voice=gv;if(mvoice===gv)mvoice=s.find(x=>x!==gv)||gv}
  ALLV=s;voice=s.find(x=>x.name===S.av)||voice;mvoice=s.find(x=>x.name===S.mv)||mvoice;fillVoiceLists()};
 function fillVoiceLists(){const a=document.getElementById('vA'),m=document.getElementById('vM');if(!a||!ALLV.length)return;
  const opts=sel=>ALLV.map(x=>`<option value="${esc(x.name)}"${sel&&x.name===sel.name?' selected':''}>${esc(x.name.replace(/Microsoft |Google /,''))} (${esc(x.lang)})</option>`).join('');
