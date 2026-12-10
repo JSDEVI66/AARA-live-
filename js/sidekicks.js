@@ -37,7 +37,7 @@ const SIDE={
   <path d="M112 118 Q107 125 101 121 M112 118 Q117 125 123 121" stroke="#8d5a4a" stroke-width="2" fill="none" stroke-linecap="round"/>
   <g stroke="#b9a89a" stroke-width="1.5"><path d="M92 113 L70 109 M92 117 L70 120 M132 113 L154 109 M132 117 L154 120"/></g>
   <g fill="#ff9fb4" opacity=".5"><ellipse cx="85" cy="112" rx="6" ry="4"/><ellipse cx="139" cy="112" rx="6" ry="4"/></g></g><g id="tail"></g>`},
- ballu:{dance:"Dance like a monkey! Swing your arms and scratch your head!",name:'Ballu',kind:'monkey',item:'banana',items:'bananas',he:'he',his:'his',him:'him',meter:'pile',lie:-30,col:()=>'#ffd600',pitch:1.1,rate:1.1,
+ ziggy:{dance:"Dance like a monkey! Swing your arms and scratch your head!",name:'Ziggy',kind:'monkey',item:'banana',items:'bananas',he:'he',his:'his',him:'him',meter:'pile',lie:-30,col:()=>'#ffd600',pitch:1.1,rate:1.1,
   svg:`<ellipse cx="112" cy="264" rx="46" ry="6" fill="#0005"/><path d="M148 226 Q198 228 194 186 Q190 158 168 170" stroke="#8a5a34" stroke-width="10" fill="none" stroke-linecap="round"/>
   <g stroke="#8a5a34" stroke-width="16" stroke-linecap="round"><path d="M96 226 L92 250"/><path d="M128 226 L132 250"/></g><g fill="#f1c99b" stroke="#5c3a1e" stroke-width="2"><ellipse cx="88" cy="256" rx="15" ry="8"/><ellipse cx="136" cy="256" rx="15" ry="8"/></g>
   <ellipse cx="112" cy="190" rx="40" ry="46" fill="#8a5a34" stroke="#5c3a1e" stroke-width="2"/><ellipse cx="112" cy="198" rx="25" ry="32" fill="#f1c99b"/>

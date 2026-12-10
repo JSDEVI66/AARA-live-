@@ -1,11 +1,11 @@
 /* Aara Live: original dance music, a different style for each friend. All synthesized in the browser (WebAudio), nothing copied.
-   bunny: soft and bouncy · pip: bright and fluttery · ballu: funky jungle drums · jumbo: big brassy oompah · luna: dreamy and sparkly */
+   bunny: soft and bouncy · pip: bright and fluttery · ziggy: funky jungle drums · jumbo: big brassy oompah · luna: dreamy and sparkly */
 'use strict';
 let BEATMS=500;
 const MUSIC={
  bunny:{bpm:108,root:60,prog:[0,5,7,5],mel:[12,16,19,16,14,12,9,12, 12,16,19,21,19,16,14,16]},
  pip:{bpm:128,root:62,prog:[0,7,9,5],mel:[12,14,16,19,16,14,12,14, 19,21,24,21,19,16,14,16]},
- ballu:{bpm:112,root:57,prog:[0,0,3,5],mel:[12,0,15,12,0,10,12,0, 15,17,15,12,10,0,12,0]},
+ ziggy:{bpm:112,root:57,prog:[0,0,3,5],mel:[12,0,15,12,0,10,12,0, 15,17,15,12,10,0,12,0]},
  jumbo:{bpm:100,root:48,prog:[0,5,7,0],mel:[12,16,19,24,19,16,12,0, 14,17,21,24,21,17,14,0]},
  luna:{bpm:84,root:64,prog:[0,9,5,7],mel:[12,19,24,19,16,24,28,24, 12,19,23,19,16,23,26,23]},
 };
@@ -31,7 +31,7 @@ beat=function(secs){try{
    tone('square',mid(r-24),t,.2,.12,{lp:900});tone('square',mid(r-24),t+e8,.1,.08,{lp:900});
    if(bar>=1)[0,4,7,12].forEach((s,j)=>tone('square',mid(r+s+12),t+j*e16,e16*.8,.07,{lp:3500}));
    if(bar>=2&&m1)tone('triangle',mid(r+m1),t,e8*.9,.18);
-  }else if(k==='ballu'){ // jungle drums: low tom, two congas, shaker, funky bass
+  }else if(k==='ziggy'){ // jungle drums: low tom, two congas, shaker, funky bass
    tone('sine',90,t,.22,.7,{to:55});if(i%4===2)tone('sine',90,t+e8,.18,.5,{to:55});
    tone('sine',260,t+e16,.12,.35,{to:220});tone('sine',340,t+e8+e16,.1,.3,{to:300});if(i%2)tone('sine',200,t+e8,.15,.4,{to:160});
    noise(t,.04,.12,5000);noise(t+e16*2,.04,.1,5000);

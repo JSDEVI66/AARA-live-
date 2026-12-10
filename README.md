@@ -15,7 +15,7 @@ TV-first learning episodes for ages 3–7. Aara, a glowing child guide, and an a
 | `js/art.js` | Fallback SVG Aara and props |
 | `js/friend-art.js`, `art/friends/` | **Final** animal-friend art, 9 poses each; friends listed in `FART` use it, others keep the SVG |
 | `js/aara-art.js`, `art/aara/` | **Final** Aara art, girl and boy: 9 poses each (neutral, talk, blink, wave, think, explain, cheer, dance, happy), picked from what happens on stage |
-| `js/sidekicks.js` | **Placeholder** art for the friends (Pip, Bunny, Ballu, Jumbo), their items and the collected-items meter |
+| `js/sidekicks.js` | **Placeholder** art for the friends (Pip, Bunny, Ziggy, Jumbo), their items and the collected-items meter |
 | `js/speech.js` | **Placeholder** voice (browser TTS) and speech recognition (on-device first, Google online only with parent consent, taps always) |
 | `js/variants.js` | New number, colour, shape and letter every replay |
 | `js/app.js` | Episode player, movement breaks, dance beat, parent summary |
@@ -35,7 +35,7 @@ No generative AI talking to children. No voice is recorded or stored. No brand n
 |---|---|---|---|
 | 3–4 | `ep02-bunnys-lost-carrots.json` | Bunny the rabbit | Count to 5, 4 colors, 3 shapes, naming pictures, 2 choices, longer wait |
 | 4–5 | `ep01-pips-lost-feathers.json` | Pip the peacock | Count to 10, colors, shapes, letter names and sounds |
-| 5–6 | `ep03-ballus-banana-hunt.json` | Ballu the monkey | Count to 15, number after, 8 shapes, letter names and sounds |
+| 5–6 | `ep03-ziggys-banana-hunt.json` | Ziggy the monkey | Count to 15, number after, 8 shapes, letter names and sounds |
 | 5–6 | `ep05-lunas-lost-stars.json` | Luna the unicorn | Count to 12, colors, shapes, number after, letter names and sounds |
 | 6–7 | `ep04-jumbos-balloon-party.json` | Jumbo the elephant | Adding, color mixing, sides of shapes, first letters, counting by twos to 20 |
 

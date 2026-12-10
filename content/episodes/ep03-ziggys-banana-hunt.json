@@ -1,8 +1,8 @@
 {
  "id": "ep03",
- "title": "Ballu's Banana Hunt",
+ "title": "Ziggy's Banana Hunt",
  "ages": "5-6",
- "sidekick": "ballu",
+ "sidekick": "ziggy",
  "minutes": 8,
  "level": {
   "goal": 15,
@@ -58,8 +58,8 @@
     [
      "m",
      [
-      "Ta-da! I'm Ballu the monkey! I love bananas, and I love jokes!",
-      "Hello, hello! Ballu the monkey is here! Want to hear a joke?"
+      "Ta-da! I'm Ziggy the monkey! I love bananas, and I love jokes!",
+      "Hello, hello! Ziggy the monkey is here! Want to hear a joke?"
      ]
     ],
     [
@@ -68,14 +68,14 @@
     ],
     [
      "a",
-     "Ha ha! Ballu, you're so silly!"
+     "Ha ha! Ziggy, you're so silly!"
     ],
     [
      "move",
      "Swing!",
-     "Swing your arms like Ballu",
+     "Swing your arms like Ziggy",
      6,
-     "Let's swing like Ballu! Swing your arms, left, right, left, right!"
+     "Let's swing like Ziggy! Swing your arms, left, right, left, right!"
     ],
     [
      "a",
@@ -84,42 +84,42 @@
    ]
   },
   {
-   "id": "ballusays",
+   "id": "ziggysays",
    "skill": null,
    "scene": "tree",
    "steps": [
     [
      "m",
-     "Let's play Ballu Says! Do what I say, but only if I say Ballu says!"
+     "Let's play Ziggy Says! Do what I say, but only if I say Ziggy says!"
     ],
     [
      "move",
-     "Ballu says!",
+     "Ziggy says!",
      "Scratch your head like a monkey",
      4,
-     "Ballu says... scratch your head like a monkey!"
+     "Ziggy says... scratch your head like a monkey!"
     ],
     [
      "move",
-     "Ballu says!",
+     "Ziggy says!",
      "Touch your toes",
      4,
-     "Ballu says... touch your toes!"
+     "Ziggy says... touch your toes!"
     ],
     [
      "m",
-     "Jump! ... Hee hee, I didn't say Ballu says! Did you jump? That's okay, I tricked Aara too!"
+     "Jump! ... Hee hee, I didn't say Ziggy says! Did you jump? That's okay, I tricked Aara too!"
     ],
     [
      "a",
-     "Ballu! You tricked me!"
+     "Ziggy! You tricked me!"
     ],
     [
      "move",
-     "Ballu says!",
+     "Ziggy says!",
      "Wiggle like a monkey",
      4,
-     "Ballu says... wiggle like a silly monkey!"
+     "Ziggy says... wiggle like a silly monkey!"
     ]
    ]
   },
@@ -141,13 +141,13 @@
     ],
     [
      "a",
-     "Oh, Ballu! Your banana party needs all fifteen bananas!"
+     "Oh, Ziggy! Your banana party needs all fifteen bananas!"
     ],
     [
      "ask",
      {
       "prompt": [
-       "{name}, will you help us find Ballu's bananas? Say yes!",
+       "{name}, will you help us find Ziggy's bananas? Say yes!",
        "We need a super helper. Will you help, {name}? Say yes!"
       ],
       "right": [
@@ -193,7 +193,7 @@
       "reveal": [
        [
         "a",
-        "Ballu looks so hungry. Let's help him, just a bit!"
+        "Ziggy looks so hungry. Let's help him, just a bit!"
        ]
       ],
       "tries": 1
@@ -522,7 +522,7 @@
      "ask",
      {
       "prompt": [
-       "{name}, what color is Ballu's ball?",
+       "{name}, what color is Ziggy's ball?",
        "You have super eyes, {name}. What color is the ball?"
       ],
       "right": [],
@@ -581,7 +581,7 @@
      8,
      [
       "Let's swing through the jungle to the bamboo gate! Swing, swing, swing!",
-      "Ballu's way is the fastest way! Swing your arms, all the way to the gate!"
+      "Ziggy's way is the fastest way! Swing your arms, all the way to the gate!"
      ]
     ],
     [
@@ -673,7 +673,7 @@
     [
      "ask",
      {
-      "prompt": "Good clue, Ballu! {name}, what shape is it?",
+      "prompt": "Good clue, Ziggy! {name}, what shape is it?",
       "right": [],
       "wrongw": [],
       "choices": [],
