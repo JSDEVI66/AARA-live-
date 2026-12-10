@@ -82,6 +82,28 @@
    ]
   },
   {
+   "id": "bunnyhop",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "a",
+     [
+      "Before we start, it's Bunny's favorite thing... the bunny hop dance!",
+      "First, a bunny dance! Bunny loves to dance in the morning!"
+     ]
+    ],
+    [
+     "dance",
+     12
+    ],
+    [
+     "m",
+     "Yay! That was hoppy fun!"
+    ]
+   ]
+  },
+  {
    "id": "problem",
    "skill": "Joining in",
    "scene": "tree",
@@ -160,10 +182,84 @@
    ]
   },
   {
+   "id": "colour",
+   "kind": "colour",
+   "skill": "Color: {col}",
+   "scene": "tree",
+   "board": "fcol",
+   "pos": "atbush",
+   "steps": [
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "m",
+     [
+      "Look! A carrot in the bush! It's a magic carrot!",
+      "I see one already! A magic carrot! It's not orange!"
+     ]
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, what color is the magic carrot?",
+       "What color is it, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Col}! {praise}"
+       ],
+       [
+        "m",
+        "A {col} carrot! Magic!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Look again. {colHint}"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {colOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {col}! {colLike}."
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
    "id": "pickhunt",
    "skill": null,
    "scene": "tree",
    "steps": [
+    [
+     "a",
+     "One magic carrot found! Now let's find the rest."
+    ],
     [
      "choose",
      {
@@ -381,76 +477,6 @@
    "pos": "atbush2"
   },
   {
-   "id": "colour",
-   "kind": "colour",
-   "skill": "Color: {col}",
-   "scene": "tree",
-   "board": "fcol",
-   "pos": "atbush",
-   "steps": [
-    [
-     "sfx",
-     "pop"
-    ],
-    [
-     "m",
-     [
-      "Look! A carrot in the bush! It's a magic carrot!",
-      "I found one! A magic carrot! It's not orange!"
-     ]
-    ],
-    [
-     "ask",
-     {
-      "prompt": [
-       "{name}, what color is the magic carrot?",
-       "What color is it, {name}?"
-      ],
-      "right": [],
-      "wrongw": [],
-      "choices": [],
-      "onRight": [
-       [
-        "a",
-        "{Col}! {praise}"
-       ],
-       [
-        "m",
-        "A {col} carrot! Magic!"
-       ],
-       [
-        "get",
-        1
-       ]
-      ],
-      "onWrong": [
-       [
-        "a",
-        "Look again. {colHint}"
-       ]
-      ],
-      "onSilence": [
-       [
-        "a",
-        "Is it {colOpts}? Say it, or tap it."
-       ]
-      ],
-      "reveal": [
-       [
-        "a",
-        "It's {col}! {colLike}."
-       ],
-       [
-        "get",
-        1
-       ]
-      ],
-      "tries": 2
-     }
-    ]
-   ]
-  },
-  {
    "id": "hop",
    "skill": null,
    "scene": "tree",
@@ -602,6 +628,35 @@
    ]
   },
   {
+   "id": "peekaboo",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "m",
+     [
+      "Let's play peekaboo! I'll hide, you find me!",
+      "Peekaboo time! Cover your eyes!"
+     ]
+    ],
+    [
+     "move",
+     "Peekaboo!",
+     "Cover your eyes, then peek",
+     5,
+     "Cover your eyes with your hands... one, two, three... peekaboo!"
+    ],
+    [
+     "a",
+     "Peekaboo, Bunny! We see you!"
+    ],
+    [
+     "m",
+     "You found me! And look what I found!"
+    ]
+   ]
+  },
+  {
    "id": "count5",
    "skill": "Counting to 5",
    "scene": "pond",
@@ -637,31 +692,23 @@
    ]
   },
   {
-   "id": "dance",
+   "id": "stretch",
    "skill": null,
    "scene": "pond",
    "steps": [
     [
+     "move",
+     "Stretch!",
+     "Stretch up tall, then curl up small",
+     6,
+     [
+      "Let's stretch up tall like Bunny's ears... and curl up small, like a sleepy bunny.",
+      "Reach up high, so tall! Now curl up small and cozy."
+     ]
+    ],
+    [
      "m",
-     [
-      "Let's have a bunny dance! Ready, {name}?",
-      "Carrot party! Dance with me, {name}!"
-     ]
-    ],
-    [
-     "a",
-     "Three, two, one... dance party!"
-    ],
-    [
-     "dance",
-     15
-    ],
-    [
-     "a",
-     [
-      "Wow! My halo is shining as bright as the sun!",
-      "What moves! My halo is super bright!"
-     ]
+     "Ahh, that feels nice."
     ]
    ]
   },

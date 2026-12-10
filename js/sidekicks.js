@@ -9,7 +9,7 @@ const ITEM={
  balloon:c=>`<ellipse cx="20" cy="34" rx="18" ry="24" fill="${c}"/><path d="M16 58 L24 58 L20 64Z" fill="${c}"/><path d="M20 64 Q13 80 22 94 Q29 106 18 118" stroke="#555" stroke-width="1.6" fill="none"/><ellipse cx="13" cy="25" rx="4" ry="8" fill="#fff" opacity=".5"/>`
 };
 const SIDE={
- pip:{name:'Pip',kind:'peacock',item:'feather',items:'feathers',he:'he',his:'his',him:'him',meter:'fan',col:()=>'#2ec4b6',pitch:1,rate:1,
+ pip:{dance:"Dance like a peacock! Open your tail and shake your feathers!",name:'Pip',kind:'peacock',item:'feather',items:'feathers',he:'he',his:'his',him:'him',meter:'fan',col:()=>'#2ec4b6',pitch:1,rate:1,
   svg:`<ellipse cx="112" cy="264" rx="46" ry="6" fill="#0005"/><g class="tail" id="tail"></g>
   <g stroke="#d9922a" stroke-width="6" stroke-linecap="round" fill="none"><path d="M102 214 L100 252"/><path d="M122 214 L124 252"/><path d="M100 252 L87 260 M100 252 L100 263 M100 252 L112 260"/><path d="M124 252 L112 260 M124 252 L124 263 M124 252 L137 260"/></g>
   <ellipse cx="112" cy="176" rx="44" ry="50" fill="url(#mb)" stroke="#0a2a66" stroke-width="2"/>
@@ -24,7 +24,7 @@ const SIDE={
    <circle cx="102" cy="71" r="4.4" fill="#111"/><circle cx="122" cy="71" r="4.4" fill="#111"/><circle cx="103.5" cy="69" r="1.6" fill="#fff"/><circle cx="123.5" cy="69" r="1.6" fill="#fff"/></g>
   <path d="M105 80 L119 80 L112 93Z" fill="#f4a024" stroke="#8a5a1a" stroke-width="1.5" stroke-linejoin="round"/>
   <g fill="#ff7b9c" opacity=".55"><ellipse cx="93" cy="83" rx="5" ry="3"/><ellipse cx="131" cy="83" rx="5" ry="3"/></g></g>`},
- bunny:{name:'Bunny',kind:'rabbit',item:'carrot',items:'carrots',he:'she',his:'her',him:'her',meter:'pile',lie:72,col:()=>'#ff8a1f',pitch:1.15,rate:1,
+ bunny:{dance:"Dance like a bunny! Hop, hop, and wiggle your ears!",name:'Bunny',kind:'rabbit',item:'carrot',items:'carrots',he:'she',his:'her',him:'her',meter:'pile',lie:72,col:()=>'#ff8a1f',pitch:1.15,rate:1,
   svg:`<ellipse cx="112" cy="264" rx="46" ry="6" fill="#0005"/><circle cx="152" cy="214" r="13" fill="#fff" stroke="#b9a89a" stroke-width="2"/>
   <g fill="#f4efe8" stroke="#8d7b6a" stroke-width="2"><ellipse cx="92" cy="254" rx="20" ry="9"/><ellipse cx="132" cy="254" rx="20" ry="9"/></g><g fill="#f8b4c4"><ellipse cx="92" cy="255" rx="7" ry="4"/><ellipse cx="132" cy="255" rx="7" ry="4"/></g>
   <ellipse cx="112" cy="196" rx="44" ry="54" fill="#f4efe8" stroke="#8d7b6a" stroke-width="2"/><ellipse cx="112" cy="206" rx="27" ry="36" fill="#fffdf9"/>
@@ -37,7 +37,7 @@ const SIDE={
   <path d="M112 118 Q107 125 101 121 M112 118 Q117 125 123 121" stroke="#8d5a4a" stroke-width="2" fill="none" stroke-linecap="round"/>
   <g stroke="#b9a89a" stroke-width="1.5"><path d="M92 113 L70 109 M92 117 L70 120 M132 113 L154 109 M132 117 L154 120"/></g>
   <g fill="#ff9fb4" opacity=".5"><ellipse cx="85" cy="112" rx="6" ry="4"/><ellipse cx="139" cy="112" rx="6" ry="4"/></g></g><g id="tail"></g>`},
- ballu:{name:'Ballu',kind:'monkey',item:'banana',items:'bananas',he:'he',his:'his',him:'him',meter:'pile',lie:-30,col:()=>'#ffd600',pitch:1.1,rate:1.1,
+ ballu:{dance:"Dance like a monkey! Swing your arms and scratch your head!",name:'Ballu',kind:'monkey',item:'banana',items:'bananas',he:'he',his:'his',him:'him',meter:'pile',lie:-30,col:()=>'#ffd600',pitch:1.1,rate:1.1,
   svg:`<ellipse cx="112" cy="264" rx="46" ry="6" fill="#0005"/><path d="M148 226 Q198 228 194 186 Q190 158 168 170" stroke="#8a5a34" stroke-width="10" fill="none" stroke-linecap="round"/>
   <g stroke="#8a5a34" stroke-width="16" stroke-linecap="round"><path d="M96 226 L92 250"/><path d="M128 226 L132 250"/></g><g fill="#f1c99b" stroke="#5c3a1e" stroke-width="2"><ellipse cx="88" cy="256" rx="15" ry="8"/><ellipse cx="136" cy="256" rx="15" ry="8"/></g>
   <ellipse cx="112" cy="190" rx="40" ry="46" fill="#8a5a34" stroke="#5c3a1e" stroke-width="2"/><ellipse cx="112" cy="198" rx="25" ry="32" fill="#f1c99b"/>
@@ -48,7 +48,7 @@ const SIDE={
   <g class="eyes"><ellipse cx="100" cy="88" rx="7" ry="8.5" fill="#2b1408"/><ellipse cx="124" cy="88" rx="7" ry="8.5" fill="#2b1408"/><circle cx="102" cy="85" r="2.4" fill="#fff"/><circle cx="126" cy="85" r="2.4" fill="#fff"/></g>
   <g fill="#5c3a1e"><ellipse cx="108" cy="104" rx="2.2" ry="1.6"/><ellipse cx="116" cy="104" rx="2.2" ry="1.6"/></g><path d="M97 112 Q112 125 127 112" stroke="#5c3a1e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
   <g fill="#ff7b7b" opacity=".4"><ellipse cx="90" cy="108" rx="6" ry="4"/><ellipse cx="134" cy="108" rx="6" ry="4"/></g></g><g id="tail"></g>`},
- luna:{name:'Luna',kind:'unicorn',item:'star',items:'stars',he:'she',his:'her',him:'her',meter:'float',nostring:1,col:i=>RAINBOW[i%RAINBOW.length],pitch:1.1,rate:.95,
+ luna:{dance:"Dance like a unicorn! Gallop, twirl, and toss your mane!",name:'Luna',kind:'unicorn',item:'star',items:'stars',he:'she',his:'her',him:'her',meter:'float',nostring:1,col:i=>RAINBOW[i%RAINBOW.length],pitch:1.1,rate:.95,
   svg:`<ellipse cx="112" cy="264" rx="50" ry="6" fill="#0005"/><g id="tail"></g>
   <g fill="none" stroke-linecap="round" stroke-width="9"><path d="M150 196 Q186 196 184 232" stroke="#ff8fb8"/><path d="M152 204 Q180 210 176 240" stroke="#b39ddb"/><path d="M150 188 Q194 184 194 220" stroke="#80deea"/></g>
   <g fill="#fbf8ff" stroke="#8e7cc3" stroke-width="2"><rect x="80" y="212" width="22" height="44" rx="9"/><rect x="122" y="212" width="22" height="44" rx="9"/></g><g fill="#ff8fb8" stroke="#8e7cc3" stroke-width="2"><rect x="80" y="246" width="22" height="12" rx="4"/><rect x="122" y="246" width="22" height="12" rx="4"/></g>
@@ -62,7 +62,7 @@ const SIDE={
   <g stroke="#2a1d4a" stroke-width="2" stroke-linecap="round"><path d="M91 90 L87 87"/><path d="M133 90 L137 87"/></g>
   <g fill="#c48aa8"><ellipse cx="105" cy="122" rx="2.2" ry="1.6"/><ellipse cx="119" cy="122" rx="2.2" ry="1.6"/></g><path d="M104 131 Q112 137 120 131" stroke="#8e5a7a" stroke-width="2" fill="none" stroke-linecap="round"/>
   <g fill="#ff9fb4" opacity=".5"><ellipse cx="86" cy="112" rx="6" ry="4"/><ellipse cx="138" cy="112" rx="6" ry="4"/></g></g>`},
- jumbo:{name:'Jumbo',kind:'elephant',item:'balloon',items:'balloons',he:'he',his:'his',him:'him',meter:'float',col:i=>RAINBOW[i%RAINBOW.length],pitch:.75,rate:.95,
+ jumbo:{dance:"Dance like an elephant! Big stomps! Now swing your trunk!",name:'Jumbo',kind:'elephant',item:'balloon',items:'balloons',he:'he',his:'his',him:'him',meter:'float',col:i=>RAINBOW[i%RAINBOW.length],pitch:.75,rate:.95,
   svg:`<ellipse cx="112" cy="264" rx="52" ry="6" fill="#0005"/><g id="tail"></g>
   <g fill="#8fa6bf" stroke="#4b5d73" stroke-width="2"><rect x="80" y="212" width="27" height="46" rx="10"/><rect x="117" y="212" width="27" height="46" rx="10"/></g><g fill="#eef3f8"><rect x="84" y="252" width="7" height="5" rx="2"/><rect x="95" y="252" width="7" height="5" rx="2"/><rect x="121" y="252" width="7" height="5" rx="2"/><rect x="132" y="252" width="7" height="5" rx="2"/></g>
   <ellipse cx="112" cy="188" rx="50" ry="44" fill="#8fa6bf" stroke="#4b5d73" stroke-width="2"/><ellipse cx="112" cy="196" rx="30" ry="30" fill="#a9bdd2"/>

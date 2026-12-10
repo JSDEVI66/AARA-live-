@@ -155,6 +155,80 @@
    ]
   },
   {
+   "id": "mix",
+   "kind": "mix",
+   "skill": "Mixing colors: {mixA} + {mixB}",
+   "scene": "tree",
+   "steps": [
+    [
+     "m",
+     "Oh no, one balloon popped! It was my special {mixC} balloon!"
+    ],
+    [
+     "a",
+     "Don't worry! I have paint. But only {mixA} paint and {mixB} paint."
+    ],
+    [
+     "m",
+     "I can spray the paint with my trunk! But which color will we get?"
+    ],
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, if we mix {mixA} and {mixB}, what color do we get?",
+       "{mixA} plus {mixB}. What color will it make, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{MixC}! {praise} {mixA} and {mixB} make {mixC}!"
+       ],
+       [
+        "m",
+        "Spray! Swoosh! A brand-new {mixC} balloon!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Hmm, not quite. Think about it. {mixA} and {mixB} together make... {mixLike}."
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {mixOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "{mixA} and {mixB} make {mixC}! {mixLike}. Swoosh! A new balloon!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ],
+   "board": "mix"
+  },
+  {
    "id": "pickhunt",
    "skill": null,
    "scene": "tree",
@@ -364,78 +438,33 @@
    "pos": "atbush2"
   },
   {
-   "id": "mix",
-   "kind": "mix",
-   "skill": "Mixing colors: {mixA} + {mixB}",
+   "id": "dance",
+   "skill": null,
    "scene": "tree",
    "steps": [
     [
      "m",
-     "Oh no, one balloon popped! It was my special {mixC} balloon!"
+     [
+      "My balloons are coming back! Let's do a party warm-up dance!",
+      "Party warm-up! Dance with me, {name}!"
+     ]
     ],
     [
      "a",
-     "Don't worry! I have paint. But only {mixA} paint and {mixB} paint."
+     "Three, two, one... dance party!"
     ],
     [
-     "m",
-     "I can spray the paint with my trunk! But which color will we get?"
+     "dance",
+     20
     ],
     [
-     "sfx",
-     "pop"
-    ],
-    [
-     "ask",
-     {
-      "prompt": [
-       "{name}, if we mix {mixA} and {mixB}, what color do we get?",
-       "{mixA} plus {mixB}. What color will it make, {name}?"
-      ],
-      "right": [],
-      "wrongw": [],
-      "choices": [],
-      "onRight": [
-       [
-        "a",
-        "{MixC}! {praise} {mixA} and {mixB} make {mixC}!"
-       ],
-       [
-        "m",
-        "Spray! Swoosh! A brand-new {mixC} balloon!"
-       ],
-       [
-        "get",
-        1
-       ]
-      ],
-      "onWrong": [
-       [
-        "a",
-        "Hmm, not quite. Think about it. {mixA} and {mixB} together make... {mixLike}."
-       ]
-      ],
-      "onSilence": [
-       [
-        "a",
-        "Is it {mixOpts}? Say it, or tap it."
-       ]
-      ],
-      "reveal": [
-       [
-        "a",
-        "{mixA} and {mixB} make {mixC}! {mixLike}. Swoosh! A new balloon!"
-       ],
-       [
-        "get",
-        1
-       ]
-      ],
-      "tries": 2
-     }
+     "a",
+     [
+      "Wow! My halo is shining as bright as the sun!",
+      "What moves! My halo is super bright!"
+     ]
     ]
-   ],
-   "board": "mix"
+   ]
   },
   {
    "id": "stomp",
@@ -678,6 +707,35 @@
    ]
   },
   {
+   "id": "trumpet",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "m",
+     "Elephants make music with their trunks! Let's be elephants!"
+    ],
+    [
+     "move",
+     "Toot!",
+     "Hold your arm like a trunk and toot",
+     5,
+     "Hold one arm up like a trunk... and toot! Toot, toot!"
+    ],
+    [
+     "move",
+     "Splash!",
+     "Spray water with your trunk",
+     4,
+     "Now spray water like an elephant! Splash, splash!"
+    ],
+    [
+     "m",
+     "What a great elephant you are!"
+    ]
+   ]
+  },
+  {
    "id": "count20",
    "skill": "Counting by twos to 20",
    "scene": "pond",
@@ -714,31 +772,20 @@
    ]
   },
   {
-   "id": "dance",
+   "id": "hooray",
    "skill": null,
    "scene": "pond",
    "steps": [
     [
-     "m",
-     [
-      "Party time! Dance with me, {name}!",
-      "It's my birthday dance! Ready, {name}?"
-     ]
-    ],
-    [
      "a",
-     "Three, two, one... dance party!"
+     "Now let's give Jumbo a big birthday cheer!"
     ],
     [
-     "dance",
-     20
-    ],
-    [
-     "a",
-     [
-      "Wow! My halo is shining as bright as the sun!",
-      "What moves! My halo is super bright!"
-     ]
+     "move",
+     "Hooray!",
+     "Hip hip, hooray! Arms up!",
+     5,
+     "Hip hip, hooray! Hip hip, hooray!"
     ]
    ]
   },

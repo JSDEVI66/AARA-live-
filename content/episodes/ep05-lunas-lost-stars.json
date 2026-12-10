@@ -157,6 +157,28 @@
    ]
   },
   {
+   "id": "wish",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "m",
+     "Unicorns know a secret. If you make a wish, magic helps you!"
+    ],
+    [
+     "move",
+     "Wish!",
+     "Close your eyes and make a wish",
+     5,
+     "Close your eyes... and make a wish to find all the stars!"
+    ],
+    [
+     "m",
+     "Sparkle! I think the wish is working!"
+    ]
+   ]
+  },
+  {
    "id": "pickhunt",
    "skill": null,
    "scene": "tree",
@@ -699,6 +721,35 @@
    ]
   },
   {
+   "id": "dance",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "m",
+     [
+      "Let's have a sparkle dance! Ready, {name}?",
+      "Unicorn dance party! Dance with me, {name}!"
+     ]
+    ],
+    [
+     "a",
+     "Three, two, one... dance party!"
+    ],
+    [
+     "dance",
+     20
+    ],
+    [
+     "a",
+     [
+      "Wow! My halo is shining as bright as the sun!",
+      "What moves! My halo is super bright!"
+     ]
+    ]
+   ]
+  },
+  {
    "id": "letterid",
    "kind": "letterid",
    "skill": "Letter name: {Let}",
@@ -868,31 +919,27 @@
    ]
   },
   {
-   "id": "dance",
+   "id": "goodnight",
    "skill": null,
    "scene": "pond",
    "steps": [
     [
-     "m",
-     [
-      "Let's have a sparkle dance! Ready, {name}?",
-      "Unicorn dance party! Dance with me, {name}!"
-     ]
-    ],
-    [
      "a",
-     "Three, two, one... dance party!"
+     "The sky is getting dark. Time for the stars to go up!"
     ],
     [
-     "dance",
-     20
+     "move",
+     "Twinkle!",
+     "Open and close your hands like twinkling stars",
+     6,
+     "Hold your hands up high and make them twinkle, twinkle, like little stars!"
     ],
     [
-     "a",
-     [
-      "Wow! My halo is shining as bright as the sun!",
-      "What moves! My halo is super bright!"
-     ]
+     "move",
+     "Shh...",
+     "Lie down like you are looking at the sky",
+     4,
+     "Now pretend to lie down and look up at the sky. So pretty."
     ]
    ]
   },

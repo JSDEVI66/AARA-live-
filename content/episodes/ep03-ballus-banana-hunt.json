@@ -83,6 +83,46 @@
    ]
   },
   {
+   "id": "ballusays",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "m",
+     "Let's play Ballu Says! Do what I say, but only if I say Ballu says!"
+    ],
+    [
+     "move",
+     "Ballu says!",
+     "Scratch your head like a monkey",
+     4,
+     "Ballu says... scratch your head like a monkey!"
+    ],
+    [
+     "move",
+     "Ballu says!",
+     "Touch your toes",
+     4,
+     "Ballu says... touch your toes!"
+    ],
+    [
+     "m",
+     "Jump! ... Hee hee, I didn't say Ballu says! Did you jump? That's okay, I tricked Aara too!"
+    ],
+    [
+     "a",
+     "Ballu! You tricked me!"
+    ],
+    [
+     "move",
+     "Ballu says!",
+     "Wiggle like a monkey",
+     4,
+     "Ballu says... wiggle like a silly monkey!"
+    ]
+   ]
+  },
+  {
    "id": "problem",
    "skill": "Joining in",
    "scene": "tree",
@@ -156,6 +196,75 @@
        ]
       ],
       "tries": 1
+     }
+    ]
+   ]
+  },
+  {
+   "id": "after",
+   "kind": "after",
+   "skill": "Number after {aftA}",
+   "scene": "tree",
+   "board": "after",
+   "steps": [
+    [
+     "a",
+     [
+      "Look, a number sign on the tree! It says {aftA}. But the next number is missing!",
+      "A number puzzle on the tree! First comes {aftA}... then what?"
+     ]
+    ],
+    [
+     "m",
+     "I'll count up to it! {aftCount}... wait, where was I?"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, what number comes after {aftA}?",
+       "Which number comes right after {aftA}, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{AftB}! {praise} {AftA}, {aftB}!"
+       ],
+       [
+        "m",
+        "{AftB}! And a banana fell from the tree! Bonk!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Count with me. {aftCount}... What comes after {aftA}?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {aftOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {aftB}! {AftA}, {aftB}. And a banana fell from the tree!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
      }
     ]
    ]
@@ -380,6 +489,35 @@
     ]
    ],
    "pos": "atbush2"
+  },
+  {
+   "id": "dance",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "m",
+     [
+      "Time for a monkey dance break! Dance with me, {name}!",
+      "Monkey dance break! Ready, {name}?"
+     ]
+    ],
+    [
+     "a",
+     "Three, two, one... dance party!"
+    ],
+    [
+     "dance",
+     20
+    ],
+    [
+     "a",
+     [
+      "Wow! My halo is shining as bright as the sun!",
+      "What moves! My halo is super bright!"
+     ]
+    ]
+   ]
   },
   {
    "id": "colour",
@@ -635,75 +773,6 @@
    ]
   },
   {
-   "id": "after",
-   "kind": "after",
-   "skill": "Number after {aftA}",
-   "scene": "pond",
-   "board": "after",
-   "steps": [
-    [
-     "a",
-     [
-      "Look, a number sign! It says {aftA}. But the next number is missing!",
-      "A number puzzle! First comes {aftA}... then what?"
-     ]
-    ],
-    [
-     "m",
-     "I'll count up to it! {aftCount}... wait, where was I?"
-    ],
-    [
-     "ask",
-     {
-      "prompt": [
-       "{name}, what number comes after {aftA}?",
-       "Which number comes right after {aftA}, {name}?"
-      ],
-      "right": [],
-      "wrongw": [],
-      "choices": [],
-      "onRight": [
-       [
-        "a",
-        "{AftB}! {praise} {AftA}, {aftB}!"
-       ],
-       [
-        "m",
-        "{AftB}! And a banana fell from the sign! Bonk!"
-       ],
-       [
-        "get",
-        1
-       ]
-      ],
-      "onWrong": [
-       [
-        "a",
-        "Count with me. {aftCount}... What comes after {aftA}?"
-       ]
-      ],
-      "onSilence": [
-       [
-        "a",
-        "Is it {aftOpts}? Say it, or tap it."
-       ]
-      ],
-      "reveal": [
-       [
-        "a",
-        "It's {aftB}! {AftA}, {aftB}. And a banana fell from the sign!"
-       ],
-       [
-        "get",
-        1
-       ]
-      ],
-      "tries": 2
-     }
-    ]
-   ]
-  },
-  {
    "id": "letterid",
    "kind": "letterid",
    "skill": "Letter name: {Let}",
@@ -869,35 +938,6 @@
      "Ten fingers, then five more",
      5,
      "Show me ten fingers... and now five more! Fifteen!"
-    ]
-   ]
-  },
-  {
-   "id": "dance",
-   "skill": null,
-   "scene": "pond",
-   "steps": [
-    [
-     "m",
-     [
-      "Banana party time! Dance with me, {name}!",
-      "Let's do the monkey dance! Ready, {name}?"
-     ]
-    ],
-    [
-     "a",
-     "Three, two, one... dance party!"
-    ],
-    [
-     "dance",
-     20
-    ],
-    [
-     "a",
-     [
-      "Wow! My halo is shining as bright as the sun!",
-      "What moves! My halo is super bright!"
-     ]
     ]
    ]
   },

@@ -149,6 +149,70 @@
    ]
   },
   {
+   "id": "letterid",
+   "kind": "letterid",
+   "skill": "Letter name: {Let}",
+   "scene": "tree",
+   "board": "Lt",
+   "steps": [
+    [
+     "a",
+     [
+      "Look, a sign on the tree with a big letter!",
+      "Ooh, look! A big letter, carved on the tree!"
+     ]
+    ],
+    [
+     "m",
+     [
+      "I know this one... it's... hmm, I forgot! {name}, can you help?",
+      "Ooh, ooh, I know it! Wait... no, I don't! {name}, do you know?"
+     ]
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, what letter is this?",
+       "Which letter is it, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{praise} It's the letter {Let}!"
+       ],
+       [
+        "m",
+        "{Let}! Of course! You're so clever, {name}!"
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Look again carefully. Is it {letIdOpts}?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {letIdOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's the letter {Let}! Say it with me. {Let}!"
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
    "id": "pickhunt",
    "skill": null,
    "scene": "tree",
@@ -630,70 +694,6 @@
    ]
   },
   {
-   "id": "letterid",
-   "kind": "letterid",
-   "skill": "Letter name: {Let}",
-   "scene": "pond",
-   "board": "Lt",
-   "steps": [
-    [
-     "a",
-     [
-      "Look, a sign with a big letter!",
-      "Ooh, look! A big letter on a sign!"
-     ]
-    ],
-    [
-     "m",
-     [
-      "I know this one... it's... hmm, I forgot! {name}, can you help?",
-      "Ooh, ooh, I know it! Wait... no, I don't! {name}, do you know?"
-     ]
-    ],
-    [
-     "ask",
-     {
-      "prompt": [
-       "{name}, what letter is this?",
-       "Which letter is it, {name}?"
-      ],
-      "right": [],
-      "wrongw": [],
-      "choices": [],
-      "onRight": [
-       [
-        "a",
-        "{praise} It's the letter {Let}!"
-       ],
-       [
-        "m",
-        "{Let}! Of course! You're so clever, {name}!"
-       ]
-      ],
-      "onWrong": [
-       [
-        "a",
-        "Look again carefully. Is it {letIdOpts}?"
-       ]
-      ],
-      "onSilence": [
-       [
-        "a",
-        "Is it {letIdOpts}? Say it, or tap it."
-       ]
-      ],
-      "reveal": [
-       [
-        "a",
-        "It's the letter {Let}! Say it with me. {Let}!"
-       ]
-      ],
-      "tries": 2
-     }
-    ]
-   ]
-  },
-  {
    "id": "letter",
    "kind": "letter",
    "skill": "Letter sound: {Let}",
@@ -760,6 +760,57 @@
       ],
       "tries": 2
      }
+    ]
+   ]
+  },
+  {
+   "id": "freeze",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "m",
+     "Before the last feathers, let's play my favorite game. Freeze dance! Move, and when Aara says freeze, be a statue!"
+    ],
+    [
+     "move",
+     "Wiggle!",
+     "Wiggle and wobble",
+     4,
+     "Wiggle, wiggle, wiggle!"
+    ],
+    [
+     "a",
+     "Freeze! Be a statue!"
+    ],
+    [
+     "move",
+     "Freeze!",
+     "Stand still like a statue",
+     3,
+     ""
+    ],
+    [
+     "move",
+     "Spin!",
+     "Spin around slowly",
+     4,
+     "Now spin around, slowly!"
+    ],
+    [
+     "a",
+     "Freeze!"
+    ],
+    [
+     "move",
+     "Freeze!",
+     "Statue!",
+     3,
+     ""
+    ],
+    [
+     "m",
+     "You're the best statue! Ha ha!"
     ]
    ]
   },

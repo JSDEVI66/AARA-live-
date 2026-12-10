@@ -97,7 +97,7 @@ async function runSteps(steps,node){
    if(have>0&&have<to)await say('a',`${SK.name} has ${NUMW[have]} ${have===1?SK.item:SK.items}, and ${NUMW[to-have]} more ${where}. Let's count them all together${by===2?', by twos':''}, up to ${NUMW[to]}! ${act} every time!`);
    else await say('a',`Let's count${by===2?' by twos':''} to ${NUMW[to]}! ${act} every time!`);
    for(let i=by;i<=to;i+=by){await gate();for(let j=i-by;j<i;j++){if(j<have)flashTail(j);else fly()}await say('a',cap(NUMW[i])+'! '+act+'!')}}
-  else if(k==='dance'){const line=INT[S.ints[0]]||INT.dance;beat(s[1]);$('#stage').classList.add('dancing');try{await moveBreak('Dance!',`Dance with Aara and ${SK.name}`,s[1],line)}finally{$('#stage').classList.remove('dancing')}}
+  else if(k==='dance'){const i0=S.ints[0],line=i0==='animals'?SK.dance:(INT[i0]||INT.dance);beat(s[1]);$('#stage').classList.add('dancing');try{await moveBreak('Dance!',`Dance with Aara and ${SK.name}`,s[1],line)}finally{$('#stage').classList.remove('dancing')}}
   else if(k==='ask')await ask(s[1],node);
  }
 }
