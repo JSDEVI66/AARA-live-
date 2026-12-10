@@ -15,7 +15,7 @@ const _say9=say;
 say=async function(who,text){
  const k=who==='m'?skKey():who==='a'?`aara-${S.g==='boy'?'boy':'girl'}`:'',C=CLIPS[k];loadClips(k);
  if(!C||!Object.keys(C).length)return _say9(who,text);
- const raw=alt(text),parts=raw.split(/(\{name\}|\{praise\})/).map(p=>p==='{praise}'?{praise:alt(PRAISE)}:p==='{name}'?{name:1}:{t:p.trim()}).filter(p=>!p.t||/[A-Za-z0-9]/.test(p.t)||p.name||p.praise);
+ const raw=alt(text),parts=raw.split(/(\{name\}|\{praise\})/).map(p=>p==='{praise}'?{praise:alt(PRAISE)}:p==='{name}'?{name:1}:{t:p.trim()}).filter(p=>p.name||p.praise||(p.t&&/[A-Za-z0-9]/.test(p.t)));
  // a piece may be recorded whole, or sentence by sentence (Aara's lines are recorded per sentence)
  const chop=x=>(/, or /.test(x)||(x.match(/,/g)||[]).length>=3)?x.split(/(?<=,)\s+/).map(c=>c.trim()):[x];
  const sents=t=>t.split(/(?<=[.!?])\s+/).map(x=>x.trim()).flatMap(chop).filter(x=>/[A-Za-z0-9]/.test(x));
