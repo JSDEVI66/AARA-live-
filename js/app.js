@@ -3,6 +3,10 @@
 /* ---------- setup / consent / home ---------- */
 $$('[data-av]').forEach(d=>d.innerHTML=`<svg viewBox="0 0 200 322" style="--g:.6">${aaraSVG(d.dataset.av)}</svg>`);
 function paintSetup(){$$('#gpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===S.g));$$('#ints button').forEach(b=>b.setAttribute('aria-pressed',S.ints.includes(b.dataset.i)))}
+const setV=()=>{const a=$('#vA'),m=$('#vM');if(a&&a.value){S.av=a.value;voice=ALLV.find(x=>x.name===S.av)||voice}if(m&&m.value){S.mv=m.value;mvoice=ALLV.find(x=>x.name===S.mv)||mvoice}};
+$('#vA').onchange=$('#vM').onchange=()=>{setV();save()};
+$('#tA').onclick=()=>{setV();speak('a',"Hi! I'm Aara. Shall we play?")};
+$('#tM').onclick=()=>{setV();speak('m',"Hello hello! I'm Mayil the peacock!")};
 $('#gpick').onclick=e=>{const b=e.target.closest('button');if(b){S.g=b.dataset.g;paintSetup()}};
 $('#ints').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;S.ints=S.ints.includes(i)?S.ints.filter(x=>x!==i):[...S.ints,i];paintSetup()};
 $('#setupNext').onclick=()=>{if(!S.g){S.g='girl'}S.name=$('#nm').value.replace(/[^\p{L} .'&,-]/gu,'').replace(/\s+/g,' ').slice(0,40);save();paintConsent();show('consent')};
@@ -21,7 +25,7 @@ gear.onpointerdown=()=>{holdT=setTimeout(()=>{paintSetup();$('#nm').value=S.name
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>gear.addEventListener(ev,()=>clearTimeout(holdT)));
 
 /* ---------- player ---------- */
-let feathers=0,log=[],t0=0,actx=null;
+let feathers=0,log=[],t0=0,actx=null,ROUTE={};
 const glow=v=>$('#aara').style.setProperty('--g',v);
 const baseGlow=()=>.3+feathers*.05;
 function burst(){const st=$('#stage'),r=$('#aara').getBoundingClientRect();for(let i=0;i<14;i++){const s=document.createElement('span'),a=i/14*6.283,d=80+Math.random()*90;s.className='spark';s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height*.28)+'px';s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');st.appendChild(s);setTimeout(()=>s.parentNode&&s.parentNode.removeChild(s),1000)}const a=$('#aara');a.classList.remove('burst');void a.offsetWidth;a.classList.add('burst');glow(Math.min(1,baseGlow()+.2))}
@@ -39,6 +43,24 @@ async function moveBreak(big,small,secs,line){
  for(let s=secs;s>0;s--){await gate();m.innerHTML=`${esc(big)}<small>${esc(small)} · ${s}</small>`;glow(Math.min(1,baseGlow()+.1+(secs-s)/secs*.4));await sleep(1000)}
  m.style.display='none';$('#aara').classList.remove('moving');burst();await sleep(400);
 }
+async function choose(c,node){
+ const q={right:c.opts[0].words,wrongw:c.opts[1].words,choices:c.opts.map((o,i)=>({pic:o.pic,lab:o.lab,ok:i===0}))};
+ await say('a',c.prompt);let r,tries=0;
+ for(;;){r=await listen(q,9000);if(r.kind==='right'||r.kind==='wrong')break;
+  if(++tries>=2){r={kind:Math.random()<.5?'right':'wrong'};await say('a',"Hmm, let me pick... this one!");break}
+  await say('a',"Which one? Say it, or tap a picture!")}
+ const o=c.opts[r.kind==='right'?0:1];ROUTE[c.key]=o.id;burst();sfx('ding');await runSteps(o.then,node);
+}
+function sfx(name){try{
+ actx=actx||new (window.AudioContext||window.webkitAudioContext)();const A=actx,t=A.currentTime+.02,out=A.createGain();out.gain.value=.5;out.connect(A.destination);
+ const tone=(f,st,d,v,type='sine',f2)=>{const o=A.createOscillator(),g=A.createGain();o.type=type;o.frequency.setValueAtTime(f,t+st);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+st+d);g.gain.setValueAtTime(.0001,t+st);g.gain.exponentialRampToValueAtTime(v,t+st+.01);g.gain.exponentialRampToValueAtTime(.0001,t+st+d);o.connect(g).connect(out);o.start(t+st);o.stop(t+st+d+.05)};
+ if(name==='ding'){tone(988,0,.25,.5);tone(1319,.1,.45,.45)}
+ else if(name==='chime'){[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.4,.3,'triangle'))}
+ else if(name==='pop'){tone(400,0,.12,.6,'sine',1200)}
+ else if(name==='whoosh'){const n=A.createBuffer(1,A.sampleRate*1.2,A.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();s.buffer=n;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(2500,t+.6);f.frequency.exponentialRampToValueAtTime(400,t+1.1);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.7,t+.4);g.gain.exponentialRampToValueAtTime(.0001,t+1.15);s.connect(f).connect(g).connect(out);s.start(t);s.stop(t+1.2)}
+}catch(e){}}
 function beat(secs){try{
  actx=actx||new (window.AudioContext||window.webkitAudioContext)();
  const A=actx,t0=A.currentTime+.05,bpm=120,b=60/bpm,e8=b/2,beats=Math.ceil((secs+3)/b);
@@ -66,6 +88,8 @@ async function runSteps(steps,node){
   if(k==='a'||k==='m')await say(k,s[1]);
   else if(k==='move')await moveBreak(s[1],s[2],s[3],s[4]);
   else if(k==='get')getF(+s[1]);
+  else if(k==='sfx')sfx(s[1]);
+  else if(k==='choose')await choose(s[1],node);
   else if(k==='enter'){$('#mayil').classList.remove('out');await sleep(1700)}
   else if(k==='count'){const have=feathers;if(have>0&&have<s[1])await say('a',`Mayil has ${NUMW[have]} feathers in his tail, and ${NUMW[s[1]-have]} more in the pond. Let's count them all together, up to ${NUMW[s[1]]}! Jump every time!`);else await say('a',`Let's count to ${NUMW[s[1]]}! Jump every time!`);for(let i=0;i<s[1];i++){await gate();if(i<have)flashTail(i);else fly();await say('a',['One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'][i]+'! Jump!')}}
   else if(k==='dance'){const line=INT[S.ints[0]]||INT.dance;beat(s[1]);$('#stage').classList.add('dancing');try{await moveBreak('Dance!',"Dance with Aara and Mayil",s[1],line)}finally{$('#stage').classList.remove('dancing')}}
@@ -77,9 +101,9 @@ async function ask(q,node){
  await say('a',q.prompt);
  for(;;){
   const r=await listen(q,9000);
-  if(r.kind==='right'){burst();result=wrongs+silences?'second':'first';if(r.tap)result+='-tap';await runSteps(q.onRight,node);break}
-  if(r.kind==='wrong'){wrongs++;if(wrongs>=tries){await runSteps(q.reveal,node);break}await runSteps(q.onWrong,node)}
-  else{silences++;if(silences>=2||(r.kind==='unclear'&&silences>=2)){await runSteps(q.reveal,node);break}
+  if(r.kind==='right'){burst();sfx('ding');result=wrongs+silences?'second':'first';if(r.tap)result+='-tap';await runSteps(q.onRight,node);break}
+  if(r.kind==='wrong'){wrongs++;if(wrongs>=tries){sfx('chime');await runSteps(q.reveal,node);break}await runSteps(q.onWrong,node)}
+  else{silences++;if(silences>=2){sfx('chime');await runSteps(q.reveal,node);break}
    if(r.kind==='unclear')await say('a',"Oh, I didn't catch that. Say it again, or tap a picture!");else await runSteps(q.onSilence,node)}
  }
  if(node.skill)log.push({skill:node.skill,result});
@@ -91,9 +115,11 @@ async function play(){
  await setupEars();
  $('#micmode').textContent=ears==='native'?(local?'Mic: on-device':'Mic: Chrome online'):ears==='dict'?'Mic: dictation (tap the mic button)':(S.consent==='tap'?'Mic: off (taps only)':'Mic: not available here (taps only)');
  try{
+  ROUTE={};
   for(const node of makeRun()){
+   if(node.route){const [rk,rv]=node.route.split(':');if(ROUTE[rk]!==rv)continue}
    $$('#scene .sc').forEach(g=>g.setAttribute('opacity',g.id===node.scene?1:0));
-   $('#board').innerHTML=boardFor(node);$('#board').className=node.board==='fcol'?'atbush':node.board==='f10'?'onpond':'';
+   $('#board').innerHTML=boardFor(node);$('#board').className=node.pos||(node.board==='fcol'?'atbush':node.board==='f10'?'onpond':'');
    await runSteps(node.steps,node);
   }
   finish(true);

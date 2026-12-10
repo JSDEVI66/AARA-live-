@@ -19,6 +19,7 @@ h1{font-size:40px;line-height:1.05;margin:0 0 6px;text-wrap:balance}h2{font-size
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pick button{background:var(--card);color:var(--ink);border:3px solid transparent;padding:12px}
 .pick button[aria-pressed=true]{border-color:var(--gold);background:#3a2f8f}
+.vrow{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:10px;align-items:center;margin:10px 0}.vrow select{font:inherit;font-size:16px;min-height:48px;border-radius:14px;padding:8px 10px;background:#ffffff12;color:var(--ink);border:2px solid #ffffff44;width:100%}.vrow option{color:#111}
 .chips{display:flex;flex-wrap:wrap;gap:10px}.chips button{background:var(--card);color:var(--ink);border:3px solid transparent}
 .chips button[aria-pressed=true]{border-color:var(--gold)}
 .box{background:var(--card);border-radius:20px;padding:16px 18px;margin:14px 0}
@@ -54,7 +55,7 @@ h1{font-size:40px;line-height:1.05;margin:0 0 6px;text-wrap:balance}h2{font-size
 @keyframes flick{50%{opacity:.35}}
 #board{position:absolute;left:50%;top:9%;transform:translateX(-50%);width:44%;height:52%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2%}
 #board svg{height:42%;filter:drop-shadow(0 6px 8px #0006)}#board .big{height:90%}
-#board.atbush{left:71%;top:40%;width:16%;height:30%}#board.onpond{top:66%;height:15%;width:50%;gap:3%}#board.onpond span{display:block;transform:rotate(70deg)}#board.onpond svg{height:100%;animation:floaty 2.4s ease-in-out infinite}@keyframes floaty{50%{transform:translateY(-10%) rotate(6deg)}}
+#board.atbush2{left:66%;top:46%;width:26%;height:22%}#board.atbush{left:71%;top:40%;width:16%;height:30%}#board.onpond{top:66%;height:15%;width:50%;gap:3%}#board.onpond span{display:block;transform:rotate(70deg)}#board.onpond svg{height:100%;animation:floaty 2.4s ease-in-out infinite}@keyframes floaty{50%{transform:translateY(-10%) rotate(6deg)}}
 #stage.dancing #aara{animation:aDance .5s ease-in-out infinite alternate!important}@keyframes aDance{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-4%) rotate(5deg)}}
 .dancing #arm{animation:wave .5s ease-in-out infinite alternate!important}.dancing #armL{animation:waveL .5s ease-in-out infinite alternate-reverse!important}@keyframes waveL{to{transform:rotate(120deg)}}
 #stage.dancing #mayil{animation:mDance .5s ease-in-out infinite alternate!important}@keyframes mDance{from{transform:translateY(0) rotate(6deg)}to{transform:translateY(-5%) rotate(-6deg)}}

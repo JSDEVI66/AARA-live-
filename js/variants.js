@@ -37,10 +37,10 @@ function makeRun(){
  const run=JSON.parse(JSON.stringify(EP).replace(/\{(\w+)\}/g,(m,k)=>k in V.tok?V.tok[k].replace(/"/g,''):m));
  const allN=NUMW.slice(1).concat(['1','2','3','4','5','6','7','8','9','10','hundred','100']);
  for(const node of run){for(const s of node.steps){if(s[0]!=='ask')continue;const q=s[1];
-  if(node.id==='count5'){q.right=[NUMW[n],String(n)];q.wrongw=allN.filter(w=>!q.right.includes(w));q.choices=nOpts.map(x=>({pic:'n'+x,lab:String(x),ok:x===n}))}
-  if(node.id==='colour'){q.right=COLS[col].w;q.wrongw=Object.keys(COLS).filter(x=>x!==col).flatMap(x=>COLS[x].w).concat(['purple','pink','orange','black']);q.choices=cOpts.map(x=>({pic:'c'+x,lab:cap(x),ok:x===col}))}
-  if(node.id==='letter'){q.right=PICW[LT.pic];q.wrongw=lOpts.filter(x=>x!==LT.pic).flatMap(x=>PICW[x]);q.choices=lOpts.map(x=>({pic:'p'+x,lab:cap(x),ok:x===LT.pic}))}
-  if(node.id==='shape'){q.right=SHAPES[shape].w;q.wrongw=Object.keys(SHAPES).filter(x=>x!==shape).flatMap(x=>SHAPES[x].w).concat(['banana','heart','rectangle']);q.choices=sOpts.map(x=>({pic:'s'+x,lab:cap(x),ok:x===shape}))}
+  if((node.kind||node.id)==='count5'){q.right=[NUMW[n],String(n)];q.wrongw=allN.filter(w=>!q.right.includes(w));q.choices=nOpts.map(x=>({pic:'n'+x,lab:String(x),ok:x===n}))}
+  if((node.kind||node.id)==='colour'){q.right=COLS[col].w;q.wrongw=Object.keys(COLS).filter(x=>x!==col).flatMap(x=>COLS[x].w).concat(['purple','pink','orange','black']);q.choices=cOpts.map(x=>({pic:'c'+x,lab:cap(x),ok:x===col}))}
+  if((node.kind||node.id)==='letter'){q.right=PICW[LT.pic];q.wrongw=lOpts.filter(x=>x!==LT.pic).flatMap(x=>PICW[x]);q.choices=lOpts.map(x=>({pic:'p'+x,lab:cap(x),ok:x===LT.pic}))}
+  if((node.kind||node.id)==='shape'){q.right=SHAPES[shape].w;q.wrongw=Object.keys(SHAPES).filter(x=>x!==shape).flatMap(x=>SHAPES[x].w).concat(['banana','heart','rectangle']);q.choices=sOpts.map(x=>({pic:'s'+x,lab:cap(x),ok:x===shape}))}
  }}
  return run;
 }
