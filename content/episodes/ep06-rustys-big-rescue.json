@@ -41,7 +41,7 @@
      "m",
      [
       "Rescue pup Rusty, reporting for duty! Ready to roll!",
-      "Woof! I'm Rusty, the rescue pup! No job too big, no pup too small!"
+      "Woof! I'm Rusty, the puppy detective! My nose can find anything!"
      ]
     ],
     [
@@ -437,7 +437,7 @@
    "steps": [
     [
      "m",
-     "My nose is on the case! Sniff like a rescue pup!"
+     "My nose is on the case! Sniff like a puppy detective!"
     ],
     [
      "move",
