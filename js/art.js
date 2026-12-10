@@ -57,5 +57,5 @@ const BOARD={
  lock:`<div style="height:90%;aspect-ratio:1">${svgw('<rect x="10" y="30" width="80" height="64" rx="10" fill="#c98a2b"/><path d="M30 30 V18 Q50 0 70 18 V30" stroke="#8a5a1a" stroke-width="8" fill="none"/><circle cx="50" cy="62" r="20" fill="#ff7043"/>').replace('<svg','<svg style="height:100%"')}</div>`,
  M:`<div style="font-size:min(22vw,40vh);font-weight:800;color:#fff;line-height:1;text-shadow:0 6px 0 #0f8b8d">M</div>`
 };
-function tail(n){$('#tail').innerHTML=Array.from({length:n},(_,i)=>{const a=-70+i*(140/9);return `<use href="#fe" x="-20" y="-120" width="40" height="120" transform="translate(112 170) rotate(${n>1?a:0}) scale(1.05)" style="color:#2ec4b6"/>`}).join('')}
+function tail(n){$('#tail').innerHTML=Array.from({length:n},(_,i)=>{const a=-70+i*(140/9);return `<use href="#fe" x="-20" y="-120" width="40" height="120" transform="translate(112 178) rotate(${n>1?a:0}) scale(1.05)" style="color:#2ec4b6"/>`}).join('')}
 
