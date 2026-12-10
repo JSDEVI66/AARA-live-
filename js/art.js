@@ -27,7 +27,7 @@ function aaraSVG(g){
  <g fill="#7a3b12" stroke="${ol}" stroke-width="1.5"><ellipse cx="76" cy="312" rx="16" ry="8"/><ellipse cx="124" cy="312" rx="16" ry="8"/></g><g fill="#ffb627"><circle cx="78" cy="307" r="3"/><circle cx="122" cy="307" r="3"/></g>
  ${arm(66,52)}${arm(134,148,1)}${body}${sleeves}
  <rect x="91" y="138" width="18" height="22" fill="#8d5524"/>
- <circle cx="52" cy="106" r="9" fill="#a0632e" stroke="${ol}" stroke-width="1.5"/><circle cx="148" cy="106" r="9" fill="#a0632e" stroke="${ol}" stroke-width="1.5"/>
+ <g id="head"><circle cx="52" cy="106" r="9" fill="#a0632e" stroke="${ol}" stroke-width="1.5"/><circle cx="148" cy="106" r="9" fill="#a0632e" stroke="${ol}" stroke-width="1.5"/>
  <circle cx="100" cy="100" r="48" fill="${sk}" stroke="${ol}" stroke-width="2"/>${fringe}
  ${G?'<circle cx="100" cy="84" r="3.2" fill="#e53935"/>':''}
  <g stroke="#241510" stroke-width="3" stroke-linecap="round" fill="none"><path d="M74 88 Q82 83 90 87"/><path d="M110 87 Q118 83 126 88"/></g>
@@ -36,7 +36,7 @@ function aaraSVG(g){
  ${G?'<g stroke="#2b1408" stroke-width="2" stroke-linecap="round"><path d="M74 98 L70 95"/><path d="M126 98 L130 95"/></g>':''}
  <path d="M97 113 Q100 117 103 113" stroke="#6b3410" stroke-width="2.5" fill="none" stroke-linecap="round"/>
  <path id="mouth" d="M88 122 Q100 138 112 122 Q100 126 88 122Z" fill="#7a1f1f" stroke="#5a1f0f" stroke-width="2" stroke-linejoin="round"/><ellipse cx="100" cy="129" rx="5" ry="2.5" fill="#ff8a80"/>
- <g fill="#ff7b7b" opacity=".45"><ellipse cx="70" cy="118" rx="8" ry="5"/><ellipse cx="130" cy="118" rx="8" ry="5"/></g>`;
+ <g fill="#ff7b7b" opacity=".45"><ellipse cx="70" cy="118" rx="8" ry="5"/><ellipse cx="130" cy="118" rx="8" ry="5"/></g></g>`;
 }
 const svgw=(inner,vb='0 0 100 100')=>`<svg viewBox="${vb}" aria-hidden="true">${inner}</svg>`;
 const feather=c=>svgw(`<use href="#fe" width="40" height="120" style="color:${c}"/>`,'0 0 40 120');

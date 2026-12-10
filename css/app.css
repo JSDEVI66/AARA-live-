@@ -29,9 +29,25 @@ h1{font-size:40px;line-height:1.05;margin:0 0 6px;text-wrap:balance}h2{font-size
 /* stage */
 #stage{position:fixed;inset:0;background:#120d3a;overflow:hidden}
 #scene{position:absolute;inset:0;width:100%;height:100%}
-#aara{position:absolute;left:3%;bottom:16%;height:62%;animation:bob 3s ease-in-out infinite}
+#aara{position:absolute;left:3%;bottom:16%;height:62%;transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.012,1.022)}}
+#head,#mhead{transform-box:fill-box;transform-origin:50% 95%;transition:transform .5s}
+.listen #head{transform:rotate(-7deg) translateY(1%)}.listen #mhead{transform:rotate(8deg)}
+#aara.talk #head{animation:nod 1.4s ease-in-out infinite}@keyframes nod{25%{transform:rotate(3deg)}75%{transform:rotate(-3deg)}}
+#mayil.talk #mhead{animation:peck .45s ease-in-out infinite alternate}@keyframes peck{to{transform:rotate(-6deg) translateY(3%)}}
+#mayil:not(.talk) #mhead{animation:look 7s ease-in-out infinite}@keyframes look{0%,70%,100%{transform:rotate(0)}76%,88%{transform:rotate(-10deg)}}
+#mayil .tail{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite}@keyframes sway{50%{transform:rotate(2deg) scale(1.02)}}
+#canopy{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite}
+.cloud{animation:drift 70s linear infinite}.c1{animation-duration:80s}.c2{animation-name:drift2;animation-duration:110s;animation-delay:-50s}
+@keyframes drift{from{transform:translate(-200px,130px)}to{transform:translate(1800px,130px)}}
+@keyframes drift2{from{transform:translate(-250px,230px)}to{transform:translate(1850px,230px)}}
+.bf{animation:flap .18s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}.b2{animation-duration:.22s}@keyframes flap{to{transform:scaleX(.25)}}
+.twinkle circle{animation:tw 3s ease-in-out infinite}.twinkle circle:nth-child(2n){animation-delay:-1.5s}@keyframes tw{50%{opacity:.2}}
+.spark{position:absolute;width:14px;height:14px;pointer-events:none;background:radial-gradient(#fff,#ffd257 40%,transparent 70%);border-radius:50%;animation:spark .9s ease-out forwards}
+@keyframes spark{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+
 #mayil{position:absolute;right:3%;bottom:15%;height:50%;animation:bob 2.4s ease-in-out infinite reverse;transition:right 1.6s cubic-bezier(.3,1.4,.5,1)}#mayil.out{right:-45%}
-.talk{animation:bob .5s ease-in-out infinite!important}
+#mayil.talk{animation:bob .9s ease-in-out infinite!important}
 @keyframes bob{50%{transform:translateY(-2.5%)}}
 #halo{opacity:calc(.35 + var(--g)*.65);transform-origin:100px 90px;transform:scale(calc(.9 + var(--g)*.35));transition:opacity .5s,transform .5s}
 .listen #halo{animation:flick 1.2s ease-in-out infinite}
@@ -59,7 +75,7 @@ h1{font-size:40px;line-height:1.05;margin:0 0 6px;text-wrap:balance}h2{font-size
 .tail use{transition:opacity .6s}
 #pausecard{position:absolute;inset:0;background:#000b;display:none;place-items:center;text-align:center}
 .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
-#arm{transform-box:fill-box;transform-origin:10% 5%}#armL{transform-box:fill-box;transform-origin:90% 5%}#aara.talk{animation:bob 3s ease-in-out infinite!important}.talk #arm{animation:gest 1.3s ease-in-out infinite alternate}.talk #armL{animation:gestL 1.6s ease-in-out infinite alternate}@keyframes gest{0%{transform:rotate(0)}50%{transform:rotate(-28deg)}100%{transform:rotate(-12deg)}}@keyframes gestL{0%{transform:rotate(4deg)}60%{transform:rotate(22deg)}100%{transform:rotate(10deg)}}.moving #arm{animation:wave .6s ease-in-out infinite alternate}@keyframes wave{to{transform:rotate(-120deg)}}
+#arm{transform-box:fill-box;transform-origin:10% 5%}#armL{transform-box:fill-box;transform-origin:90% 5%}#aara.talk{animation:breathe 3.2s ease-in-out infinite!important}.talk #arm{animation:gest 1.3s ease-in-out infinite alternate}.talk #armL{animation:gestL 1.6s ease-in-out infinite alternate}@keyframes gest{0%{transform:rotate(0)}50%{transform:rotate(-28deg)}100%{transform:rotate(-12deg)}}@keyframes gestL{0%{transform:rotate(4deg)}60%{transform:rotate(22deg)}100%{transform:rotate(10deg)}}.moving #arm{animation:wave .6s ease-in-out infinite alternate}@keyframes wave{to{transform:rotate(-120deg)}}
 .talk #mouth{animation:yak .25s infinite alternate;transform-box:fill-box;transform-origin:top}@keyframes yak{to{transform:scaleY(.55)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:600px) and (orientation:portrait){#aara{height:34%;bottom:30%}#mayil{height:26%;bottom:30%}#board{width:80%;top:12%;height:30%}#choices{bottom:15%}}

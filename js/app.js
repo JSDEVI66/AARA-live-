@@ -24,7 +24,7 @@ gear.onpointerdown=()=>{holdT=setTimeout(()=>{paintSetup();$('#nm').value=S.name
 let feathers=0,log=[],t0=0,actx=null;
 const glow=v=>$('#aara').style.setProperty('--g',v);
 const baseGlow=()=>.3+feathers*.05;
-function burst(){const a=$('#aara');a.classList.remove('burst');void a.offsetWidth;a.classList.add('burst');glow(Math.min(1,baseGlow()+.2))}
+function burst(){const st=$('#stage'),r=$('#aara').getBoundingClientRect();for(let i=0;i<14;i++){const s=document.createElement('span'),a=i/14*6.283,d=80+Math.random()*90;s.className='spark';s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height*.28)+'px';s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');st.appendChild(s);setTimeout(()=>s.parentNode&&s.parentNode.removeChild(s),1000)}const a=$('#aara');a.classList.remove('burst');void a.offsetWidth;a.classList.add('burst');glow(Math.min(1,baseGlow()+.2))}
 function getF(n){feathers=Math.min(10,feathers+n);tail(feathers);glow(baseGlow())}
 function flashTail(i){const u=document.querySelectorAll('#tail use')[i];if(u){u.style.color='#ffd257';u.style.filter='drop-shadow(0 0 6px #fff)';setTimeout(()=>{u.style.color='#2ec4b6';u.style.filter=''},700)}}
 function fly(){const el=$('#board .fl svg');if(!el){getF(1);return}
