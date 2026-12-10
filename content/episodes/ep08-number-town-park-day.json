@@ -276,8 +276,8 @@
     [
      "move",
      "March!",
-     "March to the park, holding hands",
-     6,
+     "Knees up high and march like the numbers",
+     8,
      [
       "Let's march to the park! Left, right, left, right!",
       "March, march, march! Hold hands like Number Town!"
@@ -287,7 +287,15 @@
      "m",
      "We're at the park! I see swings and a slide!"
     ]
-   ]
+   ],
+   "show": [
+    3,
+    1,
+    2,
+    4,
+    5
+   ],
+   "showact": "march"
   },
   {
    "id": "pickpark",
@@ -609,21 +617,17 @@
     ],
     [
      "move",
-     "Wee-woo!",
-     "Drive the ambulance, hands on the wheel",
-     5,
-     "Be the ambulance! Hands on the wheel... wee-woo, wee-woo!"
+     "Drive!",
+     "Hands on the wheel and steer like Eight",
+     6,
+     "Drive like Eight! Hands on the wheel... turn, turn... wee-woo, wee-woo!"
     ],
     [
      "a",
      "Eight helps Two into the ambulance, very gently. Two holds Three's hand. He feels brave."
     ]
    ],
-   "show": [
-    8,
-    2,
-    3
-   ]
+   "showact": "drive"
   },
   {
    "id": "doctor",

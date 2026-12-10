@@ -28,7 +28,11 @@ GEN.fixed=function(node){const a=node.ans,c=numChoices(a,node.pool||[a-1,a+1,a+2
  if(node.pics)c.choices.forEach(x=>{const v=+x.lab;if(PIC['nt'+v]&&NT[v])x.pic='nt'+v});
  return {...c,right:numRight(a),tok:{qa:numW(a),Qa:cap(numW(a))},board:node.show?ntRow(node.show):''}};
 const _boardFor8=boardFor;
-boardFor=function(node){if(node.show&&!node._board)return ntRow(node.show,node.showh);return _boardFor8(node)};
+const ambo=()=>`<div class="ntact drive" style="height:88%;display:flex;justify-content:center;width:100%"><span class="amb" style="height:100%;aspect-ratio:1.6">${svgw(`<g class="ambbody"><rect x="10" y="40" width="120" height="58" rx="10" fill="#fff" stroke="#c62828" stroke-width="3"/><path d="M130 52 H158 L172 76 V98 H130Z" fill="#fff" stroke="#c62828" stroke-width="3"/><rect x="138" y="58" width="20" height="16" rx="3" fill="#90caf9"/><rect x="10" y="74" width="162" height="6" fill="#e53935"/><path d="M44 50 v20 M34 60 h20" stroke="#e53935" stroke-width="6"/><rect x="64" y="30" width="18" height="10" rx="3" fill="#29b6f6" class="ntlight"/>
+ <svg x="84" y="6" width="52" height="74" viewBox="0 0 100 142">${numChar(8).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>
+ <g class="ntwheel" style="transform-origin:122px 64px"><circle cx="122" cy="64" r="11" fill="none" stroke="#333" stroke-width="4"/><path d="M111 64 H133 M122 53 V75" stroke="#333" stroke-width="3"/></g></g>
+ <g class="ntw"><circle cx="45" cy="100" r="13" fill="#333"/><circle cx="45" cy="100" r="5" fill="#bbb"/><circle cx="145" cy="100" r="13" fill="#333"/><circle cx="145" cy="100" r="5" fill="#bbb"/></g>`,'0 0 180 116').replace('<svg','<svg style="height:100%;overflow:visible"')}</span></div>`;
+boardFor=function(node){if(node.showact==='drive')return ambo();if(node.show&&!node._board){const r=ntRow(node.show,node.showh);return node.showact?r.replace('<div style=','<div class="ntact '+node.showact+'" style='):r}return _boardFor8(node)};
 /* the sidekick can collect something else in a special episode (episode field "collect") */
 const _useSide8=useSide;
 useSide=function(k){_useSide8(k);const C=EPD&&EPD.collect;if(C)SK=Object.assign(Object.create(SK),C,{col:C.rainbow?(i=>RAINBOW[i%RAINBOW.length]):SK.col})};
