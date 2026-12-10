@@ -90,3 +90,6 @@ h1{font-size:40px;line-height:1.05;margin:0 0 6px;text-wrap:balance}h2{font-size
 svg:has(image.pose){overflow:visible}
 image.pose{display:none}image.pose.on{display:inline}
 #stage.dancing #aara:has(image.pose){animation:aSway 1s ease-in-out infinite alternate!important}@keyframes aSway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
+
+/* final friend art */
+image.fpose{display:none}image.fpose.on{display:inline}#mayil:has(image.fpose){overflow:visible}

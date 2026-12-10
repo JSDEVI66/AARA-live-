@@ -13,6 +13,7 @@ TV-first learning episodes for ages 3–7. Aara, a glowing child guide, and an a
 | `css/app.css` | Look and layout |
 | `js/core.js` | Settings (localStorage `aara.v1`), helpers |
 | `js/art.js` | Fallback SVG Aara and props |
+| `js/friend-art.js`, `art/friends/` | **Final** animal-friend art, 9 poses each; friends listed in `FART` use it, others keep the SVG |
 | `js/aara-art.js`, `art/aara/` | **Final** Aara art, girl and boy: 9 poses each (neutral, talk, blink, wave, think, explain, cheer, dance, happy), picked from what happens on stage |
 | `js/sidekicks.js` | **Placeholder** art for the friends (Pip, Bunny, Ballu, Jumbo), their items and the collected-items meter |
 | `js/speech.js` | **Placeholder** voice (browser TTS) and speech recognition (on-device first, Google online only with parent consent, taps always) |

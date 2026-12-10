@@ -17,10 +17,13 @@ aaraSVG=function(g){
 let poseNow='neutral',poseUntil=0,flap=0,nextBlink=Date.now()+3000,lastBurst=0;
 function setPose(p){if(!ART[artG].poses.includes(p))p=POSE_ALT[p]||'neutral';if(p===poseNow)return;const a=$('#aara');if(!a)return;const ims=a.querySelectorAll('image.pose');if(!ims.length)return;
  ims.forEach(i=>i.classList.toggle('on',i.dataset.p===p));poseNow=p}
+let burstAt=0;
+// app.js keeps the 'burst' class on, so notice each new burst by wrapping burst() itself
+function hookBurst(){if(typeof burst==='function'&&!burst._w){const b=burst;burst=function(){burstAt=Date.now();return b.apply(this,arguments)};burst._w=1}}
 function poseTick(){
  const a=$('#aara'),st=$('#stage');if(!a||!st||!st.classList.contains('on')||!a.querySelector('image.pose'))return;
  const now=Date.now(),cap=($('#cap')||{}).textContent||'',mv=($('#move')||{}).textContent||'';
- if(a.classList.contains('burst')&&now-lastBurst>1500){lastBurst=now;poseUntil=now+1300;setPose('cheer');return}
+ hookBurst();if(burstAt>lastBurst){lastBurst=burstAt;poseUntil=now+1300;setPose('cheer');return}
  if(now<poseUntil)return;
  flap++;
  if(st.classList.contains('dancing')){setPose(flap%8<4?'dance':'cheer');return}
