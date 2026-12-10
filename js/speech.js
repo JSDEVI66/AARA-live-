@@ -1,16 +1,18 @@
 /* Aara Live: voice out (TTS placeholder) and ears (speech recognition, dictation, taps). Classic script: shares globals with the other files in js/. */
 'use strict';
 /* ---------- voice out (PLACEHOLDER: replace with recorded clips) ---------- */
-let voice=null;
+let voice=null,mvoice=null;
 const pickVoice=()=>{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
  const score=x=>(/en[-_]IN/i.test(x.lang)?40:/en[-_]GB/i.test(x.lang)?20:/en[-_]US/i.test(x.lang)?15:0)+(/natural|neural|online|premium|enhanced/i.test(x.name)?30:0)+(/google/i.test(x.name)?20:0)+(x.localService?0:5);
- voice=v.sort((a,b)=>score(b)-score(a))[0]||null};
+ const s=v.sort((a,b)=>score(b)-score(a));voice=s[0]||null;
+ // Mayil gets a different voice from Aara when the device has one with the same accent quality
+ mvoice=s.find(x=>x!==voice&&x.lang===(voice&&voice.lang))||s.find(x=>x!==voice&&score(x)>=score(voice)-25)||voice};
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 let interrupted=false,paused=false,quit=false,resumeR=null;
 function speak(who,text){return new Promise(res=>{
  if(!('speechSynthesis' in window))return setTimeout(res,600+text.length*55);
- const u=new SpeechSynthesisUtterance(text.replace(/&/g,' and '));if(voice)u.voice=voice;u.lang=voice?voice.lang:'en-IN';
- u.rate=who==='m'?1.02:.88;u.pitch=who==='m'?1.9:(S.g==='boy'?.95:1.3);
+ const u=new SpeechSynthesisUtterance(text.replace(/&/g,' and '));const vv=who==='m'?mvoice:voice;if(vv)u.voice=vv;u.lang=vv?vv.lang:'en-IN';
+ u.rate=who==='m'?1.08:.88;u.pitch=who==='m'?(mvoice&&mvoice!==voice?1.15:1.4):(S.g==='boy'?.95:1.2);
  let done=false;const fin=()=>{if(!done){done=true;clearTimeout(t);res()}};
  u.onend=fin;u.onerror=fin;const t=setTimeout(fin,2000+text.length*95);speechSynthesis.cancel();speechSynthesis.speak(u);
 })}
