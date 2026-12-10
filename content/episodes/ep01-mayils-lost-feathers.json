@@ -374,7 +374,7 @@
   {
    "id": "colour",
    "kind": "colour",
-   "skill": "Colour: {col}",
+   "skill": "Color: {col}",
    "scene": "tree",
    "board": "fcol",
    "steps": [
@@ -395,14 +395,14 @@
     ],
     [
      "m",
-     "But it's getting dark, and I'm not sure of the colour. Is it {colGuess}? Hmm, I don't think so."
+     "But it's getting dark, and I'm not sure of the color. Is it {colGuess}? Hmm, I don't think so."
     ],
     [
      "ask",
      {
       "prompt": [
-       "{name}, can you help Mayil? What colour is this feather?",
-       "{name}, you have super eyes. What colour is it?"
+       "{name}, can you help Mayil? What color is this feather?",
+       "{name}, you have super eyes. What color is it?"
       ],
       "right": [],
       "wrongw": [],

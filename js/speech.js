@@ -3,7 +3,7 @@
 /* ---------- voice out (PLACEHOLDER: replace with recorded clips) ---------- */
 let voice=null,mvoice=null,ALLV=[];
 const pickVoice=()=>{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
- const score=x=>(/en[-_]IN/i.test(x.lang)?40:/en[-_]GB/i.test(x.lang)?20:/en[-_]US/i.test(x.lang)?15:0)+(/natural|neural|online|premium|enhanced/i.test(x.name)?30:0)+(/google/i.test(x.name)?20:0)+(x.localService?0:5);
+ const score=x=>(/en[-_]US/i.test(x.lang)?40:/en[-_]GB/i.test(x.lang)?15:/en[-_]IN/i.test(x.lang)?10:0)+(/natural|neural|online|premium|enhanced/i.test(x.name)?30:0)+(/google/i.test(x.name)?20:0)+(x.localService?0:5);
  const s=v.sort((a,b)=>score(b)-score(a));voice=s[0]||null;
  // Mayil gets a different voice from Aara when the device has one with the same accent quality
  mvoice=s.find(x=>x!==voice&&x.lang===(voice&&voice.lang))||s.find(x=>x!==voice&&score(x)>=score(voice)-25)||voice;
@@ -17,7 +17,7 @@ if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pick
 let interrupted=false,paused=false,quit=false,resumeR=null;
 function speak(who,text){return new Promise(res=>{
  if(!('speechSynthesis' in window))return setTimeout(res,600+text.length*55);
- const u=new SpeechSynthesisUtterance(text.replace(/&/g,' and '));const vv=who==='m'?mvoice:voice;if(vv)u.voice=vv;u.lang=vv?vv.lang:'en-IN';
+ const u=new SpeechSynthesisUtterance(text.replace(/&/g,' and '));const vv=who==='m'?mvoice:voice;if(vv)u.voice=vv;u.lang=vv?vv.lang:'en-US';
  u.rate=who==='m'?1.08:.88;u.pitch=who==='m'?(S.mv?1.05:(mvoice&&mvoice!==voice?1.15:1.4)):(S.g==='boy'?.95:1.2);
  let done=false;const fin=()=>{if(!done){done=true;clearTimeout(t);res()}};
  u.onend=fin;u.onerror=fin;const t=setTimeout(fin,2000+text.length*95);speechSynthesis.cancel();speechSynthesis.speak(u);
@@ -41,8 +41,8 @@ async function setupEars(){
  ears='tap';local=false;if(S.consent==='tap')return;
  if(S.consent==='cloud'&&dictReady){dict=dictReady;ears='dict';return}
  if(SR){
-  if(SR.available){try{const st=await SR.available({langs:['en-IN'],processLocally:true});
-   if(st==='available')local=true;else if((st==='downloadable'||st==='downloading')&&SR.install)local=!!(await SR.install({langs:['en-IN'],processLocally:true}))}catch(e){}}
+  if(SR.available){try{const st=await SR.available({langs:['en-US'],processLocally:true});
+   if(st==='available')local=true;else if((st==='downloadable'||st==='downloading')&&SR.install)local=!!(await SR.install({langs:['en-US'],processLocally:true}))}catch(e){}}
   if(local||S.consent==='cloud'){ears='native';return}
  }
 
@@ -69,7 +69,7 @@ function listen(q,ms){return new Promise(res=>{
  const t1=Date.now();curEnd=end;
  if(ears==='dict'){listener=(x,f)=>{if(Date.now()-t1>900)onText(x,f)}}
  else if(ears==='native'){
-  rec=new SR();rec.lang='en-IN';rec.interimResults=true;rec.maxAlternatives=5;rec.continuous=false;if(local)rec.processLocally=true;
+  rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.maxAlternatives=5;rec.continuous=false;if(local)rec.processLocally=true;
   rec.onresult=e=>{const r=e.results[e.results.length-1];const all=[...r].map(a=>a.transcript).join(' | ');onText(all,r.isFinal)};
   rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='language-not-supported'){ears='tap';rec=null;$('#micmode').textContent='Mic: blocked here (taps only)'}};
   rec.onend=()=>{if(!over&&rec&&ears==='native')try{rec.start()}catch(e){}};

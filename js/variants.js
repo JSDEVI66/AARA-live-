@@ -1,14 +1,14 @@
-/* Aara Live: per-run variety: numbers, colours, shapes, letters. Classic script: shares globals with the other files in js/. */
+/* Aara Live: per-run variety: numbers, colors, shapes, letters. Classic script: shares globals with the other files in js/. */
 'use strict';
-/* ---------- variants: numbers, colour and shape change every run ---------- */
+/* ---------- variants: numbers, color and shape change every run ---------- */
 const NUMW=['zero','one','two','three','four','five','six','seven','eight','nine','ten'];
-const COLS={blue:{hex:'#1e63d6',w:['blue','blu','bloo','neela','neelam','nila'],like:'Like the sky',hint:"It's the colour of the sky on a sunny day.",may:'Blue, just like my neck.'},
- red:{hex:'#e53935',w:['red','laal','lal','sivappu','sigappu'],like:'Like a ripe tomato',hint:"It's the colour of a ripe tomato.",may:'Red, like a juicy tomato.'},
- yellow:{hex:'#ffd600',w:['yellow','peela','manjal'],like:'Like a banana',hint:"It's the colour of a banana.",may:'Yellow, like a sunny banana.'},
- orange:{hex:'#fb8c00',w:['orange','oranges','santra','narangi'],like:'Like a juicy orange',hint:"It's the colour of a juicy orange fruit.",may:'Orange, like a yummy orange!'},
- purple:{hex:'#8e24aa',w:['purple','violet','baingani','jamun'],like:'Like grapes',hint:"It's the colour of grapes.",may:'Purple, like sweet grapes!'},
- pink:{hex:'#ec407a',w:['pink','gulabi','rose'],like:'Like a lotus flower',hint:"It's the colour of a lotus flower.",may:'Pink, like a pretty lotus!'},
- green:{hex:'#43a047',w:['green','hara','pachai','pacha'],like:'Like a leaf',hint:"It's the colour of the leaves on the tree.",may:'Green, just like my wing.'}};
+const COLS={blue:{hex:'#1e63d6',w:['blue','blu','bloo','neela','neelam','nila'],like:'Like the sky',hint:"It's the color of the sky on a sunny day.",may:'Blue, just like my neck.'},
+ red:{hex:'#e53935',w:['red','laal','lal','sivappu','sigappu'],like:'Like a ripe tomato',hint:"It's the color of a ripe tomato.",may:'Red, like a juicy tomato.'},
+ yellow:{hex:'#ffd600',w:['yellow','peela','manjal'],like:'Like a banana',hint:"It's the color of a banana.",may:'Yellow, like a sunny banana.'},
+ orange:{hex:'#fb8c00',w:['orange','oranges','santra','narangi'],like:'Like a juicy orange',hint:"It's the color of a juicy orange fruit.",may:'Orange, like a yummy orange!'},
+ purple:{hex:'#8e24aa',w:['purple','violet','baingani','jamun'],like:'Like grapes',hint:"It's the color of grapes.",may:'Purple, like sweet grapes!'},
+ pink:{hex:'#ec407a',w:['pink','gulabi','rose'],like:'Like a lotus flower',hint:"It's the color of a lotus flower.",may:'Pink, like a pretty lotus!'},
+ green:{hex:'#43a047',w:['green','hara','pachai','pacha'],like:'Like a leaf',hint:"It's the color of the leaves on the tree.",may:'Green, just like my wing.'}};
 const SHAPES={circle:{w:['circle','circles','round','gol','vattam','ring'],clue:'It has no corners at all. It goes round and round.',hint:"It's round, like a ball.",svg:'<circle cx="50" cy="50" r="38" fill="#ff7043"/>'},
  square:{w:['square','squares','box'],clue:'It has four sides, all the same, and four corners.',hint:'It has four corners, like a window.',svg:'<rect x="14" y="14" width="72" height="72" fill="#7e57c2"/>'},
  triangle:{w:['triangle','triangles'],clue:'It has three sides and three pointy corners.',hint:'It has three corners, like a samosa.',svg:'<path d="M50 10 L90 88 H10Z" fill="#26a69a"/>'},
