@@ -1,0 +1,928 @@
+{
+ "id": "ep05",
+ "title": "Luna's Lost Stars",
+ "ages": "5-6",
+ "sidekick": "luna",
+ "minutes": 8,
+ "level": {
+  "goal": 12,
+  "choices": 3,
+  "wait": 9000,
+  "nums": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "shapes": [
+   "circle",
+   "square",
+   "triangle",
+   "star",
+   "heart",
+   "oval",
+   "rectangle",
+   "diamond"
+  ],
+  "afterMin": 4,
+  "afterMax": 11
+ },
+ "nodes": [
+  {
+   "id": "hello",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "a",
+     [
+      "Hi, {name}! I'm Aara. See my halo? Today it's going to sparkle!",
+      "Hello, {name}! It's Aara! Something magic is coming. Can you feel it?"
+     ]
+    ],
+    [
+     "a",
+     [
+      "Listen... clip-clop, clip-clop. And I hear tiny bells! My magic friend is coming! Here she comes!",
+      "Look, a little rainbow in the sky! That means my friend is coming! Here she comes!"
+     ]
+    ],
+    [
+     "enter"
+    ],
+    [
+     "sfx",
+     "chime"
+    ],
+    [
+     "m",
+     [
+      "Hello! I'm Luna the unicorn! My horn can make stars!",
+      "Ta-da! I'm Luna! I'm a unicorn, and I put the stars in the sky every night!"
+     ]
+    ],
+    [
+     "a",
+     "Luna is kind and gentle, and she loves to gallop!"
+    ],
+    [
+     "move",
+     "Gallop!",
+     "Gallop like Luna",
+     6,
+     "Let's gallop like Luna! Clip-clop, clip-clop, knees up high!"
+    ],
+    [
+     "a",
+     "{praise} My halo is sparkling already!"
+    ]
+   ]
+  },
+  {
+   "id": "problem",
+   "skill": "Joining in",
+   "scene": "tree",
+   "steps": [
+    [
+     "m",
+     [
+      "I was sliding down a rainbow with my bag of twelve stars, and whoops! The bag opened! The stars fell into the garden!",
+      "I was polishing my twelve stars, and I sneezed a sparkly sneeze! Ah-choo! The stars flew all over the garden!"
+     ]
+    ],
+    [
+     "sfx",
+     "whoosh"
+    ],
+    [
+     "a",
+     "Oh no, Luna! Tonight the sky will be dark without your stars!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, will you help us find Luna's stars before night? Say yes!",
+       "We need a star helper. Will you help, {name}? Say yes!"
+      ],
+      "right": [
+       "yes",
+       "yeah",
+       "yep",
+       "yah",
+       "ya",
+       "ok",
+       "okay",
+       "sure",
+       "help",
+       "yay"
+      ],
+      "wrongw": [
+       "no",
+       "nope"
+      ],
+      "choices": [
+       {
+        "pic": "yes",
+        "lab": "Yes!",
+        "ok": true
+       }
+      ],
+      "onRight": [
+       [
+        "a",
+        "{praise} Star hunt, let's go!"
+       ],
+       [
+        "m",
+        "Thank you! You're magic, {name}!"
+       ]
+      ],
+      "onWrong": [],
+      "onSilence": [
+       [
+        "a",
+        "Say yes, nice and loud! Or tap the big yes."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "The sky needs its stars. Let's help Luna, just a little!"
+       ]
+      ],
+      "tries": 1
+     }
+    ]
+   ]
+  },
+  {
+   "id": "pickhunt",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "choose",
+     {
+      "key": "hunt",
+      "prompt": [
+       "Where should we look first, {name}? Up in the big tree, or down in the flower bushes?",
+       "Tree or flowers, {name}? Where did the stars land?"
+      ],
+      "opts": [
+       {
+        "id": "tree",
+        "pic": "ptree",
+        "lab": "Tree",
+        "words": [
+         "tree",
+         "trees",
+         "big",
+         "up"
+        ],
+        "then": [
+         [
+          "a",
+          [
+           "The big tree! Good thinking!",
+           "Up in the tree! Let's look!"
+          ]
+         ]
+        ]
+       },
+       {
+        "id": "bush",
+        "pic": "pbush",
+        "lab": "Flowers",
+        "words": [
+         "flower",
+         "flowers",
+         "bush",
+         "bushes",
+         "down"
+        ],
+        "then": [
+         [
+          "a",
+          [
+           "The flower bushes! Great idea!",
+           "Down in the flowers! Let's look!"
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "id": "count_tree",
+   "route": "hunt:tree",
+   "kind": "count5",
+   "skill": "Counting to {num}",
+   "scene": "tree",
+   "board": "fN",
+   "steps": [
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "a",
+     [
+      "Look, up in the branches! Stars twinkling!",
+      "Up in the tree! The stars are glowing!"
+     ]
+    ],
+    [
+     "m",
+     [
+      "They're twinkling so much, I can't count them! Help me, point at each one.",
+      "Too sparkly for me! Can you count them? Point at each one!"
+     ]
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, how many stars can you see?",
+       "Ready, {name}? How many stars?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Num}! {praise} Let's clap {num} times. {numcount}!"
+       ],
+       [
+        "m",
+        [
+         "{Num} stars! Sparkle, sparkle!",
+         "{Num}! You count like magic!"
+        ]
+       ],
+       [
+        "get",
+        "{n}"
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Let's count slowly together. {numcount}! How many?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Count with your finger. One, two... how many? Say it, or tap a picture."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {num}! {numcount}. Great counting together!"
+       ],
+       [
+        "get",
+        "{n}"
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "count_bush",
+   "route": "hunt:bush",
+   "kind": "count5",
+   "skill": "Counting to {num}",
+   "scene": "tree",
+   "board": "fN",
+   "steps": [
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "a",
+     [
+      "Peek in the flowers! Stars hiding!",
+      "Look, the flowers are sparkling! Stars!"
+     ]
+    ],
+    [
+     "m",
+     [
+      "They're twinkling so much, I can't count them! Help me, point at each one.",
+      "Too sparkly for me! Can you count them? Point at each one!"
+     ]
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, how many stars can you see?",
+       "Ready, {name}? How many stars?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Num}! {praise} Let's clap {num} times. {numcount}!"
+       ],
+       [
+        "m",
+        [
+         "{Num} stars! Sparkle, sparkle!",
+         "{Num}! You count like magic!"
+        ]
+       ],
+       [
+        "get",
+        "{n}"
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Let's count slowly together. {numcount}! How many?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Count with your finger. One, two... how many? Say it, or tap a picture."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {num}! {numcount}. Great counting together!"
+       ],
+       [
+        "get",
+        "{n}"
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ],
+   "pos": "atbush2"
+  },
+  {
+   "id": "colour",
+   "kind": "colour",
+   "skill": "Color: {col}",
+   "scene": "tree",
+   "board": "fcol",
+   "pos": "atbush",
+   "steps": [
+    [
+     "sfx",
+     "chime"
+    ],
+    [
+     "m",
+     [
+      "Look, a star in the bush! My stars come in every color.",
+      "I found one! A rainbow star, stuck in the bush!"
+     ]
+    ],
+    [
+     "m",
+     "Is it {colGuess}? Hmm, no, I don't think so."
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, what color is this star?",
+       "You have super eyes, {name}. What color is the star?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Col}! {colLike}! {praise}"
+       ],
+       [
+        "m",
+        "{Col}! Thank you, {name}!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Look again. {colHint}"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {colOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {col}! {colLike}."
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "gallop",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "move",
+     "Gallop!",
+     "Gallop to the gate",
+     8,
+     [
+      "Let's gallop to the garden gate! Clip-clop, clip-clop!",
+      "Ride with Luna! Gallop, gallop, all the way to the gate!"
+     ]
+    ],
+    [
+     "m",
+     "I can see stars shining behind the gate!"
+    ]
+   ]
+  },
+  {
+   "id": "shape",
+   "kind": "shape",
+   "skill": "Shape: {shape}",
+   "scene": "gate",
+   "board": "lock",
+   "steps": [
+    [
+     "a",
+     [
+      "The gate has a magic lock. Name the shape to open it!",
+      "A shape lock! Say the shape, and the gate will open."
+     ]
+    ],
+    [
+     "m",
+     "Here's a clue! {shapeClue}"
+    ],
+    [
+     "ask",
+     {
+      "prompt": "Good clue, Luna! {name}, what shape is it?",
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{praise} {AShape}!"
+       ],
+       [
+        "move",
+        "{Shape}!",
+        "Draw {aShape} in the air",
+        4,
+        "Draw a big {shape} in the air with your finger!"
+       ],
+       [
+        "m",
+        "I'll touch it with my horn. Sparkle!"
+       ],
+       [
+        "sfx",
+        "pop"
+       ],
+       [
+        "m",
+        "And a star was stuck in the lock!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Look again. {shapeHint} Is it {shapeOpts}?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {shapeOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {aShape}! {shapeHint} Sparkle! Open!"
+       ],
+       [
+        "sfx",
+        "pop"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "cross",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "a",
+     "Behind the gate is a pond, and the last stars are on the other side!"
+    ],
+    [
+     "choose",
+     {
+      "key": "cross",
+      "prompt": [
+       "How should we cross the pond, {name}? Jump on the stepping stones, or ride in a little boat?",
+       "Stepping stones or a boat? Which one, {name}?"
+      ],
+      "opts": [
+       {
+        "id": "stones",
+        "pic": "pstones",
+        "lab": "Stones",
+        "words": [
+         "stone",
+         "stones",
+         "stepping",
+         "jump",
+         "jumping"
+        ],
+        "then": [
+         [
+          "move",
+          "Jump!",
+          "Jump from stone to stone",
+          6,
+          "Stepping stones! Ready? Big jump! Hop, hop, hop!"
+         ]
+        ]
+       },
+       {
+        "id": "boat",
+        "pic": "pboat",
+        "lab": "Boat",
+        "words": [
+         "boat",
+         "boats",
+         "ride",
+         "row",
+         "ship"
+        ],
+        "then": [
+         [
+          "move",
+          "Row!",
+          "Row your arms",
+          6,
+          "A boat! All aboard! Row your arms, row, row, row!"
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "m",
+     [
+      "We made it! {praise}",
+      "Across the pond! Magic!"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "after",
+   "kind": "after",
+   "skill": "Number after {aftA}",
+   "scene": "pond",
+   "board": "after",
+   "steps": [
+    [
+     "a",
+     [
+      "Look, a number sign! It says {aftA}. But the next number is missing!",
+      "A number puzzle! First comes {aftA}... then what?"
+     ]
+    ],
+    [
+     "m",
+     "My horn can fix it, but I need the right number!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, what number comes after {aftA}?",
+       "Which number comes right after {aftA}, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{AftB}! {praise} {AftA}, {aftB}!"
+       ],
+       [
+        "m",
+        "{AftB}! Sparkle! And a star popped out of the sign!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Count with me. {aftCount}... What comes after {aftA}?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {aftOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {aftB}! {AftA}, {aftB}. And a star popped out!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "letterid",
+   "kind": "letterid",
+   "skill": "Letter name: {Let}",
+   "scene": "pond",
+   "board": "Lt",
+   "steps": [
+    [
+     "a",
+     [
+      "Look, a big glowing letter by the water!",
+      "Ooh, a letter, shining on a rock!"
+     ]
+    ],
+    [
+     "m",
+     [
+      "My horn made this letter, but I forgot which one! {name}, can you help?",
+      "I know so many letters, but this one is tricky. {name}, do you know it?"
+     ]
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, what letter is this?",
+       "Which letter is it, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{praise} It's the letter {Let}!"
+       ],
+       [
+        "m",
+        "{Let}! You're so clever, {name}!"
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Look again carefully. Is it {letIdOpts}?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {letIdOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's the letter {Let}! Say it with me. {Let}!"
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "letter",
+   "kind": "letter",
+   "skill": "Letter sound: {Let}",
+   "scene": "pond",
+   "board": "Lt",
+   "steps": [
+    [
+     "m",
+     "{letMayil}"
+    ],
+    [
+     "a",
+     "Yes! {Let} is the sound at the start of {lw1}, {lw2} and {lw3}. {letAct}"
+    ],
+    [
+     "move",
+     "{letBig}",
+     "{letSmall}",
+     4,
+     ""
+    ],
+    [
+     "ask",
+     {
+      "prompt": "Which one starts like {lw1} and {lw2}? {letOpts}?",
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Pic}! {praise} {Pic} starts with {Let}, just like {lw1}!"
+       ],
+       [
+        "m",
+        "And a star was hiding next to the {pic}!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Listen carefully. {lw1}, {lw2}... which one starts the same way? {letOpts}?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "{letOpts}? Which one starts like {lw1}?"
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "{Pic}! {Pic} starts with {Let}, like {lw1} and {lw2}. And a star was hiding next to it!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "count12",
+   "skill": "Counting to 12",
+   "scene": "pond",
+   "board": "f10",
+   "where": "in the pond",
+   "steps": [
+    [
+     "a",
+     [
+      "Look, {name}! The last stars are floating in the pond, twinkling!",
+      "Splash! The last stars are shining in the water!"
+     ]
+    ],
+    [
+     "count",
+     12,
+     "Sparkle your fingers"
+    ],
+    [
+     "m",
+     [
+      "Twelve stars! Now the sky will shine tonight! Thank you!",
+      "All twelve! The night sky is saved!"
+     ]
+    ],
+    [
+     "move",
+     "12!",
+     "Ten fingers, then two more",
+     5,
+     "Show me ten fingers... and two more! Twelve!"
+    ]
+   ]
+  },
+  {
+   "id": "dance",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "m",
+     [
+      "Let's have a sparkle dance! Ready, {name}?",
+      "Unicorn dance party! Dance with me, {name}!"
+     ]
+    ],
+    [
+     "a",
+     "Three, two, one... dance party!"
+    ],
+    [
+     "dance",
+     20
+    ],
+    [
+     "a",
+     [
+      "Wow! My halo is shining as bright as the sun!",
+      "What moves! My halo is super bright!"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "bye",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "a",
+     [
+      "We found all twelve stars, {name}! Tonight, look up at the sky. Those are Luna's stars!",
+      "Twelve stars, one happy unicorn! You did it, {name}!"
+     ]
+    ],
+    [
+     "m",
+     [
+      "Thank you, {name}! I'll make the brightest star twinkle just for you tonight!",
+      "You're a real star finder! See you tomorrow, {name}?"
+     ]
+    ],
+    [
+     "move",
+     "High five!",
+     "Give the screen a high five",
+     3,
+     "Bye-bye! Give the screen a big high five!"
+    ]
+   ]
+  }
+ ]
+}

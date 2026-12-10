@@ -5,6 +5,7 @@ const ITEM={
  feather:c=>`<use href="#fe" width="40" height="120" style="color:${c}"/>`,
  carrot:c=>`<g fill="#43a047"><path d="M20 32 Q8 8 12 2 Q22 14 20 32Z"/><path d="M20 32 Q32 6 36 10 Q26 18 20 32Z"/><path d="M20 32 Q18 0 22 0 Q26 16 20 32Z"/></g><path d="M7 36 Q20 26 33 36 L22 114 Q20 119 18 114Z" fill="${c}" stroke="#0003" stroke-width="2"/><g stroke="#0003" stroke-width="2.5" stroke-linecap="round"><path d="M12 52 h7"/><path d="M23 68 h6"/><path d="M15 86 h5"/></g>`,
  banana:c=>`<path d="M16 10 Q2 62 28 110 Q36 114 34 104 Q16 62 26 12Z" fill="${c}" stroke="#9c7a00" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 22 Q12 62 28 100" stroke="#fff6" stroke-width="3" fill="none"/><path d="M15 12 L18 2 L27 4 L26 12Z" fill="#6b4226"/>`,
+ star:c=>`<path d="M20 40 L25.5 54 L40 54 L28.5 63 L33 78 L20 69 L7 78 L11.5 63 L0 54 L14.5 54Z" fill="${c}" stroke="#fff8" stroke-width="1.5" stroke-linejoin="round"/><circle cx="16" cy="56" r="2.5" fill="#fff" opacity=".7"/>`,
  balloon:c=>`<ellipse cx="20" cy="34" rx="18" ry="24" fill="${c}"/><path d="M16 58 L24 58 L20 64Z" fill="${c}"/><path d="M20 64 Q13 80 22 94 Q29 106 18 118" stroke="#555" stroke-width="1.6" fill="none"/><ellipse cx="13" cy="25" rx="4" ry="8" fill="#fff" opacity=".5"/>`
 };
 const SIDE={
@@ -47,6 +48,20 @@ const SIDE={
   <g class="eyes"><ellipse cx="100" cy="88" rx="7" ry="8.5" fill="#2b1408"/><ellipse cx="124" cy="88" rx="7" ry="8.5" fill="#2b1408"/><circle cx="102" cy="85" r="2.4" fill="#fff"/><circle cx="126" cy="85" r="2.4" fill="#fff"/></g>
   <g fill="#5c3a1e"><ellipse cx="108" cy="104" rx="2.2" ry="1.6"/><ellipse cx="116" cy="104" rx="2.2" ry="1.6"/></g><path d="M97 112 Q112 125 127 112" stroke="#5c3a1e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
   <g fill="#ff7b7b" opacity=".4"><ellipse cx="90" cy="108" rx="6" ry="4"/><ellipse cx="134" cy="108" rx="6" ry="4"/></g></g><g id="tail"></g>`},
+ luna:{name:'Luna',kind:'unicorn',item:'star',items:'stars',he:'she',his:'her',him:'her',meter:'float',nostring:1,col:i=>RAINBOW[i%RAINBOW.length],pitch:1.1,rate:.95,
+  svg:`<ellipse cx="112" cy="264" rx="50" ry="6" fill="#0005"/><g id="tail"></g>
+  <g fill="none" stroke-linecap="round" stroke-width="9"><path d="M150 196 Q186 196 184 232" stroke="#ff8fb8"/><path d="M152 204 Q180 210 176 240" stroke="#b39ddb"/><path d="M150 188 Q194 184 194 220" stroke="#80deea"/></g>
+  <g fill="#fbf8ff" stroke="#8e7cc3" stroke-width="2"><rect x="80" y="212" width="22" height="44" rx="9"/><rect x="122" y="212" width="22" height="44" rx="9"/></g><g fill="#ff8fb8" stroke="#8e7cc3" stroke-width="2"><rect x="80" y="246" width="22" height="12" rx="4"/><rect x="122" y="246" width="22" height="12" rx="4"/></g>
+  <ellipse cx="112" cy="190" rx="46" ry="42" fill="#fbf8ff" stroke="#8e7cc3" stroke-width="2"/><ellipse cx="112" cy="198" rx="26" ry="26" fill="#fff"/>
+  <g id="mhead"><g fill="#fbf8ff" stroke="#8e7cc3" stroke-width="2"><path d="M80 66 L72 36 L96 56Z"/><path d="M144 66 L152 36 L128 56Z"/></g>
+  <g fill="none" stroke-width="10" stroke-linecap="round"><path d="M80 62 Q62 96 70 140" stroke="#ff8fb8"/><path d="M144 62 Q162 96 154 140" stroke="#80deea"/><path d="M88 58 Q74 92 80 130" stroke="#b39ddb"/><path d="M136 58 Q150 92 144 130" stroke="#fff59d"/></g>
+  <ellipse cx="112" cy="98" rx="36" ry="40" fill="#fbf8ff" stroke="#8e7cc3" stroke-width="2"/><ellipse cx="112" cy="124" rx="24" ry="16" fill="#ffe4f0" stroke="#8e7cc3" stroke-width="1.5"/>
+  <path d="M104 62 L112 14 L120 62Z" fill="#ffd257" stroke="#c49000" stroke-width="2" stroke-linejoin="round"/><g stroke="#c49000" stroke-width="1.5"><path d="M106 50 L118 46 M108 38 L116 34"/></g>
+  <path d="M96 60 Q112 48 128 60 Q120 70 112 64 Q104 70 96 60Z" fill="#ff8fb8"/>
+  <g class="eyes"><ellipse cx="98" cy="96" rx="7" ry="8.5" fill="#2a1d4a"/><ellipse cx="126" cy="96" rx="7" ry="8.5" fill="#2a1d4a"/><circle cx="100" cy="93" r="2.4" fill="#fff"/><circle cx="128" cy="93" r="2.4" fill="#fff"/></g>
+  <g stroke="#2a1d4a" stroke-width="2" stroke-linecap="round"><path d="M91 90 L87 87"/><path d="M133 90 L137 87"/></g>
+  <g fill="#c48aa8"><ellipse cx="105" cy="122" rx="2.2" ry="1.6"/><ellipse cx="119" cy="122" rx="2.2" ry="1.6"/></g><path d="M104 131 Q112 137 120 131" stroke="#8e5a7a" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <g fill="#ff9fb4" opacity=".5"><ellipse cx="86" cy="112" rx="6" ry="4"/><ellipse cx="138" cy="112" rx="6" ry="4"/></g></g>`},
  jumbo:{name:'Jumbo',kind:'elephant',item:'balloon',items:'balloons',he:'he',his:'his',him:'him',meter:'float',col:i=>RAINBOW[i%RAINBOW.length],pitch:.75,rate:.95,
   svg:`<ellipse cx="112" cy="264" rx="52" ry="6" fill="#0005"/><g id="tail"></g>
   <g fill="#8fa6bf" stroke="#4b5d73" stroke-width="2"><rect x="80" y="212" width="27" height="46" rx="10"/><rect x="117" y="212" width="27" height="46" rx="10"/></g><g fill="#eef3f8"><rect x="84" y="252" width="7" height="5" rx="2"/><rect x="95" y="252" width="7" height="5" rx="2"/><rect x="121" y="252" width="7" height="5" rx="2"/><rect x="132" y="252" width="7" height="5" rx="2"/></g>
@@ -67,6 +82,6 @@ function useSide(k){SK=SIDE[k]||SIDE.pip;const m=$('#mayil');if(m)m.innerHTML=SK
 function tail(n){const g=$("#mayil #tail");if(!g)return;
  if(SK.meter==='fan'){g.innerHTML=Array.from({length:n},(_,i)=>{const a=-70+i*(140/9);return `<use href="#fe" x="-20" y="-120" width="40" height="120" transform="translate(112 178) rotate(${n>1?a:0}) scale(1.05)" style="color:#2ec4b6"/>`}).join('');return}
  if(SK.meter==='float'){const span=Math.max(GOAL,2)-1;g.innerHTML=Array.from({length:n},(_,i)=>{const a=(-62+i*(124/span))*Math.PI/180,r=i%2?92:118,x=112+r*Math.sin(a),y=168-r*1.15*Math.cos(a);
-  return `<g><path d="M${x} ${y+16} Q${(x+124)/2} ${y+60} 124 172" stroke="#666" stroke-width="1.4" fill="none"/><g transform="translate(${x} ${y}) scale(.55) translate(-20 -30)">${itemOf(i)}</g></g>`}).join('');return}
+  return `<g>${SK.nostring?'':`<path d="M${x} ${y+16} Q${(x+124)/2} ${y+60} 124 172" stroke="#666" stroke-width="1.4" fill="none"/>`}<g transform="translate(${x} ${y}) scale(.55) translate(-20 -30)">${itemOf(i)}</g></g>`}).join('');return}
  g.innerHTML=Array.from({length:n},(_,i)=>{const x=34+(i%7)*26+(Math.floor(i/7)%2)*12,y=258-Math.floor(i/7)*15;
   return `<g transform="translate(${x} ${y}) rotate(${SK.lie+(i%3-1)*10}) scale(.32) translate(-20 -60)">${itemOf(i)}</g>`}).join('')}

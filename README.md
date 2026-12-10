@@ -34,6 +34,7 @@ No generative AI talking to children. No voice is recorded or stored. No brand n
 | 3–4 | `ep02-bunnys-lost-carrots.json` | Bunny the rabbit | Count to 5, 4 colors, 3 shapes, naming pictures, 2 choices, longer wait |
 | 4–5 | `ep01-pips-lost-feathers.json` | Pip the peacock | Count to 10, colors, shapes, letter names and sounds |
 | 5–6 | `ep03-ballus-banana-hunt.json` | Ballu the monkey | Count to 15, number after, 8 shapes, letter names and sounds |
+| 5–6 | `ep05-lunas-lost-stars.json` | Luna the unicorn | Count to 12, colors, shapes, number after, letter names and sounds |
 | 6–7 | `ep04-jumbos-balloon-party.json` | Jumbo the elephant | Adding, color mixing, sides of shapes, first letters, counting by twos to 20 |
 
 Each episode's `level` sets the difficulty (`nums`, `choices`, `cols`, `shapes`, `goal`, `wait` in ms). Question kinds (`kind` on a node): `count5`, `colour`, `shape`, `letterid`, `letter`, `pic`, `after`, `add`, `mix`, `sides`, `first`.
