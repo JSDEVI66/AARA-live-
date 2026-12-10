@@ -3,7 +3,7 @@
 'use strict';
 const FPOSES=['neutral','talk','blink','wave','think','explain','cheer','dance','happy'];
 // w = image width when 760 tall; poses = the ones we have (a missing one borrows a close one)
-const FART={pip:{w:636,poses:FPOSES},bunny:{w:657,poses:FPOSES}};
+const FART={pip:{w:636,poses:FPOSES},bunny:{w:657,poses:FPOSES},ballu:{w:629,poses:FPOSES}};
 const FALT={explain:'talk',wave:'happy',cheer:'happy',dance:'cheer',think:'neutral',blink:'neutral',happy:'neutral',talk:'neutral'};
 function friendImgs(k){const A=FART[k],w=272*A.w/760,x=(220-w)/2;
  return A.poses.map(p=>`<image class="fpose${p==='neutral'?' on':''}" data-p="${p}" href="art/friends/${k}-${p}.webp" x="${x}" y="0" width="${w}" height="272"/>`).join('')}
