@@ -5,7 +5,7 @@ $$('[data-av]').forEach(d=>d.innerHTML=`<svg viewBox="0 0 200 322" style="--g:.6
 function paintSetup(){$$('#gpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===S.g));$$('#ints button').forEach(b=>b.setAttribute('aria-pressed',S.ints.includes(b.dataset.i)))}
 $('#gpick').onclick=e=>{const b=e.target.closest('button');if(b){S.g=b.dataset.g;paintSetup()}};
 $('#ints').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;S.ints=S.ints.includes(i)?S.ints.filter(x=>x!==i):[...S.ints,i];paintSetup()};
-$('#setupNext').onclick=()=>{if(!S.g){S.g='girl'}S.name=$('#nm').value.replace(/[^\p{L} .'-]/gu,'').slice(0,20);save();paintConsent();show('consent')};
+$('#setupNext').onclick=()=>{if(!S.g){S.g='girl'}S.name=$('#nm').value.replace(/[^\p{L} .'&,-]/gu,'').replace(/\s+/g,' ').slice(0,40);save();paintConsent();show('consent')};
 function paintConsent(){$$('.opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.consent))}
 $$('.opt').forEach(b=>b.onclick=()=>{S.consent=b.dataset.c;paintConsent()});
 $('#consentBack').onclick=()=>show('setup');

@@ -2,13 +2,15 @@
 'use strict';
 /* ---------- voice out (PLACEHOLDER: replace with recorded clips) ---------- */
 let voice=null;
-const pickVoice=()=>{const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]IN/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null};
+const pickVoice=()=>{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
+ const score=x=>(/en[-_]IN/i.test(x.lang)?40:/en[-_]GB/i.test(x.lang)?20:/en[-_]US/i.test(x.lang)?15:0)+(/natural|neural|online|premium|enhanced/i.test(x.name)?30:0)+(/google/i.test(x.name)?20:0)+(x.localService?0:5);
+ voice=v.sort((a,b)=>score(b)-score(a))[0]||null};
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 let interrupted=false,paused=false,quit=false,resumeR=null;
 function speak(who,text){return new Promise(res=>{
  if(!('speechSynthesis' in window))return setTimeout(res,600+text.length*55);
- const u=new SpeechSynthesisUtterance(text);if(voice)u.voice=voice;u.lang=voice?voice.lang:'en-IN';
- u.rate=who==='m'?1.05:.92;u.pitch=who==='m'?1.9:(S.g==='boy'?.95:1.3);
+ const u=new SpeechSynthesisUtterance(text.replace(/&/g,' and '));if(voice)u.voice=voice;u.lang=voice?voice.lang:'en-IN';
+ u.rate=who==='m'?1.02:.88;u.pitch=who==='m'?1.9:(S.g==='boy'?.95:1.3);
  let done=false;const fin=()=>{if(!done){done=true;clearTimeout(t);res()}};
  u.onend=fin;u.onerror=fin;const t=setTimeout(fin,2000+text.length*95);speechSynthesis.cancel();speechSynthesis.speak(u);
 })}
