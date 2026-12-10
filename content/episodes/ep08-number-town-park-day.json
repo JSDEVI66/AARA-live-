@@ -1,0 +1,904 @@
+{
+ "id": "ep08",
+ "title": "Number Town: Park Day",
+ "ages": "4-6",
+ "sidekick": "pip",
+ "minutes": 10,
+ "theme": "town",
+ "collect": {
+  "item": "star",
+  "items": "gold stars",
+  "meter": "float",
+  "nostring": 1,
+  "rainbow": 1
+ },
+ "level": {
+  "goal": 10,
+  "choices": 3,
+  "wait": 9000
+ },
+ "nodes": [
+  {
+   "id": "hello",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "a",
+     [
+      "Hi, {name}! I'm Aara. Today we're visiting a very special place... Number Town!",
+      "Hello, {name}! It's Aara! Guess where we're going? Number Town!"
+     ]
+    ],
+    [
+     "a",
+     "In Number Town, the numbers are people! They live in little houses, and they go to the park, just like you."
+    ],
+    [
+     "enter"
+    ],
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "m",
+     [
+      "Hi, hi! It's me, Pip! I love Number Town. Every time we help, we get a gold star!",
+      "Pip here! Number Town is my favorite! Let's collect gold stars!"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "meetkids",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "a",
+     "Meet the kids of Number Town! This is One. One is the littlest. She is two years old."
+    ],
+    [
+     "a",
+     "This is Two. He is three years old, and he loves his blue cap."
+    ],
+    [
+     "a",
+     "And this is Three, the big sister. She is five, and she takes care of the little ones."
+    ],
+    [
+     "m",
+     "Say hi to One, Two and Three! Wave hello!"
+    ],
+    [
+     "move",
+     "Hello!",
+     "Wave to the number kids",
+     3,
+     "Wave hello! Hi One! Hi Two! Hi Three!"
+    ]
+   ],
+   "show": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "countkids",
+   "kind": "q7",
+   "gen": "fixed",
+   "skill": "Counting the kids",
+   "scene": "tree",
+   "steps": [
+    [
+     "m",
+     "Ooh, a quick question! Count the number kids with me."
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, how many kids are there?",
+       "How many number kids, {name}? Count them!"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "Three! {praise} One, two, three kids!"
+       ],
+       [
+        "m",
+        "Three kids! Here's a gold star!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Point at each kid and count. One... two..."
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {qopts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "There are three! One, two, three."
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ],
+   "show": [
+    1,
+    2,
+    3
+   ],
+   "ans": 3,
+   "pool": [
+    2,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "meetuncles",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "a",
+     "Knock, knock! Next door live the uncles. This is Uncle Four, with his flat cap and mustache."
+    ],
+    [
+     "a",
+     "And this is Uncle Five, with his round glasses. He tells the funniest jokes in town."
+    ],
+    [
+     "m",
+     "Uncle Four says, 'Who wants to go to the park?'"
+    ],
+    [
+     "a",
+     "The kids shout, 'ME! ME! ME!'"
+    ]
+   ],
+   "show": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "addpark",
+   "kind": "q7",
+   "gen": "fixed",
+   "skill": "Adding: 3 + 2",
+   "scene": "tree",
+   "steps": [
+    [
+     "a",
+     "Three kids and two uncles are going to the park."
+    ],
+    [
+     "m",
+     "How many is that altogether? I always lose count when they wiggle!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, three kids and two uncles. How many going to the park?",
+       "Three plus two, {name}. How many?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "Five! {praise} Three and two make five!"
+       ],
+       [
+        "m",
+        "Five friends to the park! Gold star!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Count the kids, then keep counting the uncles. One, two, three... four..."
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {qopts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's five! Three kids, then four, five. Five altogether!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ],
+   "show": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "ans": 5,
+   "pool": [
+    4,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "walk",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "a",
+     "Everyone holds hands. Big ones walk on the outside, little ones in the middle. Safe walking!"
+    ],
+    [
+     "move",
+     "March!",
+     "March to the park, holding hands",
+     6,
+     [
+      "Let's march to the park! Left, right, left, right!",
+      "March, march, march! Hold hands like Number Town!"
+     ]
+    ],
+    [
+     "m",
+     "We're at the park! I see swings and a slide!"
+    ]
+   ]
+  },
+  {
+   "id": "pickpark",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "choose",
+     {
+      "key": "play",
+      "prompt": [
+       "What should the kids play first, {name}? The swings, or the slide?",
+       "Swings or slide, {name}?"
+      ],
+      "opts": [
+       {
+        "id": "swing",
+        "pic": "pswing",
+        "lab": "Swings",
+        "words": [
+         "swing",
+         "swings",
+         "swinging"
+        ],
+        "then": [
+         [
+          "a",
+          "The swings! Uncle Four gives big pushes. Wheee!"
+         ]
+        ]
+       },
+       {
+        "id": "slide",
+        "pic": "pplay",
+        "lab": "Slide",
+        "words": [
+         "slide",
+         "slides",
+         "sliding"
+        ],
+        "then": [
+         [
+          "a",
+          "The slide! Uncle Five waits at the bottom. Wheee!"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "id": "swing",
+   "kind": "q7",
+   "gen": "fixed",
+   "skill": "Counting on the swings",
+   "scene": "tree",
+   "steps": [
+    [
+     "a",
+     "One and Two are on the swings. Uncle Four is pushing."
+    ],
+    [
+     "m",
+     "Push, push! Up high!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, how many kids are on the swings?",
+       "How many kids swinging, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "Two! {praise} One and Two are swinging!"
+       ],
+       [
+        "move",
+        "Swing!",
+        "Swing your arms back and forth",
+        4,
+        "Swing your arms like the swings! Back and forth, wheee!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Count the kids on the swings. Not the uncle!"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {qopts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "Two kids! One and Two are swinging."
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ],
+   "route": "play:swing",
+   "show": [
+    1,
+    2,
+    4
+   ],
+   "ans": 2,
+   "pool": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "slide",
+   "kind": "q7",
+   "gen": "fixed",
+   "skill": "Counting at the slide",
+   "scene": "tree",
+   "steps": [
+    [
+     "a",
+     "Three and Two zoom down the slide! Uncle Five catches them at the bottom."
+    ],
+    [
+     "m",
+     "Zoom!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, how many kids went down the slide?",
+       "How many kids slid down, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "Two! {praise} Three and Two went down the slide!"
+       ],
+       [
+        "move",
+        "Slide!",
+        "Put your arms up and slide down",
+        4,
+        "Arms up high... and slide! Wheee!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Count the kids at the slide. Not the uncle!"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {qopts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "Two kids! Three and Two went down the slide."
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ],
+   "route": "play:slide",
+   "show": [
+    3,
+    2,
+    5
+   ],
+   "ans": 2,
+   "pool": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "oops",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "sfx",
+     "whoosh"
+    ],
+    [
+     "a",
+     "Oh! Two was running fast... and he tripped. Bump! He scraped his knee."
+    ],
+    [
+     "a",
+     "Two says, 'Ouch! My knee!' Don't worry, Two. It's just a little scrape. Helpers are on the way."
+    ],
+    [
+     "m",
+     "Uncle Four is calling the helpers. Ring, ring!"
+    ]
+   ],
+   "show": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "callhelp",
+   "kind": "q7",
+   "gen": "fixed",
+   "skill": "Finding the number 8",
+   "scene": "tree",
+   "steps": [
+    [
+     "a",
+     "The ambulance driver in Number Town is number Eight!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, which number is the ambulance driver? Find Eight!",
+       "Where is Eight, {name}? Tap Eight or say it!"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "Eight! {praise} You found Eight!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Eight looks like two circles, one on top of the other, like a snowman."
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {qopts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "This is Eight! Two circles, like a snowman."
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ],
+   "ans": 8,
+   "pool": [
+    6,
+    9,
+    3
+   ],
+   "pics": 1
+  },
+  {
+   "id": "ambulance",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "a",
+     "Here comes Eight in the ambulance! Wee-woo, wee-woo! Eight drives carefully to the park."
+    ],
+    [
+     "move",
+     "Wee-woo!",
+     "Drive the ambulance, hands on the wheel",
+     5,
+     "Be the ambulance! Hands on the wheel... wee-woo, wee-woo!"
+    ],
+    [
+     "a",
+     "Eight helps Two into the ambulance, very gently. Two holds Three's hand. He feels brave."
+    ]
+   ],
+   "show": [
+    8,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "doctor",
+   "kind": "q7",
+   "gen": "fixed",
+   "skill": "What comes after 9",
+   "scene": "gate",
+   "steps": [
+    [
+     "a",
+     "At the clinic, Doctor Nine looks at the knee. 'Just a little scrape! You will be fine.'"
+    ],
+    [
+     "a",
+     "And here comes the nurse. The nurse is the number right after nine!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, what number comes after nine?",
+       "Nine, then what, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "Ten! {praise} Nurse Ten puts on a bandage with stars on it!"
+       ],
+       [
+        "m",
+        "Two says, 'Thank you, Nurse Ten! It doesn't hurt anymore!'"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Count with me. Seven, eight, nine..."
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {qopts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's ten! Seven, eight, nine, ten. Nurse Ten puts on a star bandage."
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ],
+   "show": [
+    9,
+    10
+   ],
+   "ans": 10,
+   "pool": [
+    8,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "brave",
+   "skill": null,
+   "scene": "gate",
+   "steps": [
+    [
+     "m",
+     "Two was so brave! Let's show our brave muscles!"
+    ],
+    [
+     "move",
+     "Brave!",
+     "Show your strong brave arms",
+     4,
+     "Make strong arms like Two! Brave, brave, brave!"
+    ]
+   ]
+  },
+  {
+   "id": "icepops",
+   "kind": "q7",
+   "gen": "fixed",
+   "skill": "Adding: 3 + 2 ice pops",
+   "scene": "gate",
+   "steps": [
+    [
+     "a",
+     "Ding dong! It's Eleven, the delivery helper, with a box of ice pops for everyone!"
+    ],
+    [
+     "m",
+     "One ice pop for each friend who went to the park. Three kids and two uncles!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, how many ice pops do we need?",
+       "How many ice pops for everyone, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "Five! {praise} Five ice pops for five friends!"
+       ],
+       [
+        "m",
+        "Yum! Cold and sweet! Gold star!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Three kids... then the uncles, four, five. How many?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {qopts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "Five ice pops! Three kids and two uncles make five."
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ],
+   "show": [
+    11
+   ],
+   "ans": 5,
+   "pool": [
+    3,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "singalong",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "sing",
+     {
+      "intro": "Sing-along time! The whole of Number Town is singing. Pip sings a line, then you sing it back!",
+      "lines": [
+       "One, two, three, the kids are here,",
+       "Uncle Four and Five are near!",
+       "Eight drives fast and Nine says hi,",
+       "Ten has bandages, wave goodbye!"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "id": "countall",
+   "skill": "Counting to 10",
+   "scene": "pond",
+   "board": "f10",
+   "where": "shining over Number Town",
+   "steps": [
+    [
+     "a",
+     [
+      "Look up, {name}! Gold stars over Number Town! Let's collect them all!",
+      "Gold stars in the sky! Let's count them all!"
+     ]
+    ],
+    [
+     "count",
+     10,
+     "Clap"
+    ],
+    [
+     "m",
+     [
+      "Ten gold stars! Number Town says thank you!",
+      "All ten stars! What a day!"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "dance",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "a",
+     [
+      "Everyone in Number Town is home safe. Time for a Number Town dance party!",
+      "Two's knee is all better. Dance party!"
+     ]
+    ],
+    [
+     "m",
+     "Dance with us, {name}! One, Two, Three, and the uncles too!"
+    ],
+    [
+     "dance",
+     15
+    ],
+    [
+     "a",
+     "What great dancing! My halo is shining as bright as ten stars!"
+    ]
+   ],
+   "show": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "showh": 70
+  },
+  {
+   "id": "bye",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "a",
+     "What a day in Number Town, {name}! The park, the swings, a little bump, and lots of helpers."
+    ],
+    [
+     "m",
+     "Psst... tomorrow, Postmaster Six has a mystery letter for the kids! Who sent it? Come back and see!"
+    ],
+    [
+     "move",
+     "High five!",
+     "Give the screen a high five",
+     3,
+     "Bye-bye, {name}! High five!"
+    ]
+   ],
+   "show": [
+    6
+   ]
+  }
+ ]
+}

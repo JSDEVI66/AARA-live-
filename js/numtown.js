@@ -1,0 +1,35 @@
+/* Aara Live: Number Town. The numbers are townsfolk: each digit is its own little character with a job accessory.
+   Original idea from the family (bedtime number stories). PLACEHOLDER art (SVG). Classic script, loaded after games7.js. */
+'use strict';
+const NT={
+ 1:{hat:1,c:'#ff6f91',who:'One, the littlest (2 years old)',acc:'<path d="M42 10 q-14 -10 -14 4 q0 10 14 2 q14 8 14 -2 q0 -14 -14 -4Z" fill="#ff4f81"/><circle cx="42" cy="10" r="4" fill="#ff98b3"/>'},
+ 2:{hat:1,c:'#4fa3ff',who:'Two, 3 years old',acc:'<path d="M28 20 Q50 0 72 20Z" fill="#1e63d6"/><rect x="66" y="16" width="20" height="6" rx="3" fill="#1e63d6"/>'},
+ 3:{hat:1,c:'#ffb300',who:'Three, the big sister (5 years old)',acc:'<path d="M50 6 l4 9 l10 1 l-7 7 l2 10 l-9 -5 l-9 5 l2 -10 l-7 -7 l10 -1Z" fill="#ff4081"/>'},
+ 4:{hat:1,c:'#43a047',who:'Uncle Four',acc:'<rect x="30" y="10" width="40" height="10" rx="4" fill="#5d4037"/><rect x="24" y="18" width="52" height="5" rx="2" fill="#5d4037"/>',must:1},
+ 5:{c:'#8e24aa',who:'Uncle Five',acc:'<circle cx="40" cy="48" r="9" fill="none" stroke="#222" stroke-width="2.5"/><circle cx="60" cy="48" r="9" fill="none" stroke="#222" stroke-width="2.5"/><path d="M49 48 h2" stroke="#222" stroke-width="2.5"/>',must:1},
+ 6:{c:'#e53935',who:'Postmaster Six',hat2:'<path d="M30 18 Q50 4 70 18 V22 H30Z" fill="#1565c0"/>',acc:'<rect x="62" y="96" width="26" height="18" rx="2" fill="#fff" stroke="#999"/><path d="M62 96 l13 10 l13 -10" stroke="#999" fill="none"/>'},
+ 8:{hat:1,c:'#fb8c00',who:'Eight, the ambulance driver',acc:'<path d="M28 18 Q50 2 72 18 V22 H28Z" fill="#fff" stroke="#ccc"/><path d="M50 8 v10 M45 13 h10" stroke="#e53935" stroke-width="3.5"/>'},
+ 9:{c:'#00897b',who:'Doctor Nine',acc:'<path d="M28 20 Q50 12 72 20" stroke="#555" stroke-width="3" fill="none"/><circle cx="50" cy="16" r="7" fill="#cfd8dc" stroke="#555" stroke-width="2"/><path d="M34 70 Q34 100 50 100 Q66 100 66 70" stroke="#37474f" stroke-width="3" fill="none"/><circle cx="50" cy="102" r="5" fill="#90a4ae"/>'},
+ 10:{hat:1,c:'#ec407a',who:'Nurse Ten',acc:'<path d="M30 20 L36 6 H64 L70 20Z" fill="#fff" stroke="#ccc"/><path d="M50 8 v9 M45.5 12.5 h9" stroke="#e53935" stroke-width="3"/>'},
+ 11:{c:'#6d4c41',who:'Eleven, the delivery helper',hat2:'<path d="M28 20 Q50 4 72 20Z" fill="#ffb300"/>',acc:'<rect x="64" y="92" width="26" height="22" fill="#c8a165" stroke="#8d6e63" stroke-width="2"/><path d="M64 100 h26" stroke="#8d6e63" stroke-width="2"/>'}
+};
+function numChar(n){const N=NT[n],t=String(n),fs=t.length>1?84:118;
+ return svgw(`<ellipse cx="50" cy="137" rx="26" ry="4" fill="#0003"/>
+  <g stroke="#3b2a4a" stroke-width="4" stroke-linecap="round"><path d="M40 118 L38 132"/><path d="M60 118 L62 132"/></g><g fill="#3b2a4a"><ellipse cx="35" cy="133" rx="7" ry="4"/><ellipse cx="65" cy="133" rx="7" ry="4"/></g>
+  <text x="50" y="${t.length>1?112:122}" text-anchor="middle" font-size="${fs}" font-weight="900" fill="${N.c}" stroke="#3b2a4a" stroke-width="3" paint-order="stroke" font-family="Baloo 2,Arial Rounded MT Bold,sans-serif" letter-spacing="-6">${t}</text>
+  <g><circle cx="41" cy="48" r="7" fill="#fff" stroke="#3b2a4a" stroke-width="1.5"/><circle cx="59" cy="48" r="7" fill="#fff" stroke="#3b2a4a" stroke-width="1.5"/><circle cx="42" cy="49" r="3.4" fill="#222"/><circle cx="60" cy="49" r="3.4" fill="#222"/><circle cx="43" cy="47.5" r="1.2" fill="#fff"/><circle cx="61" cy="47.5" r="1.2" fill="#fff"/></g>
+  ${N.must?'<path d="M40 62 q5 -5 10 0 q5 -5 10 0 q-5 5 -10 1 q-5 4 -10 -1Z" fill="#3b2a4a"/>':''}
+  <path d="M42 ${N.must?68:64} q8 7 16 0" stroke="#3b2a4a" stroke-width="2.5" fill="none" stroke-linecap="round"/><g fill="#ff8a8a" opacity=".5"><ellipse cx="33" cy="60" rx="4" ry="2.5"/><ellipse cx="67" cy="60" rx="4" ry="2.5"/></g>
+  ${N.hat?`<g transform="translate(0 ${t.length>1?28:18})">${N.acc}</g>`:N.acc}${N.hat2?`<g transform="translate(0 ${t.length>1?28:18})">${N.hat2}</g>`:''}`,'0 0 100 142')}
+const ntRow=(ns,h)=>`<div style="display:flex;align-items:flex-end;justify-content:center;gap:${ns.length>3?5:3}%;height:${h||(ns.length>3?72:88)}%;width:100%">${ns.map(n=>`<span class="ntc" style="height:100%;aspect-ratio:100/142;animation-delay:-${n*.37}s">${numChar(n).replace('<svg','<svg style="height:100%;overflow:visible"')}</span>`).join('')}</div>`;
+for(let n=1;n<=11;n++)PIC['nt'+n]=NT[n]?numChar(n):tile(String(n));
+/* a question with a set answer (the story needs the real numbers): node.ans, node.pool, node.show */
+GEN.fixed=function(node){const a=node.ans,c=numChoices(a,node.pool||[a-1,a+1,a+2],3);
+ if(node.pics)c.choices.forEach(x=>{const v=+x.lab;if(PIC['nt'+v]&&NT[v])x.pic='nt'+v});
+ return {...c,right:numRight(a),tok:{qa:numW(a),Qa:cap(numW(a))},board:node.show?ntRow(node.show):''}};
+const _boardFor8=boardFor;
+boardFor=function(node){if(node.show&&!node._board)return ntRow(node.show,node.showh);return _boardFor8(node)};
+/* the sidekick can collect something else in a special episode (episode field "collect") */
+const _useSide8=useSide;
+useSide=function(k){_useSide8(k);const C=EPD&&EPD.collect;if(C)SK=Object.assign(Object.create(SK),C,{col:C.rainbow?(i=>RAINBOW[i%RAINBOW.length]):SK.col})};
+PIC.pswing=svgw('<path d="M14 90 L30 12 H70 L86 90" stroke="#6d4c41" stroke-width="6" fill="none"/><path d="M42 12 V66 M58 12 V66" stroke="#555" stroke-width="3"/><rect x="36" y="64" width="28" height="8" rx="3" fill="#e53935"/>');

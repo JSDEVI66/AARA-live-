@@ -149,3 +149,6 @@ image.fpose{display:none}image.fpose.on{display:inline}#mayil:has(image.fpose){o
 #mayil{animation:breathe 3s ease-in-out infinite}
 .pad{position:absolute;z-index:1;pointer-events:none;transition:opacity .4s;opacity:0}.pad svg{width:100%;height:100%;display:block}
 .pad .contact{position:absolute;left:20%;right:20%;top:46%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,10,30,.6),rgba(20,10,30,0))}
+
+/* Number Town folks sway a little */
+.ntc{display:inline-block;transform-origin:50% 100%;animation:ntsway 2.2s ease-in-out infinite}@keyframes ntsway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-2%)}}

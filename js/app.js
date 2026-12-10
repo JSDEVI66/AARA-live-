@@ -150,6 +150,7 @@ $('#homeBtn').onclick=goHome;
 const EPS=[
  {lv:'3-4',file:'ep02-bunnys-lost-carrots.json',title:"Bunny's Lost Carrots",sk:'bunny',about:'Counting to 5, four colors, easy shapes, naming pictures, lots of hopping.'},
  {lv:'4-5',file:'ep01-pips-lost-feathers.json',title:"Pip's Lost Feathers",sk:'pip',about:'Counting to 10, colors, shapes, letter names and sounds.'},
+ {lv:'4-5',file:'ep08-number-town-park-day.json',title:'Number Town: Park Day',sk:'pip',about:'The numbers are people! Count the kids, add up friends, find number 8, and what comes after 9.'},
  {lv:'5-6',file:'ep03-ziggys-banana-hunt.json',title:"Ziggy's Banana Hunt",sk:'ziggy',about:'Counting to 15, what comes next, more shapes, letters and their sounds.'},
  {lv:'5-6',file:'ep05-lunas-lost-stars.json',title:"Luna's Lost Stars",sk:'luna',about:'Counting to 12, colors, shapes, what comes next, letters and their sounds. Magic!'},
  {lv:'6-7',file:'ep04-jumbos-balloon-party.json',title:"Jumbo and the Balloon Bandit",sk:'jumbo',about:'Adding, mixing colors, sides of shapes, first letters, counting by twos.'},

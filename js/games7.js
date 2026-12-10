@@ -49,7 +49,7 @@ const _makeRun7=makeRun;
 makeRun=function(){
  const run=_makeRun7();
  return run.map(node=>{if(node.kind!=='q7'||!GEN[node.gen])return node;
-  const g=GEN[node.gen],v=g(),t={...v.tok,qopts:v.opts};
+  const g=GEN[node.gen],v=g(node),t={...v.tok,qopts:v.opts};
   const n=JSON.parse(JSON.stringify(node).replace(/\{(q\w*|Q\w*)\}/g,(m,k)=>k in t?String(t[k]).replace(/"/g,''):m));
   for(const s of n.steps)if(s[0]==='ask'){s[1].right=v.right;s[1].wrongw=v.wrongw;s[1].choices=v.choices}
   n._board=v.board;return n});
