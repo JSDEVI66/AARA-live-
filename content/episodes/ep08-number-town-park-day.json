@@ -10,7 +10,8 @@
   "items": "gold stars",
   "meter": "float",
   "nostring": 1,
-  "rainbow": 1
+  "rainbow": 1,
+  "dance": "Number Town dance! Bounce like the numbers, wiggle side to side, and wave your arms up high!"
  },
  "level": {
   "goal": 10,
@@ -410,7 +411,11 @@
         "then": [
          [
           "a",
-          "The swings! Uncle Four gives big pushes. Woohoo!"
+          "The swings! Uncle Four gives big pushes. Up you go, higher and higher!"
+         ],
+         [
+          "sfx",
+          "whoosh"
          ]
         ]
        },
@@ -426,7 +431,11 @@
         "then": [
          [
           "a",
-          "The slide! Uncle Five waits at the bottom. Woohoo!"
+          "The slide! Uncle Five waits at the bottom. Down you go, super fast!"
+         ],
+         [
+          "sfx",
+          "whoosh"
          ]
         ]
        }
@@ -470,7 +479,7 @@
         "Swing!",
         "Swing your arms back and forth",
         4,
-        "Swing your arms like the swings! Back and forth, wohoo!"
+        "Swing your arms like the swings! Back and forth, up so high!"
        ],
        [
         "get",
@@ -551,7 +560,7 @@
         "Slide!",
         "Put your arms up and slide down",
         4,
-        "Arms up high... and slide! Woohoo!"
+        "Arms up high... and down you go!"
        ],
        [
         "get",
@@ -1240,7 +1249,19 @@
       }
      }
     ]
-   ]
+   ],
+   "show": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    10,
+    11
+   ],
+   "showh": 55
   },
   {
    "id": "countall",
@@ -1307,7 +1328,7 @@
     4,
     5
    ],
-   "showh": 70
+   "showh": 55
   },
   {
    "id": "bye",

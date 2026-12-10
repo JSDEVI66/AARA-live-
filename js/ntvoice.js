@@ -11,7 +11,7 @@ function ntDevice(n,t){return new Promise(res=>{if(!('speechSynthesis' in window
  const u=new SpeechSynthesisUtterance(t),v=mvoice||voice;if(v)u.voice=v;u.lang=v?v.lang:'en-US';u.rate=1;u.pitch=NTPITCH[n]||1;
  let d=false;const f=()=>{if(!d){d=true;res()}};u.onend=f;u.onerror=f;setTimeout(f,2000+t.length*90);speechSynthesis.cancel();speechSynthesis.speak(u)})}
 async function nsay(n,text){
- const k='nt'+n;loadClips(k);const C=CLIPS[k]||{},raw=fill(text);
+ const k='nt'+n;await clipsReady(k);const C=CLIPS[k]||{},raw=fill(text);
  const sents=raw.split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(x=>/[A-Za-z0-9]/.test(x));
  const ok=sents.length&&sents.every(x=>C[fnv(x)]);
  do{await gate();interrupted=false;
@@ -25,4 +25,4 @@ async function nsay(n,text){
 const _runStepsN=runSteps;
 runSteps=async function(steps,node){for(const s of steps){if(s[0]==='n'){await gate();await nsay(s[1],s[2])}else await _runStepsN([s],node)}};
 // preload every number's clips with the episode
-const _useSideN=useSide;useSide=function(k){_useSideN(k);if(EPD&&EPD.collect)for(const n in NTNAME)loadClips('nt'+n)};
+const _useSideN=useSide;useSide=function(k){_useSideN(k);if(EPD&&EPD.collect)for(const n in NTNAME)if(n!=='6')loadClips('nt'+n)};

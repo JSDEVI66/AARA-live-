@@ -21,3 +21,5 @@ setInterval(placeDemo,250);
 const _moveBreak10=moveBreak;
 moveBreak=async function(big,small,secs,line){const act=actOf(big,small);
  const st=$('#stage');try{setDemo(act);st&&st.classList.add('demoing');return await _moveBreak10(big,small,secs,line)}finally{setDemo('');st&&st.classList.remove('demoing')}};
+delete DEMO.wave; // floating hand looked unattached (user): the friend and the numbers wave with their own bodies instead
+delete DEMO.drive; // a floating wheel by the friend looked odd (user): Eight steers in the ambulance, the friend sways
