@@ -152,9 +152,9 @@ const EPS=[
  {lv:'4-5',file:'ep01-pips-lost-feathers.json',title:"Pip's Lost Feathers",sk:'pip',about:'Counting to 10, colors, shapes, letter names and sounds.'},
  {lv:'5-6',file:'ep03-ziggys-banana-hunt.json',title:"Ziggy's Banana Hunt",sk:'ziggy',about:'Counting to 15, what comes next, more shapes, letters and their sounds.'},
  {lv:'5-6',file:'ep05-lunas-lost-stars.json',title:"Luna's Lost Stars",sk:'luna',about:'Counting to 12, colors, shapes, what comes next, letters and their sounds. Magic!'},
- {lv:'6-7',file:'ep04-jumbos-balloon-party.json',title:"Jumbo's Balloon Party",sk:'jumbo',about:'Adding, mixing colors, sides of shapes, first letters, counting by twos.'},
- {lv:'6-7',file:'ep06-rustys-big-rescue.json',title:"Rusty's Big Rescue",sk:'rusty',about:'Taking away, telling time, patterns, bigger numbers, reading words, counting by fives.'},
- {lv:'6-7',file:'ep07-tukkus-road-trip.json',title:"Tukku's Road Trip",sk:'tukku',about:'Left and right, story problems, spelling, counting by tens, reading words. Transform!'}];
+ {lv:'6-7',file:'ep04-jumbos-balloon-party.json',title:"Jumbo and the Balloon Bandit",sk:'jumbo',about:'Adding, mixing colors, sides of shapes, first letters, counting by twos.'},
+ {lv:'6-7',file:'ep06-rustys-big-rescue.json',title:"Rusty and the Missing Badges",sk:'rusty',about:'Taking away, telling time, patterns, bigger numbers, reading words, counting by fives.'},
+ {lv:'6-7',file:'ep07-tukkus-road-trip.json',title:"Tukku and the Mystery Magnet",sk:'tukku',about:'Left and right, story problems, spelling, counting by tens, reading words. Transform!'}];
 const WAIT=()=>(EPD.level&&EPD.level.wait)||9000;
 function curEp(){return EPS.find(x=>x.file===S.ep)||EPS.find(x=>x.lv===S.lv)||EPS[1]}
 function paintEps(){const c=curEp();$('#eps').innerHTML=EPS.map((e,i)=>`<button data-e="${i}" aria-pressed="${e===c}"><span class="ek">${sideSVG(e.sk)}</span><b>${esc(e.title)}</b><span class="small">Ages ${e.lv.replace('-','–')}${e.lv===(S.lv||'4-5')?' · your level':''}</span><span class="small">${esc(e.about)}</span></button>`).join('');loadEp(c)}

@@ -1,9 +1,9 @@
 {
  "id": "ep07",
- "title": "Tukku's Road Trip",
+ "title": "Tukku and the Mystery Magnet",
  "ages": "6-7",
  "sidekick": "tukku",
- "minutes": 10,
+ "minutes": 11,
  "theme": "road",
  "level": {
   "goal": 20,
@@ -19,8 +19,8 @@
     [
      "a",
      [
-      "Hi, {name}! It's Aara. Today we're going on a road trip!",
-      "Hello, {name}! Aara here. Buckle up, it's road trip day!"
+      "Hi, {name}! It's Aara. Something very weird is happening on the road today...",
+      "Hello, {name}! Aara here. Get ready for a strange road trip!"
      ]
     ],
     [
@@ -40,7 +40,7 @@
     [
      "m",
      [
-      "Beep boop! Hello! I'm Tukku! I'm a robot... and I can turn into a little car! Watch this!",
+      "Beep boop! I'm Tukku! I'm a robot... and I can turn into a car! Watch!",
       "Greetings, human friend! I'm Tukku! Robot by day... car by... also day! Watch!"
      ]
     ],
@@ -68,18 +68,22 @@
    "steps": [
     [
      "m",
-     "I drove down the bumpy road, and twenty gears bounced right out of me! Without my gears, I can't transform."
+     "Last night I heard a giant WHOOSH and a CLANK! Something pulled twenty gears right out of me while I was charging!"
     ],
     [
      "a",
-     "Oh no! A car with no gears can't go!"
+     "And look around! Every spoon, key and bike bell in town is gone too. Only metal things!"
+    ],
+    [
+     "m",
+     "Something is stealing metal. A mystery! Without my gears, I can't transform."
     ],
     [
      "ask",
      {
       "prompt": [
-       "{name}, will you help Tukku find his twenty gears? Say yes!",
-       "Can you be Tukku's road trip buddy, {name}? Say yes!"
+       "{name}, will you be Tukku's co-pilot detective? Say yes!",
+       "Will you help solve the mystery, {name}? Say yes!"
       ],
       "right": [
        "yes",
@@ -107,11 +111,11 @@
       "onRight": [
        [
         "a",
-        "{praise} Road trip, here we go!"
+        "{praise} Road trip detectives, go!"
        ],
        [
         "m",
-        "Beep boop! Thank you! Vroom... well, soon!"
+        "Beep boop! Co-pilot activated!"
        ]
       ],
       "onWrong": [],
@@ -153,7 +157,7 @@
     ],
     [
      "m",
-     "Excellent robot walking!"
+     "Excellent robot walking! And look... giant tire tracks on the road!"
     ]
    ]
   },
@@ -166,11 +170,11 @@
    "steps": [
     [
      "a",
-     "We're at a crossroads, and there's a sign!"
+     "The giant tire tracks go past a sign at the crossroads!"
     ],
     [
      "m",
-     "My map says follow the arrow. But I mix up left and right!"
+     "I mix up left and right. Once I turned left all day and drove in a circle!"
     ],
     [
      "ask",
@@ -196,7 +200,7 @@
        ],
        [
         "m",
-        "Turning {qa}! And look, a gear on the sign post!"
+        "The tracks turn {qa}, and there's a lost bike bell in them! Ding! Clue number one!"
        ],
        [
         "get",
@@ -221,6 +225,10 @@
         "It points {qa}! Hold up your hands. The left hand makes an L."
        ],
        [
+        "m",
+        "The tracks turn {qa}, and there's a lost bike bell in them! Ding! Clue number one!"
+       ],
+       [
         "get",
         2
        ]
@@ -240,8 +248,8 @@
      {
       "key": "hunt",
       "prompt": [
-       "Where should we look for gears, {name}? The garage, or the car wash?",
-       "Garage or car wash, {name}? Where did the gears roll?"
+       "The tracks lead to two places! The garage, or the car wash, {name}?",
+       "Garage or car wash, {name}? Where do the tracks go?"
       ],
       "opts": [
        {
@@ -258,8 +266,8 @@
          [
           "a",
           [
-           "The garage! Robots love garages!",
-           "Into the garage! Let's look!"
+           "The garage! Let's investigate!",
+           "Into the garage, detective!"
           ]
          ]
         ]
@@ -278,8 +286,8 @@
          [
           "a",
           [
-           "The car wash! Bubbles!",
-           "To the car wash! Let's look!"
+           "The car wash! Let's investigate!",
+           "To the car wash, detective!"
           ]
          ]
         ]
@@ -303,13 +311,13 @@
     [
      "a",
      [
-      "Look, on the garage shelf! Gears!",
+      "On the garage shelf! Some of my gears!",
       "Gears, next to the toolbox!"
      ]
     ],
     [
      "m",
-     "{qx} gears were in one pile, and then I found {qy} more. Robots count fast, but I want to check!"
+     "{qx} gears in one pile, and {qy} more rolled out! My robot brain says... a hundred? No wait, that's wrong. Help!"
     ],
     [
      "ask",
@@ -329,6 +337,10 @@
        [
         "m",
         "{Qa} gears! Beep boop! My lights are getting brighter!"
+       ],
+       [
+        "m",
+        "Hey, a sticker was stuck to the gears! It says... M, A, X. Max! Who's Max? Clue number two!"
        ],
        [
         "get",
@@ -351,6 +363,10 @@
        [
         "a",
         "It's {qa}! {qx} plus {qten} makes ten, and {qleft} more makes {qa}."
+       ],
+       [
+        "m",
+        "Hey, a sticker was stuck to the gears! It says... M, A, X. Max! Who's Max? Clue number two!"
        ],
        [
         "get",
@@ -377,13 +393,13 @@
     [
      "a",
      [
-      "Look, in the bubbles! Gears!",
+      "In the bubbles! Some of my gears!",
       "Gears, all soapy in the car wash!"
      ]
     ],
     [
      "m",
-     "{qx} gears were in one pile, and then I found {qy} more. Robots count fast, but I want to check!"
+     "{qx} gears in one pile, and {qy} more rolled out! My robot brain says... a hundred? No wait, that's wrong. Help!"
     ],
     [
      "ask",
@@ -403,6 +419,10 @@
        [
         "m",
         "{Qa} gears! Beep boop! My lights are getting brighter!"
+       ],
+       [
+        "m",
+        "Hey, a sticker was stuck to the gears! It says... M, A, X. Max! Who's Max? Clue number two!"
        ],
        [
         "get",
@@ -427,6 +447,10 @@
         "It's {qa}! {qx} plus {qten} makes ten, and {qleft} more makes {qa}."
        ],
        [
+        "m",
+        "Hey, a sticker was stuck to the gears! It says... M, A, X. Max! Who's Max? Clue number two!"
+       ],
+       [
         "get",
         3
        ]
@@ -447,7 +471,7 @@
    "steps": [
     [
      "a",
-     "Tukku's map has a word with a missing letter!"
+     "Look, a map on the ground! It has a word with a missing letter."
     ],
     [
      "m",
@@ -470,7 +494,7 @@
        ],
        [
         "m",
-        "{qa}! Map fixed! And a gear rolled out of the map!"
+        "Map fixed! And look... a big red circle around the tunnel. Max is hiding in the tunnel! Clue number three!"
        ],
        [
         "get",
@@ -495,6 +519,10 @@
         "It's {qa}! {Qw} starts with {qa}."
        ],
        [
+        "m",
+        "Map fixed! And look... a big red circle around the tunnel. Max is hiding in the tunnel! Clue number three!"
+       ],
+       [
         "get",
         2
        ]
@@ -511,15 +539,22 @@
    "steps": [
     [
      "a",
-     "We're at the tunnel! Tukku, how many gears do you have now?"
+     "We're at the tunnel. Tukku, do you have enough gears to transform now?"
     ],
     [
      "m",
-     "Lots of them! Beep! I think I have enough to try again. Count down with me, {name}!"
+     "Maybe! Count down with me, {name}! Three... two... one... Tukku... TRANSFORM!"
+    ],
+    [
+     "transform"
+    ],
+    [
+     "m",
+     "Ta-da! I'm a... toaster? Beep. That's not right. Ding! Toast is ready."
     ],
     [
      "a",
-     "Three... two... one..."
+     "Ha ha! Try again, Tukku!"
     ],
     [
      "m",
@@ -531,8 +566,8 @@
     [
      "m",
      [
-      "Vroom vroom! I did it! I'm a car! Well, a very small one.",
-      "Beep beep! Car mode! Vroom! I'm back!"
+      "Vroom vroom! I'm a car! A very small one, but a car!",
+      "Beep beep! Car mode! Vroom!"
      ]
     ],
     [
@@ -548,6 +583,29 @@
    ]
   },
   {
+   "id": "twist",
+   "skill": null,
+   "scene": "gate",
+   "steps": [
+    [
+     "sfx",
+     "whoosh"
+    ],
+    [
+     "a",
+     "Something is rumbling in the tunnel... It's a big tow truck with a GIANT magnet on top. Spoons and keys are stuck all over him!"
+    ],
+    [
+     "a",
+     "He says, 'Hi! I'm Max! Please help! My magnet is stuck ON, and everything metal flies at me. I can't turn it off!'"
+    ],
+    [
+     "m",
+     "Max isn't a thief! He's stuck! Beep... I know how that feels. Let's help him!"
+    ]
+   ]
+  },
+  {
    "id": "skip10",
    "kind": "q7",
    "gen": "skip10",
@@ -556,7 +614,7 @@
    "steps": [
     [
      "a",
-     "The tunnel door has a number lock. It counts by tens!"
+     "Max's magnet has an off switch with a number code. It counts by tens!"
     ],
     [
      "m",
@@ -582,8 +640,12 @@
         "pop"
        ],
        [
+        "a",
+        "Click! The magnet turns off. Clatter, clatter! Spoons, keys and bells fall to the ground!"
+       ],
+       [
         "m",
-        "The tunnel is open! Vroom! And there was a gear in the lock!"
+        "My gears! Some of them flew all the way across the river!"
        ],
        [
         "get",
@@ -612,6 +674,14 @@
         "pop"
        ],
        [
+        "a",
+        "Click! The magnet turns off. Clatter, clatter! Spoons, keys and bells fall to the ground!"
+       ],
+       [
+        "m",
+        "My gears! Some of them flew all the way across the river!"
+       ],
+       [
         "get",
         2
        ]
@@ -629,8 +699,8 @@
     [
      "a",
      [
-      "Past the tunnel is a river, and the last gears are on the other side!",
-      "A river! The rest of the gears are across it!"
+      "The last gears are across the river!",
+      "Just a river between us and the last gears!"
      ]
     ],
     [
@@ -714,11 +784,11 @@
    "steps": [
     [
      "a",
-     "Look, a road sign with a word on it!"
+     "Max left a thank-you sign on the riverbank!"
     ],
     [
      "m",
-     "My eyes see letters, but my reading chip needs an update. Can you read it?"
+     "My reading chip needs an update. Can you read it?"
     ],
     [
      "ask",
@@ -737,7 +807,7 @@
        ],
        [
         "m",
-        "{Qa}! Reading chip... updated! And a gear was stuck on the sign!"
+        "{Qa}! Reading chip... updated!"
        ],
        [
         "get",
@@ -795,9 +865,76 @@
     [
      "m",
      [
-      "All twenty gears! I'm fully charged! Beep boop hooray!",
-      "Every gear is back! Power at one hundred percent!"
+      "All twenty gears! Power at one hundred percent!",
+      "Every gear is back! Fully charged!"
      ]
+    ]
+   ]
+  },
+  {
+   "id": "endchoice",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "choose",
+     {
+      "key": "end",
+      "prompt": [
+       "Fully charged! What should Tukku turn into, {name}? A race car, or a rescue truck to tow Max home?",
+       "Race car or rescue truck, {name}?"
+      ],
+      "opts": [
+       {
+        "id": "a",
+        "pic": "pgarage",
+        "lab": "Race car",
+        "words": [
+         "race",
+         "racecar",
+         "race car",
+         "fast"
+        ],
+        "then": [
+         [
+          "m",
+          "Tukku... TRANSFORM! Race car mode! Vroom! Zoom!"
+         ],
+         [
+          "transform"
+         ],
+         [
+          "a",
+          "Tukku zooms one lap around the track and gives Max a high five on the way!"
+         ]
+        ]
+       },
+       {
+        "id": "b",
+        "pic": "pwash",
+        "lab": "Rescue truck",
+        "words": [
+         "rescue",
+         "truck",
+         "tow",
+         "help"
+        ],
+        "then": [
+         [
+          "m",
+          "Tukku... TRANSFORM! Rescue truck mode! Hook on, Max!"
+         ],
+         [
+          "transform"
+         ],
+         [
+          "a",
+          "Tukku tows Max all the way home. Max honks a happy thank-you! Honk honk!"
+         ]
+        ]
+       }
+      ]
+     }
     ]
    ]
   },
@@ -809,7 +946,7 @@
     [
      "m",
      [
-      "Fully charged means... robot dance party!",
+      "Mystery solved means... robot dance party! Max is dancing too!",
       "Activate... dance mode! Dance with me, {name}!"
      ]
     ],
@@ -837,17 +974,19 @@
    "steps": [
     [
      "a",
-     [
-      "All twenty gears found, and Tukku can transform again. You did it, {name}!",
-      "Road trip complete, {name}! Tukku is a car again!"
-     ]
+     "Mystery magnet solved, twenty gears found, and Max is happy. You did it, {name}!"
+    ],
+    [
+     "sfx",
+     "pop"
     ],
     [
      "m",
-     [
-      "Thank you, {name}! Beep beep! Next time, I'll drive you somewhere awesome!",
-      "You're the best co-pilot ever! Beep boop, see you soon!"
-     ]
+     "Beep! Wait... my screen is showing something. A map... with a big X on it... and it says Treasure Road!"
+    ],
+    [
+     "a",
+     "A treasure map! We'll follow it next time, {name}!"
     ],
     [
      "move",

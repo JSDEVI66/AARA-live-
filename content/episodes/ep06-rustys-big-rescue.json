@@ -1,9 +1,9 @@
 {
  "id": "ep06",
- "title": "Rusty's Big Rescue",
+ "title": "Rusty and the Missing Badges",
  "ages": "6-7",
  "sidekick": "rusty",
- "minutes": 10,
+ "minutes": 11,
  "theme": "town",
  "level": {
   "goal": 20,
@@ -19,15 +19,15 @@
     [
      "a",
      [
-      "Hi, {name}! It's Aara. Today we're on a real rescue mission. My halo is switched on!",
-      "Hey, {name}! Aara here. Are you ready for a rescue mission? My halo is ready!"
+      "Hi, {name}! It's Aara. Something strange happened in town last night...",
+      "Hey, {name}! Aara here. Shh... I think we have a mystery today."
      ]
     ],
     [
      "a",
      [
-      "Hear that siren? Woo-woo! Someone fast is on the way!",
-      "Listen... paws running and a siren! Here comes the rescue team!"
+      "Hear that siren? Woo-woo! Here comes the rescue team!",
+      "Listen... paws running and a siren! Here he comes!"
      ]
     ],
     [
@@ -53,7 +53,7 @@
     ],
     [
      "a",
-     "{praise} You're officially on the team!"
+     "{praise} Now you're on the team!"
     ]
    ]
   },
@@ -63,30 +63,27 @@
    "scene": "tree",
    "steps": [
     [
+     "m",
+     "Rescue team, we've got a real mystery. Last night, all twenty of my rescue badges VANISHED from the station!"
+    ],
+    [
      "sfx",
      "whoosh"
     ],
     [
      "m",
-     [
-      "Uh oh! A rescue call! A kitten called Mittens is stuck way up in the big tree!",
-      "Rescue alert! Mittens the kitten climbed the big tree, and now she can't get down!"
-     ]
-    ],
-    [
-     "m",
-     "And a gust of wind just blew twenty rescue badges out of my pack. I need all of them to finish the mission!"
+     "The only things left behind were tiny muddy hand prints... and one shiny button. Who leaves hand prints? Not a dog. We leave paw prints!"
     ],
     [
      "a",
-     "Mittens needs us, and Rusty needs his badges!"
+     "Little hands, and someone who likes shiny things... Hmm. We need a detective!"
     ],
     [
      "ask",
      {
       "prompt": [
-       "{name}, will you join the rescue team? Say yes!",
-       "Are you in, {name}? Rescue team, say yes!"
+       "{name}, will you be Rusty's detective partner? Say yes!",
+       "Detective {name}, will you take the case? Say yes!"
       ],
       "right": [
        "yes",
@@ -114,11 +111,11 @@
       "onRight": [
        [
         "a",
-        "{praise} Rescue team, go!"
+        "{praise} Case is open!"
        ],
        [
         "m",
-        "Woof woof! Let's roll!"
+        "Woof! Let's crack this case!"
        ]
       ],
       "onWrong": [],
@@ -148,11 +145,11 @@
    "steps": [
     [
      "a",
-     "First, look at the clock on the rescue station. Rescue teams always check the time."
+     "Clue hunt! The station camera stopped at the exact time the badge-grabber came. Look at the clock!"
     ],
     [
      "m",
-     "The short hand points to the hour. I always forget which hand is which!"
+     "Is that a clock... or a giant pizza? Sorry. I skipped breakfast."
     ],
     [
      "ask",
@@ -167,11 +164,11 @@
       "onRight": [
        [
         "a",
-        "{Qa}! {praise} The short hand points to {qh}, and the long hand points straight up to twelve."
+        "{Qa}! {praise} The short hand is on {qh}, the long hand is up on twelve."
        ],
        [
         "m",
-        "{Qa}! Rescue time! Woof!"
+        "So the sneaky visitor came at {qa}, when everyone was asleep. Clue number one!"
        ],
        [
         "get",
@@ -196,6 +193,10 @@
         "It's {qa}! The short hand is on {qh}, and the long hand is up on twelve."
        ],
        [
+        "m",
+        "So the sneaky visitor came at {qa}, when everyone was asleep. Clue number one!"
+       ],
+       [
         "get",
         2
        ]
@@ -215,8 +216,8 @@
      {
       "key": "hunt",
       "prompt": [
-       "Where should we look for the badges, {name}? The fire station, or the playground?",
-       "Fire station or playground, {name}? Where did the wind blow them?"
+       "The muddy hand prints split two ways! Fire station, or playground, {name}?",
+       "Two trails! Fire station or playground, {name}?"
       ],
       "opts": [
        {
@@ -233,8 +234,8 @@
          [
           "a",
           [
-           "The fire station! Good thinking, rescuer!",
-           "To the fire station! Let's look!"
+           "The fire station! Follow those prints!",
+           "To the fire station, detective!"
           ]
          ]
         ]
@@ -253,8 +254,8 @@
          [
           "a",
           [
-           "The playground! Great idea!",
-           "To the playground! Let's look!"
+           "The playground! Follow those prints!",
+           "To the playground, detective!"
           ]
          ]
         ]
@@ -278,19 +279,19 @@
     [
      "a",
      [
-      "Look, by the fire station door! Badges!",
-      "Badges, next to the big red door!"
+      "By the big red door! Dropped badges!",
+      "Badges, next to the fire station door!"
      ]
     ],
     [
      "m",
-     "I packed {qx} badges here... but {qy} of them fell in a muddy puddle! Those ones are too muddy to wear."
+     "The badge-grabber dropped {qx} badges here! But {qy} of them landed in a muddy puddle. Yuck! Those can't be worn."
     ],
     [
      "ask",
      {
       "prompt": [
-       "{name}, {qx} badges, take away {qy}. How many clean badges are left?",
+       "{name}, {qx} badges, take away {qy} muddy ones. How many clean badges?",
        "{qx} take away {qy}. How many are left, {name}?"
       ],
       "right": [],
@@ -303,7 +304,11 @@
        ],
        [
         "m",
-        "Woof! {Qa} shiny badges, back in my rescue pack!"
+        "{Qa} clean badges! That's paw-some!"
+       ],
+       [
+        "m",
+        "Wait! Stuck to a badge... a fluffy gray hair with a black stripe! Clue number two!"
        ],
        [
         "get",
@@ -325,7 +330,11 @@
       "reveal": [
        [
         "a",
-        "It's {qa}! {qx} take away {qy} leaves {qa}. Look at the clean ones!"
+        "It's {qa}! {qx} take away {qy} leaves {qa}."
+       ],
+       [
+        "m",
+        "Wait! Stuck to a badge... a fluffy gray hair with a black stripe! Clue number two!"
        ],
        [
         "get",
@@ -352,19 +361,19 @@
     [
      "a",
      [
-      "Look, under the slide! Badges!",
-      "Badges, stuck by the playground slide!"
+      "Under the slide! Dropped badges!",
+      "Badges, by the playground slide!"
      ]
     ],
     [
      "m",
-     "I packed {qx} badges here... but {qy} of them fell in a muddy puddle! Those ones are too muddy to wear."
+     "The badge-grabber dropped {qx} badges here! But {qy} of them landed in a muddy puddle. Yuck! Those can't be worn."
     ],
     [
      "ask",
      {
       "prompt": [
-       "{name}, {qx} badges, take away {qy}. How many clean badges are left?",
+       "{name}, {qx} badges, take away {qy} muddy ones. How many clean badges?",
        "{qx} take away {qy}. How many are left, {name}?"
       ],
       "right": [],
@@ -377,7 +386,11 @@
        ],
        [
         "m",
-        "Woof! {Qa} shiny badges, back in my rescue pack!"
+        "{Qa} clean badges! That's paw-some!"
+       ],
+       [
+        "m",
+        "Wait! Stuck to a badge... a fluffy gray hair with a black stripe! Clue number two!"
        ],
        [
         "get",
@@ -399,7 +412,11 @@
       "reveal": [
        [
         "a",
-        "It's {qa}! {qx} take away {qy} leaves {qa}. Look at the clean ones!"
+        "It's {qa}! {qx} take away {qy} leaves {qa}."
+       ],
+       [
+        "m",
+        "Wait! Stuck to a badge... a fluffy gray hair with a black stripe! Clue number two!"
        ],
        [
         "get",
@@ -420,7 +437,7 @@
    "steps": [
     [
      "m",
-     "My nose says Mittens went this way! Sniff like a rescue pup!"
+     "My nose is on the case! Sniff like a rescue pup!"
     ],
     [
      "move",
@@ -428,13 +445,13 @@
      "Nose down and sniff, like Rusty",
      6,
      [
-      "Get down low like Rusty... sniff, sniff, sniff! Follow the trail to the gate!",
-      "Noses to the ground! Sniff, sniff! This way to the gate!"
+      "Get down low... sniff, sniff, sniff! Follow the trail!",
+      "Noses to the ground! Sniff, sniff! This way!"
      ]
     ],
     [
      "m",
-     "Good sniffing! We're at the rescue gate."
+     "Wait... I smell... my own tail. Oops! Okay, the real trail goes to the gate!"
     ]
    ]
   },
@@ -474,7 +491,11 @@
        ],
        [
         "m",
-        "The gate is open! And a badge was hanging on it!"
+        "The gate is open! And look... more tiny hand prints, and a stripy ringed tail print!"
+       ],
+       [
+        "a",
+        "Little hands, a stripy tail, loves shiny things... I think it's a raccoon!"
        ],
        [
         "get",
@@ -503,12 +524,43 @@
         "pop"
        ],
        [
+        "m",
+        "The gate is open! And look... more tiny hand prints, and a stripy ringed tail print!"
+       ],
+       [
+        "a",
+        "Little hands, a stripy tail, loves shiny things... I think it's a raccoon!"
+       ],
+       [
         "get",
         2
        ]
       ],
       "tries": 2
      }
+    ]
+   ]
+  },
+  {
+   "id": "twist",
+   "skill": null,
+   "scene": "gate",
+   "steps": [
+    [
+     "a",
+     "Look up, {name}! At the top of the big tree... a treehouse made of sticks, and it's sparkling!"
+    ],
+    [
+     "m",
+     "And Mittens the kitten is up there too! Is she stuck?"
+    ],
+    [
+     "a",
+     "Wait... Mittens is waving. She's not stuck at all. She climbed up to get your badges back!"
+    ],
+    [
+     "m",
+     "Mittens is on the case too? Paw-some! Let's go help her!"
     ]
    ]
   },
@@ -520,12 +572,8 @@
    "scene": "gate",
    "steps": [
     [
-     "a",
-     "To reach Mittens, we need the tallest rescue ladder."
-    ],
-    [
      "m",
-     "One ladder has {qx} steps. The other has {qy} steps. Which number is bigger?"
+     "We need the tallest ladder to reach the treehouse. One has {qx} steps. One has {qy} steps."
     ],
     [
      "ask",
@@ -544,7 +592,7 @@
        ],
        [
         "m",
-        "The {qa}-step ladder it is! Woof!"
+        "The {qa}-step ladder it is!"
        ],
        [
         "get",
@@ -586,8 +634,8 @@
     [
      "a",
      [
-      "Mittens' tree is across the creek!",
-      "The big tree is just across the creek!"
+      "The big tree is across the creek!",
+      "Just one creek between us and the treehouse!"
      ]
     ],
     [
@@ -661,17 +709,17 @@
    "steps": [
     [
      "a",
-     "Look, a note on the tree! It says one word."
+     "There's a sign on the treehouse door. It's the secret password!"
     ],
     [
      "m",
-     "I can sniff, but I can't read yet. Can you read it for me?"
+     "I can sniff, but I can't read yet. Can you read it, partner?"
     ],
     [
      "ask",
      {
       "prompt": [
-       "{name}, read the word. Which picture is it?",
+       "{name}, read the password. Which picture is it?",
        "What does the word say, {name}? Tap the picture or say it."
       ],
       "right": [],
@@ -680,11 +728,23 @@
       "onRight": [
        [
         "a",
-        "{Qa}! {praise} You read it!"
+        "{Qa}! {praise} That's the password!"
+       ],
+       [
+        "sfx",
+        "pop"
+       ],
+       [
+        "a",
+        "The door creaks open... and out peeks a little raccoon with a pile of shiny badges! His name is Rascal."
+       ],
+       [
+        "a",
+        "Rascal says, 'Oh! Sorry! I just love shiny things. I didn't know they were rescue badges!'"
        ],
        [
         "m",
-        "{Qa}! That's Mittens' clue! And a badge was tucked behind the note!"
+        "A raccoon! Mystery solved, detective!"
        ],
        [
         "get",
@@ -707,6 +767,22 @@
        [
         "a",
         "It says {qa}! {qsound}. {Qa}!"
+       ],
+       [
+        "sfx",
+        "pop"
+       ],
+       [
+        "a",
+        "The door creaks open... and out peeks a little raccoon with a pile of shiny badges! His name is Rascal."
+       ],
+       [
+        "a",
+        "Rascal says, 'Oh! Sorry! I just love shiny things. I didn't know they were rescue badges!'"
+       ],
+       [
+        "m",
+        "A raccoon! Mystery solved, detective!"
        ],
        [
         "get",
@@ -738,11 +814,11 @@
    "steps": [
     [
      "a",
-     "The ladder has a number on every fifth step!"
+     "Rascal is giving the badges back, five at a time!"
     ],
     [
      "m",
-     "{qseq}... I need the next number to climb higher!"
+     "{qseq}... and the next pile makes?"
     ],
     [
      "ask",
@@ -758,10 +834,6 @@
        [
         "a",
         "{Qa}! {praise} Counting by fives, just like the fingers on your hand!"
-       ],
-       [
-        "m",
-        "Up I go! Woof!"
        ],
        [
         "get",
@@ -796,38 +868,88 @@
    ]
   },
   {
-   "id": "rescue",
+   "id": "endchoice",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "choose",
+     {
+      "key": "end",
+      "prompt": [
+       "Rascal says sorry. What should we do, {name}? Invite Rascal onto the rescue team, or give him a shiny treasure of his own?",
+       "Rescue team, or shiny treasure for Rascal, {name}?"
+      ],
+      "opts": [
+       {
+        "id": "a",
+        "pic": "pstation",
+        "lab": "Rescue team",
+        "words": [
+         "team",
+         "rescue",
+         "join",
+         "invite"
+        ],
+        "then": [
+         [
+          "a",
+          "Rascal, welcome to the rescue team! His little hands are perfect for untying knots!"
+         ],
+         [
+          "m",
+          "Rascal, you're a rescue raccoon now! Woof!"
+         ]
+        ]
+       },
+       {
+        "id": "b",
+        "pic": "star",
+        "lab": "Shiny treasure",
+        "words": [
+         "treasure",
+         "shiny",
+         "gift",
+         "present"
+        ],
+        "then": [
+         [
+          "a",
+          "We give Rascal a shiny bottle cap, all his own. He hugs it and does a happy wiggle!"
+         ],
+         [
+          "m",
+          "Now everyone has something shiny! Woof!"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "id": "climbdown",
    "skill": null,
    "scene": "pond",
    "steps": [
     [
      "a",
-     "Time to rescue Mittens! Let's climb the ladder together!"
+     "Time to climb down with Mittens. Carefully!"
     ],
     [
      "move",
      "Climb!",
-     "Climb the ladder: hands and knees up high",
+     "Climb down the ladder, hand over hand",
      6,
      [
-      "Climb, climb, climb! Hand over hand, all the way up!",
-      "Up the ladder! Right hand, left hand, climb, climb!"
-     ]
-    ],
-    [
-     "sfx",
-     "pop"
-    ],
-    [
-     "m",
-     [
-      "Got you, Mittens! You're safe now!",
-      "Mittens is safe! Gentle hug... got her!"
+      "Climb down, down, down! Right hand, left hand!",
+      "Hand over hand, all the way down!"
      ]
     ],
     [
      "a",
-     "Meow! Mittens says thank you, {name}!"
+     "Mittens says, 'Meow! Thank you, detectives!'"
     ]
    ]
   },
@@ -837,13 +959,13 @@
    "scene": "pond",
    "board": "f10",
    "pos": "sky",
-   "where": "floating down from the tree",
+   "where": "sparkling in the treehouse",
    "steps": [
     [
      "a",
      [
-      "Look, {name}! The last badges are floating down from the tree!",
-      "There they are! The rest of the badges!"
+      "Look, {name}! The last badges are coming down from the treehouse!",
+      "Here come the rest of the badges!"
      ]
     ],
     [
@@ -855,8 +977,8 @@
     [
      "m",
      [
-      "All twenty badges! Mission complete!",
-      "Every badge is back! Rescue complete! Woof!"
+      "All twenty badges! Case closed!",
+      "Every badge is back! Case closed! Woof!"
      ]
     ]
    ]
@@ -869,8 +991,8 @@
     [
      "m",
      [
-      "Mission complete means... rescue dance party!",
-      "Rescue team, it's dance time! Dance with me, {name}!"
+      "Case closed means... rescue dance party! Rascal and Mittens are dancing too!",
+      "Detectives, it's dance time! Dance with me, {name}!"
      ]
     ],
     [
@@ -884,8 +1006,8 @@
     [
      "a",
      [
-      "What a rescue team! My halo is shining so bright!",
-      "Amazing moves! My halo is glowing like a siren!"
+      "What a rescue team! My halo is shining like a siren!",
+      "Amazing moves! My halo is so bright!"
      ]
     ]
    ]
@@ -897,24 +1019,26 @@
    "steps": [
     [
      "a",
-     [
-      "Mittens is safe, and all twenty badges are back. You did it, {name}!",
-      "Mission complete, {name}! You're a real rescuer!"
-     ]
+     "Mystery solved, badges back, and a new friend! You're a great detective, {name}!"
+    ],
+    [
+     "sfx",
+     "whoosh"
     ],
     [
      "m",
-     [
-      "Thanks, partner! Rescue team, see you next time!",
-      "You were awesome, {name}! Woof! See you tomorrow?"
-     ]
+     "Wait! My radio! Kssht... 'Rescue team... the lighthouse light just went dark... and something big is splashing in the bay!'"
+    ],
+    [
+     "a",
+     "A brand-new mystery! We'll solve it next time, {name}. Don't forget!"
     ],
     [
      "move",
      "High five!",
      "Give the screen a high five",
      3,
-     "Rescue team high five! Bye-bye!"
+     "Detective high five! Bye-bye!"
     ]
    ]
   }

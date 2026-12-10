@@ -1,6 +1,6 @@
 {
  "id": "ep04",
- "title": "Jumbo's Balloon Party",
+ "title": "Jumbo and the Balloon Bandit",
  "ages": "6-7",
  "sidekick": "jumbo",
  "minutes": 9,
@@ -79,7 +79,7 @@
    "steps": [
     [
      "m",
-     "I blew up twenty balloons for my party. With my trunk! But then my trunk got tickly..."
+     "I tied twenty balloons to my party tent last night. And this morning... they were GONE!"
     ],
     [
      "sfx",
@@ -87,21 +87,18 @@
     ],
     [
      "m",
-     [
-      "AH... AH... ACHOO! Oh no! My sneeze blew all the balloons away!",
-      "AH-CHOO! Oh no, no, no! My balloons! They flew everywhere!"
-     ]
+     "All I found was a trail of cheese crumbs... and teeny tiny footprints. Who eats cheese and has teeny feet?"
     ],
     [
      "a",
-     "Oh, Jumbo! A party needs balloons!"
+     "A balloon bandit! Jumbo, we need a detective!"
     ],
     [
      "ask",
      {
       "prompt": [
-       "{name}, will you help us find all twenty balloons? Say yes!",
-       "Will you be our balloon detective, {name}? Say yes!"
+       "{name}, will you be our balloon detective? Say yes!",
+       "Will you help catch the balloon bandit, {name}? Say yes!"
       ],
       "right": [
        "yes",
@@ -129,11 +126,11 @@
       "onRight": [
        [
         "a",
-        "{praise} Balloon hunt, let's go!"
+        "{praise} Detective {name} is on the case!"
        ],
        [
         "m",
-        "Toot toot! Thank you!"
+        "Toot toot! Let's find that bandit!"
        ]
       ],
       "onWrong": [],
@@ -146,7 +143,7 @@
       "reveal": [
        [
         "a",
-        "Jumbo's party is in trouble. Let's help him, just a bit!"
+        "Let's help, just a little bit!"
        ]
       ],
       "tries": 1
@@ -198,6 +195,10 @@
        [
         "get",
         1
+       ],
+       [
+        "m",
+        "Hmm, the popped balloon had a tiny bite mark. Clue number one!"
        ]
       ],
       "onWrong": [
@@ -220,6 +221,10 @@
        [
         "get",
         1
+       ],
+       [
+        "m",
+        "Hmm, the popped balloon had a tiny bite mark. Clue number one!"
        ]
       ],
       "tries": 2
@@ -333,6 +338,10 @@
        [
         "get",
         "{n_sum}"
+       ],
+       [
+        "a",
+        "And look, more cheese crumbs leading to the balloon arch! Clue number two!"
        ]
       ],
       "onWrong": [
@@ -355,6 +364,10 @@
        [
         "get",
         "{n_sum}"
+       ],
+       [
+        "a",
+        "And look, more cheese crumbs leading to the balloon arch! Clue number two!"
        ]
       ],
       "tries": 2
@@ -407,6 +420,10 @@
        [
         "get",
         "{n_sum}"
+       ],
+       [
+        "a",
+        "And look, more cheese crumbs leading to the balloon arch! Clue number two!"
        ]
       ],
       "onWrong": [
@@ -429,6 +446,10 @@
        [
         "get",
         "{n_sum}"
+       ],
+       [
+        "a",
+        "And look, more cheese crumbs leading to the balloon arch! Clue number two!"
        ]
       ],
       "tries": 2
@@ -506,6 +527,10 @@
        [
         "get",
         1
+       ],
+       [
+        "a",
+        "Teeny footprints go right under the arch... and they're wearing a party hat? Clue number three!"
        ]
       ],
       "onWrong": [
@@ -532,6 +557,10 @@
        [
         "get",
         1
+       ],
+       [
+        "a",
+        "Teeny footprints go right under the arch... and they're wearing a party hat? Clue number three!"
        ]
       ],
       "tries": 2
@@ -647,6 +676,14 @@
        [
         "get",
         1
+       ],
+       [
+        "sfx",
+        "pop"
+       ],
+       [
+        "a",
+        "Look up, {name}! Floating over the river... a teeny mouse, holding all the balloon strings!"
        ]
       ],
       "onWrong": [
@@ -669,10 +706,41 @@
        [
         "get",
         1
+       ],
+       [
+        "sfx",
+        "pop"
+       ],
+       [
+        "a",
+        "Look up, {name}! Floating over the river... a teeny mouse, holding all the balloon strings!"
        ]
       ],
       "tries": 2
      }
+    ]
+   ]
+  },
+  {
+   "id": "twist",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "a",
+     "It's a little mouse called Squeak! He says, 'Sorry, Jumbo! Nobody invited me to the party. I wanted to float up and see it!'"
+    ],
+    [
+     "m",
+     "Squeak! I didn't invite you because... everyone says elephants are scared of mice!"
+    ],
+    [
+     "a",
+     "Are you scared of Squeak, Jumbo?"
+    ],
+    [
+     "m",
+     "Him? He's teeny! And he has a party hat! I'm not scared at all. Ha ha!"
     ]
    ]
   },
@@ -684,6 +752,67 @@
     [
      "sing",
      {}
+    ]
+   ]
+  },
+  {
+   "id": "endchoice",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "choose",
+     {
+      "key": "end",
+      "prompt": [
+       "What should we do, {name}? Make Squeak the guest of honor, or make him the party DJ?",
+       "Guest of honor or party DJ for Squeak, {name}?"
+      ],
+      "opts": [
+       {
+        "id": "a",
+        "pic": "star",
+        "lab": "Guest of honor",
+        "words": [
+         "guest",
+         "honor",
+         "special",
+         "crown"
+        ],
+        "then": [
+         [
+          "a",
+          "Squeak gets a tiny crown and the biggest slice of cheese cake!"
+         ],
+         [
+          "m",
+          "Hip hip hooray for Squeak! Toot toot!"
+         ]
+        ]
+       },
+       {
+        "id": "b",
+        "pic": "ptent",
+        "lab": "Party DJ",
+        "words": [
+         "dj",
+         "music",
+         "dj squeak",
+         "disc"
+        ],
+        "then": [
+         [
+          "a",
+          "DJ Squeak is on the music! He presses the button with his tiny tail!"
+         ],
+         [
+          "m",
+          "DJ Squeak in the house! Toot toot!"
+         ]
+        ]
+       }
+      ]
+     }
     ]
    ]
   },
@@ -806,24 +935,26 @@
    "steps": [
     [
      "a",
-     [
-      "We found all twenty balloons, {name}! Jumbo's party is saved!",
-      "Twenty balloons, one happy elephant! You did it, {name}!"
-     ]
+     "Bandit found, twenty balloons back, and a new friend! You did it, {name}!"
     ],
     [
      "m",
-     [
-      "Thank you, {name}! I will never forget you. Elephants never forget!",
-      "You're the best balloon detective ever! See you tomorrow?"
-     ]
+     "Thank you, {name}! Elephants never forget, and I'll never forget you!"
+    ],
+    [
+     "a",
+     "Psst... Squeak is whispering something. He says there's a secret door under the party tent... and it's locked!"
+    ],
+    [
+     "m",
+     "A secret door? Next time, detective!"
     ],
     [
      "move",
      "High five!",
      "Give the screen a high five",
      3,
-     "Bye-bye! Give the screen a big high five!"
+     "Detective high five! Bye-bye!"
     ]
    ]
   }
