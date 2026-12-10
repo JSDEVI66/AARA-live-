@@ -100,8 +100,8 @@ image.fpose{display:none}image.fpose.on{display:inline}#mayil:has(image.fpose){o
 
 /* crossing props react to the child's choice */
 #propg .pp{transform-box:fill-box;transform-origin:center;animation:popin .5s cubic-bezier(.3,1.6,.5,1) backwards}@keyframes popin{from{transform:scale(0)}}
-#propg .pmove{animation:pmove 6s ease-in-out forwards}@keyframes pmove{from{transform:translateX(-620px)}to{transform:translateX(560px)}}
-#propg .pfly{animation:pfly 6s ease-in-out forwards}@keyframes pfly{from{transform:translate(-700px,120px)}50%{transform:translate(0,-40px)}to{transform:translate(700px,60px)}}
+#propg .pmove{transform:translateX(-560px);animation:pin 1.2s ease-out backwards}@keyframes pin{from{transform:translateX(-1200px)}}#stage.xglide #propg .pmove{animation:pmove 5s ease-in-out forwards}@keyframes pmove{0%{transform:translateX(-560px)}20%{transform:translateX(-270px) rotate(-1deg)}40%{transform:translateX(80px)}60%{transform:translateX(430px) rotate(1deg)}80%{transform:translateX(780px)}100%{transform:translateX(1200px)}}
+#propg .pfly{transform:translate(-560px,200px);animation:pin 1.2s ease-out backwards}#stage.xfly #propg .pfly{animation:pfly 5s ease-in-out forwards}@keyframes pfly{0%{transform:translate(-560px,200px)}30%{transform:translate(-80px,-60px)}60%{transform:translate(480px,-120px)}100%{transform:translate(1200px,60px)}}
 #propg .pswing{transform-origin:800px 0;animation:pswing 1.4s ease-in-out infinite alternate}@keyframes pswing{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
 #propg .pdraw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:pdraw 2s ease-out forwards}@keyframes pdraw{to{stroke-dashoffset:0}}
 #propg .pring{transform-box:fill-box;transform-origin:center;opacity:0;animation:pring 1.4s ease-out infinite}@keyframes pring{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(1.4)}}
@@ -114,3 +114,22 @@ image.fpose{display:none}image.fpose.on{display:inline}#mayil:has(image.fpose){o
 #aara:has(image.pose),#mayil:has(image.fpose){filter:drop-shadow(0 10px 8px rgba(10,6,30,.35)) drop-shadow(0 0 22px rgba(255,226,160,.18))}
 #mayil:has(image.fpose){animation:breathe 3s ease-in-out infinite}
 .ground-shadow{fill:#0a0620;opacity:.38}
+
+/* crossing the water: Aara + friend travel across, then come back in on the far side */
+#stage.xhop #aara,#stage.xhop #mayil{animation:xhop 5s linear forwards!important}
+@keyframes xhop{0%{transform:none}8%{transform:translate(6vw,-14%)}16%{transform:translate(12vw,0)}24%{transform:translate(18vw,-14%)}32%{transform:translate(24vw,0)}40%{transform:translate(30vw,-14%)}48%{transform:translate(36vw,0)}56%{transform:translate(42vw,-14%)}64%{transform:translate(48vw,0)}72%{transform:translate(56vw,-14%)}80%{transform:translate(64vw,0)}90%{transform:translate(82vw,-14%)}100%{transform:translate(110vw,0)}}
+#stage.xbounce #aara,#stage.xbounce #mayil{animation:xbounce 5s linear forwards!important}
+@keyframes xbounce{0%{transform:none}10%{transform:translate(10vw,-6%)}20%{transform:translate(20vw,0)}30%{transform:translate(30vw,-6%)}40%{transform:translate(40vw,0)}50%{transform:translate(50vw,-6%)}60%{transform:translate(60vw,0)}70%{transform:translate(70vw,-6%)}80%{transform:translate(80vw,0)}100%{transform:translate(110vw,-4%)}}
+#stage.xtip #aara,#stage.xtip #mayil{animation:xtip 5s ease-in-out forwards!important}
+@keyframes xtip{0%{transform:none}25%{transform:translate(25vw,-12%) rotate(-4deg)}50%{transform:translate(50vw,-18%) rotate(4deg)}75%{transform:translate(75vw,-12%) rotate(-4deg)}100%{transform:translate(110vw,0)}}
+#stage.xglide #aara,#stage.xglide #mayil{animation:xglide 5s ease-in-out forwards!important}
+@keyframes xglide{0%{transform:none}20%{transform:translate(18vw,2%) rotate(-2deg)}40%{transform:translate(40vw,0) rotate(2deg)}60%{transform:translate(62vw,2%) rotate(-2deg)}80%{transform:translate(84vw,0) rotate(2deg)}100%{transform:translate(110vw,2%)}}
+#stage.xfly #aara,#stage.xfly #mayil{animation:xfly 5s ease-in-out forwards!important}
+@keyframes xfly{0%{transform:none}30%{transform:translate(30vw,-30%) rotate(-6deg)}60%{transform:translate(65vw,-36%) rotate(6deg)}100%{transform:translate(110vw,-10%)}}
+#stage.xswing #aara,#stage.xswing #mayil{animation:xswing 5s cubic-bezier(.5,0,.5,1) forwards!important}
+@keyframes xswing{0%{transform:none}50%{transform:translate(50vw,-26%) rotate(10deg)}100%{transform:translate(110vw,0) rotate(-6deg)}}
+#stage.xslide #aara,#stage.xslide #mayil{animation:xslide 5s ease-in forwards!important}
+@keyframes xslide{0%{transform:none}15%{transform:translate(4vw,-30%)}100%{transform:translate(110vw,8%) rotate(8deg)}}
+#stage.xback #aara,#stage.xback #mayil{animation:xback 1.2s cubic-bezier(.3,1.3,.5,1) both!important}
+@keyframes xback{from{transform:translateX(-110vw)}to{transform:none}}
+#propg .pnum{font-family:inherit}
