@@ -1,0 +1,38 @@
+/* Aara Live: final Girl Aara art (9 poses, art/aara/girl-*.webp). Boy Aara still uses the placeholder SVG in js/art.js.
+   Poses are picked from what is happening on stage: talking flips talk/neutral, listening thinks, right answers cheer,
+   dance parties dance, greetings wave, hints explain, and she blinks now and then. No jumping: only pose swaps and a gentle sway. */
+'use strict';
+const POSES=['neutral','talk','blink','wave','think','explain','cheer','dance','happy'];
+const aaraPlaceholder=aaraSVG;
+// The art is 525x760; the stage frame is 200x322. Draw it a little wider than the frame and let it overflow.
+aaraSVG=function(g){
+ if(g!=='girl')return aaraPlaceholder(g);
+ return `<g id="halo"><circle cx="100" cy="78" r="78" fill="url(#hg)"/></g><ellipse cx="100" cy="318" rx="50" ry="6" fill="#0005"/>`+
+  POSES.map(p=>`<image class="pose${p==='neutral'?' on':''}" data-p="${p}" href="art/aara/girl-${p}.webp" x="-11" y="0" width="222" height="322"/>`).join('');
+};
+let poseNow='neutral',poseUntil=0,flap=0,nextBlink=Date.now()+3000,lastBurst=0;
+function setPose(p){if(p===poseNow)return;const a=$('#aara');if(!a)return;const ims=a.querySelectorAll('image.pose');if(!ims.length)return;
+ ims.forEach(i=>i.classList.toggle('on',i.dataset.p===p));poseNow=p}
+function poseTick(){
+ const a=$('#aara'),st=$('#stage');if(!a||!st||!st.classList.contains('on')||!a.querySelector('image.pose'))return;
+ const now=Date.now(),cap=($('#cap')||{}).textContent||'',mv=($('#move')||{}).textContent||'';
+ if(a.classList.contains('burst')&&now-lastBurst>1500){lastBurst=now;poseUntil=now+1300;setPose('cheer');return}
+ if(now<poseUntil)return;
+ flap++;
+ if(st.classList.contains('dancing')){setPose(flap%8<4?'dance':'cheer');return}
+ if(a.classList.contains('moving')){
+  if(/wave|high five/i.test(mv))setPose(flap%6<3?'wave':'happy');
+  else if(/draw|tap|puff|hum|pop|hiss|blow|show/i.test(mv))setPose('explain');
+  else setPose(flap%8<4?'cheer':'happy');
+  return}
+ if(a.classList.contains('talk')){
+  const line=cap.replace(/^\s*Aara:\s*/,'');
+  if(/^(hi|hello|bye|good to see|thank you)|bye-bye|high five/i.test(line)){setPose(flap%4<2?'wave':'talk');return}
+  if(/look again|count with|let's count|slowly|starts with|is it |it's the|it has |listen carefully|try counting|think about/i.test(line)){setPose(flap%4<2?'explain':'talk');return}
+  setPose(flap%2&&Math.random()<.8?'talk':'neutral');return}
+ if(st.classList.contains('listen')){setPose('think');return}
+ const m=$('#mayil');if(m&&m.classList.contains('talk')){setPose('happy');return}
+ if(now>nextBlink){setPose('blink');poseUntil=now+160;nextBlink=now+2500+Math.random()*3500;return}
+ setPose('neutral');
+}
+setInterval(poseTick,180);

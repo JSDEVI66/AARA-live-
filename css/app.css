@@ -85,3 +85,8 @@ h1{font-size:40px;line-height:1.05;margin:0 0 6px;text-wrap:balance}h2{font-size
 .eps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.eps button{background:var(--card);color:var(--ink);border:3px solid transparent;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
 .eps button[aria-pressed=true]{border-color:var(--gold);background:#3a2f8f}.eps .ek svg{height:110px}.eps b{font-size:18px}
 @media(max-width:420px){.eps{grid-template-columns:1fr}}
+
+/* final Girl Aara art: pose images swap, no jumping */
+svg:has(image.pose){overflow:visible}
+image.pose{display:none}image.pose.on{display:inline}
+#stage.dancing #aara:has(image.pose){animation:aSway 1s ease-in-out infinite alternate!important}@keyframes aSway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}

@@ -12,7 +12,8 @@ TV-first learning episodes for ages 3–7. Aara, a glowing child guide, and an a
 | `index.html` | Screens: setup, consent, home, stage, summary |
 | `css/app.css` | Look and layout |
 | `js/core.js` | Settings (localStorage `aara.v1`), helpers |
-| `js/art.js` | **Placeholder** SVG art for Aara and props |
+| `js/art.js` | **Placeholder** SVG art for Boy Aara and props |
+| `js/aara-art.js`, `art/aara/` | **Final** Girl Aara art: 9 poses (neutral, talk, blink, wave, think, explain, cheer, dance, happy), picked from what happens on stage |
 | `js/sidekicks.js` | **Placeholder** art for the friends (Pip, Bunny, Ballu, Jumbo), their items and the collected-items meter |
 | `js/speech.js` | **Placeholder** voice (browser TTS) and speech recognition (on-device first, Google online only with parent consent, taps always) |
 | `js/variants.js` | New number, colour, shape and letter every replay |
