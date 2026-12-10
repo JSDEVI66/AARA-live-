@@ -186,3 +186,6 @@ image.fpose{display:none}image.fpose.on{display:inline}#mayil:has(image.fpose){o
 #stage[data-act=clap] #board .ntc,#stage[data-act=bounce] #board .ntc{animation:dbounce .45s ease-in-out infinite alternate!important}
 #stage[data-act=jump] #board .ntc{animation:djump .6s infinite!important}#stage[data-act=stretch] #board .ntc{animation:dstretch 1.6s infinite alternate!important}
 #stage[data-act=wave] #board .ntc,#stage[data-act=wiggle] #board .ntc{animation:dwig .3s infinite alternate!important}
+
+/* end-of-show high five */
+#choices.hi5 button{transform:scale(1.5);animation:hi5p 1s ease-in-out infinite}@keyframes hi5p{50%{transform:scale(1.62) rotate(-6deg)}}
