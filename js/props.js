@@ -37,7 +37,7 @@ const SONGS={
  bunny:["Hop, hop, little bunny, hop!","Carrots in the garden, crunch, crunch, crunch!","Wiggle your nose and wiggle your toes,","Hop, hop, hop, and away she goes!"],
  pip:["Feathers blue and feathers green,","the brightest tail you've ever seen!","Spread it wide and turn around,","Pip is dancing round and round!"],
  ziggy:["Swing, swing, swing on the vine,","one banana, two, that's fine!","Scratch your head and stomp your feet,","monkey, monkey, feel the beat!"],
- jumbo:["Boom, boom, here comes Jumbo,","big feet stomping, nice and slow!","Lift your trunk up to the sky,","toot, toot, toot, and wave goodbye!"],
+ jumbo:["Boom, boom, here comes Jumbo,","big feet stomping, nice and slow!","Lift your arm trunk way up high,","toot, toot, toot, and wave goodbye!"],
  luna:["Sparkle, sparkle, stars so bright,","Luna paints the sky at night.","Close your eyes and make a wish,","sparkle, sparkle, swish, swish, swish!"]
 };
 function phrase(i){try{

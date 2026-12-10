@@ -40,6 +40,13 @@
      ]
     ],
     [
+     "m",
+     [
+      "Whoa, whoa... oof! I tripped over my own feet. I'm okay! I meant to do that!",
+      "Oops! I bumped into the tree. Hello, tree! Sorry, tree!"
+     ]
+    ],
+    [
      "a",
      "Pip is very curious. He asks lots of questions, just like you!"
     ],
@@ -78,6 +85,13 @@
       "Whoa, whoa, whoa! A big wind! Aara, help! It blew away all my tail feathers!",
       "Ah... ah... ACHOO! Oh no! I sneezed so hard, all my tail feathers flew away!",
       "I was dancing so fast, I spun round and round, and whoosh! My feathers flew everywhere!"
+     ]
+    ],
+    [
+     "m",
+     [
+      "And now my tail looks like a little broom! And my bottom is cold! Brrr!",
+      "Look at me! No feathers! I look like a chicken in pajamas!"
      ]
     ],
     [
@@ -436,6 +450,37 @@
    ]
   },
   {
+   "id": "squirrel",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "a",
+     "Wait... look up in the tree, {name}! Is that a squirrel... wearing one of Pip's feathers as a hat?"
+    ],
+    [
+     "m",
+     "Hey! That's my feather! Excuse me, Mister Squirrel, that is NOT a hat!"
+    ],
+    [
+     "a",
+     "The squirrel looks at Pip... takes a big bow... and drops the feather! Ha ha!"
+    ],
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "get",
+     1
+    ],
+    [
+     "m",
+     "Thank you! Wait, did he just wink at me? Silly squirrel!"
+    ]
+   ]
+  },
+  {
    "id": "colour",
    "kind": "colour",
    "skill": "Color: {col}",
@@ -524,11 +569,11 @@
     [
      "move",
      "Flap!",
-     "Flap your wings like Pip",
+     "Flap your arms like wings",
      8,
      [
-      "Whoosh! The wind is back! Quick, flap your wings like Pip!",
-      "Here comes the wind again! Flap, flap, flap your wings, super fast!"
+      "Whoosh! The wind is back! Quick, flap your arms like wings, just like Pip!",
+      "Here comes the wind again! Flap, flap, flap your arms like wings, super fast!"
      ]
     ],
     [
@@ -536,6 +581,13 @@
      [
       "It worked! More feathers flew in... and they landed by the garden gate!",
       "Wheee! The feathers are flying... all the way to the garden gate!"
+     ]
+    ],
+    [
+     "m",
+     [
+      "I flapped so hard, I'm dizzy! Which way is up? Ha ha!",
+      "Phew! I flapped so fast, my beak is spinning!"
      ]
     ]
    ]
@@ -885,6 +937,10 @@
     [
      "m",
      "You're the best statue! Ha ha!"
+    ],
+    [
+     "m",
+     "Did you see me? I froze in the middle of a sneeze! Ah... ah... still frozen!"
     ]
    ]
   },
@@ -921,6 +977,43 @@
     ]
    ],
    "where": "in the pond"
+  },
+  {
+   "id": "surprise",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "m",
+     "Hmm, Aara... I counted again. I think one feather is still missing!"
+    ],
+    [
+     "a",
+     "Oh no! Where could it be?"
+    ],
+    [
+     "m",
+     [
+      "Aara... don't move. It's ON YOUR HEAD! Stuck right in your hair, next to your halo!",
+      "Aara! Look in the water! Your reflection... there's a feather on your head!"
+     ]
+    ],
+    [
+     "a",
+     "What? It was on my head the whole time? Ha ha ha! Silly me!"
+    ],
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "move",
+     "Ha ha!",
+     "Pat your head and look for a feather",
+     3,
+     "Pat your head! Do YOU have a feather up there? Check! Ha ha!"
+    ]
+   ]
   },
   {
    "id": "dance",
@@ -969,6 +1062,10 @@
       "Thank you, {name}! You're a great friend. Come back tomorrow?",
       "You're the best feather finder ever! See you tomorrow?"
      ]
+    ],
+    [
+     "m",
+     "Oh! And guess what? Tomorrow my cousin is coming to visit. He is very, very noisy! See you then!"
     ],
     [
      "move",
