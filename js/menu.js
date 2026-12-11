@@ -1,0 +1,49 @@
+/* Aara Live: home menu. Left sidebar on wide screens; on phones it opens from the ☰ Menu button.
+   How to watch (TV, projector, laptop, phone) · Grown-ups (Reports, Settings, Feedback: behind the sum check)
+   · More (Share, Add to Home Screen, About, Privacy). */
+'use strict';
+const SITE='https://aaralive.pages.dev/';
+/* Feedback goes to this form endpoint (one line of text, nothing else). Empty = the Feedback item stays hidden. */
+const FEEDBACK_URL='';
+const SHARE_TXT=`My little ones are hooked on Aara Live! 🌟 Free story time, songs, dancing and learning games for kids 3–7. Your child talks back and Aara listens! No ads. Try it: ${SITE}`;
+const INFO={
+ about:()=>`<h1>💛 About Aara</h1>
+  <p class="lead">Made with love by a grandma, for her twin grandkids.</p>
+  <p>It all started at bedtime. A grandma made up stories for her twin grandkids: a peacock who lost his feathers, a town where the numbers are people with jobs... Every night the twins begged for <b>one more!</b></p>
+  <p>So she brought those stories to life as <b>Aara Live</b>: a show where your child doesn't just watch, they <b>join in</b>. They count out loud, shout the answers, dance, sing and cheer with Aara and the animal friends.</p>
+  <p>No ads. No tracking. No AI chat. Just joyful learning, made by family, for families. 🌟</p>`,
+ privacy:()=>`<h1>🔒 Your child's privacy</h1>
+  <ul class="ticks"><li>Your child's voice is <b>never recorded, saved or sent</b> anywhere.</li>
+  <li>Names, settings and reports stay <b>only on this device</b>.</li>
+  <li>No ads, no tracking, no accounts, and no AI chat: every word Aara says is pre-written.</li>
+  <li>If you choose <b>"online help"</b> for the microphone, Chrome may send short spoken answers to Google to turn them into text. Aara keeps nothing. Choose "on this device only" or "taps only" to avoid this.</li>
+  <li>Feedback you send contains only the line you type.</li>
+  <li>Like most websites, the page loads its font from Google Fonts.</li>
+  <li>Erase everything anytime: Settings, then Start over.</li></ul>`,
+ install:()=>`<h1>📲 Add Aara to your Home Screen</h1>
+  <p>Open Aara with one tap, just like an app. Full screen, no browser bars!</p>
+  <div class="how"><details open><summary>🤖 Android (Chrome)</summary><ol><li>Tap the menu (⋮) at the top right.</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li><li>Tap <b>Add</b>. Look for Aara on your home screen!</li></ol></details>
+  <details open><summary>🍎 iPhone or iPad (Safari)</summary><ol><li>Tap the Share button (square with an arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol></details>
+  <details><summary>💻 Laptop (Chrome)</summary><ol><li>Click the install icon at the right end of the address bar, or menu (⋮), then Cast, save and share, then Install.</li></ol></details></div>`,
+ feedback:()=>`<h1>💬 Help us make Aara even better</h1>
+  <p>What did your child love? What should we fix? One line is perfect!</p>
+  <input type="text" id="fbText" maxlength="300" autocomplete="off" placeholder="e.g. My son loved the dance, wants more trains!">
+  <p class="small">Please don't include your child's name or anything personal.</p>
+  <div class="row"><button id="fbSend">Send</button></div><p id="fbMsg"></p>`};
+function openInfo(k){$('#infoBody').innerHTML=INFO[k]();show('info');
+ if(k==='feedback'){$('#fbSend').onclick=async()=>{const t=$('#fbText').value.trim();if(!t){$('#fbText').focus();return}
+  $('#fbSend').disabled=true;$('#fbMsg').textContent='Sending…';
+  try{const r=await fetch(FEEDBACK_URL,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({feedback:t,show:(S.hist&&S.hist.length?S.hist[S.hist.length-1].t:''),age:S.lv||''})});
+   if(!r.ok)throw 0;$('#fbText').value='';$('#fbMsg').innerHTML='<b>Thank you! 💛</b> Aara and friends got your note.'}
+  catch(e){$('#fbMsg').textContent='Could not send right now. Please try again later.'}finally{$('#fbSend').disabled=false}}}}
+function shareAara(){const u='https://wa.me/?text='+encodeURIComponent(SHARE_TXT);
+ if(navigator.share&&!/WhatsApp/i.test(navigator.userAgent))navigator.share({title:'Aara Live',text:SHARE_TXT.replace(SITE,''),url:SITE}).catch(()=>{});else window.open(u,'_blank')}
+$('#infoBack').onclick=()=>goHome();
+(function(){const m=$('#hmenu');if(FEEDBACK_URL)$('#fbItem').hidden=false;
+ const close=()=>m.classList.remove('open');
+ $('#menuBtn').onclick=()=>m.classList.add('open');$('#menuClose').onclick=close;
+ m.onclick=e=>{const b=e.target.closest('button');if(!b||b.id==='menuClose')return;close();
+  if(b.dataset.w)return tvHelp(goHome,b.dataset.w);
+  if(b.dataset.lock)return grownUp(b.dataset.lock==='reports'?openReports:b.dataset.lock==='settings'?openSettings:()=>openInfo('feedback'));
+  if(b.dataset.i==='share')return shareAara();
+  if(b.dataset.i)openInfo(b.dataset.i)}})();

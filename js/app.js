@@ -25,10 +25,11 @@ $$('.names input').forEach(i=>i.addEventListener('change',()=>readNames('#'+i.cl
 $('#wGo').onclick=()=>{paintSetup();show('setup')};
 $('#s1Next').onclick=()=>{if(S.g)show('kid')};
 $('#s2Next').onclick=()=>{readNames('#kid');if(!S.lv){S.lv='4-5';save()}show('consent')};
-$('#s3Next').onclick=()=>{if(!S.consent){S.consent='tap'}save();$('#watchStep').hidden=false;$('#watchBack').onclick=()=>show('consent');show('watch')};
+$('#s3Next').onclick=()=>{if(!S.consent){S.consent='tap'}save();$('#watchStep').hidden=false;$('#s4Done').hidden=false;$('#watchBack').onclick=()=>show('consent');show('watch')};
 $('#s4Done').onclick=()=>{S.setupDone=1;save();goHome()};
-const tvHelp=back=>{$('#watchStep').hidden=true;$('#watchBack').onclick=back;show('watch')};
-$('#tvHow').onclick=()=>tvHelp(goHome);
+const tvHelp=(back,w)=>{$('#watchStep').hidden=true;$('#watchBack').onclick=back;$('#s4Done').hidden=true;
+ if(w)$$('.how details').forEach(d=>d.open=d.id==='w-'+w);show('watch')};
+
 $('#setTv').onclick=()=>tvHelp(openSettings);
 function openSettings(){paintSetup();show('settings')}
 $('#setDone').onclick=()=>{readNames('#settings');goHome()};
@@ -168,7 +169,7 @@ $('#homeBtn').onclick=goHome;
 const EPS=[
  {lv:'3-4',file:'ep02-bunnys-lost-carrots.json',title:"Bunny's Lost Carrots",sk:'bunny',about:'Counting to 5, four colors, easy shapes, naming pictures, lots of hopping.'},
  {lv:'4-5',file:'ep01-pips-lost-feathers.json',title:"Pip's Lost Feathers",sk:'pip',about:'Counting to 10, colors, shapes, letter names and sounds.'},
- {lv:'4-5',file:'ep08-number-town-park-day.json',title:'Number Town: Park Day',sk:'pip',about:'The numbers are people! Count the kids, add up friends, find number 8, and what comes after 9.'},
+ {lv:'4-5',nu:1,file:'ep08-number-town-park-day.json',title:'Number Town: Park Day',sk:'pip',about:'The numbers are people! Count the kids, add up friends, find number 8, and what comes after 9.'},
  {lv:'5-6',file:'ep03-ziggys-banana-hunt.json',title:"Ziggy's Banana Hunt",sk:'ziggy',about:'Counting to 15, what comes next, more shapes, letters and their sounds.'},
  {lv:'5-6',file:'ep05-lunas-lost-stars.json',title:"Luna's Lost Stars",sk:'luna',about:'Counting to 12, colors, shapes, what comes next, letters and their sounds. Magic!'},
  {lv:'6-7',file:'ep04-jumbos-balloon-party.json',title:"Jumbo and the Balloon Bandit",sk:'jumbo',about:'Adding, mixing colors, sides of shapes, first letters, counting by twos.'},
@@ -181,7 +182,7 @@ const epKey=e=>isNT(e)?'numtown':e.sk;
 const epArt=e=>isNT(e)&&typeof numChar==='function'?`<span class="ntrow">${[1,2,3].map(n=>numChar(n)).join('')}</span>`:sideSVG(e.sk);
 const epWho=e=>isNT(e)?'with Pip and the Number Town folks':'with '+WHO[e.sk];
 function featEp(){const f=S.fav&&EPS.find(e=>epKey(e)===S.fav);return f||EPS.find(x=>x.lv===(S.lv||'4-5'))||EPS[1]}
-const epCard=(e,big)=>`<button data-e="${EPS.indexOf(e)}"><span class="ek">${epArt(e)}</span><b>${esc(e.title)}</b><span class="who">${esc(epWho(e))}</span><span class="small">Ages ${e.lv.replace('-','–')}${e.lv===(S.lv||'4-5')?' · your child\'s age':''}</span>${big?`<span class="small">${esc(e.about)}</span>`:''}<span class="go">▶ Play</span></button>`;
+const epCard=(e,big)=>`<button data-e="${EPS.indexOf(e)}"><span class="ek">${epArt(e)}</span>${e.nu?'<span class="newb">✨ New this week</span>':''}<b>${esc(e.title)}</b><span class="who">${esc(epWho(e))}</span><span class="small">Ages ${e.lv.replace('-','–')}${e.lv===(S.lv||'4-5')?' · your child\'s age':''}</span>${big?`<span class="small">${esc(e.about)}</span>`:''}<span class="go">${big?'▶ Play today\'s show':'▶ Play'}</span></button>`;
 function paintEps(){const f=featEp();
  $('#epFeat').innerHTML=epCard(f,1);
  const rest=EPS.filter(e=>e!==f),fav=rest.filter(e=>S.fav&&epKey(e)===S.fav);

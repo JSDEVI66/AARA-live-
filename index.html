@@ -78,23 +78,35 @@
  <p class="step" id="watchStep">Step 4 of 4</p>
  <h1>Where will your child watch?</h1>
  <div class="how">
-  <details open><summary>📱 Just the phone or tablet</summary><ol><li>Turn the phone sideways.</li><li>Turn the volume up.</li><li>Tap a show.</li></ol></details>
-  <details><summary>💻 Laptop</summary><ol><li>Open this link in Chrome.</li><li>Press F11 for full screen.</li><li>Allow the microphone when Chrome asks.</li><li>Tap a show.</li></ol></details>
-  <details><summary>📺 TV</summary><ul><li><b>Android phone:</b> swipe down from the top, tap Cast, Smart View or Screen mirror, then pick your TV.</li><li><b>iPhone</b> (Apple TV or AirPlay TV): swipe down from the top right, tap Screen Mirroring, then pick your TV.</li><li><b>Laptop:</b> in Chrome, open the menu (⋮), then Cast, save and share, then Cast, and pick your TV. Or plug in an HDMI cable.</li><li>Keep the phone or laptop near your child so Aara can hear them.</li></ul></details>
+  <details id="w-phone" open><summary>📱 Just the phone or tablet</summary><ol><li>Turn the phone sideways.</li><li>Turn the volume up.</li><li>Tap a show.</li></ol></details>
+  <details id="w-laptop"><summary>💻 Laptop</summary><ol><li>Open this link in Chrome.</li><li>Press F11 for full screen.</li><li>Allow the microphone when Chrome asks.</li><li>Tap a show.</li></ol></details>
+  <details id="w-tv"><summary>📺 TV</summary><ul><li><b>Android phone:</b> swipe down from the top, tap Cast, Smart View or Screen mirror, then pick your TV.</li><li><b>iPhone</b> (Apple TV or AirPlay TV): swipe down from the top right, tap Screen Mirroring, then pick your TV.</li><li><b>Laptop:</b> in Chrome, open the menu (⋮), then Cast, save and share, then Cast, and pick your TV. Or plug in an HDMI cable.</li><li>Keep the phone or laptop near your child so Aara can hear them.</li></ul></details>
+  <details id="w-wall"><summary>🎥 Projector on a wall</summary><ul><li>Point the projector at a plain, light-colored wall and dim the lights.</li><li><b>Projector with Chromecast, Android TV or a streaming stick:</b> cast to it the same way as a TV (see TV).</li><li><b>Laptop:</b> plug the HDMI cable into the projector, open this link in Chrome and press F11.</li><li><b>Phone:</b> use Screen mirroring / Smart View if your projector supports it.</li><li>Projector speakers are often quiet: plug in a speaker, or keep the phone or laptop sound on.</li><li>Keep the phone or laptop near your child so Aara can hear them.</li></ul></details>
  </div>
  <div class="row"><button id="s4Done" class="big">Done, go to shows</button><button class="ghost" id="watchBack">Back</button></div>
 </div></section>
 <!-- HOME -->
-<section id="home" class="scr"><div class="col">
- <div class="topbar"><div class="hero" id="homeHero"></div><button class="ghost" id="gear" aria-label="Settings for grown-ups">⚙ Settings</button></div>
+<section id="home" class="scr"><nav class="hmenu" id="hmenu" aria-label="Menu"><button class="ghost mclose" id="menuClose" aria-label="Close menu">✕</button>
+ <b>📺 How to watch</b><button data-w="tv">📺 TV</button><button data-w="wall">🎥 Projector on a wall</button><button data-w="laptop">💻 Laptop</button><button data-w="phone">📱 Mobile phone</button>
+ <b>🔒 Grown-ups</b><button data-lock="reports">📊 Reports</button><button data-lock="settings">⚙ Settings</button><button data-lock="feedback" id="fbItem" hidden>💬 Send us feedback</button>
+ <b>✨ More</b><button data-i="share">💌 Share with a friend</button><button data-i="install">📲 Add to Home Screen</button><button data-i="about">💛 About Aara</button><button data-i="privacy">🔒 Privacy</button></nav><div class="col">
+ <div class="topbar"><div class="hero" id="homeHero"></div><div class="tbtns"><button class="ghost" id="menuBtn" aria-label="Menu">☰ Menu</button><button class="ghost" id="gear" aria-label="Settings for grown-ups">⚙ Settings</button></div></div>
  <h1 id="hello">Hi friend!</h1>
  <p class="small">Tap a show to start. About 7 minutes each. Numbers, colors, shapes and letters change every time.</p>
  <div class="eps feat" id="epFeat"></div>
  <h2>More shows</h2>
  <div class="eps" id="eps"></div>
- <div class="row"><button class="ghost" id="tvHow">📺 How to show it on the TV</button></div>
- <div class="box" id="lastSum" hidden></div>
+  <div class="box" id="lastSum" hidden></div>
  <button id="play" hidden>Play episode</button>
+</div></section>
+<!-- INFO PAGES (about, privacy, install, feedback) -->
+<section id="info" class="scr"><div class="col"><div id="infoBody"></div><div class="row"><button id="infoBack" class="big">Back to shows</button></div></div></section>
+<!-- REPORTS -->
+<section id="reports" class="scr"><div class="col">
+ <h1 id="repTitle">Reports</h1>
+ <p class="small">Kept only on this device. Nothing is sent anywhere.</p>
+ <div id="repBody"></div>
+ <div class="row"><button id="repBack" class="big">Back to shows</button><button class="ghost" id="repClear">Clear reports</button></div>
 </div></section>
 <!-- SETTINGS -->
 <section id="settings" class="scr"><div class="col">
@@ -107,10 +119,16 @@
  <div class="chips lvl"><button data-l="3-4" aria-pressed="false">3–4</button><button data-l="4-5" aria-pressed="false">4–5</button><button data-l="5-6" aria-pressed="false">5–6</button><button data-l="6-7" aria-pressed="false">6–7</button></div>
  <h2>How Aara hears your child</h2>
  <div class="mic"><button class="opt" data-c="local" aria-pressed="false"><b>Microphone, on this device only</b></button><button class="opt" data-c="cloud" aria-pressed="false"><b>Microphone, online help allowed</b></button><button class="opt" data-c="tap" aria-pressed="false"><b>No microphone, taps only</b></button></div>
+ <h2>Subtitles</h2>
+ <div class="chips" id="subsPick"><button data-s="on">On</button><button data-s="off">Off</button></div>
+ <p class="small">Words at the bottom of the screen. Great for early readers.</p>
+ <h2>Sleep timer 🌙</h2>
+ <div class="chips" id="sleepPick"><button data-m="0">Off</button><button data-m="15">15 min</button><button data-m="30">30 min</button><button data-m="45">45 min</button></div>
+ <p class="small">When time is up, Aara finishes the show and says goodnight.</p>
  <h2>Favorite friend <span class="small">(optional)</span></h2>
  <p class="small">Set this once your child has met the friends. Their favorite's shows come first.</p>
  <div class="ftiles" id="favs"></div>
- <div class="row"><button class="ghost" id="setTv">📺 How to show it on the TV</button></div>
+ <div class="row"><button class="ghost" id="setTv">📺 How to watch: TV, projector, laptop, phone</button></div>
  <div class="row"><button id="setDone" class="big">Done</button><button class="ghost" id="resetAll">Start over</button></div>
  <p class="small">Everything stays on this device. Nothing is sent anywhere.</p>
 </div></section>
@@ -178,6 +196,9 @@
 <script src="js/pgate.js"></script>
 <script src="js/favs.js"></script>
 <script src="js/nttheme.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/parent.js"></script>
 <script src="js/onboard.js"></script>
 </body>
 </html>
