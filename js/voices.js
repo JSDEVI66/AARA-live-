@@ -15,7 +15,7 @@ function speakName(t,who){return new Promise(res=>{if(!('speechSynthesis' in win
  let d=false;const f=()=>{if(!d){d=true;res()}};u.onend=f;u.onerror=f;setTimeout(f,1500+t.length*90);speechSynthesis.cancel();speechSynthesis.speak(u)})}
 const _say9=say;
 say=async function(who,text){
- const k=who==='m'?skKey():who==='a'?`aara-${S.g==='boy'?'boy':'girl'}`:'',C=CLIPS[k];await clipsReady(k);
+ const k=who==='g'?(($('#guest')||{dataset:{}}).dataset.k||''):who==='m'?skKey():who==='a'?`aara-${S.g==='boy'?'boy':'girl'}`:'',C=CLIPS[k];await clipsReady(k);
  if(!C||!Object.keys(C).length)return _say9(who,text);
  const raw=alt(text),parts=raw.split(/(\{name\}|\{praise\})/).map(p=>p==='{praise}'?{praise:alt(PRAISE)}:p==='{name}'?{name:1}:{t:p.trim()}).filter(p=>p.name||p.praise||(p.t&&/[A-Za-z0-9]/.test(p.t)));
  // a piece may be recorded whole, or sentence by sentence (Aara's lines are recorded per sentence)
@@ -23,13 +23,13 @@ say=async function(who,text){
  const sents=t=>t.split(/(?<=[.!?])\s+/).map(x=>x.trim()).flatMap(chop).filter(x=>/[A-Za-z0-9]/.test(x));
  for(const p of parts){const t=p.t||p.praise;if(!t)continue;p.clips=C[fnv(t)]?[t]:sents(t).every(x=>C[fnv(x)])?sents(t):null}
  if(parts.some(p=>(p.t||p.praise)&&!p.clips))return _say9(who,raw);
- const pr=parts.filter(p=>p.praise).map(p=>p.praise);let pi=0;const full=raw.replace(/\{praise\}/g,()=>pr[pi++]||'').replace(/(^|[.!?]\s+)\{name\}/g,(m,p)=>p+nm().charAt(0).toUpperCase()+nm().slice(1)).replace(/\{name\}/g,nm());
+ const pr=parts.filter(p=>p.praise).map(p=>p.praise);let pi=0;const full=raw.replace(/\{praise\}/g,()=>pr[pi++]||'').replace(/(^|[.!?]\s+)\{name\}/g,(m,p)=>p+nm().charAt(0).toUpperCase()+nm().slice(1)).replace(/\{name\}/g,nm()).replace(/(^|[.!?]\s+)([a-z])/g,(m,p,c)=>p+c.toUpperCase());
  do{await gate();interrupted=false;
-  $('#cap').innerHTML=`<span class="who">${who==='m'?SK.name:'Aara'}:</span> ${esc(full)}`;
-  const el=who==='m'?$('#mayil'):$('#aara');el.classList.add('talk');
+  $('#cap').innerHTML=`<span class="who">${(who==='g'?((SIDE[($('#guest')||{dataset:{}}).dataset.k]||{}).name||'Friend'):who==='m'?SK.name:'Aara')}:</span> ${esc(full)}`;
+  const el=(who==='g'?$('#guest'):who==='m'?$('#mayil'):$('#aara'));el.classList.add('talk');if(who==='g')gPose('talk');
   for(const p of parts){if(interrupted||quit)break;
    if(p.name)await speakName(nm(),who);else for(const c of p.clips){if(interrupted||quit)break;await playClip(`audio/${k}/${fnv(c)}.mp3`)}}
-  el.classList.remove('talk');
+  el.classList.remove('talk');if(who==='g')gPose('happy');
  }while(interrupted);
  await sleep(250);
 };

@@ -26,8 +26,8 @@
     [
      "a",
      [
-      "Hear that siren? Woo-woo! Here comes the rescue team!",
-      "Listen... paws running and a siren! Here he comes!"
+      "Listen... little paws, running fast! Here comes my detective friend!",
+      "Listen... paws running! Here he comes!"
      ]
     ],
     [
@@ -40,8 +40,8 @@
     [
      "m",
      [
-      "Rescue pup Rusty, reporting for duty! Ready to roll!",
-      "Woof! I'm Rusty, the puppy detective! My nose can find anything!"
+      "Puppy detective Rusty, here to help! Let's solve a mystery!",
+      "Hi! I'm Rusty, the puppy detective! My nose can find anything!"
      ]
     ],
     [
@@ -49,7 +49,7 @@
      "Salute!",
      "Stand tall and salute like Rusty",
      5,
-     "Rescue team, stand tall... and salute! Like Rusty!"
+     "Detectives, stand tall... and salute! Like Rusty!"
     ],
     [
      "a",
@@ -64,7 +64,7 @@
    "steps": [
     [
      "m",
-     "Rescue team, we've got a real mystery. Last night, all twenty of my rescue badges VANISHED from the station!"
+     "Detectives, we've got a real mystery. Last night, all twenty of my detective badges VANISHED from the station!"
     ],
     [
      "sfx",
@@ -115,7 +115,7 @@
        ],
        [
         "m",
-        "Woof! Let's crack this case!"
+        "Come on! Let's crack this case!"
        ]
       ],
       "onWrong": [],
@@ -285,7 +285,7 @@
     ],
     [
      "m",
-     "The badge-grabber dropped {qx} badges here! But {qy} of them landed in a muddy puddle. Yuck! Those can't be worn."
+     "The badge-grabber dropped {qx} badges here! But {qy} of them landed in a muddy puddle. Oh dear! Those can't be worn."
     ],
     [
      "ask",
@@ -367,7 +367,7 @@
     ],
     [
      "m",
-     "The badge-grabber dropped {qx} badges here! But {qy} of them landed in a muddy puddle. Yuck! Those can't be worn."
+     "The badge-grabber dropped {qx} badges here! But {qy} of them landed in a muddy puddle. Oh dear! Those can't be worn."
     ],
     [
      "ask",
@@ -456,6 +456,44 @@
    ]
   },
   {
+   "id": "guest",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "guest",
+     "in"
+    ],
+    [
+     "g",
+     "Hello, Rusty! Hello, {name}! I'm Tukku the robot. I'm on my way to the garage!"
+    ],
+    [
+     "m",
+     "Tukku! Did you see a badge-grabber?"
+    ],
+    [
+     "g",
+     "No, but I saw tiny hand prints going to the gate! Walk there with me, like a robot!"
+    ],
+    [
+     "move",
+     "Robot walk!",
+     "Stiff arms and robot steps",
+     5,
+     "Stiff arms, stiff legs, robot walk, {name}!"
+    ],
+    [
+     "g",
+     "Good luck, detectives! Bye!"
+    ],
+    [
+     "guest",
+     "out"
+    ]
+   ]
+  },
+  {
    "id": "pattern",
    "kind": "q7",
    "gen": "pattern",
@@ -464,7 +502,7 @@
    "steps": [
     [
      "a",
-     "The rescue gate has a secret light code. The lights blink in a pattern!"
+     "The secret gate has a light code. The lights blink in a pattern!"
     ],
     [
      "m",
@@ -539,6 +577,15 @@
       "tries": 2
      }
     ]
+   ],
+   "pats": [
+    "ABC",
+    "AAB",
+    "ABB"
+   ],
+   "hard": [
+    "AABB",
+    "ABC"
    ]
   },
   {
@@ -643,7 +690,7 @@
      {
       "key": "cross",
       "prompt": [
-       "How should we cross the creek, {name}? Ride the rescue zip line, or walk the rope bridge?",
+       "How should we cross the creek, {name}? Ride the zip line, or walk the rope bridge?",
        "Zip line or rope bridge, {name}? Which one?"
       ],
       "opts": [
@@ -664,7 +711,7 @@
           "Zip!",
           "Hold on tight with both hands",
           6,
-          "The rescue zip line! Both hands up, hold on tight... zip!"
+          "The zip line! Both hands up, hold on tight... zip!"
          ]
         ]
        },
@@ -695,7 +742,7 @@
      "m",
      [
       "We made it across! {praise}",
-      "Rescue team crossed the creek!"
+      "Detectives crossed the creek!"
      ]
     ]
    ]
@@ -703,7 +750,7 @@
   {
    "id": "read",
    "kind": "q7",
-   "gen": "read",
+   "gen": "cvc",
    "skill": "Reading: {Qa}",
    "scene": "pond",
    "steps": [
@@ -740,7 +787,7 @@
        ],
        [
         "a",
-        "Rascal says, 'Oh! Sorry! I just love shiny things. I didn't know they were rescue badges!'"
+        "Rascal says, 'Oh! Sorry! I just love shiny things. I didn't know they were detective badges!'"
        ],
        [
         "m",
@@ -754,7 +801,7 @@
       "onWrong": [
        [
         "a",
-        "Sound it out slowly: {qsound}. What word is it?"
+        "Spell it slowly: {qsound}. What word is it?"
        ]
       ],
       "onSilence": [
@@ -778,7 +825,7 @@
        ],
        [
         "a",
-        "Rascal says, 'Oh! Sorry! I just love shiny things. I didn't know they were rescue badges!'"
+        "Rascal says, 'Oh! Sorry! I just love shiny things. I didn't know they were detective badges!'"
        ],
        [
         "m",
@@ -877,28 +924,28 @@
      {
       "key": "end",
       "prompt": [
-       "Rascal says sorry. What should we do, {name}? Invite Rascal onto the rescue team, or give him a shiny treasure of his own?",
-       "Rescue team, or shiny treasure for Rascal, {name}?"
+       "Rascal says sorry. What should we do, {name}? Invite Rascal onto the detective team, or give him a shiny treasure of his own?",
+       "Detective team, or shiny treasure for Rascal, {name}?"
       ],
       "opts": [
        {
         "id": "a",
         "pic": "pstation",
-        "lab": "Rescue team",
+        "lab": "Detective team",
         "words": [
          "team",
-         "rescue",
+         "detective",
          "join",
          "invite"
         ],
         "then": [
          [
           "a",
-          "Rascal, welcome to the rescue team! His little hands are perfect for untying knots!"
+          "Rascal, welcome to the detective team! His little hands are perfect for untying knots!"
          ],
          [
           "m",
-          "Rascal, you're a rescue raccoon now! Woof!"
+          "Rascal, you're a detective raccoon now!"
          ]
         ]
        },
@@ -919,7 +966,7 @@
          ],
          [
           "m",
-          "Now everyone has something shiny! Woof!"
+          "Now everyone has something shiny!"
          ]
         ]
        }
@@ -949,7 +996,7 @@
     ],
     [
      "a",
-     "Mittens says, 'Meow! Thank you, detectives!'"
+     "Mittens says, 'Thank you, detectives!'"
     ]
    ]
   },
@@ -978,7 +1025,7 @@
      "m",
      [
       "All twenty badges! Case closed!",
-      "Every badge is back! Case closed! Woof!"
+      "Every badge is back! Case closed!"
      ]
     ]
    ]
@@ -991,7 +1038,7 @@
     [
      "m",
      [
-      "Case closed means... rescue dance party! Rascal and Mittens are dancing too!",
+      "Case closed means... detective dance party! Rascal and Mittens are dancing too!",
       "Detectives, it's dance time! Dance with me, {name}!"
      ]
     ],
@@ -1006,7 +1053,7 @@
     [
      "a",
      [
-      "What a rescue team! My halo is shining like a siren!",
+      "What a detective team! My halo is shining like a flashlight!",
       "Amazing moves! My halo is so bright!"
      ]
     ]
@@ -1027,7 +1074,7 @@
     ],
     [
      "m",
-     "Wait! My radio! Kssht... 'Rescue team... the lighthouse light just went dark... and something big is splashing in the bay!'"
+     "Wait! My radio! 'Detectives... the lighthouse light just went dark... and something big is splashing in the bay!'"
     ],
     [
      "a",
@@ -1042,5 +1089,11 @@
     ]
    ]
   }
- ]
+ ],
+ "replay": {
+  "level": {
+   "choices": 4
+  }
+ },
+ "guest": "tukku"
 }

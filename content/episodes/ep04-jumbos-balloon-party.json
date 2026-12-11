@@ -37,7 +37,7 @@
     [
      "a",
      [
-      "Do you feel the ground shaking? Boom... boom... boom. My friend is coming! Here he comes!",
+      "Do you feel the ground shaking? Big, heavy steps! My friend is coming! Here he comes!",
       "Listen! Stomp, stomp, stomp. Someone big is coming! Here he comes!"
      ]
     ],
@@ -52,7 +52,7 @@
      "m",
      [
       "Hello, hello! I'm Jumbo the elephant! Today is my birthday party!",
-      "Toot toot! It's me, Jumbo! And guess what? It's my party today!"
+      "Hello! It's me, Jumbo! And guess what? It's my party today!"
      ]
     ],
     [
@@ -64,7 +64,7 @@
      "Stomp!",
      "Stomp like Jumbo",
      6,
-     "Let's stomp like Jumbo! Big, heavy stomps! Boom, boom, boom!"
+     "Let's stomp like Jumbo! Big, heavy stomps!"
     ],
     [
      "a",
@@ -130,7 +130,7 @@
        ],
        [
         "m",
-        "Toot toot! Let's find that bandit!"
+        "Hooray! Let's find that bandit!"
        ]
       ],
       "onWrong": [],
@@ -152,33 +152,26 @@
    ]
   },
   {
-   "id": "mix",
-   "kind": "mix",
-   "skill": "Mixing colors: {mixA} + {mixB}",
+   "id": "tenframe",
+   "kind": "q7",
+   "gen": "tenframe",
+   "skill": "Ten frames: {qa}",
    "scene": "tree",
    "steps": [
     [
      "m",
-     "Oh no, one balloon popped! It was my special {mixC} balloon!"
+     "Oh no, one balloon popped! It has a tiny bite mark. Clue number one!"
     ],
     [
      "a",
-     "Don't worry! I have paint. But only {mixA} paint and {mixB} paint."
-    ],
-    [
-     "m",
-     "I can spray the paint with my trunk! But which color will we get?"
-    ],
-    [
-     "sfx",
-     "pop"
+     "Let's check the party lights. Jumbo keeps them in ten frames. Each full frame holds ten!"
     ],
     [
      "ask",
      {
       "prompt": [
-       "{name}, if we mix {mixA} and {mixB}, what color do we get?",
-       "{mixA} plus {mixB}. What color will it make, {name}?"
+       "{name}, how many lights are on?",
+       "How many lights can you see, {name}?"
       ],
       "right": [],
       "wrongw": [],
@@ -186,52 +179,43 @@
       "onRight": [
        [
         "a",
-        "{MixC}! {praise} {mixA} and {mixB} make {mixC}!"
+        "{Qa}! {praise} {qhow}. That makes {qa}!"
        ],
        [
         "m",
-        "Spray! Swoosh! A brand-new {mixC} balloon!"
+        "{Qa} lights! My party is still on!"
        ],
        [
         "get",
         1
-       ],
-       [
-        "m",
-        "Let me think. the popped balloon had a tiny bite mark. Clue number one!"
        ]
       ],
       "onWrong": [
        [
         "a",
-        "Let me think. not quite. Think about it. {mixA} and {mixB} together make... {mixLike}."
+        "A full ten frame is ten. Start at ten, and count on!"
        ]
       ],
       "onSilence": [
        [
         "a",
-        "Is it {mixOpts}? Say it, or tap it."
+        "Is it {qopts}? Say it, or tap it."
        ]
       ],
       "reveal": [
        [
         "a",
-        "{mixA} and {mixB} make {mixC}! {mixLike}. Swoosh! A new balloon!"
+        "{qhow}. That makes {qa}!"
        ],
        [
         "get",
         1
-       ],
-       [
-        "m",
-        "Let me think. the popped balloon had a tiny bite mark. Clue number one!"
        ]
       ],
       "tries": 2
      }
     ]
-   ],
-   "board": "mix"
+   ]
   },
   {
    "id": "pickhunt",
@@ -296,10 +280,10 @@
   {
    "id": "add_tree",
    "route": "hunt:tree",
-   "kind": "add",
-   "skill": "Adding: {addA} + {addB}",
+   "kind": "q7",
+   "gen": "add2",
+   "skill": "Adding: {qx} + {qy}",
    "scene": "tree",
-   "board": "add",
    "steps": [
     [
      "sfx",
@@ -314,14 +298,14 @@
     ],
     [
      "m",
-     "There are {addA} balloons here, and {addB} more over there. Can you add them up for me? My trunk is busy!"
+     "There are {qx} balloons here, and {qy} more over there. Can you add them up for me? My trunk is busy!"
     ],
     [
      "ask",
      {
       "prompt": [
-       "{name}, {addA} balloons and {addB} more. How many altogether?",
-       "{addA} plus {addB}. How many balloons is that, {name}?"
+       "{name}, {qx} balloons and {qy} more. How many altogether?",
+       "{qx} plus {qy}. How many balloons is that, {name}?"
       ],
       "right": [],
       "wrongw": [],
@@ -329,15 +313,15 @@
       "onRight": [
        [
         "a",
-        "{AddS}! {praise} {addA} plus {addB} makes {addS}!"
+        "{Qa}! {praise} {qx} plus {qy} makes {qa}!"
        ],
        [
         "m",
-        "{AddS} balloons back! Toot toot!"
+        "{Qa} balloons back! Hooray!"
        ],
        [
         "get",
-        "{n_sum}"
+        4
        ],
        [
         "a",
@@ -347,23 +331,23 @@
       "onWrong": [
        [
         "a",
-        "Try counting on. Start at {addA}, then count {addB} more. {addCount}. How many?"
+        "Make a ten first. {qx} needs {qten} more to make ten. Then add {qleft} more. How many?"
        ]
       ],
       "onSilence": [
        [
         "a",
-        "Is it {addOpts}? Say it, or tap it."
+        "Is it {qopts}? Say it, or tap it."
        ]
       ],
       "reveal": [
        [
         "a",
-        "It's {addS}! Start at {addA} and count on: {addCount}. {addA} plus {addB} makes {addS}!"
+        "It's {qa}! {qx} plus {qy} makes {qa}!"
        ],
        [
         "get",
-        "{n_sum}"
+        4
        ],
        [
         "a",
@@ -378,10 +362,10 @@
   {
    "id": "add_bush",
    "route": "hunt:bush",
-   "kind": "add",
-   "skill": "Adding: {addA} + {addB}",
+   "kind": "q7",
+   "gen": "add2",
+   "skill": "Adding: {qx} + {qy}",
    "scene": "tree",
-   "board": "add",
    "steps": [
     [
      "sfx",
@@ -396,14 +380,14 @@
     ],
     [
      "m",
-     "There are {addA} balloons here, and {addB} more over there. Can you add them up for me? My trunk is busy!"
+     "There are {qx} balloons here, and {qy} more over there. Can you add them up for me? My trunk is busy!"
     ],
     [
      "ask",
      {
       "prompt": [
-       "{name}, {addA} balloons and {addB} more. How many altogether?",
-       "{addA} plus {addB}. How many balloons is that, {name}?"
+       "{name}, {qx} balloons and {qy} more. How many altogether?",
+       "{qx} plus {qy}. How many balloons is that, {name}?"
       ],
       "right": [],
       "wrongw": [],
@@ -411,15 +395,15 @@
       "onRight": [
        [
         "a",
-        "{AddS}! {praise} {addA} plus {addB} makes {addS}!"
+        "{Qa}! {praise} {qx} plus {qy} makes {qa}!"
        ],
        [
         "m",
-        "{AddS} balloons back! Toot toot!"
+        "{Qa} balloons back! Hooray!"
        ],
        [
         "get",
-        "{n_sum}"
+        4
        ],
        [
         "a",
@@ -429,23 +413,23 @@
       "onWrong": [
        [
         "a",
-        "Try counting on. Start at {addA}, then count {addB} more. {addCount}. How many?"
+        "Make a ten first. {qx} needs {qten} more to make ten. Then add {qleft} more. How many?"
        ]
       ],
       "onSilence": [
        [
         "a",
-        "Is it {addOpts}? Say it, or tap it."
+        "Is it {qopts}? Say it, or tap it."
        ]
       ],
       "reveal": [
        [
         "a",
-        "It's {addS}! Start at {addA} and count on: {addCount}. {addA} plus {addB} makes {addS}!"
+        "It's {qa}! {qx} plus {qy} makes {qa}!"
        ],
        [
         "get",
-        "{n_sum}"
+        4
        ],
        [
         "a",
@@ -455,8 +439,7 @@
       "tries": 2
      }
     ]
-   ],
-   "pos": "atbush2"
+   ]
   },
   {
    "id": "stomp",
@@ -469,7 +452,7 @@
      "Stomp to the balloon arch",
      8,
      [
-      "Let's stomp to the balloon arch! Boom, boom, boom!",
+      "Let's stomp to the balloon arch!",
       "Follow Jumbo! Big stomps, all the way to the gate!"
      ]
     ],
@@ -603,7 +586,7 @@
           "Ride!",
           "Bounce like you're riding Jumbo",
           6,
-          "Climb on Jumbo's back! Bounce, bounce, splash, splash, all the way across!"
+          "Climb on Jumbo's back! Bounce, bounce, all the way across!"
          ]
         ]
        },
@@ -634,32 +617,44 @@
      "m",
      [
       "We made it! {praise}",
-      "Splash! Elephants love water!"
+      "Elephants love water!"
      ]
     ]
    ]
   },
   {
-   "id": "first",
-   "kind": "first",
-   "skill": "First letter: {Fw}",
+   "id": "story",
+   "kind": "q7",
+   "gen": "story",
+   "skill": "Word problem: {qx} {qop} {qy}",
+   "st": {
+    "add": [
+     "Jumbo has {x} cupcakes.",
+     "Aara brings {y} more.",
+     "how many cupcakes now?"
+    ],
+    "sub": [
+     "Jumbo has {x} cupcakes.",
+     "He shares {y} with his friends.",
+     "how many cupcakes are left?"
+    ]
+   },
    "scene": "pond",
-   "board": "fw",
    "steps": [
     [
-     "a",
-     "Look, a sign with a picture! To get the balloon on the sign, we need to know the first letter of the word."
+     "m",
+     "My tummy is rumbling! Time for a party puzzle!"
     ],
     [
-     "m",
-     "It's {fw}! {Fw}! I love saying {fw}. But what letter does it start with?"
+     "a",
+     "{qs1} {qs2}"
     ],
     [
      "ask",
      {
       "prompt": [
-       "{name}, what letter does {fw} start with?",
-       "{Fw}. What's the first letter, {name}?"
+       "{Qq}",
+       "{name}, {qq}"
       ],
       "right": [],
       "wrongw": [],
@@ -667,11 +662,77 @@
       "onRight": [
        [
         "a",
-        "{fLet}! {praise} {Fw} starts with {fLet}!"
+        "{Qa}! {praise} {qx} {qop} {qy} is {qa}."
        ],
        [
         "m",
-        "{fLet}! Here's the balloon! Toot toot!"
+        "{Qa} cupcakes! Yummy!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Listen again. {qs1} {qs2} {Qq}"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {qopts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {qa}! {qx} {qop} {qy} is {qa}."
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "read",
+   "kind": "q7",
+   "gen": "cvc",
+   "skill": "Reading: {Qa}",
+   "scene": "pond",
+   "steps": [
+    [
+     "a",
+     "Look, a sign with a word on it! To get the balloon on the sign, we need to read the word."
+    ],
+    [
+     "m",
+     "I can't read it from down here. My eyes are big, but they're not that good!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, read the word. Which picture is it?",
+       "What does the word say, {name}? Tap the picture or say it."
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Qa}! {praise} Great reading!"
+       ],
+       [
+        "m",
+        "{Qa}! Here's the balloon! Hooray!"
        ],
        [
         "get",
@@ -689,19 +750,19 @@
       "onWrong": [
        [
         "a",
-        "Say it slowly with me. {fw}... What's the very first sound?"
+        "Spell it slowly: {qsound}. What word is it?"
        ]
       ],
       "onSilence": [
        [
         "a",
-        "Is it {fOpts}? Say it, or tap it."
+        "Is it {qopts}? Say it, or tap it."
        ]
       ],
       "reveal": [
        [
         "a",
-        "{Fw} starts with {fLet}! Say it with me. {fLet}! And here's the balloon."
+        "It says {qa}! {qsound}. {Qa}!"
        ],
        [
         "get",
@@ -741,6 +802,44 @@
     [
      "m",
      "Him? He's teeny! And he has a party hat! I'm not scared at all. Ha ha!"
+    ]
+   ]
+  },
+  {
+   "id": "guest",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "guest",
+     "in"
+    ],
+    [
+     "g",
+     "Hi, Jumbo! Hi, {name}! I'm Rusty, the puppy detective. I heard there's a balloon mystery!"
+    ],
+    [
+     "m",
+     "Rusty! We solved it! It was Squeak!"
+    ],
+    [
+     "g",
+     "Great detective work! Let's sniff for clues together!"
+    ],
+    [
+     "move",
+     "Sniff!",
+     "Nose down and sniff, like Rusty",
+     5,
+     "Nose down and sniff, {name}!"
+    ],
+    [
+     "g",
+     "Bye, detectives! Happy birthday, Jumbo!"
+    ],
+    [
+     "guest",
+     "out"
     ]
    ]
   },
@@ -786,7 +885,7 @@
          ],
          [
           "m",
-          "Hip hip hooray for Squeak! Toot toot!"
+          "Hip hip hooray for Squeak!"
          ]
         ]
        },
@@ -807,7 +906,7 @@
          ],
          [
           "m",
-          "DJ Squeak in the house! Toot toot!"
+          "DJ Squeak in the house! Hooray!"
          ]
         ]
        }
@@ -827,17 +926,17 @@
     ],
     [
      "move",
-     "Toot!",
-     "Hold your arm like a trunk and toot",
+     "Trumpet!",
+     "Hold your arm up like a trunk",
      5,
-     "Hold one arm up like a trunk... and toot! Toot, toot!"
+     "Hold one arm up like a trunk... and trumpet, nice and loud!"
     ],
     [
      "move",
-     "Splash!",
+     "Spray!",
      "Pretend your arm is a trunk and spray water",
      4,
-     "Now pretend your arm is a trunk, and spray water! Splash, splash!"
+     "Now pretend your arm is a trunk, and spray water!"
     ],
     [
      "m",
@@ -959,5 +1058,21 @@
    ]
   }
  ],
- "theme": "party"
+ "theme": "party",
+ "replay": {
+  "level": {
+   "choices": 4
+  },
+  "mix": [
+   [
+    [
+     "story"
+    ],
+    [
+     "read"
+    ]
+   ]
+  ]
+ },
+ "guest": "rusty"
 }

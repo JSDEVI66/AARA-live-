@@ -10,7 +10,8 @@
   "wait": 12000,
   "nums": [
    2,
-   3
+   3,
+   4
   ],
   "cols": [
    "red",
@@ -20,8 +21,7 @@
   ],
   "shapes": [
    "circle",
-   "square",
-   "triangle"
+   "square"
   ],
   "pics": [
    "ball",
@@ -62,7 +62,7 @@
      "m",
      [
       "Hi, hi! I'm Bunny! I love carrots!",
-      "Hello! I'm Bunny! Crunch, crunch, I love carrots!"
+      "Hello! I'm Bunny! Yummy, yummy, I love carrots!"
      ]
     ],
     [
@@ -610,6 +610,71 @@
    ]
   },
   {
+   "id": "bigsmall",
+   "kind": "q7",
+   "gen": "big",
+   "skill": "Big and small",
+   "scene": "pond",
+   "steps": [
+    [
+     "m",
+     [
+      "Look! Two carrots! One is big, and one is small.",
+      "Two carrots! A big one and a small one!"
+     ]
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, which carrot is {qa}?",
+       "Find the {qa} carrot, {name}!"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "Yes! That one is {qa}! {praise}"
+       ],
+       [
+        "m",
+        "The {qa} carrot! Yummy!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Look again. Which one is {qa}?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it the big one, or the small one? Tap it!"
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "This one is {qa}! The other one is {qb}."
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
    "id": "addsimple",
    "kind": "add",
    "skill": "One more: {addA} + 1",
@@ -721,7 +786,7 @@
     [
      "a",
      [
-      "Splash! More carrots, floating in the stream!",
+      "Look! More carrots, floating in the stream!",
       "Look! Carrots in the stream!"
      ]
     ],
@@ -734,7 +799,7 @@
      "m",
      [
       "Five carrots! All my carrots! Thank you!",
-      "All five! Crunch, crunch! Thank you!"
+      "All five! Yummy! Thank you!"
      ]
     ],
     [
@@ -743,6 +808,44 @@
      "Show five fingers",
      4,
      "Show me five fingers! Wiggle, wiggle!"
+    ]
+   ]
+  },
+  {
+   "id": "guest",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "guest",
+     "in"
+    ],
+    [
+     "g",
+     "Hello, Bunny! Hi, {name}! I'm Pip the peacock. I saw your carrots floating by!"
+    ],
+    [
+     "m",
+     "Pip! We found all five!"
+    ],
+    [
+     "g",
+     "Hooray! Let's flap our wings together!"
+    ],
+    [
+     "move",
+     "Flap!",
+     "Flap your arms like Pip",
+     5,
+     "Flap your arms like wings, {name}!"
+    ],
+    [
+     "g",
+     "Great flapping! Bye, Bunny! Bye, {name}!"
+    ],
+    [
+     "guest",
+     "out"
     ]
    ]
   },
@@ -897,5 +1000,41 @@
    ]
   }
  ],
- "theme": "veggie"
+ "theme": "veggie",
+ "replay": {
+  "level": {
+   "nums": [
+    4,
+    5
+   ],
+   "shapes": [
+    "circle",
+    "square",
+    "triangle"
+   ],
+   "choices": 3,
+   "cols": [
+    "red",
+    "blue",
+    "yellow",
+    "green",
+    "orange",
+    "purple"
+   ]
+  },
+  "mix": [
+   [
+    [
+     "picture"
+    ],
+    [
+     "bigsmall"
+    ],
+    [
+     "addsimple"
+    ]
+   ]
+  ]
+ },
+ "guest": "pip"
 }

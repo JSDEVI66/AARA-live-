@@ -42,7 +42,7 @@
     [
      "m",
      [
-      "Whoa, whoa... oof! I tripped over my own feet. I'm okay! I meant to do that!",
+      "Oops! I tripped over my own feet. I'm okay! I meant to do that!",
       "Oops! I bumped into the tree. Hello, tree! Sorry, tree!"
      ]
     ],
@@ -54,7 +54,7 @@
      "m",
      [
       "And I love to dance! When I open my tail, it's like a big rainbow fan!",
-      "And when I open my tail feathers, whoosh, it's a rainbow fan!"
+      "And when I open my tail feathers, it's a rainbow fan!"
      ]
     ],
     [
@@ -82,9 +82,9 @@
     [
      "m",
      [
-      "Whoa, whoa, whoa! A big wind! Aara, help! It blew away all my tail feathers!",
-      "A big sneeze, achoo! Oh no! I sneezed so hard, all my tail feathers flew away!",
-      "I was dancing so fast, I spun round and round, and whoosh! My feathers flew everywhere!"
+      "Oh no! A big wind! Aara, help! It blew away all my tail feathers!",
+      "A big sneeze! Oh no! I sneezed so hard, all my tail feathers flew away!",
+      "I was dancing so fast, I spun round and round, and oops! My feathers flew everywhere!"
      ]
     ],
     [
@@ -481,6 +481,48 @@
    ]
   },
   {
+   "id": "guest",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "guest",
+     "in"
+    ],
+    [
+     "g",
+     "Hi, Pip! Hi, {name}! It's me, Bunny! I found a feather in my carrot patch!"
+    ],
+    [
+     "m",
+     "My feather! Thank you, Bunny!"
+    ],
+    [
+     "get",
+     1
+    ],
+    [
+     "g",
+     "Let's hop for Pip! Hop with me!"
+    ],
+    [
+     "move",
+     "Hop!",
+     "Hop like Bunny",
+     5,
+     "Hop like Bunny, {name}!"
+    ],
+    [
+     "g",
+     "Good hopping! Bye-bye, friends!"
+    ],
+    [
+     "guest",
+     "out"
+    ]
+   ]
+  },
+  {
    "id": "colour",
    "kind": "colour",
    "skill": "Color: {col}",
@@ -558,6 +600,72 @@
    ]
   },
   {
+   "id": "mix",
+   "kind": "mix",
+   "skill": "Mixing colors: {mixA} + {mixB}",
+   "scene": "tree",
+   "board": "mix",
+   "steps": [
+    [
+     "m",
+     "Oh! This feather lost its color. It's all white!"
+    ],
+    [
+     "a",
+     "Let's paint it! We have {mixA} paint and {mixB} paint."
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, if we mix {mixA} and {mixB}, what color do we get?",
+       "What color do {mixA} and {mixB} make, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{MixC}! {praise} {mixA} and {mixB} make {mixC}!"
+       ],
+       [
+        "m",
+        "A {mixC} feather! So pretty!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Think about it. {mixA} and {mixB} together make... {mixLike}."
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {mixOpts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "{mixA} and {mixB} make {mixC}! {mixLike}."
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
    "id": "flap",
    "skill": null,
    "scene": "tree",
@@ -572,7 +680,7 @@
      "Flap your arms like wings",
      8,
      [
-      "Whoosh! The wind is back! Quick, flap your arms like wings, just like Pip!",
+      "The wind is back! Quick, flap your arms like wings, just like Pip!",
       "Here comes the wind again! Flap, flap, flap your arms like wings, super fast!"
      ]
     ],
@@ -593,11 +701,11 @@
    ]
   },
   {
-   "id": "addsimple",
-   "kind": "add",
-   "skill": "Adding: {addA} + {addB}",
+   "id": "after",
+   "kind": "after",
+   "skill": "Number after {aftA}",
    "scene": "tree",
-   "board": "add",
+   "board": "after",
    "steps": [
     [
      "sfx",
@@ -605,14 +713,17 @@
     ],
     [
      "m",
-     "Look! {addA} feathers on this side, and {addB} more on that side! Can you add them up for me?"
+     [
+      "Look! These feathers have numbers on them! This one says {aftA}. What number comes next?",
+      "Numbers on my feathers! First comes {aftA}... then what?"
+     ]
     ],
     [
      "ask",
      {
       "prompt": [
-       "{name}, {addA} feathers and {addB} more. How many in all?",
-       "{addA} plus {addB}. How many feathers is that, {name}?"
+       "{name}, what number comes after {aftA}?",
+       "Which number comes right after {aftA}, {name}?"
       ],
       "right": [],
       "wrongw": [],
@@ -620,7 +731,11 @@
       "onRight": [
        [
         "a",
-        "{AddS}! {praise} {addA} and {addB} make {addS}!"
+        "{AftB}! {praise} {AftA}, {aftB}!"
+       ],
+       [
+        "m",
+        "{AftB}! The next feather! Thank you!"
        ],
        [
         "get",
@@ -630,19 +745,19 @@
       "onWrong": [
        [
         "a",
-        "Let's count them all together. {addCount}... How many?"
+        "Count with me. {aftCount}... What comes after {aftA}?"
        ]
       ],
       "onSilence": [
        [
         "a",
-        "Is it {addOpts}? Say it, or tap it."
+        "Is it {aftOpts}? Say it, or tap it."
        ]
       ],
       "reveal": [
        [
         "a",
-        "It's {addS}! Start at {addA}, and count on: {addCount}. {addA} and {addB} make {addS}!"
+        "It's {aftB}! {AftA}, {aftB}. The next feather!"
        ],
        [
         "get",
@@ -954,7 +1069,7 @@
      "a",
      [
       "Look, {name}! The last feathers are floating in the pond.",
-      "Splash! The last feathers are floating in the pond!"
+      "Look! The last feathers are floating in the pond!"
      ]
     ],
     [
@@ -1082,10 +1197,10 @@
   "choices": 3,
   "wait": 9000,
   "nums": [
-   3,
    4,
    5,
-   6
+   6,
+   7
   ],
   "shapes": [
    "circle",
@@ -1093,7 +1208,57 @@
    "triangle",
    "star"
   ],
-  "addMax": 5
+  "addMax": 5,
+  "afterMin": 2,
+  "afterMax": 8
  },
- "theme": "meadow"
+ "theme": "meadow",
+ "replay": {
+  "level": {
+   "nums": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "afterMin": 5,
+   "afterMax": 9,
+   "choices": 4,
+   "wait": 8000,
+   "shapes": [
+    "circle",
+    "square",
+    "triangle",
+    "star",
+    "heart",
+    "oval",
+    "diamond"
+   ]
+  },
+  "mix": [
+   [
+    [
+     "colour"
+    ],
+    [
+     "mix"
+    ],
+    [
+     "after"
+    ]
+   ],
+   [
+    [
+     "singalong"
+    ],
+    [
+     "letter"
+    ],
+    [
+     "freeze"
+    ]
+   ]
+  ]
+ },
+ "guest": "bunny"
 }

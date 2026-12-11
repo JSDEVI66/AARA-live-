@@ -320,3 +320,10 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 @keyframes spk{0%,100%{transform:scale(.8) rotate(0);opacity:.7}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
 .hmenu .ic img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;border-radius:50%}
 .hmenu .ic{overflow:hidden;background:color-mix(in srgb,var(--c) 35%,#fff2) !important}
+
+/* guest friend (js/ladder.js) */
+#guest{position:absolute;right:-40%;bottom:15%;height:38%;z-index:2;transition:right 1.4s cubic-bezier(.3,1.3,.5,1);pointer-events:none}
+#guest.in{right:30%}#guest svg{height:100%;overflow:visible}#guest image{display:none}#guest image.on{display:inline}
+#guest{filter:drop-shadow(0 2px 2px rgba(10,6,30,.3))}
+@media(max-width:600px) and (orientation:portrait){#guest{height:22%;bottom:30%}#guest.in{right:36%}}
+#choices:has(button:nth-child(4)){gap:2vw}#choices:has(button:nth-child(4)) button{width:clamp(74px,13vw,170px);height:clamp(74px,13vw,170px)}

@@ -26,8 +26,8 @@
     [
      "a",
      [
-      "Do you hear beeping? Beep, boop, beep! My friend is coming!",
-      "Listen! Clank, clank, beep! Here comes someone shiny!"
+      "Do you hear that? Something is rolling this way! My friend is coming!",
+      "Listen! Here comes someone shiny!"
      ]
     ],
     [
@@ -40,7 +40,7 @@
     [
      "m",
      [
-      "Beep boop! I'm Tukku! I'm a robot... and I can turn into a car! Watch!",
+      "Hello! I'm Tukku! I'm a robot... and I can turn into a car! Watch!",
       "Greetings, human friend! I'm Tukku! Robot by day... car by... also day! Watch!"
      ]
     ],
@@ -55,7 +55,7 @@
     [
      "m",
      [
-      "Huh? Nothing happened. Beep... boop... uh oh.",
+      "Huh? Nothing happened. Uh oh.",
       "Wait. I'm still a robot. That's not right."
      ]
     ]
@@ -68,7 +68,7 @@
    "steps": [
     [
      "m",
-     "Last night I heard a giant WHOOSH and a CLANK! Something pulled twenty gears right out of me while I was charging!"
+     "Last night I heard a giant noise! Something pulled twenty gears right out of me while I was charging!"
     ],
     [
      "a",
@@ -115,7 +115,7 @@
        ],
        [
         "m",
-        "Beep boop! Co-pilot activated!"
+        "Co-pilot activated!"
        ]
       ],
       "onWrong": [],
@@ -147,12 +147,12 @@
     ],
     [
      "move",
-     "Beep boop!",
+     "Robot walk!",
      "Stiff arms and robot steps",
      6,
      [
-      "Stiff arms, stiff legs... robot walk! Beep, boop, beep, boop!",
-      "Walk like a robot! Clank, clank, beep! Turn your head... zzzt!"
+      "Stiff arms, stiff legs... robot walk!",
+      "Walk like a robot! Stiff steps! Turn your head, left and right!"
      ]
     ],
     [
@@ -196,11 +196,11 @@
         "{Qa}!",
         "Point {qa} and lean {qa}",
         3,
-        "Everybody point {qa}! Lean {qa}... whoa! Turning {qa}!"
+        "Everybody point {qa}! Lean {qa}... turning {qa}!"
        ],
        [
         "m",
-        "The tracks turn {qa}, and there's a lost bike bell in them! Ding! Clue number one!"
+        "The tracks turn {qa}, and there's a lost bike bell in them! Clue number one!"
        ],
        [
         "get",
@@ -226,7 +226,7 @@
        ],
        [
         "m",
-        "The tracks turn {qa}, and there's a lost bike bell in them! Ding! Clue number one!"
+        "The tracks turn {qa}, and there's a lost bike bell in them! Clue number one!"
        ],
        [
         "get",
@@ -336,7 +336,7 @@
        ],
        [
         "m",
-        "{Qa} gears! Beep boop! My lights are getting brighter!"
+        "{Qa} gears! My lights are getting brighter!"
        ],
        [
         "m",
@@ -418,7 +418,7 @@
        ],
        [
         "m",
-        "{Qa} gears! Beep boop! My lights are getting brighter!"
+        "{Qa} gears! My lights are getting brighter!"
        ],
        [
         "m",
@@ -475,7 +475,7 @@
     ],
     [
      "m",
-     "My printer ran out of ink. Beep. The word is {qw}, but the first letter is missing!"
+     "My printer ran out of ink. The word is {qw}, but the first letter is missing!"
     ],
     [
      "ask",
@@ -550,7 +550,7 @@
     ],
     [
      "m",
-     "Ta-da! I'm a... toaster? Beep. That's not right. Ding! Toast is ready."
+     "Ta-da! I'm a... toaster? That's not right. Toast is ready!"
     ],
     [
      "a",
@@ -566,8 +566,8 @@
     [
      "m",
      [
-      "Vroom vroom! I'm a car! A very small one, but a car!",
-      "Beep beep! Car mode! Vroom!"
+      "Yes! I'm a car! A very small one, but a car!",
+      "Car mode! Let's go!"
      ]
     ],
     [
@@ -576,9 +576,47 @@
      "Spin around, then drive like a car",
      6,
      [
-      "Your turn! Spin around... and transform into a car! Hands on the wheel. Vroom!",
-      "Spin around and transform! Now steer your car! Vroom, vroom!"
+      "Your turn! Spin around... and transform into a car! Hands on the wheel. Let's drive!",
+      "Spin around and transform! Now steer your car!"
      ]
+    ]
+   ]
+  },
+  {
+   "id": "guest",
+   "skill": null,
+   "scene": "gate",
+   "steps": [
+    [
+     "guest",
+     "in"
+    ],
+    [
+     "g",
+     "Hello, Tukku! Hi, {name}! I'm Jumbo! Wow, Tukku, you're a car!"
+    ],
+    [
+     "m",
+     "I am! Thank you, Jumbo!"
+    ],
+    [
+     "g",
+     "Let's stomp to cheer for Tukku! Stomp with me!"
+    ],
+    [
+     "move",
+     "Stomp!",
+     "Stomp like Jumbo",
+     5,
+     "Big, heavy stomps, {name}!"
+    ],
+    [
+     "g",
+     "Bye! Go solve that mystery!"
+    ],
+    [
+     "guest",
+     "out"
     ]
    ]
   },
@@ -601,7 +639,7 @@
     ],
     [
      "m",
-     "Max isn't a thief! He's stuck! Beep... I know how that feels. Let's help him!"
+     "Max isn't a thief! He's stuck! I know how that feels. Let's help him!"
     ]
    ]
   },
@@ -641,7 +679,7 @@
        ],
        [
         "a",
-        "Click! The magnet turns off. Clatter, clatter! Spoons, keys and bells fall to the ground!"
+        "The magnet turns off! Spoons, keys and bells fall to the ground!"
        ],
        [
         "m",
@@ -675,7 +713,7 @@
        ],
        [
         "a",
-        "Click! The magnet turns off. Clatter, clatter! Spoons, keys and bells fall to the ground!"
+        "The magnet turns off! Spoons, keys and bells fall to the ground!"
        ],
        [
         "m",
@@ -728,7 +766,7 @@
           "Steer!",
           "Steer the wheel left and right",
           6,
-          "The ferry! Park on the deck, and steer the big wheel! Left... right... toot toot!"
+          "The ferry! Park on the deck, and steer the big wheel! Left... right... honk the horn!"
          ]
         ]
        },
@@ -759,7 +797,7 @@
      "m",
      [
       "We made it! {praise}",
-      "Across the river! Vroom!"
+      "Across the river! We did it!"
      ]
     ]
    ]
@@ -778,7 +816,7 @@
   {
    "id": "read",
    "kind": "q7",
-   "gen": "read",
+   "gen": "cvc",
    "skill": "Reading: {Qa}",
    "scene": "pond",
    "steps": [
@@ -817,7 +855,7 @@
       "onWrong": [
        [
         "a",
-        "Sound it out slowly: {qsound}. What word is it?"
+        "Spell it slowly: {qsound}. What word is it?"
        ]
       ],
       "onSilence": [
@@ -881,8 +919,8 @@
      {
       "key": "end",
       "prompt": [
-       "Fully charged! What should Tukku turn into, {name}? A race car, or a rescue truck to tow Max home?",
-       "Race car or rescue truck, {name}?"
+       "Fully charged! What should Tukku turn into, {name}? A race car, or a tow truck to pull Max home?",
+       "Race car or tow truck, {name}?"
       ],
       "opts": [
        {
@@ -898,7 +936,7 @@
         "then": [
          [
           "m",
-          "Tukku... TRANSFORM! Race car mode! Vroom! Zoom!"
+          "Tukku... TRANSFORM! Race car mode! Ready, set, go!"
          ],
          [
           "transform"
@@ -912,9 +950,9 @@
        {
         "id": "b",
         "pic": "pwash",
-        "lab": "Rescue truck",
+        "lab": "Tow truck",
         "words": [
-         "rescue",
+         "tow",
          "truck",
          "tow",
          "help"
@@ -922,14 +960,14 @@
         "then": [
          [
           "m",
-          "Tukku... TRANSFORM! Rescue truck mode! Hook on, Max!"
+          "Tukku... TRANSFORM! Tow truck mode! Hook on, Max!"
          ],
          [
           "transform"
          ],
          [
           "a",
-          "Tukku tows Max all the way home. Max honks a happy thank-you! Honk honk!"
+          "Tukku tows Max all the way home. Max honks a happy thank-you!"
          ]
         ]
        }
@@ -982,7 +1020,7 @@
     ],
     [
      "m",
-     "Beep! Wait... my screen is showing something. A map... with a big X on it... and it says Treasure Road!"
+     "Wait... my screen is showing something. A map... with a big X on it... and it says Treasure Road!"
     ],
     [
      "a",
@@ -997,5 +1035,11 @@
     ]
    ]
   }
- ]
+ ],
+ "replay": {
+  "level": {
+   "choices": 4
+  }
+ },
+ "guest": "jumbo"
 }
