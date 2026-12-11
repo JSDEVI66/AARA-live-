@@ -38,7 +38,8 @@ function openInfo(k){$('#infoBody').innerHTML=INFO[k]();show('info');
    await fetch(FEEDBACK_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({[FEEDBACK_FIELD]:`${t}  [age ${S.lv||'?'}${last?', last show: '+last:''}]`})});$('#fbText').value='';$('#fbMsg').innerHTML='<b>Thank you! 💛</b> Aara and friends got your note.'}
   catch(e){$('#fbMsg').textContent='Could not send right now. Please try again later.'}finally{$('#fbSend').disabled=false}}}}
 function shareAara(){const u='https://wa.me/?text='+encodeURIComponent(SHARE_TXT);
- if(navigator.share&&!/WhatsApp/i.test(navigator.userAgent))navigator.share({title:'Aara Live',text:SHARE_TXT.replace(SITE,''),url:SITE}).catch(()=>{});else window.open(u,'_blank')}
+ const phone=matchMedia('(pointer:coarse)').matches&&/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+ if(phone&&navigator.share)navigator.share({title:'Aara Live',text:SHARE_TXT.replace(SITE,''),url:SITE}).catch(()=>{});else window.open(u,'_blank')}
 $('#infoBack').onclick=()=>goHome();
 (function(){const m=$('#hmenu');if(FEEDBACK_URL)$('#fbItem').hidden=false;
  const close=()=>m.classList.remove('open');
