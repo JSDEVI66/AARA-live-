@@ -3,6 +3,8 @@
    Classic script: loaded last, shares globals with the other files in js/. PLACEHOLDER scene art (SVG). */
 'use strict';
 /* ---------- number words up to 100 ---------- */
+/* HARD = this child finished this show before: replays get bigger numbers and four answer choices (js/ladder.js sets it). */
+let HARD=false;const HK=()=>HARD?4:3;
 const TENSW=['','ten','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
 const numW=n=>n<=20?NUMW[n]:n===100?'one hundred':TENSW[Math.floor(n/10)]+(n%10?'-'+NUMW[n%10]:'');
 const tile=t=>svgw(`<rect x="4" y="14" width="92" height="72" rx="14" fill="#fff" opacity=".92"/><text x="50" y="${t.length>3?62:t.length>2?66:70}" text-anchor="middle" font-size="${t.length>3?30:t.length>2?40:t.length>1?50:60}" font-weight="800" fill="#1b1450" font-family="Baloo 2,sans-serif">${t}</text>`);
@@ -13,37 +15,37 @@ const signRow=a=>`<div style="display:flex;gap:3%;align-items:center;justify-con
 const READW=['sun','fish','ball','boat','tree'];
 /* ---------- the games ---------- */
 const GEN={
- sub(){const a=rnd(9,14),b=rnd(3,6),ans=a-b,c=numChoices(ans,[ans-2,ans-1,ans+1,ans+2,a],3);
+ sub(){const a=HARD?rnd(12,19):rnd(9,14),b=HARD?rnd(4,9):rnd(3,6),ans=a-b,c=numChoices(ans,[ans-2,ans-1,ans+1,ans+2,a],HK());
   return {...c,right:numRight(ans),ans,tok:{qx:numW(a),qy:numW(b),qa:numW(ans),Qa:cap(numW(ans))},
    board:`<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1%;height:70%;width:100%">${Array.from({length:a},(_,i)=>`<span style="height:46%;opacity:${i>=a-b?.22:1}">${itemSVG(null,i).replace('<svg','<svg style="height:100%"')}</span>`).join('')}</div>`}},
- time(){const h=rnd(1,12),c=optsOf(h,[1,2,3,4,5,6,7,8,9,10,11,12],3);c.forEach(x=>PIC['h'+x]=tile(x+':00'));
+ time(){const h=rnd(1,12),c=optsOf(h,[1,2,3,4,5,6,7,8,9,10,11,12],HK());c.forEach(x=>PIC['h'+x]=tile(x+':00'));
   const hand=a=>`rotate(${a} 50 50)`;
   return {choices:c.map(x=>({pic:'h'+x,lab:'',ok:x===h})),right:[numW(h)+" o'clock",numW(h),String(h),h+':00'],wrongw:c.filter(x=>x!==h).flatMap(x=>[numW(x),String(x)]),
    opts:optsTxt(c,x=>numW(x)+" o'clock"),tok:{qa:numW(h)+" o'clock",Qa:cap(numW(h))+" o'clock",qh:numW(h)},
    board:bigSVG(svgw(`<circle cx="50" cy="50" r="46" fill="#fff" stroke="#1b1450" stroke-width="5"/>${Array.from({length:12},(_,i)=>`<text x="${50+36*Math.sin((i+1)*Math.PI/6)}" y="${55-36*Math.cos((i+1)*Math.PI/6)}" text-anchor="middle" font-size="11" font-weight="800" fill="#1b1450">${i+1}</text>`).join('')}<path d="M50 50 V20" stroke="#1e63d6" stroke-width="4" stroke-linecap="round"/><path d="M50 50 V30" stroke="#e53935" stroke-width="6" stroke-linecap="round" transform="${hand(h*30)}"/><circle cx="50" cy="50" r="4" fill="#1b1450"/>`))}},
- pattern(){const pal=shuf(['red','blue','yellow','green','purple']),T=pick(['AB','ABC','AAB','ABB']),seq=Array.from({length:7},(_,i)=>pal['ABC'.indexOf(T[i%T.length])]),ans=seq[6];
-  const o=optsOf(ans,[...new Set(seq)].concat(pal.slice(3)),3);
+ pattern(node){const pal=shuf(['red','blue','yellow','green','purple']),T=pick(HARD?((node&&node.hard)||['ABC','AABB','ABB']):((node&&node.pats)||['AB','ABC','AAB','ABB'])),seq=Array.from({length:7},(_,i)=>pal['ABC'.indexOf(T[i%T.length])]),ans=seq[6];
+  const o=optsOf(ans,[...new Set(seq)].concat(pal.slice(3)),HK());
   return {choices:o.map(x=>({pic:'c'+x,lab:cap(x),ok:x===ans})),right:COLS[ans].w,wrongw:o.filter(x=>x!==ans).flatMap(x=>COLS[x].w),opts:optsTxt(o),
    tok:{qa:ans,Qa:cap(ans),qseq:seq.slice(0,6).join(', ')},
-   board:`<div style="display:flex;gap:2%;align-items:center;justify-content:center;height:40%;width:100%">${seq.slice(0,6).map(c=>`<span style="height:100%;aspect-ratio:1">${svgw(`<circle cx="50" cy="50" r="40" fill="${COLS[c].hex}" stroke="#fff" stroke-width="5"/>`).replace('<svg','<svg style="height:100%"')}</span>`).join('')}${sign('?')}</div>`}},
+   board:`<div style="display:flex;gap:2%;align-items:center;justify-content:center;height:40%;width:100%">${seq.slice(0,6).map(c=>`<span style="height:100%;aspect-ratio:1;max-width:13%;display:flex;align-items:center">${svgw(`<circle cx="50" cy="50" r="40" fill="${COLS[c].hex}" stroke="#fff" stroke-width="5"/>`).replace('<svg','<svg style="height:100%"')}</span>`).join('')}${sign('?')}</div>`}},
  bigger(){let t=rnd(2,9),u=rnd(1,9);while(u===t)u=rnd(1,9);const a=t*10+u,b=u*10+t,ans=Math.max(a,b),lo=Math.min(a,b),o=shuf([a,b]);o.forEach(x=>PIC['t'+x]=tile(String(x)));
   return {choices:o.map(x=>({pic:'t'+x,lab:'',ok:x===ans})),right:numRight(ans),wrongw:numRight(lo),opts:optsTxt(o,numW),
    tok:{qa:numW(ans),Qa:cap(numW(ans)),qx:numW(o[0]),qy:numW(o[1]),qlo:numW(lo),qt:numW(Math.floor(ans/10)*10),qlt:numW(Math.floor(lo/10)*10)},board:signRow([String(o[0]),'or',String(o[1])])}},
- read(){const w=pick(READW),o=optsOf(w,READW,3);
+ read(){const w=pick(READW),o=optsOf(w,READW,HK());
   return {choices:o.map(x=>({pic:'p'+x,lab:'',ok:x===w})),right:PICW[w],wrongw:o.filter(x=>x!==w).flatMap(x=>PICW[x]),opts:optsTxt(o),
    tok:{qa:w,Qa:cap(w),qsound:w.split('').join('... ')},board:`<div style="font-size:min(16vw,28vh);font-weight:800;color:#fff;letter-spacing:.06em;text-shadow:0 6px 0 #0f8b8d;line-height:1">${w}</div>`}},
- spell(){const L=pick(Object.keys(LETS)),w=LETS[L].pic,o=optsOf(L,Object.keys(LETS),3);
+ spell(){const L=pick(Object.keys(LETS)),w=LETS[L].pic,o=optsOf(L,Object.keys(LETS),HK());
   return {choices:o.map(x=>({pic:'L'+x,lab:x,ok:x===L})),right:LETS[L].say,wrongw:o.filter(x=>x!==L).flatMap(x=>LETS[x].say),opts:optsTxt(o),
    tok:{qa:L,qw:w,Qw:cap(w),qrest:w.slice(1)},board:`<div style="display:flex;align-items:center;justify-content:center;gap:4%;height:70%;width:100%"><span style="height:100%">${PIC['p'+w].replace('<svg','<svg style="height:100%"')}</span><b style="font-size:min(14vw,26vh);color:#fff;text-shadow:0 6px 0 #0f8b8d;line-height:1">_${w.slice(1)}</b></div>`}},
- skip5(){return skipBy(5,rnd(1,6))},
- skip10(){return skipBy(10,rnd(1,6))},
- add2(){const a=rnd(6,9),b=rnd(4,8),ans=a+b,c=numChoices(ans,[ans-2,ans-1,ans+1,ans+2,ans+10],3);
+ skip5(){return skipBy(5,HARD?rnd(5,14):rnd(1,6))},
+ skip10(){return skipBy(10,HARD?rnd(3,7):rnd(1,6))},
+ add2(){const a=HARD?rnd(7,9):rnd(6,9),b=HARD?rnd(6,9):rnd(4,8),ans=a+b,c=numChoices(ans,[ans-2,ans-1,ans+1,ans+2,ans+10],HK());
   return {...c,right:numRight(ans),tok:{qx:numW(a),qy:numW(b),qa:numW(ans),Qa:cap(numW(ans)),qten:numW(10-a),qleft:numW(b-(10-a))},board:signRow([String(a),'+',String(b),'=','?'])}},
  lr(){const d=pick(['left','right']),o=['left','right'];o.forEach(x=>PIC['w'+x]=tile(x.toUpperCase()));
   return {choices:o.map(x=>({pic:'w'+x,lab:'',ok:x===d})),right:[d],wrongw:[o.find(x=>x!==d)],opts:'left or right',tok:{qa:d,Qa:cap(d)},
    board:bigSVG(svgw(`<rect x="44" y="50" width="12" height="48" fill="#90a4ae"/><rect x="8" y="12" width="84" height="44" rx="10" fill="#1e88e5" stroke="#fff" stroke-width="4"/><path d="${d==='right'?'M22 34 H64 M54 22 L70 34 L54 46':'M78 34 H36 M46 22 L30 34 L46 46'}" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`))}}
 };
-function skipBy(s,k){const seq=[k*s,(k+1)*s,(k+2)*s],ans=(k+3)*s,c=numChoices(ans,[ans-s,ans+s,ans-1,ans+1,ans+2*s],3);
+function skipBy(s,k){const seq=[k*s,(k+1)*s,(k+2)*s],ans=(k+3)*s,c=numChoices(ans,[ans-s,ans+s,ans-1,ans+1,ans+2*s],HK());
  return {...c,right:numRight(ans),tok:{qa:numW(ans),Qa:cap(numW(ans)),qseq:seq.map(numW).join(', '),qby:numW(s)},board:signRow(seq.map(String).concat('?'))}}
 const _makeRun7=makeRun;
 makeRun=function(){
@@ -134,5 +136,5 @@ beat=function(secs){const k=Object.keys(SIDE).find(x=>SIDE[x]===SK);if(k!=='rust
 /* ---------- sing-alongs (original) ---------- */
 Object.assign(SONGS,{
  rusty:["Rusty, Rusty, on the way,","puppy helper saves the day!","Sniff it out and climb up high,","wag your tail and wave goodbye!"],
- tukku:["Beep, boop, robot feet,","walking, walking down the street!","Spin around and count to three,","Tukku's a car! Vroom, vroom, woohoo!"]
+ tukku:["Robot, robot, robot feet,","walking, walking down the street!","Spin around and count to three,","Tukku's a car, so drive with me!"]
 });

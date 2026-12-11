@@ -5,7 +5,7 @@
  "sidekick": "ziggy",
  "minutes": 8,
  "level": {
-  "goal": 15,
+  "goal": 20,
   "choices": 3,
   "wait": 9000,
   "nums": [
@@ -26,7 +26,7 @@
   ],
   "afterMin": 5,
   "afterMax": 13,
-  "addMax": 10
+  "addMax": 5
  },
  "nodes": [
   {
@@ -45,7 +45,7 @@
      "a",
      [
       "My best friend lives here in the jungle. He swings from vine to vine... here he comes!",
-      "Listen! Whoosh, whoosh... someone is swinging through the jungle! Here he comes!"
+      "Listen! Someone is swinging through the jungle! Here he comes!"
      ]
     ],
     [
@@ -108,7 +108,7 @@
     ],
     [
      "m",
-     "Jump! ... Hee hee, I didn't say Ziggy says! Did you jump? That's okay, I tricked Aara too!"
+     "Jump! ... Ha ha, I didn't say Ziggy says! Did you jump? That's okay, I tricked Aara too!"
     ],
     [
      "a",
@@ -135,13 +135,13 @@
     [
      "m",
      [
-      "Uh oh! I was juggling all my bananas, and the wind blew them everywhere! Fifteen bananas, gone!",
-      "Oh no! I tried to juggle fifteen bananas at once. Bad idea! They bounced away everywhere!"
+      "Uh oh! I was juggling all my bananas, and the wind blew them everywhere! Twenty bananas, gone!",
+      "Oh no! I tried to juggle twenty bananas at once. Bad idea! They bounced away everywhere!"
      ]
     ],
     [
      "a",
-     "Oh, Ziggy! Your banana party needs all fifteen bananas!"
+     "Oh, Ziggy! Your banana party needs all twenty bananas!"
     ],
     [
      "ask",
@@ -236,7 +236,7 @@
        ],
        [
         "m",
-        "{AftB}! And a banana fell from the vine! Bonk!"
+        "{AftB}! And a banana fell from the vine!"
        ],
        [
         "get",
@@ -653,6 +653,72 @@
    ]
   },
   {
+   "id": "takeaway",
+   "kind": "q7",
+   "gen": "sub5",
+   "skill": "Taking away: {qx} - {qy}",
+   "scene": "tree",
+   "steps": [
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "m",
+     "I have {qx} bananas. Watch, I'll eat {qy} of them!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, {qx} bananas, take away {qy}. How many are left?",
+       "{qx} take away {qy}. How many are left, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Qa}! {praise} {qx} take away {qy} leaves {qa}."
+       ],
+       [
+        "m",
+        "{Qa} bananas left! I'll save them for the party!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Count the ones that are left. How many?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {qopts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {qa}! {qx} take away {qy} leaves {qa}."
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
    "id": "shape",
    "kind": "shape",
    "skill": "Shape: {shape}",
@@ -810,32 +876,67 @@
    ]
   },
   {
-   "id": "letterid",
-   "kind": "letterid",
-   "skill": "Letter name: {Let}",
+   "id": "guest",
+   "skill": null,
    "scene": "pond",
-   "board": "Lt",
+   "steps": [
+    [
+     "guest",
+     "in"
+    ],
+    [
+     "g",
+     "Hi, Ziggy! Hi, {name}! I'm Luna the unicorn. I saw bananas floating down the river!"
+    ],
+    [
+     "m",
+     "Luna! Thank you!"
+    ],
+    [
+     "g",
+     "Let's gallop! Gallop with me!"
+    ],
+    [
+     "move",
+     "Gallop!",
+     "Gallop like Luna",
+     5,
+     "Gallop like Luna, {name}! Knees up high!"
+    ],
+    [
+     "g",
+     "Bye, friends! Have a super banana party!"
+    ],
+    [
+     "guest",
+     "out"
+    ]
+   ]
+  },
+  {
+   "id": "rhyme",
+   "kind": "q7",
+   "gen": "rhyme",
+   "skill": "Rhymes: {qa} and {qr}",
+   "scene": "pond",
    "steps": [
     [
      "a",
      [
-      "Look, a big letter on a rock!",
-      "Oh, a letter, carved on a rock!"
+      "Look, a picture on a big rock! It's a {qa}!",
+      "A picture on a rock! It's a {qa}!"
      ]
     ],
     [
      "m",
-     [
-      "I know this one... it's... a banana! No? Ha ha! {name}, what is it really?",
-      "It looks like... a monkey doing yoga! Just joking. {name}, what letter is it?"
-     ]
+     "Rhyme time! I love rhymes! What sounds like {qa}?"
     ],
     [
      "ask",
      {
       "prompt": [
-       "{name}, what letter is this?",
-       "Which letter is it, {name}?"
+       "{name}, which one rhymes with {qa}?",
+       "What rhymes with {qa}, {name}?"
       ],
       "right": [],
       "wrongw": [],
@@ -843,29 +944,37 @@
       "onRight": [
        [
         "a",
-        "{praise} It's the letter {Let}!"
+        "{Qr}! {praise} {Qa} and {qr} rhyme!"
        ],
        [
         "m",
-        "{Let}! You're so clever, {name}!"
+        "{Qa}, {qr}! {Qa}, {qr}! Fun!"
+       ],
+       [
+        "get",
+        1
        ]
       ],
       "onWrong": [
        [
         "a",
-        "Look again carefully. Is it {letIdOpts}?"
+        "Listen to the end of the word. {Qa}... Which one ends the same way?"
        ]
       ],
       "onSilence": [
        [
         "a",
-        "Is it {letIdOpts}? Say it, or tap it."
+        "Is it {qopts}? Say it, or tap it."
        ]
       ],
       "reveal": [
        [
         "a",
-        "It's the letter {Let}! Say it with me. {Let}!"
+        "{Qr}! {Qa} and {qr} rhyme. They end the same way!"
+       ],
+       [
+        "get",
+        1
        ]
       ],
       "tries": 2
@@ -944,6 +1053,80 @@
    ]
   },
   {
+   "id": "pattern",
+   "kind": "q7",
+   "gen": "pattern",
+   "pats": [
+    "AB",
+    "ABB"
+   ],
+   "hard": [
+    "AAB",
+    "ABC"
+   ],
+   "skill": "Patterns: what comes next",
+   "scene": "pond",
+   "steps": [
+    [
+     "a",
+     "Look! Colored beads on a vine, in a pattern!"
+    ],
+    [
+     "m",
+     "{qseq}... and then? I forgot!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, what color comes next?",
+       "What's the next color, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Qa}! {praise} You found the pattern!"
+       ],
+       [
+        "m",
+        "{Qa}! And a banana was hiding behind the beads!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Say the pattern out loud. {qseq}..."
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {qopts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {qa}! The pattern repeats. {qseq}, {qa}!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
    "id": "singalong",
    "skill": null,
    "scene": "pond",
@@ -955,8 +1138,8 @@
    ]
   },
   {
-   "id": "count15",
-   "skill": "Counting to 15",
+   "id": "count20",
+   "skill": "Counting to 20",
    "scene": "pond",
    "board": "f10",
    "where": "in the river",
@@ -965,27 +1148,27 @@
      "a",
      [
       "Look, {name}! The last bananas are floating in the river!",
-      "Splash! The last bananas are bobbing in the river!"
+      "Look! The last bananas are bobbing in the river!"
      ]
     ],
     [
      "count",
-     15,
+     20,
      "Clap"
     ],
     [
      "m",
      [
-      "Fifteen bananas! My banana party is back on! Thank you!",
-      "All fifteen! You're the best banana finder in the world!"
+      "Twenty bananas! My banana party is back on! Thank you!",
+      "All twenty! You're the best banana finder in the world!"
      ]
     ],
     [
      "move",
-     "15!",
-     "Ten fingers, then five more",
+     "20!",
+     "Ten fingers, two times",
      5,
-     "Show me ten fingers... and now five more! Fifteen!"
+     "Show me ten fingers... and ten more! Twenty!"
     ]
    ]
   },
@@ -1026,8 +1209,8 @@
     [
      "a",
      [
-      "We found all fifteen bananas, {name}! You did it!",
-      "Fifteen bananas, one happy monkey! Thank you, {name}!"
+      "We found all twenty bananas, {name}! You did it!",
+      "Twenty bananas, one happy monkey! Thank you, {name}!"
      ]
     ],
     [
@@ -1047,5 +1230,56 @@
    ]
   }
  ],
- "theme": "jungle"
+ "theme": "jungle",
+ "replay": {
+  "level": {
+   "nums": [
+    7,
+    8,
+    9,
+    10
+   ],
+   "addMax": 10,
+   "afterMin": 9,
+   "afterMax": 19,
+   "choices": 4,
+   "shapes": [
+    "circle",
+    "square",
+    "triangle",
+    "star",
+    "heart",
+    "oval",
+    "rectangle",
+    "diamond",
+    "pentagon",
+    "hexagon"
+   ]
+  },
+  "mix": [
+   [
+    [
+     "colour"
+    ],
+    [
+     "addsimple"
+    ],
+    [
+     "takeaway"
+    ]
+   ],
+   [
+    [
+     "rhyme"
+    ],
+    [
+     "letter"
+    ],
+    [
+     "pattern"
+    ]
+   ]
+  ]
+ },
+ "guest": "luna"
 }

@@ -5,7 +5,7 @@
  "sidekick": "luna",
  "minutes": 8,
  "level": {
-  "goal": 12,
+  "goal": 20,
   "choices": 3,
   "wait": 9000,
   "nums": [
@@ -26,7 +26,7 @@
   ],
   "afterMin": 4,
   "afterMax": 11,
-  "addMax": 10
+  "addMax": 5
  },
  "nodes": [
   {
@@ -44,7 +44,7 @@
     [
      "a",
      [
-      "Listen... clip-clop, clip-clop. And I hear tiny bells! My magic friend is coming! Here she comes!",
+      "Listen... I hear hooves, and tiny bells! My magic friend is coming! Here she comes!",
       "Look, a little rainbow in the sky! That means my friend is coming! Here she comes!"
      ]
     ],
@@ -71,7 +71,7 @@
      "Gallop!",
      "Gallop like Luna",
      6,
-     "Let's gallop like Luna! Clip-clop, clip-clop, knees up high!"
+     "Let's gallop like Luna! Knees up high!"
     ],
     [
      "a",
@@ -87,8 +87,8 @@
     [
      "m",
      [
-      "I was sliding down a rainbow with my bag of twelve stars, and whoops! The bag opened! The stars fell all over Cloud Meadow!",
-      "I was polishing my twelve stars, and I sneezed a sparkly sneeze! Ah-choo! The stars flew all over Cloud Meadow!"
+      "I was sliding down a rainbow with my bag of twenty stars, and whoops! The bag opened! The stars fell all over Cloud Meadow!",
+      "I was polishing my twenty stars, and I sneezed a sparkly sneeze! The stars flew all over Cloud Meadow!"
      ]
     ],
     [
@@ -431,7 +431,7 @@
     ],
     [
      "m",
-     "Is it {colGuess}? Let me think. no, I don't think so."
+     "Is it {colGuess}? Let me think. No, I don't think so."
     ],
     [
      "ask",
@@ -495,7 +495,7 @@
      "Gallop to the moon gate",
      8,
      [
-      "Let's gallop to the moon gate! Clip-clop, clip-clop!",
+      "Let's gallop to the moon gate!",
       "Ride with Luna! Gallop, gallop, all the way to the gate!"
      ]
     ],
@@ -565,7 +565,75 @@
       "tries": 2
      }
     ]
-   ]
+   ],
+   "only": "first"
+  },
+  {
+   "id": "takeaway",
+   "kind": "q7",
+   "gen": "sub5",
+   "skill": "Taking away: {qx} - {qy}",
+   "scene": "tree",
+   "steps": [
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "m",
+     "My horn found {qx} stars. But {qy} floated back up to the sky!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, {qx} stars, take away {qy}. How many are left?",
+       "{qx} take away {qy}. How many are left, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Qa}! {praise} {qx} take away {qy} leaves {qa}."
+       ],
+       [
+        "m",
+        "{Qa} stars! Still twinkling!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Count the ones that are left. How many?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {qopts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {qa}! {qx} take away {qy} leaves {qa}."
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ],
+   "only": "replay"
   },
   {
    "id": "shape",
@@ -725,6 +793,44 @@
    ]
   },
   {
+   "id": "guest",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "guest",
+     "in"
+    ],
+    [
+     "g",
+     "Hi, Luna! Hi, {name}! I'm Ziggy the monkey! Why did the star go to school? To get brighter! Ha ha!"
+    ],
+    [
+     "m",
+     "Ha ha! Hi, Ziggy!"
+    ],
+    [
+     "g",
+     "Let's swing our arms like monkeys!"
+    ],
+    [
+     "move",
+     "Swing!",
+     "Swing your arms like Ziggy",
+     5,
+     "Swing your arms like a monkey, {name}!"
+    ],
+    [
+     "g",
+     "Bye, friends! Find all the stars!"
+    ],
+    [
+     "guest",
+     "out"
+    ]
+   ]
+  },
+  {
    "id": "after",
    "kind": "after",
    "skill": "Number after {aftA}",
@@ -794,32 +900,29 @@
    ]
   },
   {
-   "id": "letterid",
-   "kind": "letterid",
-   "skill": "Letter name: {Let}",
+   "id": "rhyme",
+   "kind": "q7",
+   "gen": "rhyme",
+   "skill": "Rhymes: {qa} and {qr}",
    "scene": "pond",
-   "board": "Lt",
    "steps": [
     [
      "a",
      [
-      "Look, a big glowing letter by the water!",
-      "Oh, a letter, shining on a rock!"
+      "Look, a glowing picture by the water! It's a {qa}!",
+      "A glowing picture! It's a {qa}!"
      ]
     ],
     [
      "m",
-     [
-      "My horn made this letter, but I forgot which one! {name}, can you help?",
-      "I know so many letters, but this one is tricky. {name}, do you know it?"
-     ]
+     "My horn loves rhymes! What sounds like {qa}?"
     ],
     [
      "ask",
      {
       "prompt": [
-       "{name}, what letter is this?",
-       "Which letter is it, {name}?"
+       "{name}, which one rhymes with {qa}?",
+       "What rhymes with {qa}, {name}?"
       ],
       "right": [],
       "wrongw": [],
@@ -827,29 +930,37 @@
       "onRight": [
        [
         "a",
-        "{praise} It's the letter {Let}!"
+        "{Qr}! {praise} {Qa} and {qr} rhyme!"
        ],
        [
         "m",
-        "{Let}! You're so clever, {name}!"
+        "{Qa}, {qr}! What a sparkly rhyme!"
+       ],
+       [
+        "get",
+        1
        ]
       ],
       "onWrong": [
        [
         "a",
-        "Look again carefully. Is it {letIdOpts}?"
+        "Listen to the end of the word. {Qa}... Which one ends the same way?"
        ]
       ],
       "onSilence": [
        [
         "a",
-        "Is it {letIdOpts}? Say it, or tap it."
+        "Is it {qopts}? Say it, or tap it."
        ]
       ],
       "reveal": [
        [
         "a",
-        "It's the letter {Let}! Say it with me. {Let}!"
+        "{Qr}! {Qa} and {qr} rhyme. They end the same way!"
+       ],
+       [
+        "get",
+        1
        ]
       ],
       "tries": 2
@@ -928,8 +1039,82 @@
    ]
   },
   {
-   "id": "count12",
-   "skill": "Counting to 12",
+   "id": "pattern",
+   "kind": "q7",
+   "gen": "pattern",
+   "pats": [
+    "AB",
+    "ABB"
+   ],
+   "hard": [
+    "AAB",
+    "ABC"
+   ],
+   "skill": "Patterns: what comes next",
+   "scene": "pond",
+   "steps": [
+    [
+     "a",
+     "Look! The stars are lined up in a color pattern!"
+    ],
+    [
+     "m",
+     "{qseq}... what comes next? My horn is not sure!"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, what color comes next?",
+       "What's the next color, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "{Qa}! {praise} You found the pattern!"
+       ],
+       [
+        "m",
+        "{Qa}! And a star floated down to us!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Say the pattern out loud. {qseq}..."
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {qopts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's {qa}! The pattern repeats. {qseq}, {qa}!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "count20",
+   "skill": "Counting to 20",
    "scene": "pond",
    "board": "f10",
    "where": "in the Star Lake",
@@ -938,27 +1123,27 @@
      "a",
      [
       "Look, {name}! The last stars are floating in the Star Lake, twinkling!",
-      "Splash! The last stars are shining in the water!"
+      "Look! The last stars are shining in the water!"
      ]
     ],
     [
      "count",
-     12,
+     20,
      "Sparkle your fingers"
     ],
     [
      "m",
      [
-      "Twelve stars! Now the sky will shine tonight! Thank you!",
-      "All twelve! The night sky is saved!"
+      "Twenty stars! Now the sky will shine tonight! Thank you!",
+      "All twenty! The night sky is saved!"
      ]
     ],
     [
      "move",
-     "12!",
-     "Ten fingers, then two more",
+     "20!",
+     "Ten fingers, two times",
      5,
-     "Show me ten fingers... and two more! Twelve!"
+     "Show me ten fingers... and ten more! Twenty!"
     ]
    ]
   },
@@ -1024,8 +1209,8 @@
     [
      "a",
      [
-      "We found all twelve stars, {name}! Tonight, look up at the sky. Those are Luna's stars!",
-      "Twelve stars, one happy unicorn! You did it, {name}!"
+      "We found all twenty stars, {name}! Tonight, look up at the sky. Those are Luna's stars!",
+      "Twenty stars, one happy unicorn! You did it, {name}!"
      ]
     ],
     [
@@ -1045,5 +1230,59 @@
    ]
   }
  ],
- "theme": "sky"
+ "theme": "sky",
+ "replay": {
+  "level": {
+   "nums": [
+    7,
+    8,
+    9,
+    10
+   ],
+   "addMax": 10,
+   "afterMin": 9,
+   "afterMax": 19,
+   "choices": 4,
+   "shapes": [
+    "circle",
+    "square",
+    "triangle",
+    "star",
+    "heart",
+    "oval",
+    "rectangle",
+    "diamond",
+    "pentagon",
+    "hexagon"
+   ]
+  },
+  "mix": [
+   [
+    [
+     "colour"
+    ],
+    [
+     "addsimple"
+    ],
+    [
+     "takeaway"
+    ]
+   ],
+   [
+    [
+     "after"
+    ],
+    [
+     "rhyme"
+    ],
+    [
+     "letter"
+    ],
+    [
+     "pattern"
+    ]
+   ]
+  ]
+ },
+ "guest": "ziggy"
 }

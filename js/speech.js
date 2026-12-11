@@ -24,10 +24,10 @@ function speak(who,text){return new Promise(res=>{
 })}
 const gate=async()=>{while(paused)await new Promise(r=>resumeR=r);if(quit)throw 'quit'};
 async function say(who,text){
- text=fill(text);
+ text=fill(text).replace(/(^|[.!?]\s+)([a-z])/g,(m,p,c)=>p+c.toUpperCase());
  do{await gate();interrupted=false;
-  $('#cap').innerHTML=`<span class="who">${who==='m'?SK.name:'Aara'}:</span> ${esc(text)}`;
-  const el=who==='m'?$('#mayil'):$('#aara');el.classList.add('talk');
+  $('#cap').innerHTML=`<span class="who">${(who==='g'?((SIDE[($('#guest')||{dataset:{}}).dataset.k]||{}).name||'Friend'):who==='m'?SK.name:'Aara')}:</span> ${esc(text)}`;
+  const el=(who==='g'?$('#guest'):who==='m'?$('#mayil'):$('#aara'))||$('#aara');el.classList.add('talk');
   await speak(who,text);el.classList.remove('talk');
  }while(interrupted);
  await sleep(250);
