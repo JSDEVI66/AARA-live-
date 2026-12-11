@@ -16,7 +16,7 @@ finish=async function(done){
  _finish11(done);
  const n=(S.hi5||{})[EPD.id]||0;$('#sumBody').insertAdjacentHTML('beforeend',`<p class="small">High fives for this show on this device: <b>${n}</b></p>`);
 };
-function paintHi5(){const col=$('#setup .col');if(!col)return;let b=$('#hi5box');if(!b){b=document.createElement('div');b.id='hi5box';b.className='box';col.appendChild(b)}
+function paintHi5(){const col=$('#settings .col');if(!col)return;let b=$('#hi5box');if(!b){b=document.createElement('div');b.id='hi5box';b.className='box';col.appendChild(b)}
  const H=S.hi5||{},rows=(typeof EPS!=='undefined'?EPS:[]).map(e=>{const id=(e.file.match(/^(ep\d+)/)||[])[1];return [e.title,H[id]||0]});
  b.innerHTML=`<b>High fives</b> <span class="small">(kept only on this device)</span><br>`+rows.map(([t,n])=>`${esc(t)}: <b>${n}</b>`).join('<br>')}
 const _paintSetup11=paintSetup;paintSetup=function(){_paintSetup11();paintHi5()};

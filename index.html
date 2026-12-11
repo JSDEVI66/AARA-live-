@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aara Live</title>
 <meta name="theme-color" content="#1b1450">
+<meta name="description" content="Aara and friends tell your child a story, sing, dance and play counting, color, shape and letter games. Your child answers out loud or by tapping. Ages 3–7. No ads.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aara Live">
+<meta property="og:title" content="Aara Live: story, songs and learning games for kids 3–7">
+<meta property="og:description" content="Aara and friends tell a story, sing, dance and play counting, color, shape and letter games. Your child answers out loud or by tapping. No ads. Works on phone, laptop and TV.">
+<meta property="og:url" content="https://aaralive.pages.dev/">
+<meta property="og:image" content="https://aaralive.pages.dev/art/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aara (girl and boy) with animal friends">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="art/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,51 +34,86 @@
  </defs>
 </svg>
 
-<!-- SETUP -->
-<section id="setup" class="scr col-wrap"><div class="col">
- <h1>Set up Aara</h1>
- <p class="small">For the grown-up. Takes one minute. Nothing leaves this phone.</p>
- <h2>Choose Aara</h2>
- <div class="pick" id="gpick"><button data-g="girl" aria-pressed="false"><div class="hero" data-av="girl"></div>Girl Aara</button><button data-g="boy" aria-pressed="false"><div class="hero" data-av="boy"></div>Boy Aara</button></div>
+<!-- WELCOME -->
+<section id="welcome" class="scr"><div class="col">
+ <div class="hero duo"><div data-av="girl"></div><div data-av="boy"></div></div>
+ <h1>Welcome to Aara Live!</h1>
+ <p>Aara is a little star friend with a halo of light. Together with animal friends, Aara tells your child a story, sings, dances, and plays counting, color, shape and letter games.</p>
+ <ul class="ticks"><li>Your child answers out loud or by tapping</li><li>Every show is about 7 minutes</li><li>No ads. No AI chat: every word is pre-written</li><li>Your child's voice is never recorded or saved</li></ul>
+ <div class="row"><button id="wGo" class="big">Let's set up (1 minute)</button></div>
+</div></section>
+<!-- STEP 1: AARA -->
+<section id="setup" class="scr"><div class="col">
+ <p class="step">Step 1 of 4</p>
+ <h1>Meet Aara</h1>
+ <p>Aara is kind, curious and loves puzzles, songs and helping friends. Aara comes as a girl or a boy. Which Aara will join your child?</p>
+ <div class="pick gpick"><button data-g="girl" aria-pressed="false"><div class="hero" data-av="girl"></div>Girl Aara</button><button data-g="boy" aria-pressed="false"><div class="hero" data-av="boy"></div>Boy Aara</button></div>
+ <p class="small">You can change this later in Settings.</p>
+ <div class="row"><button id="s1Next" disabled>Next</button><button class="ghost" data-go="welcome">Back</button></div>
+</div></section>
+<!-- STEP 2: CHILD -->
+<section id="kid" class="scr"><div class="col">
+ <p class="step">Step 2 of 4</p>
+ <h1>About your child</h1>
  <h2>Child's first name</h2>
- <input id="nm" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Mia, or Sam &amp; Leo">
- <p class="small">Aara uses this name in the story. Twins or siblings? Write both full names, like "Sam &amp; Leo". Leave empty for "friend".</p>
- <h2>What does your child love?</h2>
- <div class="chips" id="ints"><button data-i="dance" aria-pressed="false">Dancing</button><button data-i="animals" aria-pressed="false">Animals</button><button data-i="trains" aria-pressed="false">Trains</button><button data-i="colouring" aria-pressed="false">Coloring</button></div>
- <p class="small">Changes the dance break.</p>
- <h2>Voices</h2>
- <p class="small">Pick the voices you like best on this device, then press Test. <span class="ph">PLACEHOLDER</span> recorded voices will replace these.</p>
- <div class="vrow"><label for="vA">Aara</label><select id="vA"></select><button class="ghost" id="tA" type="button">Test</button></div>
- <div class="vrow"><label for="vM">Friend</label><select id="vM"></select><button class="ghost" id="tM" type="button">Test</button></div>
+ <div class="names"><input class="nmA" type="text" maxlength="20" autocomplete="off" placeholder="e.g. Mia"><input class="nmB" type="text" maxlength="20" autocomplete="off" placeholder="Second child's first name" hidden><button type="button" class="link addKid">+ Add another child</button></div>
+ <p class="small">Aara says this name in the story. Leave it empty and Aara says "friend".</p>
  <h2>Child's age</h2>
- <div class="chips" id="lvl"><button data-l="3-4" aria-pressed="false">3–4</button><button data-l="4-5" aria-pressed="false">4–5</button><button data-l="5-6" aria-pressed="false">5–6</button><button data-l="6-7" aria-pressed="false">6–7</button></div>
- <p class="small">Picks the right episode and how hard the questions are. Each age has its own animal friend. You can play any episode from the home screen.</p>
- <div class="row"><button id="setupNext">Next</button></div>
+ <div class="chips lvl"><button data-l="3-4" aria-pressed="false">3–4</button><button data-l="4-5" aria-pressed="false">4–5</button><button data-l="5-6" aria-pressed="false">5–6</button><button data-l="6-7" aria-pressed="false">6–7</button></div>
+ <p class="small">Sets how hard the questions are and which show comes first. Your child can still play any show.</p>
+ <div class="row"><button id="s2Next">Next</button><button class="ghost" data-go="setup">Back</button></div>
 </div></section>
-
-<!-- CONSENT -->
+<!-- STEP 3: MIC -->
 <section id="consent" class="scr"><div class="col">
+ <p class="step">Step 3 of 4</p>
  <h1>How should Aara hear your child?</h1>
- <p>Aara asks short questions like "how many feathers?". Your child can answer out loud or tap big pictures. Aara never records, saves or sends your child's voice, and no AI ever talks to your child: every reply is pre-written.</p>
- <button class="opt" data-c="local" aria-pressed="false"><b>On this phone only</b><span>Uses on-device speech if your phone supports it. If not, Aara falls back to taps.</span></button>
- <button class="opt" data-c="cloud" aria-pressed="false"><b>Allow online speech</b><span>If on-device is not available, Chrome sends the short answer audio to Google (or the Claude app's dictation in this preview) to turn it into text. Nothing is kept by Aara.</span></button>
- <button class="opt" data-c="tap" aria-pressed="false"><b>No microphone, taps only</b><span>Your child taps the pictures on the phone or a remote.</span></button>
- <p class="small">You can change this anytime: tap Settings on the home screen and answer a quick grown-up question.</p>
- <div class="row"><button id="consentOk">I agree, continue</button><button class="ghost" id="consentBack">Back</button></div>
+ <p>Aara asks short questions like "How many feathers?". Your child can answer out loud or tap big pictures.</p>
+ <div class="mic"><button class="opt" data-c="local" aria-pressed="false"><b>Microphone, on this device only</b><span>Best choice. If your device can't do it, Aara uses taps.</span></button>
+ <button class="opt" data-c="cloud" aria-pressed="false"><b>Microphone, online help allowed</b><span>If your device can't hear on its own, Chrome sends the short answer to Google to turn it into text. Aara keeps nothing.</span></button>
+ <button class="opt" data-c="tap" aria-pressed="false"><b>No microphone, taps only</b><span>Your child taps the pictures.</span></button></div>
+ <div class="row"><button id="s3Next">Next</button><button class="ghost" data-go="kid">Back</button></div>
 </div></section>
-
+<!-- STEP 4: WHERE TO WATCH -->
+<section id="watch" class="scr"><div class="col">
+ <p class="step" id="watchStep">Step 4 of 4</p>
+ <h1>Where will your child watch?</h1>
+ <div class="how">
+  <details open><summary>📱 Just the phone or tablet</summary><ol><li>Turn the phone sideways.</li><li>Turn the volume up.</li><li>Tap a show.</li></ol></details>
+  <details><summary>💻 Laptop</summary><ol><li>Open this link in Chrome.</li><li>Press F11 for full screen.</li><li>Allow the microphone when Chrome asks.</li><li>Tap a show.</li></ol></details>
+  <details><summary>📺 TV</summary><ul><li><b>Android phone:</b> swipe down from the top, tap Cast, Smart View or Screen mirror, then pick your TV.</li><li><b>iPhone</b> (Apple TV or AirPlay TV): swipe down from the top right, tap Screen Mirroring, then pick your TV.</li><li><b>Laptop:</b> in Chrome, open the menu (⋮), then Cast, save and share, then Cast, and pick your TV. Or plug in an HDMI cable.</li><li>Keep the phone or laptop near your child so Aara can hear them.</li></ul></details>
+ </div>
+ <div class="row"><button id="s4Done" class="big">Done, go to shows</button><button class="ghost" id="watchBack">Back</button></div>
+</div></section>
 <!-- HOME -->
 <section id="home" class="scr"><div class="col">
- <div class="hero" id="homeHero" style="height:230px"></div>
- <h1 id="hello">Aara is ready</h1>
- <p class="small">Pick a show. About 7 minutes each. Numbers, colors, shapes and letters change every time you play.</p>
+ <div class="topbar"><div class="hero" id="homeHero"></div><button class="ghost" id="gear" aria-label="Settings for grown-ups">⚙ Settings</button></div>
+ <h1 id="hello">Hi friend!</h1>
+ <p class="small">Tap a show to start. About 7 minutes each. Numbers, colors, shapes and letters change every time.</p>
+ <div class="eps feat" id="epFeat"></div>
+ <h2>More shows</h2>
  <div class="eps" id="eps"></div>
- <div class="row"><button id="play" style="font-size:24px;padding:14px 34px">Play episode</button><button class="ghost" id="gear" aria-label="Parent settings: press and hold">Settings (hold)</button></div>
- <div class="box"><b>Show it on the TV</b><br>Chrome menu (three dots) → Cast → pick your TV, or turn on your phone's Screen mirroring / Smart View. Put the phone near your child so it can hear them.</div>
+ <div class="row"><button class="ghost" id="tvHow">📺 How to show it on the TV</button></div>
  <div class="box" id="lastSum" hidden></div>
- <div class="box small"><span class="ph">PLACEHOLDER</span> This is a prototype. The drawings of Aara and the animal friends are simple shapes and the voices are your phone's robot voice. Real artwork and recorded voices will replace them.</div>
+ <button id="play" hidden>Play episode</button>
 </div></section>
-
+<!-- SETTINGS -->
+<section id="settings" class="scr"><div class="col">
+ <h1>Settings</h1>
+ <h2>Aara</h2>
+ <div class="pick gpick"><button data-g="girl" aria-pressed="false"><div class="hero" data-av="girl"></div>Girl Aara</button><button data-g="boy" aria-pressed="false"><div class="hero" data-av="boy"></div>Boy Aara</button></div>
+ <h2>Child's first name</h2>
+ <div class="names"><input class="nmA" type="text" maxlength="20" autocomplete="off" placeholder="e.g. Mia"><input class="nmB" type="text" maxlength="20" autocomplete="off" placeholder="Second child's first name" hidden><button type="button" class="link addKid">+ Add another child</button></div>
+ <h2>Child's age</h2>
+ <div class="chips lvl"><button data-l="3-4" aria-pressed="false">3–4</button><button data-l="4-5" aria-pressed="false">4–5</button><button data-l="5-6" aria-pressed="false">5–6</button><button data-l="6-7" aria-pressed="false">6–7</button></div>
+ <h2>How Aara hears your child</h2>
+ <div class="mic"><button class="opt" data-c="local" aria-pressed="false"><b>Microphone, on this device only</b></button><button class="opt" data-c="cloud" aria-pressed="false"><b>Microphone, online help allowed</b></button><button class="opt" data-c="tap" aria-pressed="false"><b>No microphone, taps only</b></button></div>
+ <h2>Favorite friend <span class="small">(optional)</span></h2>
+ <p class="small">Set this once your child has met the friends. Their favorite's shows come first.</p>
+ <div class="ftiles" id="favs"></div>
+ <div class="row"><button class="ghost" id="setTv">📺 How to show it on the TV</button></div>
+ <div class="row"><button id="setDone" class="big">Done</button><button class="ghost" id="resetAll">Start over</button></div>
+ <p class="small">Everything stays on this device. Nothing is sent anywhere.</p>
+</div></section>
 <!-- STAGE -->
 <section id="stage" class="scr" aria-live="polite">
  <svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
@@ -95,7 +141,7 @@
  <div id="move"></div>
  <div id="choices"></div>
  <div id="cap"></div>
- <div id="hud"><span id="ear">Aara is listening… <span id="heard"></span></span><span><span class="ph">PLACEHOLDER art + voice</span> <span id="micmode" class="ph" style="background:#0008"></span></span><span><button id="micbtn">Tap so Aara can hear</button> <button class="ghost" id="pauseBtn">Pause</button></span></div>
+ <div id="hud"><span id="ear">Aara is listening… <span id="heard"></span></span><span id="micmode" class="mm"></span><span><button id="micbtn">Tap so Aara can hear</button> <button class="ghost" id="pauseBtn">Pause</button></span></div>
  <div id="pausecard"><div><h1>Paused</h1><div class="row" style="justify-content:center"><button id="resumeBtn">Keep playing</button><button class="ghost" id="quitBtn">End episode</button></div></div></div>
 </section>
 
@@ -132,5 +178,6 @@
 <script src="js/pgate.js"></script>
 <script src="js/favs.js"></script>
 <script src="js/nttheme.js"></script>
+<script src="js/onboard.js"></script>
 </body>
 </html>

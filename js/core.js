@@ -6,7 +6,7 @@ let S={g:'',name:'',ints:[],consent:'',last:null};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const INT={dance:"Dance party! Spin, wiggle and jump!",animals:"Dance like an elephant! Big stomps! Now swing your trunk!",trains:"Let's be a dancing train! Chug your arms. Choo choo!",colouring:"Paint a rainbow in the air with your arms!"};
+const INT={dance:"Dance party! Spin, wiggle and jump!"};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const show=id=>{$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)};
 const nm=()=>S.name.trim()||'friend';
