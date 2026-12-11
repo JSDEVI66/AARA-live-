@@ -209,3 +209,27 @@ image.fpose{display:none}image.fpose.on{display:inline}#mayil:has(image.fpose){o
 #pgate .row button{font-size:24px;min-width:62px;padding:10px}
 #pgate .ghost{color:#555;border:2px solid #ccc;background:#fff}
 #stage.nttheme #board .ntc{animation:dbounce .4s ease-in-out infinite alternate!important}#stage.nttheme #board .ntc:nth-child(even){animation-delay:-.2s!important}
+
+/* onboarding + home + settings (Dec 11 cleanup) */
+button.big{font-size:22px;padding:14px 30px}
+button:disabled{opacity:.45;cursor:default}
+button.link{background:none;color:var(--gold);padding:6px 2px;min-height:40px;font-weight:700;text-decoration:underline}
+.step{font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+.hero.duo{height:220px;gap:0}.hero.duo>div{height:100%}
+.ticks{padding-left:0;list-style:none;margin:12px 0}.ticks li{padding:4px 0 4px 30px;position:relative}.ticks li:before{content:"★";position:absolute;left:4px;color:var(--gold)}
+.names{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.how details{background:var(--card);border-radius:18px;margin:10px 0;padding:4px 16px}
+.how summary{font-size:20px;font-weight:700;cursor:pointer;padding:10px 0;min-height:44px}
+.how ol,.how ul{margin:0 0 12px;padding-left:22px}.how li{margin:6px 0}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start}.topbar .hero{height:150px;justify-content:flex-start}
+#gear{font-size:15px;min-height:44px;padding:6px 14px}
+.eps .who{font-weight:700;color:var(--gold);font-size:15px}
+.eps .go{margin-top:6px;background:var(--gold);color:#1b1450;border-radius:14px;padding:4px 18px;font-weight:800}
+.eps.feat{grid-template-columns:1fr}.eps.feat button{border-color:var(--gold);background:#3a2f8f;padding:16px}.eps.feat .ek svg,.eps.feat .ntrow svg{height:160px}.eps.feat b{font-size:24px}.eps.feat .go{font-size:22px;padding:8px 30px}
+.eps button.loading{opacity:.7}
+.ntrow{display:flex;justify-content:center;align-items:flex-end;gap:4px}.ntrow svg{height:100px}
+.ftiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.ftiles button{background:var(--card);color:var(--ink);border:3px solid transparent;padding:8px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px}
+.ftiles button[aria-pressed=true]{border-color:var(--gold);background:#3a2f8f}.ftiles svg{height:80px}.ftiles .ntrow svg{height:60px}
+#hud .mm{font-size:13px;background:#0008;border-radius:8px;padding:1px 8px}
+#eps{grid-template-columns:1fr 1fr!important;gap:10px}#eps button{padding:8px 6px}#eps .ek svg,#eps .ntrow svg{height:80px}#eps b{font-size:16px;line-height:1.2}#eps .who{font-size:13px}#eps .go{font-size:15px;padding:2px 14px}

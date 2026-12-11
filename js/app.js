@@ -1,30 +1,47 @@
 /* Aara Live: screens and episode player. Classic script: shares globals with the other files in js/. */
 'use strict';
-/* ---------- setup / consent / home ---------- */
+/* ---------- onboarding (welcome, Aara, child, mic, where to watch), home and Settings ---------- */
 $$('[data-av]').forEach(d=>d.innerHTML=`<svg viewBox="0 0 200 322" style="--g:.6">${aaraSVG(d.dataset.av)}</svg>`);
-function paintSetup(){$$('#lvl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===(S.lv||'4-5')));$$('#gpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===S.g));$$('#ints button').forEach(b=>b.setAttribute('aria-pressed',S.ints.includes(b.dataset.i)))}
-const setV=()=>{const a=$('#vA'),m=$('#vM');if(a&&a.value){S.av=a.value;voice=ALLV.find(x=>x.name===S.av)||voice}if(m&&m.value){S.mv=m.value;mvoice=ALLV.find(x=>x.name===S.mv)||mvoice}};
-$('#vA').onchange=$('#vM').onchange=()=>{setV();save()};
-$('#tA').onclick=()=>{setV();speak('a',"Hi! I'm Aara. Shall we play?")};
-$('#tM').onclick=()=>{setV();speak('m',`Hello hello! I'm ${SK.name} the ${SK.kind}!`)};
-$('#gpick').onclick=e=>{const b=e.target.closest('button');if(b){S.g=b.dataset.g;delete S.av;if(window.speechSynthesis)pickVoice();paintSetup()}};
-$('#lvl').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.lv=b.dataset.l;const ep=EPS.find(x=>x.lv===S.lv);if(ep)S.ep=ep.file;paintSetup()};
-$('#ints').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;S.ints=S.ints.includes(i)?S.ints.filter(x=>x!==i):[...S.ints,i];paintSetup()};
-$('#setupNext').onclick=()=>{if(!S.g){S.g='girl'}S.name=$('#nm').value.replace(/[^\p{L} .'&,-]/gu,'').replace(/\s+/g,' ').slice(0,40);save();paintConsent();show('consent')};
-function paintConsent(){$$('.opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.consent))}
-$$('.opt').forEach(b=>b.onclick=()=>{S.consent=b.dataset.c;paintConsent()});
-$('#consentBack').onclick=()=>show('setup');
-$('#consentOk').onclick=()=>{if(!S.consent)S.consent='tap';save();goHome()};
+const WHO={pip:'Pip the Peacock',bunny:'Bunny the Rabbit',ziggy:'Ziggy the Monkey',luna:'Luna the Unicorn',jumbo:'Jumbo the Elephant',rusty:'Rusty the Puppy Detective',tukku:'Tukku the Robot Car',numtown:'The Number Town folks'};
+const cleanNm=v=>v.replace(/[^\p{L} .'-]/gu,'').replace(/\s+/g,' ').trim().slice(0,20);
+const splitNames=()=>{const p=(S.name||'').split(/\s*&\s*/);return [p[0]||'',p.slice(1).join(' ')||'']};
+function readNames(root){const a=cleanNm($(root+' .nmA').value),b=cleanNm($(root+' .nmB').value);S.name=a&&b?`${a} & ${b}`:(a||b);save()}
+function paintSetup(){
+ $$('.lvl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===(S.lv||'4-5')));
+ $$('.gpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===S.g));
+ $$('.mic .opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.consent));
+ const [a,b]=splitNames();$$('.names').forEach(n=>{n.querySelector('.nmA').value=a;const B=n.querySelector('.nmB');B.value=b;B.hidden=!b;n.querySelector('.addKid').hidden=!!b});
+ const n=$('#s1Next');if(n)n.disabled=!S.g;
+}
+const paintConsent=paintSetup;
+document.addEventListener('click',e=>{
+ const g=e.target.closest('.gpick button');if(g){S.g=g.dataset.g;delete S.av;save();if(window.speechSynthesis&&typeof pickVoice==='function')pickVoice();paintSetup();return}
+ const l=e.target.closest('.lvl button');if(l){S.lv=l.dataset.l;const ep=EPS.find(x=>x.lv===S.lv);if(ep)S.ep=ep.file;save();paintSetup();return}
+ const c=e.target.closest('.mic .opt');if(c){S.consent=c.dataset.c;save();paintSetup();return}
+ const k=e.target.closest('.addKid');if(k){const B=k.parentNode.querySelector('.nmB');B.hidden=false;k.hidden=true;B.focus();return}
+ const go=e.target.closest('[data-go]');if(go){show(go.dataset.go);return}
+});
+$$('.names input').forEach(i=>i.addEventListener('change',()=>readNames('#'+i.closest('.scr').id)));
+$('#wGo').onclick=()=>{paintSetup();show('setup')};
+$('#s1Next').onclick=()=>{if(S.g)show('kid')};
+$('#s2Next').onclick=()=>{readNames('#kid');if(!S.lv){S.lv='4-5';save()}show('consent')};
+$('#s3Next').onclick=()=>{if(!S.consent){S.consent='tap'}save();$('#watchStep').hidden=false;$('#watchBack').onclick=()=>show('consent');show('watch')};
+$('#s4Done').onclick=()=>{S.setupDone=1;save();goHome()};
+const tvHelp=back=>{$('#watchStep').hidden=true;$('#watchBack').onclick=back;show('watch')};
+$('#tvHow').onclick=()=>tvHelp(goHome);
+$('#setTv').onclick=()=>tvHelp(openSettings);
+function openSettings(){paintSetup();show('settings')}
+$('#setDone').onclick=()=>{readNames('#settings');goHome()};
+$('#resetAll').onclick=function(){if(!this.dataset.sure){this.dataset.sure=1;this.textContent='Tap again to erase everything';return}
+ S={g:'',name:'',ints:[],consent:'',last:null};save();location.reload()};
 function goHome(){
- $('#homeHero').innerHTML=`<svg viewBox="0 0 200 322" style="--g:.7">${aaraSVG(S.g)}</svg>`;
- $('#hello').textContent=`Aara is ready for ${nm()}`;
+ $('#homeHero').innerHTML=`<svg viewBox="0 0 200 322" style="--g:.7">${aaraSVG(S.g||'girl')}</svg>`;
+ $('#hello').textContent=S.name.trim()?`Hi ${S.name.trim()}!`:'Hi friend!';
  paintEps();
  const L=S.last;$('#lastSum').hidden=!L;if(L)$('#lastSum').innerHTML=`<b>Last time</b> (${esc(L.date)}): ${esc(L.got)} of ${esc(L.of)} questions, ${esc(L.mins)} min.`;
+ const r=$('#resetAll');r.textContent='Start over';delete r.dataset.sure;
  show('home');
 }
-let holdT;const gear=$('#gear');
-gear.onpointerdown=()=>{holdT=setTimeout(()=>{paintSetup();$('#nm').value=S.name;show('setup')},2000)};
-['pointerup','pointerleave','pointercancel'].forEach(ev=>gear.addEventListener(ev,()=>clearTimeout(holdT)));
 
 /* ---------- player ---------- */
 let feathers=0,log=[],t0=0,actx=null,ROUTE={};
@@ -98,7 +115,7 @@ async function runSteps(steps,node){
    if(have>0&&have<to)await say('a',`${SK.name} has ${NUMW[have]} ${have===1?SK.item:SK.items}, and ${NUMW[to-have]} more ${where}. Let's count them all together${by===2?', by twos':''}, up to ${NUMW[to]}! ${act} every time!`);
    else await say('a',`Let's count${by===2?' by twos':''} to ${NUMW[to]}! ${act} every time!`);
    for(let i=by;i<=to;i+=by){await gate();for(let j=i-by;j<i;j++){if(j<have)flashTail(j);else fly()}await say('a',cap(NUMW[i])+'! '+act+'!')}}
-  else if(k==='dance'){const i0=S.ints[0],line=i0==='animals'?SK.dance:(INT[i0]||INT.dance);beat(s[1]);$('#stage').classList.add('dancing');try{await moveBreak('Dance!',`Dance with Aara and ${SK.name}`,s[1],line)}finally{$('#stage').classList.remove('dancing')}}
+  else if(k==='dance'){const line=INT.dance;beat(s[1]);$('#stage').classList.add('dancing');try{await moveBreak('Dance!',`Dance with Aara and ${SK.name}`,s[1],line)}finally{$('#stage').classList.remove('dancing')}}
   else if(k==='ask')await ask(s[1],node);
  }
 }
@@ -142,7 +159,7 @@ function finish(done){
   `<p class="small">Voice: ${ears==='native'?(local?'on-device speech':'Chrome online speech'):ears==='dict'?'Claude dictation (preview)':'taps only'}.</p>`;
  S.last={date:new Date().toLocaleDateString(),got,of:log.length,mins};save();show('summary');
 }
-$('#play').onclick=()=>{if(S.consent==='cloud'&&dictReady){dict=dictReady;startDict()}try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}window.speechSynthesis&&speechSynthesis.speak(new SpeechSynthesisUtterance(''));play()};
+$('#play').onclick=()=>{unlockAudio();play()};
 $('#pauseBtn').onclick=()=>{paused=true;interrupted=true;window.speechSynthesis&&speechSynthesis.cancel();$('#pausecard').style.display='grid'};
 $('#resumeBtn').onclick=()=>{paused=false;$('#pausecard').style.display='none';resumeR&&resumeR()};
 $('#quitBtn').onclick=()=>{quit=true;curEnd&&curEnd({kind:'silence'});paused=false;$('#pausecard').style.display='none';resumeR&&resumeR()};
@@ -159,9 +176,22 @@ const EPS=[
  {lv:'6-7',file:'ep07-tukkus-road-trip.json',title:"Tukku and the Mystery Magnet",sk:'tukku',about:'Left and right, story problems, spelling, counting by tens, reading words. Transform!'}];
 const WAIT=()=>(EPD.level&&EPD.level.wait)||9000;
 function curEp(){return EPS.find(x=>x.file===S.ep)||EPS.find(x=>x.lv===S.lv)||EPS[1]}
-function paintEps(){const c=curEp();$('#eps').innerHTML=EPS.map((e,i)=>`<button data-e="${i}" aria-pressed="${e===c}"><span class="ek">${sideSVG(e.sk)}</span><b>${esc(e.title)}</b><span class="small">Ages ${e.lv.replace('-','–')}${e.lv===(S.lv||'4-5')?' · your level':''}</span><span class="small">${esc(e.about)}</span></button>`).join('');loadEp(c)}
-$('#eps').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.ep=EPS[+b.dataset.e].file;save();paintEps()};
-function loadEp(e){$('#play').disabled=true;$('#play').textContent='Play episode';
- fetch('content/episodes/'+e.file).then(r=>r.json()).then(d=>{if(curEp()!==e)return;EPD=d;SK=SIDE[d.sidekick]||SIDE.pip;$('#play').disabled=false;$('#play').textContent='Play: '+d.title}).catch(()=>{$('#play').textContent='Could not load episode'})}
+const isNT=e=>/number-town/.test(e.file);
+const epKey=e=>isNT(e)?'numtown':e.sk;
+const epArt=e=>isNT(e)&&typeof numChar==='function'?`<span class="ntrow">${[1,2,3].map(n=>numChar(n)).join('')}</span>`:sideSVG(e.sk);
+const epWho=e=>isNT(e)?'with Pip and the Number Town folks':'with '+WHO[e.sk];
+function featEp(){const f=S.fav&&EPS.find(e=>epKey(e)===S.fav);return f||EPS.find(x=>x.lv===(S.lv||'4-5'))||EPS[1]}
+const epCard=(e,big)=>`<button data-e="${EPS.indexOf(e)}"><span class="ek">${epArt(e)}</span><b>${esc(e.title)}</b><span class="who">${esc(epWho(e))}</span><span class="small">Ages ${e.lv.replace('-','–')}${e.lv===(S.lv||'4-5')?' · your child\'s age':''}</span>${big?`<span class="small">${esc(e.about)}</span>`:''}<span class="go">▶ Play</span></button>`;
+function paintEps(){const f=featEp();
+ $('#epFeat').innerHTML=epCard(f,1);
+ const rest=EPS.filter(e=>e!==f),fav=rest.filter(e=>S.fav&&epKey(e)===S.fav);
+ $('#eps').innerHTML=[...fav,...rest.filter(e=>!fav.includes(e))].map(e=>epCard(e)).join('');
+ loadEp(curEp())}
+function unlockAudio(){if(S.consent==='cloud'&&typeof dictReady!=='undefined'&&dictReady){dict=dictReady;startDict()}try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}window.speechSynthesis&&speechSynthesis.speak(new SpeechSynthesisUtterance(''))}
+$('#home').addEventListener('click',async e=>{const b=e.target.closest('.eps button');if(!b||b.classList.contains('loading'))return;
+ const ep=EPS[+b.dataset.e];unlockAudio();S.ep=ep.file;save();b.classList.add('loading');b.querySelector('.go').textContent='Starting…';
+ try{const d=await (await fetch('content/episodes/'+ep.file)).json();EPD=d;SK=SIDE[d.sidekick]||SIDE.pip;b.classList.remove('loading');play()}
+ catch(err){b.classList.remove('loading');b.querySelector('.go').textContent='Could not load. Tap to try again'}});
+function loadEp(e){$('#play').disabled=true;
+ fetch('content/episodes/'+e.file).then(r=>r.json()).then(d=>{if(curEp()!==e)return;EPD=d;SK=SIDE[d.sidekick]||SIDE.pip;$('#play').disabled=false}).catch(()=>{})}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(S.g&&S.consent)goHome();else{paintSetup();show('setup')}
