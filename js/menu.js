@@ -4,7 +4,7 @@
 'use strict';
 const SITE='https://aaralive.pages.dev/';
 /* Feedback goes to this form endpoint (one line of text, nothing else). Empty = the Feedback item stays hidden. */
-const FEEDBACK_URL='';
+const FEEDBACK_URL='https://docs.google.com/forms/d/e/1FAIpQLSeDp9OADTsHT1L6wRDotRADDtRK3Y2-059R38IvneFX5jx1BA/formResponse';const FEEDBACK_FIELD='entry.1796157429'; /* the family's Google Form "Aara Live feedback" */
 const SHARE_TXT=`My little ones are hooked on Aara Live! 🌟 Free story time, songs, dancing and learning games for kids 3–7. Your child talks back and Aara listens! No ads. Try it: ${SITE}`;
 const INFO={
  about:()=>`<h1>💛 About Aara</h1>
@@ -18,6 +18,7 @@ const INFO={
   <li>No ads, no tracking, no accounts, and no AI chat: every word Aara says is pre-written.</li>
   <li>If you choose <b>"online help"</b> for the microphone, Chrome may send short spoken answers to Google to turn them into text. Aara keeps nothing. Choose "on this device only" or "taps only" to avoid this.</li>
   <li>Feedback you send contains only the line you type.</li>
+  <li>We count visits with Cloudflare Web Analytics: no cookies and nothing that identifies you or your child.</li>
   <li>Like most websites, the page loads its font from Google Fonts.</li>
   <li>Erase everything anytime: Settings, then Start over.</li></ul>`,
  install:()=>`<h1>📲 Add Aara to your Home Screen</h1>
@@ -33,8 +34,8 @@ const INFO={
 function openInfo(k){$('#infoBody').innerHTML=INFO[k]();show('info');
  if(k==='feedback'){$('#fbSend').onclick=async()=>{const t=$('#fbText').value.trim();if(!t){$('#fbText').focus();return}
   $('#fbSend').disabled=true;$('#fbMsg').textContent='Sending…';
-  try{const r=await fetch(FEEDBACK_URL,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({feedback:t,show:(S.hist&&S.hist.length?S.hist[S.hist.length-1].t:''),age:S.lv||''})});
-   if(!r.ok)throw 0;$('#fbText').value='';$('#fbMsg').innerHTML='<b>Thank you! 💛</b> Aara and friends got your note.'}
+  try{const last=S.hist&&S.hist.length?S.hist[S.hist.length-1].t:'';
+   await fetch(FEEDBACK_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({[FEEDBACK_FIELD]:`${t}  [age ${S.lv||'?'}${last?', last show: '+last:''}]`})});$('#fbText').value='';$('#fbMsg').innerHTML='<b>Thank you! 💛</b> Aara and friends got your note.'}
   catch(e){$('#fbMsg').textContent='Could not send right now. Please try again later.'}finally{$('#fbSend').disabled=false}}}}
 function shareAara(){const u='https://wa.me/?text='+encodeURIComponent(SHARE_TXT);
  if(navigator.share&&!/WhatsApp/i.test(navigator.userAgent))navigator.share({title:'Aara Live',text:SHARE_TXT.replace(SITE,''),url:SITE}).catch(()=>{});else window.open(u,'_blank')}
