@@ -308,3 +308,4 @@ body.nocap #cap{display:none!important}
 @media(min-width:900px){.side{overflow:hidden!important}.side #eps.thumbs{flex:1;min-height:0;overflow-y:auto!important;margin-bottom:0;padding-right:4px}#soon{position:static;margin-top:16px;flex:none}}
 @media(min-width:980px) and (max-height:800px){.hmenu{gap:6px}.hmenu button{min-height:40px;font-size:15px}.hmenu .ic{width:32px;height:32px;font-size:16px}.hmenu .bimg{width:46px;height:46px}.hmenu .bname{font-size:22px}.hmenu .mh{margin:8px 4px 0}}
 #soon{position:relative!important}
+#pgate{z-index:80}
