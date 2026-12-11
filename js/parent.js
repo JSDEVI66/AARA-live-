@@ -10,7 +10,7 @@ function sleepCard(){let d=$('#sleepy');if(!d){d=document.createElement('div');d
  d.innerHTML=`<div class="sc"><div class="moon">🌙</div><h1>Aara is getting sleepy!</h1><p>What a great time we had today. Time to rest now. See you next time, ${esc(nm())}! 💛</p><button class="ghost" id="sleepMore">Grown-ups: keep playing</button></div>`;
  d.style.display='flex';
  $('#sleepMore').onclick=()=>grownUp(()=>{sessionStorage.setItem('aaraSleepT0',Date.now());d.style.display='none'})}
-$('#home').addEventListener('click',e=>{if(!e.target.closest('.eps button'))return;
+$('#home').addEventListener('click',e=>{if(!e.target.closest('#epFeat button'))return;
  if(sleepy()){e.stopImmediatePropagation();sleepCard();return}
  if(!sleepT0())sessionStorage.setItem('aaraSleepT0',Date.now())},true);
 /* settings: subtitles + sleep timer chips */
