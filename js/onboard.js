@@ -2,4 +2,4 @@
    First visit: welcome, then 4 short steps. After that: straight to the shows. */
 'use strict';
 paintSetup();
-if(S.g&&S.consent)goHome();else show('welcome');
+if(S.g&&S.consent){if(pfList().length>1)showWho();else goHome()}else show('welcome');

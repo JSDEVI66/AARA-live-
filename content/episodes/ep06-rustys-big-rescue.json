@@ -1017,7 +1017,7 @@
        },
        {
         "id": "b",
-        "pic": "star",
+        "pic": "pstar",
         "lab": "Shiny treasure",
         "words": [
          "treasure",
@@ -1075,7 +1075,7 @@
    "skill": "Counting by fives to 50",
    "scene": "pond",
    "board": "f10",
-   "pos": "sky",
+   "pos": "onbank",
    "where": "sparkling in the treehouse",
    "steps": [
     [

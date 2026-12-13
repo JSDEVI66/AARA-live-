@@ -39,27 +39,20 @@ async function doTransform(kind){
 }
 const spinWheels=(el,on)=>el.classList.toggle('spin',on);
 
-/* ---------- Max, the big tow truck with the stuck magnet ---------- */
+/* ---------- the giant stuck magnet in the tunnel ---------- */
 const SPOON=(x,y,r)=>`<g class="st" transform="translate(${x} ${y}) rotate(${r})"><ellipse rx="7" ry="10" fill="#e0e6ea" stroke="#607d8b" stroke-width="2"/><rect x="-2.5" y="8" width="5" height="24" rx="2.5" fill="#cfd8dc" stroke="#607d8b" stroke-width="1.5"/></g>`;
 const KEYG=(x,y,r)=>`<g class="st" transform="translate(${x} ${y}) rotate(${r})"><circle r="8" fill="none" stroke="#f9a825" stroke-width="4"/><rect x="-2" y="6" width="4" height="26" fill="#f9a825"/><rect x="2" y="22" width="8" height="4" fill="#f9a825"/><rect x="2" y="29" width="6" height="3" fill="#f9a825"/></g>`;
-const MAXSVG=(stuff)=>`<svg id="maxveh" viewBox="0 0 300 240" aria-hidden="true"><ellipse cx="150" cy="236" rx="140" ry="7" fill="#0005"/><path class="rope" d="M16 188 H-30" stroke="#37474f" stroke-width="5" stroke-linecap="round" opacity="0"/><path d="M20 202 V152 Q20 140 34 138 L70 134 L88 98 Q92 92 100 92 L150 92 Q160 92 162 102 V202Z" fill="#ff7043" stroke="#bf360c" stroke-width="5" stroke-linejoin="round"/><path d="M94 132 L106 106 H150 V132Z" fill="#e1f5fe" stroke="#bf360c" stroke-width="3"/>${EYES(112,119,24,6)}<path d="M112 148 Q130 162 148 148" stroke="#7f2a10" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="160" y="150" width="132" height="52" rx="6" fill="#ffa726" stroke="#e65100" stroke-width="5"/><text x="226" y="187" text-anchor="middle" font-size="34" font-weight="800" fill="#fff" stroke="#e65100" stroke-width="1.5" font-family="Quicksand,sans-serif">MAX</text><circle cx="26" cy="190" r="7" fill="#fff59d" stroke="#f9a825" stroke-width="2"/><g class="mag" transform="translate(126 94)"><path d="M-22 -50 V-10 A22 22 0 0 0 22 -10 V-50" stroke="#e53935" stroke-width="16" fill="none"/><path d="M-22 -50 V-36 M22 -50 V-36" stroke="#cfd8dc" stroke-width="16"/></g>${stuff||''}${WH(68,208,28)}${WH(198,208,28)}${WH(256,208,28)}</svg>`;
-const STUCK=SPOON(104,16,-30)+SPOON(150,10,25)+KEYG(92,-6,-50)+KEYG(158,-12,40)+SPOON(126,-22,5);
-function maxPlace(leftPx){const s=$('#maxveh');const h=s.getBoundingClientRect().height;s.style.left=leftPx+'px';return h}
-function addMax(stuff){const o=$('#maxveh');if(o)o.remove();$('#stage').insertAdjacentHTML('beforeend',MAXSVG(stuff));const s=$('#maxveh');s.style.width=(s.getBoundingClientRect().height*300/240||300)+'px';return s}
-async function actMaxIn(){ // out of the tunnel, magnet buzzing with spoons and keys stuck to it
- const s=addMax(STUCK);const W=$('#stage').getBoundingClientRect().width;s.style.left=(W*.3)+'px';s.style.width=(s.getBoundingClientRect().height*1.25)+'px';
- s.style.transformOrigin='50% 100%';s.animate([{transform:'scale(.15)',opacity:0},{transform:'scale(.7)',opacity:1,offset:.5},{transform:'scale(1)',opacity:1}],{duration:1600,easing:'ease-out',fill:'backwards'});
- sfx('whoosh');await sleep(1700);
- s.querySelectorAll('.st').forEach((e,i)=>{e.animate([{transform:e.getAttribute('transform')},{transform:e.getAttribute('transform')+' translate(0 -4)'}],{duration:260+i*40,iterations:Infinity,direction:'alternate'})});
- s.querySelector('.mag').animate([{filter:'drop-shadow(0 0 0 #fff)'},{filter:'drop-shadow(0 0 14px #ff8a80)'}],{duration:500,iterations:Infinity,direction:'alternate'})}
-async function actMaxFree(){const s=$('#maxveh');if(!s)return;
- s.querySelectorAll('.st').forEach((e,i)=>{const t=e.getAttribute('transform');e.getAnimations().forEach(a=>a.cancel());e.animate([{transform:t},{transform:`${t} translate(${(i-2)*30}px ${150+i*6}px) rotate(${i*90}deg)`}],{duration:900,delay:i*90,easing:'ease-in',fill:'forwards'}).onfinish=()=>e.remove()});
- const mg=s.querySelector('.mag');if(mg)mg.getAnimations().forEach(a=>a.cancel());
- for(let i=0;i<4;i++)setTimeout(()=>sfx('clink'),150+i*180);await sleep(1400)}
-async function actMaxOut(){const s=$('#maxveh');if(!s)return;spinWheels(s,true);const W=innerWidth;s.animate([{transform:'translateX(0)'},{transform:`translateX(${-W}px)`}],{duration:1500,easing:'ease-in'}).onfinish=()=>s.remove();await sleep(1500)}
-async function actMaxIn2(){ // calm Max rolls in from the left
- const s=addMax('');const W=$('#stage').getBoundingClientRect().width;s.style.width=(s.getBoundingClientRect().height*1.25)+'px';s.style.left=(W*.24)+'px';spinWheels(s,true);sfx('honk');
- await new Promise(r=>s.animate([{transform:`translateX(${-W*.5}px)`},{transform:'none'}],{duration:1400,easing:'ease-out'}).onfinish=()=>{spinWheels(s,false);r()})}
+const BELL=(x,y,r)=>`<g class="st" transform="translate(${x} ${y}) rotate(${r})"><path d="M-12 10 Q-12 -10 0 -12 Q12 -10 12 10Z" fill="#29b6f6" stroke="#0277bd" stroke-width="2.5"/><rect x="-14" y="10" width="28" height="4" rx="2" fill="#0277bd"/></g>`;
+const BIGSTUFF=SPOON(-70,-50,-30)+KEYG(-30,-84,-50)+SPOON(40,-86,25)+KEYG(80,-48,40)+BELL(0,-100,0)+SPOON(-96,-10,-70)+KEYG(98,-4,70)+BELL(-60,-96,-20)+BELL(62,-98,15);
+async function actBigMagnet(){ // a giant magnet stuck ON in the tunnel, with spoons, keys and bells stuck to it
+ const g=inScene('gate','bigmag',`<g transform="translate(800 420) scale(2.7)"><g class="mag"><path d="M-30 -10 V30 A30 30 0 0 0 30 30 V-10" stroke="#e53935" stroke-width="22" fill="none" transform="rotate(180 0 10)"/><path d="M-30 -10 V-28 M30 -10 V-28" stroke="#cfd8dc" stroke-width="22" transform="rotate(180 0 10)"/></g>${BIGSTUFF}</g>`);
+ popIn(g,700);sfx('whoosh');await sleep(900);
+ g.querySelectorAll('.st').forEach((e,i)=>{const t=e.getAttribute('transform');e.animate([{transform:t},{transform:t+' translate(0 -3)'}],{duration:260+i*30,iterations:Infinity,direction:'alternate'})});
+ const m=g.querySelector('.mag');m.style.transformBox='fill-box';m.animate([{filter:'drop-shadow(0 0 0 #fff)'},{filter:'drop-shadow(0 0 12px #ff8a80)'}],{duration:500,iterations:Infinity,direction:'alternate'})}
+async function actBigMagnetOff(){const g=$('#bigmag');if(!g)return;
+ g.querySelectorAll('.st').forEach((e,i)=>{const t=e.getAttribute('transform');e.getAnimations().forEach(a=>a.cancel());e.animate([{transform:t},{transform:`${t} translate(${(i-4)*14}px ${330+(i%3)*12}px) rotate(${i*80}deg)`}],{duration:900,delay:i*80,easing:'ease-in',fill:'forwards'}).onfinish=()=>e.parentNode&&e.parentNode.removeChild(e)});
+ const m=g.querySelector('.mag');if(m){m.getAnimations().forEach(a=>a.cancel());m.style.filter='grayscale(1) brightness(.8)'}
+ for(let i=0;i<5;i++)setTimeout(()=>sfx('clink'),150+i*170);await sleep(1500);g.animate([{opacity:1},{opacity:0}],{duration:700,fill:'forwards'}).onfinish=()=>g.parentNode&&g.parentNode.removeChild(g)}
 
 /* ---------- Tukku: sputters, clues, magnet lesson, race, tow ---------- */
 async function actSputter(){const m=$('#mayil');sfx('bonk');
@@ -69,52 +62,61 @@ async function actSputter(){const m=$('#mayil');sfx('bonk');
  await sleep(900)}
 const GEARSVG=(x,y,r,c='#ffb300')=>`<g transform="translate(${x} ${y})"><circle r="${r}" fill="${c}" stroke="#e65100" stroke-width="3"/>${Array.from({length:8},(_,i)=>`<rect x="${-r*.16}" y="${-r*1.28}" width="${r*.32}" height="${r*.4}" fill="${c}" stroke="#e65100" stroke-width="2" transform="rotate(${i*45})"/>`).join('')}<circle r="${r*.34}" fill="#fff3e0" stroke="#e65100" stroke-width="2"/></g>`;
 async function actGearBox(){ // the gear box with the big M sticker
- const g=inScene('tree','gearbox',`<g transform="translate(-669 93) scale(.85)"><ellipse cx="1450" cy="702" rx="130" ry="12" fill="#0004"/><rect x="1340" y="590" width="220" height="112" rx="8" fill="#a1887f" stroke="#5d4037" stroke-width="5"/><path d="M1340 620 H1560" stroke="#5d4037" stroke-width="3"/>${GEARSVG(1390,570,26)}${GEARSVG(1450,556,32,'#90a4ae')}${GEARSVG(1512,574,24,'#29b6f6')}<g class="stk"><rect x="1370" y="630" width="160" height="62" rx="10" fill="#fff" stroke="#e53935" stroke-width="5"/><text x="1412" y="680" text-anchor="middle" font-size="62" font-weight="800" fill="#e53935" font-family="Quicksand,sans-serif">M</text><text x="1478" y="676" text-anchor="middle" font-size="34" font-weight="800" fill="#37474f" font-family="Quicksand,sans-serif">AX</text></g></g>`);
+ const g=inScene('tree','gearbox',`<g transform="translate(-669 93) scale(.85)"><ellipse cx="1450" cy="702" rx="130" ry="12" fill="#0004"/><rect x="1340" y="590" width="220" height="112" rx="8" fill="#a1887f" stroke="#5d4037" stroke-width="5"/><path d="M1340 620 H1560" stroke="#5d4037" stroke-width="3"/>${GEARSVG(1390,570,26)}${GEARSVG(1450,556,32,'#90a4ae')}${GEARSVG(1512,574,24,'#29b6f6')}<g class="stk"><rect x="1370" y="630" width="160" height="62" rx="10" fill="#fff" stroke="#e53935" stroke-width="5"/><text x="1425" y="682" text-anchor="middle" font-size="68" font-weight="800" fill="#e53935" font-family="Quicksand,sans-serif">M</text><path d="M1472 676 V650 A16 16 0 0 1 1504 650 V676" stroke="#e53935" stroke-width="9" fill="none"/><path d="M1472 676 V668 M1504 676 V668" stroke="#90a4ae" stroke-width="9"/></g></g>`);
  popIn(g,600);sfx('pop');const s=g.querySelector('.stk');s.style.transformBox='fill-box';s.style.transformOrigin='50% 50%';
  s.animate([{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:700,iterations:3,delay:600});await sleep(700)}
 async function actMapCircle(){ // the fixed map, with a red circle around the tunnel
  const g=inScene('tree','tmap',`<g transform="translate(330 90) rotate(-4)"><rect width="330" height="250" rx="12" fill="#fff3d6" stroke="#8d6e63" stroke-width="6"/><path d="M20 190 Q110 150 170 190 T310 170" stroke="#90a4ae" stroke-width="22" fill="none"/><path d="M118 168 V140 Q118 112 150 112 Q182 112 182 140 V168Z" fill="#8d6e63" stroke="#5d4037" stroke-width="3"/><path d="M132 168 V144 Q132 128 150 128 Q168 128 168 144 V168Z" fill="#ffe082"/><ellipse class="rc" cx="150" cy="140" rx="82" ry="62" fill="none" stroke="#e53935" stroke-width="8" stroke-linecap="round" stroke-dasharray="420" stroke-dashoffset="420"/><text x="165" y="232" text-anchor="middle" font-size="28" font-weight="800" fill="#6d4c41" font-family="Quicksand,sans-serif">TUNNEL</text></g>`);
  popIn(g,500);const c=g.querySelector('.rc');c.animate([{strokeDashoffset:420},{strokeDashoffset:0}],{duration:1400,delay:500,easing:'ease-in-out',fill:'forwards'});sfx('pop');await sleep(2000)}
-/* magnet lesson (tow truck path) */
+/* magnet lesson (tow truck path): spoon and key zoom up; then the child guesses stick or no stick for a crayon, a teddy and a gear */
 let MAGD=null;
 function hookPoint(){const r=$('#mayil').getBoundingClientRect();return toScene(r.left+208/220*r.width,r.top+150/272*r.height)}
-async function actMagIn(){
- const m=$('#mayil'),r=m.getBoundingClientRect(),want=innerWidth*.64,tipx=r.left+208/220*r.width;
- if(tipx>want){spinWheels(m.querySelector('#tkveh'),true);await slide(m,'0px 0px',(want-tipx)+'px 0px',1300);spinWheels(m.querySelector('#tkveh'),false)}
- const [tx,ty]=hookPoint(),gy=748;const hk=m.querySelector('.hk');if(hk)hk.style.display='none';
- MAGD={tx,ty,gy,mx:tx,my:ty+40,items:[]};
- const g=inScene('pond','magdemo',`<g id="mdI"><g id="mi0" transform="translate(${tx+70} ${gy-8}) rotate(80) scale(1.5)"><ellipse rx="12" ry="17" fill="#e0e6ea" stroke="#607d8b" stroke-width="3"/><rect x="-4" y="14" width="8" height="40" rx="4" fill="#cfd8dc" stroke="#607d8b" stroke-width="2"/></g><g id="mi1" transform="translate(${tx+160} ${gy-10}) rotate(90) scale(1.5)"><circle r="13" fill="none" stroke="#f9a825" stroke-width="6"/><rect x="-3" y="12" width="6" height="40" fill="#f9a825"/><rect x="3" y="38" width="12" height="6" fill="#f9a825"/><rect x="3" y="46" width="9" height="5" fill="#f9a825"/></g><g id="mi2" transform="translate(${tx+250} ${gy-10}) rotate(90) scale(1.5)"><rect x="-6" y="-26" width="12" height="52" rx="3" fill="#e53935" stroke="#7f0000" stroke-width="2"/><path d="M-6 -26 L0 -40 L6 -26Z" fill="#ffcc80" stroke="#7f0000" stroke-width="2"/></g></g><line id="mrope" x1="${tx}" y1="${ty}" x2="${tx}" y2="${ty+40}" stroke="#37474f" stroke-width="5"/><g id="mmag"><path d="M-22 34 V-6 A22 22 0 0 1 22 -6 V34" stroke="#e53935" stroke-width="15" fill="none"/><path d="M-22 34 V20 M22 34 V20" stroke="#cfd8dc" stroke-width="15"/></g>`);
- popIn(g.querySelector('#mdI'),500);sfx('pop');
- await tween(900,t=>{MAGD.my=ty+40+t*(gy-100-ty-40);setMag()});sfx('clink')}
+const MITEM={
+ spoon:`<ellipse rx="13" ry="18" fill="#e0e6ea" stroke="#607d8b" stroke-width="3"/><rect x="-4" y="14" width="8" height="42" rx="4" fill="#cfd8dc" stroke="#607d8b" stroke-width="2"/>`,
+ key:`<circle r="14" fill="none" stroke="#f9a825" stroke-width="6"/><rect x="-3" y="12" width="6" height="42" fill="#f9a825"/><rect x="3" y="38" width="12" height="6" fill="#f9a825"/><rect x="3" y="47" width="9" height="5" fill="#f9a825"/>`,
+ crayon:`<rect x="-9" y="-30" width="18" height="60" rx="3" fill="#e53935" stroke="#7f0000" stroke-width="2"/><path d="M-9 -30 L0 -48 L9 -30Z" fill="#ef5350" stroke="#7f0000" stroke-width="2"/><rect x="-9" y="-10" width="18" height="12" fill="#fff"/>`,
+ teddy:`<circle cx="-17" cy="-30" r="9" fill="#a1887f"/><circle cx="17" cy="-30" r="9" fill="#a1887f"/><circle cy="-18" r="20" fill="#bcaaa4" stroke="#6d4c41" stroke-width="2.5"/><ellipse cy="16" rx="19" ry="22" fill="#bcaaa4" stroke="#6d4c41" stroke-width="2.5"/><circle cx="-7" cy="-21" r="3" fill="#222"/><circle cx="7" cy="-21" r="3" fill="#222"/><ellipse cy="-12" rx="6" ry="4.5" fill="#8d6e63"/>`,
+ gear:`<g transform="scale(1.35)"><circle r="14" fill="#ffb300" stroke="#e65100" stroke-width="2.5"/>${Array.from({length:8},(_,i)=>`<rect x="-2.6" y="-19" width="5.2" height="7" fill="#ffb300" stroke="#e65100" stroke-width="1.6" transform="rotate(${i*45})"/>`).join('')}<circle r="5" fill="#fff3e0" stroke="#e65100" stroke-width="1.5"/></g>`};
 function setMag(){const d=MAGD,mm=$('#mmag'),rp=$('#mrope');if(!mm)return;mm.setAttribute('transform',`translate(${d.mx} ${d.my}) scale(1.6)`);rp.setAttribute('x2',d.mx);rp.setAttribute('y2',d.my-8)}
-async function magTo(i){const d=MAGD;const it=$('#mi'+i);const m0=it.transform.baseVal.getItem(0).matrix.e;const from=d.mx;await tween(500,t=>{d.mx=from+(m0-from)*t;setMag()})}
-async function magGrab(i,yes){const d=MAGD,it=$('#mi'+i);await magTo(i);
- if(yes){sfx('clank');const m0=it.transform.baseVal.getItem(0).matrix;const sx=m0.e,sy=m0.f;const ty=d.my+66+(i?24:30);
-  const tx0=it.getAttribute('transform');
-  it.setAttribute('transform',`translate(${sx} ${sy}) rotate(0) scale(1.5)`);
-  await tween(450,t=>{it.setAttribute('transform',`translate(${sx} ${sy+(ty-sy)*t}) rotate(${(i? 180:0)*(1-t)}) scale(1.5)`)});it.dataset.up=ty;
-  const my0=d.my;await tween(500,t=>{d.my=my0-t*40;it.setAttribute('transform',`translate(${sx} ${ty-t*40}) rotate(0) scale(1.5)`);setMag()})}
- else{await tween(350,t=>{d.my+=t*0});const my0=d.my;await tween(300,t=>{d.my=my0+t*14;setMag()});await tween(300,t=>{d.my=my0+14-t*14;setMag()});sfx('bonk')}}
-const actMagSpoon=()=>magGrab(0,true),actMagKey=()=>magGrab(1,true),actMagCrayon=()=>magGrab(2,false);
+async function actMagIn(){ // Tukku the tow truck swings out his magnet
+ const m=$('#mayil'),r=m.getBoundingClientRect(),want=innerWidth*.56,tipx=r.left+208/220*r.width;
+ if(tipx>want){const tk=m.querySelector('#tkveh');spinWheels(tk,true);await slide(m,'0px 0px',(want-tipx)+'px 0px',1300);spinWheels(tk,false)}
+ const [tx,ty]=hookPoint(),gy=748;const hk=m.querySelector('.hk');if(hk)hk.style.display='none';
+ MAGD={tx,ty,gy,mx:tx+60,my:ty+40,items:{}};
+ const g=inScene('pond','magdemo',`<g id="mdI"></g><line id="mrope" x1="${tx}" y1="${ty}" x2="${tx}" y2="${ty+40}" stroke="#37474f" stroke-width="5"/><g id="mmag"><path d="M-22 34 V-6 A22 22 0 0 1 22 -6 V34" stroke="#e53935" stroke-width="15" fill="none"/><path d="M-22 34 V20 M22 34 V20" stroke="#cfd8dc" stroke-width="15"/></g>`);
+ setMag();popIn(g.querySelector('#mmag'),500);sfx('pop');await sleep(600)}
+function dropItem(name,x){const d=MAGD,gy=d.gy;const it=document.createElementNS(SV,'g');it.id='mi_'+name;it.setAttribute('transform',`translate(${x} ${gy-30}) scale(1.4)`);it.innerHTML=MITEM[name];$('#mdI').appendChild(it);d.items[name]={x,y:gy-30,el:it};
+ it.animate([{opacity:0,transform:`translate(${x}px,${gy-200}px) scale(1.4)`},{opacity:1,transform:`translate(${x}px,${gy-30}px) scale(1.4)`}],{duration:450,easing:'ease-in'}).onfinish=()=>sfx('pop');
+ return d.items[name]}
+const itPlace=(o,x,y,rot=0)=>o.el.setAttribute('transform',`translate(${x} ${y}) rotate(${rot}) scale(1.4)`);
+async function moveMag(x,y,ms){const d=MAGD,x0=d.mx,y0=d.my;await tween(ms,t=>{d.mx=x0+(x-x0)*t;d.my=y0+(y-y0)*t;setMag()})}
+async function actMagZoom(){ // spoon and key zoom up to the magnet with a clink
+ const d=MAGD,a=dropItem('spoon',d.tx+110),b=dropItem('key',d.tx+200);await sleep(700);
+ await moveMag(d.tx+155,d.gy-130,900);
+ sfx('clank');
+ await Promise.all([a,b].map((o,i)=>{const y0=o.y,x0=o.x,tx=d.mx+(i?26:-26);return tween(450,t=>{itPlace(o,x0+(tx-x0)*t,y0+(d.my+66+(i?10:0)-y0)*t,(i?-1:1)*20*t)})}));
+ sfx('clink');await sleep(900)}
+async function actMagDrop(){const d=MAGD;if(!d)return;for(const k of ['spoon','key']){const o=d.items[k];if(o){const y0=d.my+76;tween(400,t=>itPlace(o,o.x,y0+(d.gy-30-y0)*t,0));}}
+ await sleep(450);sfx('clink');for(const k of ['spoon','key']){const o=d.items[k];if(o){o.el.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'});}}
+ await moveMag(d.tx+60,d.ty+40,500)}
+async function actMagItem(name){const d=MAGD;if(!d)return;const old=Object.keys(d.items);old.forEach(k=>{const o=d.items[k];if(o&&o.el.parentNode&&!['spoon','key'].includes(k))o.el.parentNode.removeChild(o.el)});
+ dropItem(name,d.tx+155);await sleep(600)}
+async function actMagTry(name,sticks){const d=MAGD,o=d&&d.items[name];if(!o)return;
+ await moveMag(o.x,d.gy-140,800);
+ if(sticks==='yes'||sticks===true){sfx('clank');await tween(420,t=>itPlace(o,o.x,o.y+(d.my+78-o.y)*t,0));sfx('clink');await sleep(700)}
+ else{const y0=d.my;await tween(300,t=>{d.my=y0+28*t;setMag()});sfx('bonk');await tween(300,t=>{d.my=y0+28-28*t;setMag()});
+  o.el.animate([{transform:`translate(${o.x}px,${o.y}px) scale(1.4) rotate(0deg)`},{transform:`translate(${o.x}px,${o.y}px) scale(1.4) rotate(-6deg)`},{transform:`translate(${o.x}px,${o.y}px) scale(1.4) rotate(6deg)`},{transform:`translate(${o.x}px,${o.y}px) scale(1.4) rotate(0deg)`}],{duration:400});await sleep(700)}}
 async function actMagOut(){const d=MAGD;if(!d)return;
- for(const i of [0,1]){const it=$('#mi'+i);if(it&&it.dataset.up){const m0=it.transform.baseVal.getItem(0).matrix;const sx=m0.e,sy=m0.f;await tween(350,t=>it.setAttribute('transform',`translate(${sx} ${sy+(d.gy-8-sy)*t}) rotate(${i?90*t:80*t}) scale(1.5)`));sfx('clink')}}
- await tween(600,t=>{d.mx=d.mx+(d.tx-d.mx)*t;d.my=d.my+(d.ty+40-d.my)*t;setMag()});
- const g=$('#magdemo');if(g)g.remove();const hk=$('#mayil .hk');if(hk)hk.style.display='';MAGD=null}
-async function actTowMax(){ // Max rolls in behind Tukku, the hook catches him, and they drive home together
- const m=$('#mayil'),r=m.getBoundingClientRect(),hookX=r.left+216/220*r.width;
- const s=addMax('');const H=s.getBoundingClientRect().height,Wd=H*300/240;s.style.width=Wd+'px';const left=hookX-14*(Wd/300)+6;s.style.left=left+'px';
- spinWheels(s,true);sfx('honk');
- await new Promise(res=>s.animate([{transform:`translateX(${innerWidth*.6}px)`},{transform:'none'}],{duration:1500,easing:'ease-out'}).onfinish=res);
- const rope=s.querySelector('.rope');rope.setAttribute('d','M16 188 H-24');rope.setAttribute('opacity','1');sfx('clank');await sleep(500);
- const tk=m.querySelector('#tkveh');spinWheels(tk,true);spinWheels(s,true);
- const base=parseFloat((m.style.translate||'0').split(' ')[0])||0,D=-(left+Wd+30);
- sfx('honk');
- await Promise.all([slide(m,base+'px 0px',(base+D)+'px 0px',3200,'ease-in'),new Promise(r2=>{s.animate([{transform:'none'},{transform:`translateX(${D}px)`}],{duration:3200,easing:'ease-in'}).onfinish=()=>{s.remove();r2()}})]);
- spinWheels(tk,false);m.style.translate='';
- await slide(m,innerWidth*.5+'px 0px','0px 0px',1300,'ease-out')}
+ if(d.items.gear){const o=d.items.gear;const y0=d.my+78;await tween(350,t=>itPlace(o,o.x,y0+(d.gy-30-y0)*t,0))}
+ const g=$('#magdemo');if(g)g.parentNode.removeChild(g);const hk=$('#mayil .hk');if(hk)hk.style.display='';MAGD=null}
+async function actGearsBank(){const b=$('#board');b.className='onbank';b.innerHTML=boardFor({board:'f10'});popIn(b.firstElementChild,300);await sleep(300)}
+async function actMagPull(){ // the magnet pulls all the gears up from the river bank, with a clink, and they settle again
+ const sp=[...document.querySelectorAll('#board span')];sfx('whoosh');
+ sp.forEach((e,i)=>{e.animate([{translate:'0 0'},{translate:`0 -${50+(i%4)*12}px`,offset:.45},{translate:`0 -${50+(i%4)*12}px`,offset:.7},{translate:'0 0'}],{duration:1800,delay:i*40,easing:'ease-in-out'})});
+ for(let i=0;i<4;i++)setTimeout(()=>sfx('clink'),500+i*220);await sleep(2200)}
 async function actRaceLap(){const m=$('#mayil'),tk=m.querySelector('#tkveh');spinWheels(tk,true);sfx('whoosh');
  await slide(m,'0px 0px',-innerWidth*1.1+'px 0px',1100,'ease-in');await slide(m,innerWidth*.6+'px 0px','0px 0px',1300,'ease-out');spinWheels(tk,false);
- const s=$('#maxveh');if(s)spinWheels(s,false);sfx('honk');await sleep(500)}
+ sfx('honk');await sleep(500)}
 
 /* ---------- Rusty: the clues and the treehouse ---------- */
 const HAND=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})" fill="#6d4c41" opacity=".85"><ellipse rx="13" ry="12"/><ellipse cx="-14" cy="-14" rx="4.5" ry="9" transform="rotate(-20 -14 -14)"/><ellipse cx="-5" cy="-20" rx="4.5" ry="10"/><ellipse cx="6" cy="-20" rx="4.5" ry="10"/><ellipse cx="15" cy="-12" rx="4.5" ry="9" transform="rotate(20 15 -12)"/></g>`;
@@ -159,7 +161,7 @@ async function actRaccoonClimb(){ // Rascal climbs down the ladder, hand over ha
  await tween(4200,t=>{const y=330+(690-330)*t,sw=Math.sin(t*28)*5;c.setAttribute('transform',`translate(${-70+sw} ${y})`)});
  sfx('pop');await sleep(300)}
 async function actNoProp(){const p=document.getElementById('propg');if(p){p.animate([{opacity:1},{opacity:0}],{duration:900,fill:'forwards'}).onfinish=()=>p.remove()}await sleep(700)}
-Object.assign(STAGE_ACTS,{sputter:actSputter,gearbox:actGearBox,mapcircle:actMapCircle,maxin:actMaxIn,maxfree:actMaxFree,maxout:actMaxOut,maxin2:actMaxIn2,magin:actMagIn,magspoon:actMagSpoon,magkey:actMagKey,magcrayon:actMagCrayon,magout:actMagOut,towmax:actTowMax,racelap:actRaceLap,
+Object.assign(STAGE_ACTS,{sputter:actSputter,gearbox:actGearBox,mapcircle:actMapCircle,bigmagnet:actBigMagnet,bigmagnetoff:actBigMagnetOff,magin:actMagIn,magzoom:actMagZoom,magdrop:actMagDrop,magitem:actMagItem,magtry:actMagTry,magout:actMagOut,gearsbank:actGearsBank,magpull:actMagPull,racelap:actRaceLap,
  prints:actPrints,puddle:actPuddle,hair:actHair,tailprint:actTailPrint,treehouse:actTreeHouse,ladders:actLadders,raccoon:actRaccoon,raccoonclimb:actRaccoonClimb,noprop:actNoProp});
 /* the transform step */
 const _runStepsS=runSteps;
@@ -172,3 +174,10 @@ runSteps=async function(steps,node){
 /* a fresh show starts with a plain robot, no leftovers */
 const _playS=play;
 play=async function(){const m=$('#mayil');if(m){m.classList.remove('veh')}return _playS.apply(this,arguments)};
+
+Object.assign(PIC,{
+ pstick:svgw('<path d="M24 52 V34 A26 26 0 0 1 76 34 V52" stroke="#e53935" stroke-width="16" fill="none"/><path d="M24 52 V44 M76 52 V44" stroke="#cfd8dc" stroke-width="16"/><ellipse cx="50" cy="76" rx="10" ry="14" fill="#e0e6ea" stroke="#607d8b" stroke-width="3"/><path d="M50 90 V98" stroke="#607d8b" stroke-width="5"/><path d="M30 70 l-8 -4 M70 70 l8 -4" stroke="#ffd257" stroke-width="3"/>'),
+ pnostick:svgw('<path d="M24 36 V18 A26 26 0 0 1 76 18 V36" stroke="#e53935" stroke-width="16" fill="none"/><path d="M24 36 V28 M76 36 V28" stroke="#cfd8dc" stroke-width="16"/><rect x="42" y="72" width="16" height="26" rx="3" fill="#8d6e63"/><path d="M12 12 L88 90" stroke="#e53935" stroke-width="6" stroke-linecap="round"/>'),
+ prace:svgw('<path d="M4 66 V56 Q20 46 40 44 Q52 28 66 28 L78 28 Q90 34 96 48 V66Z" fill="#e53935" stroke="#7f0000" stroke-width="3"/><path d="M50 44 Q56 32 68 32 L76 32 Q80 38 82 44Z" fill="#b3e5fc"/><circle cx="26" cy="68" r="11" fill="#263238"/><circle cx="76" cy="68" r="11" fill="#263238"/><path d="M10 60 H92" stroke="#fff" stroke-width="3"/>'),
+ ptow:svgw('<path d="M6 70 V50 Q6 44 12 43 L26 42 L34 26 Q36 22 40 22 L58 22 V70Z" fill="#fdd835" stroke="#f57f17" stroke-width="3"/><rect x="56" y="48" width="38" height="22" rx="3" fill="#ffb300" stroke="#e65100" stroke-width="3"/><path d="M64 48 L82 24 H94" stroke="#546e7a" stroke-width="5" fill="none"/><circle cx="22" cy="72" r="10" fill="#263238"/><circle cx="74" cy="72" r="10" fill="#263238"/><circle cx="90" cy="26" r="0"/>')
+});

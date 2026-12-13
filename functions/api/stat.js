@@ -1,0 +1,30 @@
+// Aara Live anonymous usage counts (Cloudflare Pages Function).
+// Stores ONLY: a random device code, country + region (from Cloudflare, never the IP address), age range,
+// source tag, and per-episode counts (started, finished, stopped, high-fives). No names, no IP, no exact location.
+// Needs a KV namespace bound as STATS (see STATS-SETUP.md). Without it this does nothing.
+const EVENTS = { start: 0, finish: 1, stop: 2, hf: 3 };
+const AGES = ['3-4', '4-5', '5-6', '6-7'];
+const SRC = ['fb', 'ig', 'yt', 'li', 'press', 'wa', 'qr'];
+export async function onRequestPost({ request, env }) {
+  const ok = new Response(null, { status: 204 });
+  if (!env.STATS) return ok;
+  let b;
+  try { b = JSON.parse(await request.text()); } catch (e) { return ok; }
+  if (!b || !/^[a-f0-9]{16,32}$/.test(b.d || '') || !(b.e in EVENTS || b.e === 'open')) return ok;
+  const ep = /^ep\d\d$/.test(b.ep || '') ? b.ep : '';
+  const cf = request.cf || {};
+  const key = 'd:' + b.d;
+  let r = {};
+  try { r = JSON.parse((await env.STATS.get(key)) || '{}'); } catch (e) { r = {}; }
+  const today = new Date().toISOString().slice(0, 10);
+  r.f = r.f || today; r.l = today;
+  r.c = cf.country || r.c || ''; r.r = cf.region || r.r || '';
+  if (SRC.includes(b.s) && !r.s) r.s = b.s;
+  r.a = r.a || [];
+  if (AGES.includes(b.a) && !r.a.includes(b.a)) r.a.push(b.a);
+  r.e = r.e || {};
+  if (ep && b.e in EVENTS) { const c = r.e[ep] || [0, 0, 0, 0]; c[EVENTS[b.e]]++; r.e[ep] = c; }
+  r.o = (r.o || 0) + (b.e === 'open' ? 1 : 0);
+  await env.STATS.put(key, JSON.stringify(r));
+  return ok;
+}

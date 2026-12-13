@@ -187,7 +187,8 @@ const epArt=e=>isNT(e)&&typeof numChar==='function'?`<span class="ntrow">${[1,2,
 const epWho=e=>isNT(e)?'with Pip and the Number Town folks':'with '+WHO[e.sk];
 let SEL=null;
 function featEp(){if(SEL)return SEL;const f=S.fav&&EPS.find(e=>epKey(e)===S.fav);return f||EPS.find(x=>x.lv===(S.lv||'4-5'))||EPS[1]}
-const epCard=(e,big)=>`<button data-e="${EPS.indexOf(e)}"><span class="ek">${epArt(e)}</span>${e.nu?'<span class="newb">✨ New this week</span>':''}<b>${esc(e.title)}</b><span class="who">${esc(epWho(e))}</span><span class="small">Ages ${e.lv.replace('-','–')}${e.lv===(S.lv||'4-5')?' · your child\'s age':''}</span>${big?`<span class="small">${esc(e.about)}</span>`:''}${big?`<span class="go">${SEL?'▶ Play':'▶ Play today\'s show'}</span>`:''}</button>`;
+const epNo=e=>{const m=/ep0*(\d+)/.exec(e.file);return m?+m[1]:0};
+const epCard=(e,big)=>`<button data-e="${EPS.indexOf(e)}"><span class="ek">${epArt(e)}</span><span class="epn">Episode ${epNo(e)}</span>${e.nu?'<span class="newb">✨ New this week</span>':''}<b>${esc(e.title)}</b><span class="who">${esc(epWho(e))}</span><span class="small">Ages ${e.lv.replace('-','–')}${e.lv===(S.lv||'4-5')?' · your child\'s age':''}</span>${big?`<span class="small">${esc(e.about)}</span>`:''}${big?`<span class="go">${SEL?'▶ Play':'▶ Play today\'s show'}</span>`:''}</button>`;
 function paintEps(){const f=featEp();
  $('#epFeat').innerHTML=epCard(f,1);
  const rest=EPS.filter(e=>e!==f),fav=rest.filter(e=>S.fav&&epKey(e)===S.fav);
