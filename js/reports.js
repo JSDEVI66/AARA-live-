@@ -1,6 +1,6 @@
 /* Aara Live: Parent Reports. Every show played is saved ONLY on this device (S.hist in localStorage):
    date, show, minutes, and each question's skill + how it went. Nothing is sent anywhere.
-   Twins/siblings playing together share one report: Aara hears the room, not each child. */
+   Siblings playing together share one report: Aara hears the room, not each child. */
 'use strict';
 const RGROUPS=[
  ['Counting',/^Count|Finding the number|Number after|What comes after|One more|Bigger number/i,'Count things together every day: spoons at dinner, stairs as you climb, toys at clean-up.'],

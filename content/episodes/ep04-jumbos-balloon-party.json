@@ -870,7 +870,7 @@
       "opts": [
        {
         "id": "a",
-        "pic": "star",
+        "pic": "pstar",
         "lab": "Guest of honor",
         "words": [
          "guest",
@@ -949,7 +949,7 @@
    "skill": "Counting by twos to 20",
    "scene": "pond",
    "board": "f10",
-   "pos": "sky",
+   "pos": "onbank",
    "where": "up over the river",
    "steps": [
     [

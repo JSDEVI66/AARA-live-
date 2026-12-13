@@ -7,15 +7,17 @@ const SITE='https://aaralive.pages.dev/';
 const FEEDBACK_URL='https://docs.google.com/forms/d/e/1FAIpQLSeDp9OADTsHT1L6wRDotRADDtRK3Y2-059R38IvneFX5jx1BA/formResponse';const FEEDBACK_FIELD='entry.1796157429'; /* the family's Google Form "Aara Live feedback" */
 const SHARE_TXT=`My little ones are hooked on Aara Live! 🌟 Free story time, songs, dancing and learning games for kids 3–7. Your child talks back and Aara listens! No ads. Try it: ${SITE}`;
 const INFO={
+ follow:()=>`<h1>💌 Follow Aara</h1><p>New shows, songs and printables:</p><div class="pcLinks"><a class="pcb" href="https://youtu.be/pfhT3HTAIYU" target="_blank" rel="noopener">▶ YouTube</a><a class="pcb" href="https://www.facebook.com/profile.php?id=61597148356058" target="_blank" rel="noopener">Facebook</a><a class="pcb" href="https://www.instagram.com/aaralive.kids" target="_blank" rel="noopener">Instagram @aaralive.kids</a><a class="pcb" href="press.html">Press kit and all links</a></div><div class="pcQr"><img src="art/qr-links.svg" alt="QR code: all Aara links"></div>`,
  about:()=>`<h1>💛 About Aara</h1>
-  <p class="lead">Made with love by a grandma, for her twin grandkids.</p>
-  <p>It all started at bedtime. A grandma made up stories for her twin grandkids: a peacock who lost his feathers, a town where the numbers are people with jobs... Every night the twins begged for <b>one more!</b></p>
+  <p class="lead">Made with love by a grandma, for our kids.</p>
+  <p>It all started at bedtime. A grandma made up stories for our kids: a peacock who lost his feathers, a town where the numbers are people with jobs... Every night the kids begged for <b>one more!</b></p>
   <p>So she brought those stories to life as <b>Aara Live</b>: a show where your child doesn't just watch, they <b>join in</b>. They count out loud, shout the answers, dance, sing and cheer with Aara and the animal friends.</p>
-  <p>No ads. No tracking. No AI chat. Just joyful learning, made by family, for families. 🌟</p>`,
+  <p>No ads. No accounts. No AI chat. Just joyful learning, made by family, for families. 🌟</p>`,
  privacy:()=>`<h1>🔒 Your child's privacy</h1>
   <ul class="ticks"><li>Your child's voice is <b>never recorded, saved or sent</b> anywhere.</li>
   <li>Names, settings and reports stay <b>only on this device</b>.</li>
-  <li>No ads, no tracking, no accounts, and no AI chat: every word Aara says is pre-written.</li>
+  <li>No ads, no accounts, and no AI chat: every word Aara says is pre-written.</li>
+  <li><b>Anonymous usage counts.</b> To learn which shows help, the app sends a random device code (not linked to you or your child), your child's age range, which show was started, finished or stopped, and where you came from (for example a link tag). The server also notes the country and region. <b>No names, no voice, no IP address kept, no exact location.</b> <button class="ghost" id="statsToggle" type="button"></button></li>
   <li>If you choose <b>"online help"</b> for the microphone, Chrome may send short spoken answers to Google to turn them into text. Aara keeps nothing. Choose "on this device only" or "taps only" to avoid this.</li>
   <li>Feedback you send contains only the line you type.</li>
   <li>We count visits with Cloudflare Web Analytics: no cookies and nothing that identifies you or your child.</li>
@@ -32,6 +34,7 @@ const INFO={
   <p class="small">Please don't include your child's name or anything personal.</p>
   <div class="row"><button id="fbSend">Send</button></div><p id="fbMsg"></p>`};
 function openInfo(k){$('#infoBody').innerHTML=INFO[k]();show('info');
+ if(k==='privacy'){const t=$('#statsToggle'),p=()=>t.textContent=S.noStats?'Turn counts back on':'Turn counts off';p();t.onclick=()=>{S.noStats=!S.noStats;save();p()}}
  if(k==='feedback'){$('#fbSend').onclick=async()=>{const t=$('#fbText').value.trim();if(!t){$('#fbText').focus();return}
   $('#fbSend').disabled=true;$('#fbMsg').textContent='Sending…';
   try{const last=S.hist&&S.hist.length?S.hist[S.hist.length-1].t:'';
@@ -43,7 +46,7 @@ function shareAara(){const u='https://wa.me/?text='+encodeURIComponent(SHARE_TXT
 $('#infoBack').onclick=()=>goHome();
 (function(){const m=$('#hmenu');
  /* friend faces as menu bullets */
- const FACE={tv:'pip',wall:'luna',laptop:'ziggy',phone:'bunny',reports:'jumbo',settings:'tukku',feedback:'rusty',share:'pip',install:'bunny',about:'luna',privacy:'jumbo'};
+ const FACE={tv:'pip',wall:'luna',laptop:'ziggy',phone:'bunny',reports:'jumbo',settings:'tukku',feedback:'rusty',share:'pip',install:'bunny',about:'luna',privacy:'jumbo',follow:'ziggy',teachers:'rusty'};
  $$('#hmenu button[data-w],#hmenu button[data-lock],#hmenu button[data-i]').forEach(b=>{const k=b.dataset.w||b.dataset.lock||b.dataset.i,f=FACE[k],ic=b.querySelector('.ic');if(f&&ic)ic.innerHTML=`<img src="art/friends/${f}-happy.webp" alt="">`});if(FEEDBACK_URL)$('#fbItem').hidden=false;
  const close=()=>m.classList.remove('open');
  $('#menuBtn').onclick=()=>m.classList.add('open');$('#menuClose').onclick=close;
@@ -51,4 +54,5 @@ $('#infoBack').onclick=()=>goHome();
   if(b.dataset.w)return tvHelp(goHome,b.dataset.w);
   if(b.dataset.lock)return grownUp(b.dataset.lock==='reports'?openReports:b.dataset.lock==='settings'?openSettings:()=>openInfo('feedback'));
   if(b.dataset.i==='share')return shareAara();
+  if(b.dataset.i==='teachers'){location.href='teachers.html';return}
   if(b.dataset.i)openInfo(b.dataset.i)}})();
