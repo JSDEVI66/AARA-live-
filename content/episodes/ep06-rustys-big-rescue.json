@@ -6,7 +6,7 @@
  "minutes": 11,
  "theme": "town",
  "level": {
-  "goal": 20,
+  "goal": 25,
   "choices": 3,
   "wait": 9000
  },
@@ -64,11 +64,15 @@
    "steps": [
     [
      "m",
-     "Detectives, we've got a real mystery. Last night, all twenty of my detective badges VANISHED from the station!"
+     "Detectives, we've got a real mystery. Last night, all twenty-five of my detective badges VANISHED from the station!"
     ],
     [
      "sfx",
      "whoosh"
+    ],
+    [
+     "act",
+     "prints"
     ],
     [
      "m",
@@ -284,6 +288,11 @@
      ]
     ],
     [
+     "act",
+     "puddle",
+     780
+    ],
+    [
      "m",
      "The badge-grabber dropped {qx} badges here! But {qy} of them landed in a muddy puddle. Oh dear! Those can't be worn."
     ],
@@ -305,6 +314,10 @@
        [
         "m",
         "{Qa} clean badges! That's paw-some!"
+       ],
+       [
+        "act",
+        "hair"
        ],
        [
         "m",
@@ -331,6 +344,10 @@
        [
         "a",
         "It's {qa}! {qx} take away {qy} leaves {qa}."
+       ],
+       [
+        "act",
+        "hair"
        ],
        [
         "m",
@@ -366,6 +383,11 @@
      ]
     ],
     [
+     "act",
+     "puddle",
+     1150
+    ],
+    [
      "m",
      "The badge-grabber dropped {qx} badges here! But {qy} of them landed in a muddy puddle. Oh dear! Those can't be worn."
     ],
@@ -387,6 +409,10 @@
        [
         "m",
         "{Qa} clean badges! That's paw-some!"
+       ],
+       [
+        "act",
+        "hair"
        ],
        [
         "m",
@@ -413,6 +439,10 @@
        [
         "a",
         "It's {qa}! {qx} take away {qy} leaves {qa}."
+       ],
+       [
+        "act",
+        "hair"
        ],
        [
         "m",
@@ -528,6 +558,10 @@
         "pop"
        ],
        [
+        "act",
+        "tailprint"
+       ],
+       [
         "m",
         "The gate is open! And look... more tiny hand prints, and a stripy ringed tail print!"
        ],
@@ -562,6 +596,10 @@
         "pop"
        ],
        [
+        "act",
+        "tailprint"
+       ],
+       [
         "m",
         "The gate is open! And look... more tiny hand prints, and a stripy ringed tail print!"
        ],
@@ -594,6 +632,11 @@
    "scene": "gate",
    "steps": [
     [
+     "act",
+     "treehouse",
+     "gate"
+    ],
+    [
      "a",
      "Look up, {name}! At the top of the big tree... a treehouse made of sticks, and it's sparkling!"
     ],
@@ -618,6 +661,12 @@
    "skill": "Bigger number: {qx} or {qy}",
    "scene": "gate",
    "steps": [
+    [
+     "act",
+     "ladders",
+     "{qx}",
+     "{qy}"
+    ],
     [
      "m",
      "We need the tallest ladder to reach the treehouse. One has {qx} steps. One has {qy} steps."
@@ -678,6 +727,11 @@
    "skill": null,
    "scene": "pond",
    "steps": [
+    [
+     "act",
+     "treehouse",
+     "pond"
+    ],
     [
      "a",
      [
@@ -744,6 +798,10 @@
       "We made it across! {praise}",
       "Detectives crossed the creek!"
      ]
+    ],
+    [
+     "act",
+     "noprop"
     ]
    ]
   },
@@ -782,6 +840,10 @@
         "pop"
        ],
        [
+        "act",
+        "raccoon"
+       ],
+       [
         "a",
         "The door creaks open... and out peeks a little raccoon with a pile of shiny badges! His name is Rascal."
        ],
@@ -818,6 +880,10 @@
        [
         "sfx",
         "pop"
+       ],
+       [
+        "act",
+        "raccoon"
        ],
        [
         "a",
@@ -981,6 +1047,10 @@
    "scene": "pond",
    "steps": [
     [
+     "act",
+     "raccoonclimb"
+    ],
+    [
      "a",
      "Time to climb down with Mittens. Carefully!"
     ],
@@ -1017,14 +1087,14 @@
     ],
     [
      "countby",
-     50,
+     25,
      5,
      "Jump"
     ],
     [
      "m",
      [
-      "All twenty badges! Case closed!",
+      "All twenty-five badges! Case closed!",
       "Every badge is back! Case closed!"
      ]
     ]
@@ -1044,7 +1114,7 @@
     ],
     [
      "a",
-     "Three, two, one... dance party!"
+     "Let's dance, everybody!"
     ],
     [
      "dance",

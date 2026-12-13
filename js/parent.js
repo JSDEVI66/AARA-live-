@@ -7,7 +7,7 @@ const paintSubs=()=>document.body.classList.toggle('nocap',S.subs===false);
 const sleepT0=()=>+sessionStorage.getItem('aaraSleepT0')||0;
 const sleepy=()=>S.sleep>0&&sleepT0()&&Date.now()-sleepT0()>=S.sleep*60000;
 function sleepCard(){let d=$('#sleepy');if(!d){d=document.createElement('div');d.id='sleepy';document.body.appendChild(d)}
- d.innerHTML=`<div class="sc"><div class="moon">🌙</div><h1>Aara is getting sleepy!</h1><p>What a great time we had today. Time to rest now. See you next time, ${esc(nm())}! 💛</p><button class="ghost" id="sleepMore">Grown-ups: keep playing</button></div>`;
+ d.innerHTML=`<div class="sc"><div class="moon">🌙</div><h1>Aara is getting sleepy!</h1><p>What a great time we had today. Time to rest now. See you next time, ${esc(nm())}! 💛</p><button class="ghost" id="sleepMore">Parents: keep playing</button></div>`;
  d.style.display='flex';
  $('#sleepMore').onclick=()=>grownUp(()=>{sessionStorage.setItem('aaraSleepT0',Date.now());d.style.display='none'})}
 $('#home').addEventListener('click',e=>{if(!e.target.closest('#epFeat button'))return;
@@ -20,10 +20,10 @@ function paintParent(){paintSubs();
 $('#subsPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.subs=b.dataset.s==='on';save();paintParent()};
 $('#sleepPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.sleep=+b.dataset.m;sessionStorage.removeItem('aaraSleepT0');save();paintParent()};
 {const _ps=paintSetup;paintSetup=function(){_ps();paintParent()}}
-/* after each show: smiley rating for the grown-up, then the sleep card if time is up */
+/* after each show: smiley rating for the parent, then the sleep card if time is up */
 {const _f=finish;finish=async function(done){const r=await _f.apply(this,arguments);
  try{const H=S.hist||[],h=H[H.length-1];
-  $('#sumBody').insertAdjacentHTML('beforeend',`<div class="box rate"><b>Grown-ups: how was this show?</b><div class="row">${['😀','😐','😞'].map(s=>`<button class="ghost" data-r="${s}" aria-pressed="${h&&h.r===s}">${s}</button>`).join('')}</div><span class="small" id="rateMsg"></span></div>`);
+  $('#sumBody').insertAdjacentHTML('beforeend',`<div class="box rate"><b>Parents: how was this show?</b><div class="row">${['😀','😐','😞'].map(s=>`<button class="ghost" data-r="${s}" aria-pressed="${h&&h.r===s}">${s}</button>`).join('')}</div><span class="small" id="rateMsg"></span></div>`);
   $('#sumBody .rate').onclick=e=>{const b=e.target.closest('[data-r]');if(!b||!h)return;h.r=b.dataset.r;save();$$('#sumBody .rate [data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#rateMsg').textContent='Thanks! You can see it in Reports.'}}catch(e){}
  if(sleepy())sleepCard();
  return r}}

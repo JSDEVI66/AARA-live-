@@ -40,11 +40,12 @@
      ]
     ],
     [
+     "act",
+     "bump"
+    ],
+    [
      "m",
-     [
-      "Oops! I tripped over my own feet. I'm okay! I meant to do that!",
-      "Oops! I bumped into the tree. Hello, tree! Sorry, tree!"
-     ]
+     "Oops! I bumped into the tree. Hello, tree! Sorry, tree!"
     ],
     [
      "a",
@@ -165,9 +166,9 @@
   {
    "id": "letterid",
    "kind": "letterid",
-   "skill": "Letter name: {Let}",
+   "skill": "Letter name: {IdLet}",
    "scene": "tree",
-   "board": "Lt",
+   "board": "Lid",
    "steps": [
     [
      "a",
@@ -196,11 +197,11 @@
       "onRight": [
        [
         "a",
-        "{praise} It's the letter {Let}!"
+        "{praise} It's the letter {IdLet}!"
        ],
        [
         "m",
-        "{Let}! Of course! You're so clever, {name}!"
+        "{IdLet}! Of course! You're so clever, {name}!"
        ]
       ],
       "onWrong": [
@@ -218,7 +219,7 @@
       "reveal": [
        [
         "a",
-        "It's the letter {Let}! Say it with me. {Let}!"
+        "It's the letter {IdLet}! Say it with me. {IdLet}!"
        ]
       ],
       "tries": 2
@@ -455,12 +456,20 @@
    "scene": "tree",
    "steps": [
     [
+     "act",
+     "squirrel"
+    ],
+    [
      "a",
      "Wait... look up in the tree, {name}! Is that a squirrel... wearing one of Pip's feathers as a hat?"
     ],
     [
      "m",
      "Hey! That's my feather! Excuse me, Mister Squirrel, that is NOT a hat!"
+    ],
+    [
+     "act",
+     "sqbow"
     ],
     [
      "a",
@@ -477,6 +486,10 @@
     [
      "m",
      "Thank you! Wait, did he just wink at me? Silly squirrel!"
+    ],
+    [
+     "act",
+     "sqout"
     ]
    ]
   },
@@ -666,41 +679,6 @@
    ]
   },
   {
-   "id": "flap",
-   "skill": null,
-   "scene": "tree",
-   "steps": [
-    [
-     "sfx",
-     "whoosh"
-    ],
-    [
-     "move",
-     "Flap!",
-     "Flap your arms like wings",
-     8,
-     [
-      "The wind is back! Quick, flap your arms like wings, just like Pip!",
-      "Here comes the wind again! Flap, flap, flap your arms like wings, super fast!"
-     ]
-    ],
-    [
-     "m",
-     [
-      "It worked! More feathers flew in... and they landed by the garden gate!",
-      "Wohoo! The feathers are flying... all the way to the garden gate!"
-     ]
-    ],
-    [
-     "m",
-     [
-      "I flapped so hard, I'm dizzy! Which way is up? Ha ha!",
-      "Phew! I flapped so fast, my beak is spinning!"
-     ]
-    ]
-   ]
-  },
-  {
    "id": "after",
    "kind": "after",
    "skill": "Number after {aftA}",
@@ -766,6 +744,41 @@
       ],
       "tries": 2
      }
+    ]
+   ]
+  },
+  {
+   "id": "flap",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "sfx",
+     "whoosh"
+    ],
+    [
+     "move",
+     "Flap!",
+     "Flap your arms like wings",
+     8,
+     [
+      "The wind is back! Quick, flap your arms like wings, just like Pip!",
+      "Here comes the wind again! Flap, flap, flap your arms like wings, super fast!"
+     ]
+    ],
+    [
+     "m",
+     [
+      "It worked! More feathers flew in... and they landed by the garden gate!",
+      "Wohoo! The feathers are flying... all the way to the garden gate!"
+     ]
+    ],
+    [
+     "m",
+     [
+      "I flapped so hard, I'm dizzy! Which way is up? Ha ha!",
+      "Phew! I flapped so fast, my beak is spinning!"
+     ]
     ]
    ]
   },
@@ -920,17 +933,6 @@
       "We made it! {praise}",
       "Phew! We're across! That was fun!"
      ]
-    ]
-   ]
-  },
-  {
-   "id": "singalong",
-   "skill": null,
-   "scene": "pond",
-   "steps": [
-    [
-     "sing",
-     {}
     ]
    ]
   },
@@ -1107,6 +1109,10 @@
      "Oh no! Where could it be?"
     ],
     [
+     "act",
+     "headfeather"
+    ],
+    [
      "m",
      [
       "Aara... don't move. It's ON YOUR HEAD! Stuck right in your hair, next to your halo!",
@@ -1127,6 +1133,21 @@
      "Pat your head and look for a feather",
      3,
      "Pat your head! Do YOU have a feather up there? Check! Ha ha!"
+    ],
+    [
+     "act",
+     "nohead"
+    ]
+   ]
+  },
+  {
+   "id": "singalong",
+   "skill": null,
+   "scene": "pond",
+   "steps": [
+    [
+     "sing",
+     {}
     ]
    ]
   },
@@ -1144,7 +1165,7 @@
     ],
     [
      "a",
-     "Three, two, one... dance party!"
+     "Let's dance, everybody!"
     ],
     [
      "dance",
@@ -1242,15 +1263,9 @@
     ],
     [
      "mix"
-    ],
-    [
-     "after"
     ]
    ],
    [
-    [
-     "singalong"
-    ],
     [
      "letter"
     ],
