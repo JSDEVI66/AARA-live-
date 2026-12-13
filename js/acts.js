@@ -1,0 +1,76 @@
+/* Aara Live: little acted moments, so the picture matches the words.
+   Episode step ["act", name]:
+     bump      friend runs into the tree: bonk, tree shakes, leaves fall, friend wobbles back
+     squirrel  a squirrel with a feather hat pops up in the tree      (sqbow: bows, feather drops; sqout: leaves)
+     headfeather  a feather appears on Aara's head, next to her halo   (nohead: it pops off)
+   Classic script, loaded after ladder.js; wraps runSteps like games7.js. */
+'use strict';
+const FEATHER_SVG=(w)=>`<g><path d="M0 0 Q-10 -40 0 -${w} Q10 -40 0 0Z" fill="#1fb5a6"/><path d="M0 -6 Q-6 -40 0 -${w-6} Q6 -40 0 -6Z" fill="#3fd8c4"/><ellipse cx="0" cy="-${w*0.72}" rx="7" ry="9" fill="#ffd54f"/><ellipse cx="0" cy="-${w*0.72}" rx="4.5" ry="6" fill="#1e63d6"/><ellipse cx="0" cy="-${w*0.72}" rx="2" ry="3" fill="#1b1450"/><path d="M0 4 V-${w-4}" stroke="#0d6e64" stroke-width="1.6"/></g>`;
+const SVGNS='http://www.w3.org/2000/svg';
+function sceneG(id,html){const sc=$('#scene');let g=sc.querySelector('#'+id);if(g)g.remove();g=document.createElementNS(SVGNS,'g');g.id=id;g.innerHTML=html;sc.appendChild(g);return g}
+function leaves(n){const cols=['#9be07a','#ffd54f','#ff8a65','#6cc785'];
+ for(let i=0;i<n;i++){const x=600+Math.random()*420,y=200+Math.random()*160,c=cols[i%4];
+  const g=sceneG('leaf'+i,`<g transform="translate(${x} ${y})"><path d="M0 0 Q18 -18 36 0 Q18 18 0 0Z" fill="${c}" stroke="#14472b" stroke-width="1.5"/></g>`);
+  const dx=(Math.random()-.5)*160,dur=1800+Math.random()*1400,rot=(Math.random()-.5)*720;
+  g.animate([{transform:'translate(0,0) rotate(0deg)',opacity:1},{transform:`translate(${dx*.5}px,${200}px) rotate(${rot*.5}deg)`,opacity:1,offset:.5},{transform:`translate(${dx}px,${420}px) rotate(${rot}deg)`,opacity:0}],{duration:dur,delay:i*60,easing:'ease-in',fill:'forwards'}).onfinish=()=>g.remove()}}
+function shakeTree(){const t=$('#tree');if(!t)return;t.style.transformBox='fill-box';t.style.transformOrigin='50% 100%';
+ t.animate([{transform:'rotate(0deg)'},{transform:'rotate(-2.2deg)'},{transform:'rotate(1.8deg)'},{transform:'rotate(-1.2deg)'},{transform:'rotate(.6deg)'},{transform:'rotate(0deg)'}],{duration:900,easing:'ease-out'})}
+async function actBump(){
+ const m=$('#mayil'),r=m.getBoundingClientRect(),W=innerWidth,dx=-(r.left+r.width*.45-W*.54);
+ m.animate([{translate:'0 0'},{translate:`${dx*.15}px -4%`,offset:.25},{translate:`${dx}px 0`}],{duration:650,easing:'ease-in',fill:'forwards'});
+ await sleep(650);sfx('bonk');shakeTree();leaves(22);
+ const stars=document.createElement('div');stars.className='dizzy';stars.textContent='★ ★ ★';const r2=m.getBoundingClientRect();
+ stars.style.left=(r2.left+r2.width*.5)+'px';stars.style.top=(r2.top+r2.height*.02)+'px';$('#stage').appendChild(stars);setTimeout(()=>stars.remove(),2600);
+ m.animate([{translate:`${dx}px 0`,rotate:'0deg'},{translate:`${dx*.82}px -3%`,rotate:'14deg',offset:.3},{translate:`${dx*.4}px 0`,rotate:'-10deg',offset:.6},{translate:'0 0',rotate:'6deg',offset:.85},{translate:'0 0',rotate:'0deg'}],{duration:1500,easing:'ease-out',fill:'forwards'});
+ await sleep(700)}
+const SQUIRREL=`<g class="sqb">
+ <path d="M-14 -20 C-70 -20 -84 -80 -54 -112 C-34 -134 -8 -122 -16 -100 C-24 -80 -48 -84 -40 -60 C-34 -40 -14 -42 -10 -30Z" fill="#b85a22" stroke="#5a2a0c" stroke-width="3"/>
+ <path d="M-22 -32 C-56 -34 -66 -76 -48 -100 C-38 -112 -24 -108 -28 -98 C-36 -82 -56 -80 -46 -58 C-40 -46 -26 -44 -22 -38Z" fill="#e08a45"/>
+ <ellipse cx="2" cy="-36" rx="24" ry="32" fill="#d9792f" stroke="#5a2a0c" stroke-width="3"/>
+ <ellipse cx="7" cy="-30" rx="13" ry="21" fill="#f6d2a8"/>
+ <ellipse cx="-10" cy="-4" rx="12" ry="6" fill="#b85a22" stroke="#5a2a0c" stroke-width="2.5"/><ellipse cx="14" cy="-4" rx="12" ry="6" fill="#b85a22" stroke="#5a2a0c" stroke-width="2.5"/>
+ <g class="sqh"><path d="M-4 -96 L-2 -116 L10 -100Z M18 -98 L26 -116 L30 -94Z" fill="#b85a22" stroke="#5a2a0c" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="12" cy="-80" r="22" fill="#d9792f" stroke="#5a2a0c" stroke-width="3"/>
+  <ellipse cx="22" cy="-72" rx="12" ry="9" fill="#f6d2a8"/>
+  <circle cx="8" cy="-84" r="5.5" fill="#1b1450"/><circle cx="24" cy="-84" r="5.5" fill="#1b1450"/><circle cx="10" cy="-86" r="2" fill="#fff"/><circle cx="26" cy="-86" r="2" fill="#fff"/>
+  <ellipse cx="26" cy="-74" rx="4" ry="3" fill="#5a2a0c"/><path d="M20 -68 Q24 -64 28 -68" stroke="#5a2a0c" stroke-width="2" fill="none"/>
+  <circle cx="0" cy="-72" r="4" fill="#f48fb1" opacity=".7"/><circle cx="34" cy="-72" r="4" fill="#f48fb1" opacity=".7"/>
+  <g class="sqf" transform="translate(14 -100) rotate(18)">${FEATHER_SVG(58)}</g></g>
+ <path d="M12 -44 Q22 -46 26 -38 M0 -44 Q-8 -40 -2 -34" stroke="#5a2a0c" stroke-width="5" stroke-linecap="round" fill="none"/>
+</g>`;
+async function actSquirrel(){
+ const g=sceneG('squirrel',`<path d="M980 360 Q1050 346 1130 318" stroke="#6b4226" stroke-width="18" stroke-linecap="round" fill="none"/><g transform="translate(1085 340) scale(1.8)">${SQUIRREL}</g>`);
+ const b=g.querySelector('.sqb');b.style.transformBox='fill-box';b.style.transformOrigin='50% 100%';
+ b.animate([{transform:'translateY(40px) scale(.2)',opacity:0},{transform:'translateY(-8px) scale(1.06)',opacity:1,offset:.7},{transform:'translateY(0) scale(1)',opacity:1}],{duration:700,easing:'ease-out'});
+ sfx('pop');await sleep(700)}
+async function actSqBow(){
+ const g=$('#squirrel');if(!g)return;const b=g.querySelector('.sqb'),f=g.querySelector('.sqf');
+ b.animate([{transform:'rotate(0deg)'},{transform:'rotate(28deg)',offset:.4},{transform:'rotate(28deg)',offset:.6},{transform:'rotate(0deg)'}],{duration:1600,easing:'ease-in-out'});
+ await sleep(700);
+ if(f){const fg=sceneG('sqfall',`<g transform="translate(1112 160)"><g transform="scale(1.8)">${FEATHER_SVG(58)}</g></g>`);f.style.display='none';
+  const m=$('#mayil').getBoundingClientRect(),sc=$('#scene').getBoundingClientRect(),k=1600/sc.width;
+  const tx=(m.left+m.width*.5-sc.left)*k-1112,ty=Math.min(860,(m.top+m.height*.5-sc.top)*k)-160;
+  fg.firstChild.animate([{transform:'translate(1112px,160px) rotate(0deg)'},{transform:`translate(${1112+tx*.3}px,${160+ty*.3}px) rotate(70deg)`,offset:.3},{transform:`translate(${1112+tx*.6}px,${160+ty*.6}px) rotate(-40deg)`,offset:.65},{transform:`translate(${1112+tx}px,${160+ty}px) rotate(20deg)`,opacity:.2}],{duration:1900,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>fg.remove();
+  fg.firstChild.removeAttribute('transform')}}
+async function actSqOut(){const g=$('#squirrel');if(!g)return;const b=g.querySelector('.sqb');
+ b.animate([{transform:'translateY(0) scale(1)',opacity:1},{transform:'translateY(-30px) scale(1)',opacity:1,offset:.3},{transform:'translateY(30px) scale(.2)',opacity:0}],{duration:700,fill:'forwards'}).onfinish=()=>g.remove()}
+function actHeadFeather(){const a=$('#aara');let h=a.querySelector('#hfeather');if(h)h.remove();
+ h=document.createElementNS(SVGNS,'g');h.id='hfeather';h.innerHTML=`<g transform="translate(138 70) rotate(26) scale(1.45)">${FEATHER_SVG(64)}</g>`;a.appendChild(h);
+ h.animate([{opacity:0,transform:'translateY(-30px)'},{opacity:1,transform:'translateY(0)'}],{duration:500,easing:'ease-out'});
+ h.animate([{transform:'rotate(0deg)'},{transform:'rotate(4deg)'},{transform:'rotate(-3deg)'},{transform:'rotate(0deg)'}],{duration:1400,delay:500,iterations:3});
+ h.style.transformBox='fill-box';h.style.transformOrigin='50% 100%'}
+function actNoHead(){const h=$('#aara #hfeather');if(!h)return;
+ h.animate([{opacity:1,transform:'translate(0,0) rotate(0deg)'},{opacity:0,transform:'translate(40px,-60px) rotate(90deg)'}],{duration:600,fill:'forwards'}).onfinish=()=>h.remove()}
+const STAGE_ACTS={bump:actBump,squirrel:actSquirrel,sqbow:actSqBow,sqout:actSqOut,headfeather:actHeadFeather,nohead:actNoHead};
+const _runStepsA=runSteps;
+runSteps=async function(steps,node){
+ for(const s of steps){
+  if(s[0]==='act'){await gate();const f=STAGE_ACTS[s[1]];if(f)try{await f()}catch(e){}}
+  else await _runStepsA([s],node);
+ }
+};
+/* clear leftovers when a show starts or ends */
+const _playA=play;
+play=async function(){['squirrel','sqfall'].forEach(id=>{const g=document.getElementById(id);if(g)g.remove()});const h=document.getElementById('hfeather');if(h)h.remove();
+ const m=$('#mayil');if(m)m.getAnimations().forEach(a=>{if(a.effect&&a.effect.getKeyframes().some(k=>'translate' in k))a.cancel()});
+ return _playA.apply(this,arguments)};

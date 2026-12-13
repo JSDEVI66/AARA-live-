@@ -78,6 +78,7 @@ function sfx(name){try{
  else if(name==='chime'){[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.4,.3,'triangle'))}
  else if(name==='siren'){for(let i=0;i<4;i++)tone(i%2?740:988,i*.32,.3,.25,'triangle')}
  else if(name==='pop'){tone(400,0,.12,.6,'sine',1200)}
+ else if(name==='bonk'){tone(220,0,.18,.7,'triangle',90);tone(1400,.05,.5,.12,'sine',1800)}
  else if(name==='whoosh'){const n=A.createBuffer(1,A.sampleRate*1.2,A.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   const s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();s.buffer=n;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(2500,t+.6);f.frequency.exponentialRampToValueAtTime(400,t+1.1);
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.7,t+.4);g.gain.exponentialRampToValueAtTime(.0001,t+1.15);s.connect(f).connect(g).connect(out);s.start(t);s.stop(t+1.2)}

@@ -56,18 +56,19 @@ function makeRun(){
  const aftA=rnd(LV.afterMin||2,LV.afterMax||8),AM=LV.addMax||9,addA=LV.oneMore?rnd(2,3):rnd(2,Math.min(5,AM-1)),addB=LV.oneMore?1:rnd(1,Math.max(1,Math.min(4,AM-addA))),sum=addA+addB;
  const mix=pick(MIX,MIX.find(m=>m[2]===L.mix)),sideShape=pick(['triangle','square','pentagon','hexagon'],L.side),sideN=SHAPES[sideShape].sides;
  const fLet=pick(lets,let_),fw=LETS[fLet].pic;
+ const idPool=lets.filter(x=>x!==let_),idLet=idPool.length?pick(idPool):let_; // letter quiz (letterid) uses a different letter from the letter-sound game, so no letter shows twice
  LA[EPD.id]={n,col,shape,let_,pname,mix:mix[2],side:sideShape};S.lastRun=LA;save();
  const nOpts=optsOf(n,[n-2,n-1,n+1,n+2,n+3].filter(x=>x>0&&x<=12),K);
- const cOpts=optsOf(col,cols,K),sOpts=optsOf(shape,shapes,K),idOpts=optsOf(let_,lets,K),lOpts=optsOf(LT.pic,lets.map(x=>LETS[x].pic),K),pOpts=optsOf(pname,pics,K);
+ const cOpts=optsOf(col,cols,K),sOpts=optsOf(shape,shapes,K),idOpts=optsOf(idLet,lets,K),lOpts=optsOf(LT.pic,lets.map(x=>LETS[x].pic),K),pOpts=optsOf(pname,pics,K);
  const aOpts=optsOf(aftA+1,[aftA-1,aftA,aftA+2,aftA+3].filter(x=>x>0),K),addOpts=optsOf(sum,[sum-2,sum-1,sum+1,sum+2].filter(x=>x>0),K);
  const mixOpts=optsOf(mix[2],['green','orange','purple','pink','red','blue','yellow'].filter(x=>x!==mix[0]&&x!==mix[1]),K),sideOpts=optsOf(sideN,[3,4,5,6,7],K),fOpts=optsOf(fLet,lets,K);
  const guessPool=Object.keys(COLS).filter(x=>!cOpts.includes(x)),Sk=SK;
- V={n,col,shape,let_,lOpts,pname,fw,addA,addB,mix,sideShape,aft:aftA};
+ V={n,col,shape,let_,idLet,lOpts,pname,fw,addA,addB,mix,sideShape,aft:aftA};
  V.tok={Friend:Sk.name,kind:Sk.kind,item:Sk.item,items:Sk.items,Item:cap(Sk.item),Items:cap(Sk.items),he:Sk.he,He:cap(Sk.he),his:Sk.his,His:cap(Sk.his),him:Sk.him,goal:NUMW[GOAL],Goal:cap(NUMW[GOAL]),
   n:String(n),num:NUMW[n],Num:cap(NUMW[n]),numcount:cap(NUMW.slice(1,n+1).join(', ')),
   col,Col:cap(col),colLike:COLS[col].like,colHint:COLS[col].hint,colMayil:COLS[col].may,colGuess:guessPool.length?pick(guessPool):pick(Object.keys(COLS),col),colOpts:optsTxt(cOpts),
   shape,Shape:cap(shape),aShape:an(shape),AShape:cap(an(shape)),shapeClue:SHAPES[shape].clue,shapeHint:SHAPES[shape].hint,shapeOpts:optsTxt(sOpts,an),
-  Let:let_,letIdOpts:optsTxt(idOpts),letMayil:Sk.name[0]===let_?`${let_}! My name starts with ${let_}! ${let_} for ${Sk.name}!`:LT.may,letAct:LT.act,letBig:LT.big,letSmall:LT.small,lw1:cap(LT.w[0]),lw2:LT.w[1],lw3:LT.w[2],pic:LT.pic,Pic:cap(LT.pic),letOpts:cap(optsTxt(lOpts)),
+  Let:let_,IdLet:idLet,letIdOpts:optsTxt(idOpts),letMayil:Sk.name[0]===let_?`${let_}! My name starts with ${let_}! ${let_} for ${Sk.name}!`:LT.may,letAct:LT.act,letBig:LT.big,letSmall:LT.small,lw1:cap(LT.w[0]),lw2:LT.w[1],lw3:LT.w[2],pic:LT.pic,Pic:cap(LT.pic),letOpts:cap(optsTxt(lOpts)),
   pname,Pname:cap(pname),pHint:PICH[pname]||'',picOpts:cap(optsTxt(pOpts)),
   aftA:NUMW[aftA],AftA:cap(NUMW[aftA]),aftB:NUMW[aftA+1],AftB:cap(NUMW[aftA+1]),aftOpts:optsTxt(aOpts,x=>NUMW[x]),aftCount:cap(NUMW.slice(Math.max(1,aftA-2),aftA+2).join(', ')),
   addA:NUMW[addA],addB:NUMW[addB],addS:NUMW[sum],n_sum:String(sum),AddS:cap(NUMW[sum]),addOpts:optsTxt(addOpts,x=>NUMW[x]),addCount:cap(NUMW.slice(addA,sum+1).join(', ')),
@@ -82,7 +83,7 @@ function makeRun(){
   if(kd==='sides')numQ(q,sideN,sideOpts,'d');
   if(kd==='colour'){q.right=COLS[col].w;q.wrongw=Object.keys(COLS).filter(x=>x!==col).flatMap(x=>COLS[x].w).concat(['black','white','brown']);q.choices=cOpts.map(x=>({pic:'c'+x,lab:cap(x),ok:x===col}))}
   if(kd==='mix'){q.right=COLS[mix[2]].w;q.wrongw=Object.keys(COLS).filter(x=>x!==mix[2]).flatMap(x=>COLS[x].w).concat(['black','white','brown']);q.choices=mixOpts.map(x=>({pic:'c'+x,lab:cap(x),ok:x===mix[2]}))}
-  if(kd==='letterid'){q.right=LETS[let_].say;q.wrongw=idOpts.filter(x=>x!==let_).flatMap(x=>LETS[x].say);q.choices=idOpts.map(x=>({pic:'L'+x,lab:x,ok:x===let_}))}
+  if(kd==='letterid'){q.right=LETS[idLet].say;q.wrongw=idOpts.filter(x=>x!==idLet).flatMap(x=>LETS[x].say);q.choices=idOpts.map(x=>({pic:'L'+x,lab:x,ok:x===idLet}))}
   if(kd==='first'){q.right=LETS[fLet].say;q.wrongw=fOpts.filter(x=>x!==fLet).flatMap(x=>LETS[x].say);q.choices=fOpts.map(x=>({pic:'L'+x,lab:x,ok:x===fLet}))}
   if(kd==='letter'){q.right=PICW[LT.pic];q.wrongw=lOpts.filter(x=>x!==LT.pic).flatMap(x=>PICW[x]);q.choices=lOpts.map(x=>({pic:'p'+x,lab:cap(x),ok:x===LT.pic}))}
   if(kd==='pic'){q.right=PICW[pname];q.wrongw=pOpts.filter(x=>x!==pname).flatMap(x=>PICW[x]);q.choices=pOpts.map(x=>({pic:'p'+x,lab:cap(x),ok:x===pname}))}
@@ -96,6 +97,7 @@ const sign=t=>`<b style="font-size:min(9vw,16vh);color:#fff;text-shadow:0 4px 0 
 const blob=c=>svgw(`<path d="M50 8 Q78 10 86 36 Q96 64 72 84 Q50 98 28 84 Q4 66 14 38 Q22 10 50 8Z" fill="${COLS[c].hex}"/>`).replace('<svg','<svg style="height:100%"');
 function boardFor(node){
  const b=node.board;
+ if(b==='Lid')return `<div style="font-size:min(22vw,40vh);font-weight:800;color:#fff;line-height:1;text-shadow:0 6px 0 #0f8b8d">${V.idLet}</div>`;
  if(b==='Lt')return `<div style="font-size:min(22vw,40vh);font-weight:800;color:#fff;line-height:1;text-shadow:0 6px 0 #0f8b8d">${V.let_}</div>`;
  if(b==='f10')return Array.from({length:Math.max(0,GOAL-feathers)},(_,i)=>`<span class="fl" style="height:${GOAL>12?'42%':'100%'};animation-delay:-${i*.6}s">${itemSVG(null,feathers+i)}</span>`).join('');
  if(b==='fN')return Array.from({length:V.n},(_,i)=>itemSVG(null,feathers+i)).join('');

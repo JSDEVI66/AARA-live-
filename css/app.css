@@ -327,3 +327,5 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 #guest{filter:drop-shadow(0 2px 2px rgba(10,6,30,.3))}
 @media(max-width:600px) and (orientation:portrait){#guest{height:22%;bottom:30%}#guest.in{right:36%}}
 #choices:has(button:nth-child(4)){gap:2vw}#choices:has(button:nth-child(4)) button{width:clamp(74px,13vw,170px);height:clamp(74px,13vw,170px)}
+
+.dizzy{position:absolute;transform:translate(-50%,-100%);color:#ffd54f;font-size:min(7vw,10vh);font-weight:800;text-shadow:0 2px 0 #7a4a00;pointer-events:none;animation:dizzy 1.3s ease-in-out 2;z-index:5}@keyframes dizzy{0%{transform:translate(-50%,-100%) rotate(0)}50%{transform:translate(-50%,-110%) rotate(12deg)}100%{transform:translate(-50%,-100%) rotate(0)}}
