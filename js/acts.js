@@ -65,12 +65,12 @@ const STAGE_ACTS={bump:actBump,squirrel:actSquirrel,sqbow:actSqBow,sqout:actSqOu
 const _runStepsA=runSteps;
 runSteps=async function(steps,node){
  for(const s of steps){
-  if(s[0]==='act'){await gate();const f=STAGE_ACTS[s[1]];if(f)try{await f()}catch(e){}}
+  if(s[0]==='act'){await gate();const f=STAGE_ACTS[s[1]];if(f)try{await f(...s.slice(2))}catch(e){}}
   else await _runStepsA([s],node);
  }
 };
 /* clear leftovers when a show starts or ends */
 const _playA=play;
-play=async function(){['squirrel','sqfall'].forEach(id=>{const g=document.getElementById(id);if(g)g.remove()});const h=document.getElementById('hfeather');if(h)h.remove();
+play=async function(){document.querySelectorAll('.actg,#maxveh,#xspark').forEach(e=>e.remove());const mm=document.getElementById('mayil');if(mm)mm.style.translate='';['squirrel','sqfall'].forEach(id=>{const g=document.getElementById(id);if(g)g.remove()});const h=document.getElementById('hfeather');if(h)h.remove();
  const m=$('#mayil');if(m)m.getAnimations().forEach(a=>{if(a.effect&&a.effect.getKeyframes().some(k=>'translate' in k))a.cancel()});
  return _playA.apply(this,arguments)};

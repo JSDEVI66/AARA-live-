@@ -329,3 +329,11 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 #choices:has(button:nth-child(4)){gap:2vw}#choices:has(button:nth-child(4)) button{width:clamp(74px,13vw,170px);height:clamp(74px,13vw,170px)}
 
 .dizzy{position:absolute;transform:translate(-50%,-100%);color:#ffd54f;font-size:min(7vw,10vh);font-weight:800;text-shadow:0 2px 0 #7a4a00;pointer-events:none;animation:dizzy 1.3s ease-in-out 2;z-index:5}@keyframes dizzy{0%{transform:translate(-50%,-100%) rotate(0)}50%{transform:translate(-50%,-110%) rotate(12deg)}100%{transform:translate(-50%,-100%) rotate(0)}}
+
+#board.onbank{left:50%;top:50%;width:70%;height:32%;gap:.4%;align-items:flex-end;justify-content:center}#board.onbank span{display:block;height:100%;animation:bankroll 3s ease-in-out infinite}#board.onbank svg{height:100%;filter:drop-shadow(0 4px 4px #0005)}@keyframes bankroll{50%{transform:translateX(3px) rotate(5deg)}}
+#mayil.veh image.fpose{display:none}#mayil .spin .spk{animation:wspin .35s linear infinite;transform-box:fill-box;transform-origin:50% 50%}@keyframes wspin{to{transform:rotate(-360deg)}}
+#mayil .flag{transform-box:fill-box;transform-origin:0 50%;animation:flagw .4s ease-in-out infinite alternate}@keyframes flagw{to{transform:skewY(10deg) scaleX(.9)}}
+#maxveh{position:absolute;bottom:13%;height:42%;z-index:2;overflow:visible;pointer-events:none}#maxveh .spin .spk{animation:wspin .5s linear infinite;transform-box:fill-box;transform-origin:50% 50%}
+.xspark{position:absolute;width:14px;height:14px;border-radius:50%;background:#fff8c4;box-shadow:0 0 12px 4px #ffe082;pointer-events:none;z-index:6;animation:xsp 1s ease-out forwards}@keyframes xsp{from{opacity:1;transform:translate(0,0) scale(1)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
+#lidcard{position:absolute;inset:0;z-index:20;display:none;place-items:center;background:rgba(20,10,60,.86);text-align:center}#lidcard.on{display:grid}#lidcard h1{margin:0 0 14px}#lidcard .row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}#lidcard button{font-size:clamp(22px,4vw,44px);padding:.5em 1.2em}
+#board.onpond:has(.fl[style*="42%"]){top:56%;height:30%}

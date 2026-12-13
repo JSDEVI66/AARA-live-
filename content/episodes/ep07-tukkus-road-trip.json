@@ -53,6 +53,10 @@
      "whoosh"
     ],
     [
+     "act",
+     "sputter"
+    ],
+    [
      "m",
      [
       "Huh? Nothing happened. Uh oh.",
@@ -339,6 +343,10 @@
         "{Qa} gears! My lights are getting brighter!"
        ],
        [
+        "act",
+        "gearbox"
+       ],
+       [
         "m",
         "Hey, a sticker was stuck to the gears! It says... M, A, X. Max! Who's Max? Clue number two!"
        ],
@@ -363,6 +371,10 @@
        [
         "a",
         "It's {qa}! {qx} plus {qten} makes ten, and {qleft} more makes {qa}."
+       ],
+       [
+        "act",
+        "gearbox"
        ],
        [
         "m",
@@ -421,6 +433,10 @@
         "{Qa} gears! My lights are getting brighter!"
        ],
        [
+        "act",
+        "gearbox"
+       ],
+       [
         "m",
         "Hey, a sticker was stuck to the gears! It says... M, A, X. Max! Who's Max? Clue number two!"
        ],
@@ -445,6 +461,10 @@
        [
         "a",
         "It's {qa}! {qx} plus {qten} makes ten, and {qleft} more makes {qa}."
+       ],
+       [
+        "act",
+        "gearbox"
        ],
        [
         "m",
@@ -493,6 +513,10 @@
         "{qa}! {praise} {qa} for {qw}!"
        ],
        [
+        "act",
+        "mapcircle"
+       ],
+       [
         "m",
         "Map fixed! And look... a big red circle around the tunnel. Max is hiding in the tunnel! Clue number three!"
        ],
@@ -517,6 +541,10 @@
        [
         "a",
         "It's {qa}! {Qw} starts with {qa}."
+       ],
+       [
+        "act",
+        "mapcircle"
        ],
        [
         "m",
@@ -546,7 +574,8 @@
      "Maybe! Count down with me, {name}! Three... two... one... Tukku... TRANSFORM!"
     ],
     [
-     "transform"
+     "transform",
+     "toaster"
     ],
     [
      "m",
@@ -561,7 +590,8 @@
      "Tukku... TRANSFORM!"
     ],
     [
-     "transform"
+     "transform",
+     "car"
     ],
     [
      "m",
@@ -630,6 +660,10 @@
      "whoosh"
     ],
     [
+     "act",
+     "maxin"
+    ],
+    [
      "a",
      "Something is rumbling in the tunnel... It's a big tow truck with a GIANT magnet on top. Spoons and keys are stuck all over him!"
     ],
@@ -682,8 +716,16 @@
         "The magnet turns off! Spoons, keys and bells fall to the ground!"
        ],
        [
+        "act",
+        "maxfree"
+       ],
+       [
         "m",
         "My gears! Some of them flew all the way across the river!"
+       ],
+       [
+        "act",
+        "maxout"
        ],
        [
         "get",
@@ -716,8 +758,16 @@
         "The magnet turns off! Spoons, keys and bells fall to the ground!"
        ],
        [
+        "act",
+        "maxfree"
+       ],
+       [
         "m",
         "My gears! Some of them flew all the way across the river!"
+       ],
+       [
+        "act",
+        "maxout"
        ],
        [
         "get",
@@ -884,7 +934,7 @@
    "skill": "Counting by tens to 100",
    "scene": "pond",
    "board": "f10",
-   "pos": "sky",
+   "pos": "onbank",
    "where": "rolling down the riverbank",
    "steps": [
     [
@@ -939,11 +989,20 @@
           "Tukku... TRANSFORM! Race car mode! Ready, set, go!"
          ],
          [
-          "transform"
+          "transform",
+          "race"
+         ],
+         [
+          "act",
+          "maxin2"
          ],
          [
           "a",
           "Tukku zooms one lap around the track and gives Max a high five on the way!"
+         ],
+         [
+          "act",
+          "racelap"
          ]
         ]
        },
@@ -963,11 +1022,56 @@
           "Tukku... TRANSFORM! Tow truck mode! Hook on, Max!"
          ],
          [
-          "transform"
+          "transform",
+          "tow"
+         ],
+         [
+          "act",
+          "magin"
          ],
          [
           "a",
-          "Tukku tows Max all the way home. Max honks a happy thank-you!"
+          "Tukku has a big magnet! Magnets pull metal things!"
+         ],
+         [
+          "act",
+          "magspoon"
+         ],
+         [
+          "a",
+          "The spoon is metal. Stuck!"
+         ],
+         [
+          "act",
+          "magkey"
+         ],
+         [
+          "a",
+          "The key is metal too. Stuck!"
+         ],
+         [
+          "act",
+          "magcrayon"
+         ],
+         [
+          "a",
+          "But the crayon is not metal. Magnets only pull metal things!"
+         ],
+         [
+          "act",
+          "magout"
+         ],
+         [
+          "a",
+          "Now let's help Max. Tukku hooks him on and tows him home!"
+         ],
+         [
+          "act",
+          "towmax"
+         ],
+         [
+          "a",
+          "Max honks a happy thank-you!"
          ]
         ]
        }
@@ -990,7 +1094,7 @@
     ],
     [
      "a",
-     "Three, two, one... dance party!"
+     "Let's dance, everybody!"
     ],
     [
      "dance",
@@ -1010,6 +1114,10 @@
    "skill": null,
    "scene": "pond",
    "steps": [
+    [
+     "act",
+     "maxout"
+    ],
     [
      "a",
      "Mystery magnet solved, twenty gears found, and Max is happy. You did it, {name}!"

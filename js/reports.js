@@ -32,7 +32,7 @@ function openReports(){
   `<h2>Skills practiced</h2>`+G.map(g=>`<div class="skill"><b>${esc(g.n)}</b><span class="st">${stars(g.v)}</span><span class="small">${sWord(g.v)} · practiced ${g.c} time${g.c>1?'s':''}</span></div>`).join('')+
   `<p class="small">Stars show how often the first answer was right. More practice, more stars. It is not a test.</p>`+
   (weak?`<div class="box tip"><b>Try next at home</b><br>${esc(weak.tip)}</div>`:'')+
-  `<h2>Recent shows</h2>`+H.slice(-5).reverse().map(h=>`<div class="skill"><b>${esc(h.t)}</b><span class="small" style="grid-column:auto">${new Date(h.d).toLocaleDateString()}</span><span class="small">${h.m} min · ${h.done?'finished':'stopped early'}${h.r?' · grown-up rating '+h.r:''}</span></div>`).join('')+
+  `<h2>Recent shows</h2>`+H.slice(-5).reverse().map(h=>`<div class="skill"><b>${esc(h.t)}</b><span class="small" style="grid-column:auto">${new Date(h.d).toLocaleDateString()}</span><span class="small">${h.m} min · ${h.done?'finished':'stopped early'}${h.r?' · parent rating '+h.r:''}</span></div>`).join('')+
   (two?`<p class="small">Playing together? Aara hears the whole room, so children who play together share one report.</p>`:'');
  const c=$('#repClear');c.textContent='Clear reports';delete c.dataset.sure;
  show('reports')}

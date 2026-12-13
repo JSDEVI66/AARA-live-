@@ -1,5 +1,5 @@
 /* Aara Live: home menu. Left sidebar on wide screens; on phones it opens from the ☰ Menu button.
-   How to watch (TV, projector, laptop, phone) · Grown-ups (Reports, Settings, Feedback: behind the sum check)
+   How to watch (TV, projector, laptop, phone) · Parents (Reports, Settings, Feedback: behind the sum check)
    · More (Share, Add to Home Screen, About, Privacy). */
 'use strict';
 const SITE='https://aaralive.pages.dev/';

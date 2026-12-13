@@ -1,14 +1,15 @@
 /* Aara Live: per-run variety: numbers, colors, shapes, letters. Classic script: shares globals with the other files in js/. */
 'use strict';
 /* ---------- variants: numbers, color and shape change every run ---------- */
-const NUMW=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
-const COLS={blue:{hex:'#1e63d6',w:['blue','blu','bloo','neela','neelam','nila'],like:'Like the sky',hint:"It's the color of the sky on a sunny day.",may:'Blue, just like my neck.'},
+const NUMW=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty','twenty-one','twenty-two','twenty-three','twenty-four','twenty-five','twenty-six','twenty-seven','twenty-eight','twenty-nine','thirty'];
+const PIPMAY={blue:'Blue, just like my neck.',green:'Green, just like my wing.'};
+const COLS={blue:{hex:'#1e63d6',w:['blue','blu','bloo','neela','neelam','nila'],like:'Like the sky',hint:"It's the color of the sky on a sunny day.",may:'Blue, like the sky!'},
  red:{hex:'#e53935',w:['red','laal','lal','sivappu','sigappu'],like:'Like a ripe tomato',hint:"It's the color of a ripe tomato.",may:'Red, like a juicy tomato.'},
  yellow:{hex:'#ffd600',w:['yellow','peela','manjal'],like:'Like a banana',hint:"It's the color of a banana.",may:'Yellow, like a sunny banana.'},
  orange:{hex:'#fb8c00',w:['orange','oranges','santra','narangi'],like:'Like a juicy orange',hint:"It's the color of a juicy orange fruit.",may:'Orange, like a yummy orange!'},
  purple:{hex:'#8e24aa',w:['purple','violet','baingani','jamun'],like:'Like grapes',hint:"It's the color of grapes.",may:'Purple, like sweet grapes!'},
  pink:{hex:'#ec407a',w:['pink','gulabi','rose'],like:'Like a lotus flower',hint:"It's the color of a lotus flower.",may:'Pink, like a pretty lotus!'},
- green:{hex:'#43a047',w:['green','hara','pachai','pacha'],like:'Like a leaf',hint:"It's the color of the leaves on the tree.",may:'Green, just like my wing.'}};
+ green:{hex:'#43a047',w:['green','hara','pachai','pacha'],like:'Like a leaf',hint:"It's the color of the leaves on the tree.",may:'Green, like a leaf!'}};
 const SHAPES={circle:{w:['circle','circles','round','gol','vattam','ring'],clue:'It has no corners at all. It goes round and round.',hint:"It's round, like a ball.",svg:'<circle cx="50" cy="50" r="38" fill="#ff7043"/>'},
  square:{w:['square','squares','box'],clue:'It has four sides, all the same, and four corners.',hint:'It has four corners, like a window.',svg:'<rect x="14" y="14" width="72" height="72" fill="#7e57c2"/>'},
  triangle:{w:['triangle','triangles'],clue:'It has three sides and three pointy corners.',hint:'It has three corners, like a slice of pizza.',svg:'<path d="M50 10 L90 88 H10Z" fill="#26a69a"/>'},
@@ -66,7 +67,7 @@ function makeRun(){
  V={n,col,shape,let_,idLet,lOpts,pname,fw,addA,addB,mix,sideShape,aft:aftA};
  V.tok={Friend:Sk.name,kind:Sk.kind,item:Sk.item,items:Sk.items,Item:cap(Sk.item),Items:cap(Sk.items),he:Sk.he,He:cap(Sk.he),his:Sk.his,His:cap(Sk.his),him:Sk.him,goal:NUMW[GOAL],Goal:cap(NUMW[GOAL]),
   n:String(n),num:NUMW[n],Num:cap(NUMW[n]),numcount:cap(NUMW.slice(1,n+1).join(', ')),
-  col,Col:cap(col),colLike:COLS[col].like,colHint:COLS[col].hint,colMayil:COLS[col].may,colGuess:guessPool.length?pick(guessPool):pick(Object.keys(COLS),col),colOpts:optsTxt(cOpts),
+  col,Col:cap(col),colLike:COLS[col].like,colHint:COLS[col].hint,colMayil:(Sk.name==='Pip'&&PIPMAY[col])||COLS[col].may,colGuess:guessPool.length?pick(guessPool):pick(Object.keys(COLS),col),colOpts:optsTxt(cOpts),
   shape,Shape:cap(shape),aShape:an(shape),AShape:cap(an(shape)),shapeClue:SHAPES[shape].clue,shapeHint:SHAPES[shape].hint,shapeOpts:optsTxt(sOpts,an),
   Let:let_,IdLet:idLet,letIdOpts:optsTxt(idOpts),letMayil:Sk.name[0]===let_?`${let_}! My name starts with ${let_}! ${let_} for ${Sk.name}!`:LT.may,letAct:LT.act,letBig:LT.big,letSmall:LT.small,lw1:cap(LT.w[0]),lw2:LT.w[1],lw3:LT.w[2],pic:LT.pic,Pic:cap(LT.pic),letOpts:cap(optsTxt(lOpts)),
   pname,Pname:cap(pname),pHint:PICH[pname]||'',picOpts:cap(optsTxt(pOpts)),
