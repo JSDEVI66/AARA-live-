@@ -1,16 +1,26 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Aara Live stats (private)</title><link rel="stylesheet" href="css/site.css"></head><body><div class="wrap">
-<h1>Aara Live stats</h1><p class="small">Anonymous counts only. Enter your token (see STATS-SETUP.md).</p>
-<div class="row"><input id="t" type="password" placeholder="token" style="max-width:320px"><button class="btn" id="go">Show</button></div><div id="out"></div></div>
+<h1>Aara Live stats</h1><p class="small">Anonymous counts only. Enter your token once; this device remembers it.</p>
+<div class="row" id="login"><input id="t" type="password" placeholder="token" style="max-width:320px"><button class="btn" id="go">Show</button></div>
+<div class="row" id="bar" hidden><button class="btn" id="refresh">↻ Refresh</button><button class="btn ghost" id="forget">Log out / forget this device</button></div><div id="out"></div></div>
 <script>
-const T=(h,rows)=>`<h2>${h}</h2><table>${rows.map(r=>'<tr>'+r.map((c,i)=>(i||r.head?'<td>':'<td>')+c+'</td>').join('')+'</tr>').join('')}</table>`;
+const K='aara.statsToken';
+const T=(h,rows)=>`<h2>${h}</h2><table>${rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')}</table>`;
 const sorted=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]);
-document.getElementById('go').onclick=async()=>{const o=document.getElementById('out');o.textContent='Loading…';
- try{const r=await fetch('/api/stats?t='+encodeURIComponent(document.getElementById('t').value));if(!r.ok)throw 0;const d=await r.json();
-  o.innerHTML=`<div class="card"><b>${d.devices}</b> devices · <b>${d.returning}</b> came back</div>`+
+const $=i=>document.getElementById(i);
+async function load(tok,remember){$('out').textContent='Loading…';
+ try{const r=await fetch('/api/stats?t='+encodeURIComponent(tok),{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();
+  if(remember)localStorage.setItem(K,tok);$('login').hidden=true;$('bar').hidden=false;
+  $('out').innerHTML=`<div class="card"><b>${d.devices}</b> devices · <b>${d.returning}</b> came back <span class="small">· updated ${new Date().toLocaleTimeString()}</span></div>`+
    T('Where they came from',sorted(d.src))+T('Country',sorted(d.country))+T('Region',sorted(d.region).slice(0,30))+T('Age range',sorted(d.age))+
    T('Episodes',[['Episode','Started','Finished','Stopped halfway','High-fives','Devices that replayed'],...Object.entries(d.ep).sort().map(([k,v])=>[k,v.start,v.finish,v.stop,v.hf,v.repeatDevices])])+
    T('Teachers interested ('+d.teachers.length+')',d.teachers.map(t=>[t.d,t.n,t.e,t.p,t.g,t.m]))}
- catch(e){o.textContent='Could not load. Check the token and that STATS-SETUP.md is done.'}};
-</script></body></html>
+ catch(e){localStorage.removeItem(K);$('login').hidden=false;$('bar').hidden=true;$('out').textContent='Could not load. Check the token and that STATS-SETUP.md is done.'}}
+$('go').onclick=()=>load($('t').value,true);
+$('t').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+$('refresh').onclick=()=>load(localStorage.getItem(K)||'',false);
+$('forget').onclick=()=>{localStorage.removeItem(K);$('t').value='';$('login').hidden=false;$('bar').hidden=true;$('out').textContent=''};
+const saved=localStorage.getItem(K);if(saved)load(saved,false);
+</script>
+</body></html>
