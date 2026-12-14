@@ -23,6 +23,7 @@ function hookBurst(){if(typeof burst==='function'&&!burst._w){const b=burst;burs
 function poseTick(){
  const a=$('#aara'),st=$('#stage');if(!a||!st||!st.classList.contains('on')||!a.querySelector('image.pose'))return;
  const now=Date.now(),cap=($('#cap')||{}).textContent||'',mv=($('#move')||{}).textContent||'';
+ if(a.classList.contains('statue')){setPose('neutral');return}
  hookBurst();if(burstAt>lastBurst){lastBurst=burstAt;poseUntil=now+1300;setPose('cheer');return}
  if(now<poseUntil)return;
  flap++;

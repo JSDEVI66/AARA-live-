@@ -8,7 +8,7 @@ const COLS={blue:{hex:'#1e63d6',w:['blue','blu','bloo','neela','neelam','nila'],
  yellow:{hex:'#ffd600',w:['yellow','peela','manjal'],like:'Like a banana',hint:"It's the color of a banana.",may:'Yellow, like a sunny banana.'},
  orange:{hex:'#fb8c00',w:['orange','oranges','santra','narangi'],like:'Like a juicy orange',hint:"It's the color of a juicy orange fruit.",may:'Orange, like a yummy orange!'},
  purple:{hex:'#8e24aa',w:['purple','violet','baingani','jamun'],like:'Like grapes',hint:"It's the color of grapes.",may:'Purple, like sweet grapes!'},
- pink:{hex:'#ec407a',w:['pink','gulabi','rose'],like:'Like a lotus flower',hint:"It's the color of a lotus flower.",may:'Pink, like a pretty lotus!'},
+ pink:{hex:'#ff8fc7',w:['pink','gulabi','rose'],like:'Like a lotus flower',hint:"It's the color of a lotus flower.",may:'Pink, like a pretty lotus!'},
  green:{hex:'#43a047',w:['green','hara','pachai','pacha'],like:'Like a leaf',hint:"It's the color of the leaves on the tree.",may:'Green, like a leaf!'}};
 const SHAPES={circle:{w:['circle','circles','round','gol','vattam','ring'],clue:'It has no corners at all. It goes round and round.',hint:"It's round, like a ball.",svg:'<circle cx="50" cy="50" r="38" fill="#ff7043"/>'},
  square:{w:['square','squares','box'],clue:'It has four sides, all the same, and four corners.',hint:'It has four corners, like a window.',svg:'<rect x="14" y="14" width="72" height="72" fill="#7e57c2"/>'},
@@ -38,7 +38,8 @@ const PICH={ball:'You can kick it and throw it!',sun:'It shines up in the sky!',
 const MIX=[['blue','yellow','green'],['red','yellow','orange'],['red','blue','purple']];
 const tileTxt=x=>svgw(`<text x="50" y="${x.length>1?72:76}" text-anchor="middle" font-size="${x.length>1?62:78}" font-weight="800" fill="#1b1450" font-family="Baloo 2,sans-serif">${x}</text>`);
 const optsTxt=(a,f=x=>x)=>a.length===2?f(a[0])+' or '+f(a[1]):a.slice(0,-1).map(f).join(', ')+', or '+f(a[a.length-1]);
-const optsOf=(ans,pool,k)=>shuf([ans,...shuf([...new Set(pool)].filter(x=>x!==ans)).slice(0,k-1)]);
+const CLASH={red:'pink',pink:'red'}; // red and pink look too alike for little eyes: never show both in one question
+const optsOf=(ans,pool,k)=>{const out=[ans];for(const x of shuf([...new Set(pool)].filter(x=>x!==ans))){if(out.length>=k)break;if(CLASH[x]&&out.includes(CLASH[x]))continue;out.push(x)}return shuf(out)};
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const an=x=>(/^[aeiou]/.test(x)?'an ':'a ')+x;
 const allN=NUMW.slice(1).concat(Array.from({length:20},(_,i)=>String(i+1)),['hundred','100']);
@@ -63,7 +64,7 @@ function makeRun(){
  const cOpts=optsOf(col,cols,K),sOpts=optsOf(shape,shapes,K),idOpts=optsOf(idLet,lets,K),lOpts=optsOf(LT.pic,lets.map(x=>LETS[x].pic),K),pOpts=optsOf(pname,pics,K);
  const aOpts=optsOf(aftA+1,[aftA-1,aftA,aftA+2,aftA+3].filter(x=>x>0),K),addOpts=optsOf(sum,[sum-2,sum-1,sum+1,sum+2].filter(x=>x>0),K);
  const mixOpts=optsOf(mix[2],['green','orange','purple','pink','red','blue','yellow'].filter(x=>x!==mix[0]&&x!==mix[1]),K),sideOpts=optsOf(sideN,[3,4,5,6,7],K),fOpts=optsOf(fLet,lets,K);
- const guessPool=Object.keys(COLS).filter(x=>!cOpts.includes(x)),Sk=SK;
+ const guessPool=Object.keys(COLS).filter(x=>!cOpts.includes(x)&&!(CLASH[x]&&CLASH[x]===col)),Sk=SK;
  V={n,col,shape,let_,idLet,lOpts,pname,fw,addA,addB,mix,sideShape,aft:aftA};
  V.tok={Friend:Sk.name,kind:Sk.kind,item:Sk.item,items:Sk.items,Item:cap(Sk.item),Items:cap(Sk.items),he:Sk.he,He:cap(Sk.he),his:Sk.his,His:cap(Sk.his),him:Sk.him,goal:NUMW[GOAL],Goal:cap(NUMW[GOAL]),
   n:String(n),num:NUMW[n],Num:cap(NUMW[n]),numcount:cap(NUMW.slice(1,n+1).join(', ')),

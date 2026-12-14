@@ -7,6 +7,14 @@ Newest first. Every change gets a line here.
 
 - New voices for the other episodes (Aara + remaining friends). Episode 1 done; the rest wait for clips.
 
+## Dec 14 (Pip clean-up)
+- Pip's Lost Feathers: Pip now bumps the tree as he comes in, says sorry to the tree, then introduces himself.
+- Claps are real: Aara and Pip clap (with a clap sound) once for each counted number.
+- Statue game fixed: when Aara says freeze, both friends hold perfectly still and stay quiet; Spin ends the statue and both spin together; only then does Pip talk. The second freeze round and the "still frozen" line are gone.
+- Colors: pink is now a light bubblegum pink, and red and pink never appear together in one question.
+- "What number comes next" now starts at 5 or higher (no more 3 to 4).
+- End of show: removed the doubled high-five prompt (Aara asks once, with the tap hand).
+
 ## Dec 14 (later)
 - Pip voices: added the missing replay-level and high-five clips (602 Aara, 145 Pip).
 - New voices for Pip's Lost Feathers (episode 1): Aara and Pip re-recorded (folders audio/*-v2). Other episodes keep the old voices until their new clips are made.

@@ -61,16 +61,27 @@ function actHeadFeather(){const a=$('#aara');let h=a.querySelector('#hfeather');
  h.style.transformBox='fill-box';h.style.transformOrigin='50% 100%'}
 function actNoHead(){const h=$('#aara #hfeather');if(!h)return;
  h.animate([{opacity:1,transform:'translate(0,0) rotate(0deg)'},{opacity:0,transform:'translate(40px,-60px) rotate(90deg)'}],{duration:600,fill:'forwards'}).onfinish=()=>h.remove()}
-const STAGE_ACTS={bump:actBump,squirrel:actSquirrel,sqbow:actSqBow,sqout:actSqOut,headfeather:actHeadFeather,nohead:actNoHead};
+
+/* Statue game + clapping (Pip episode): both friends hold perfectly still as statues, spin together, and clap the counted number. */
+function actStatue(){['#aara','#mayil'].forEach(q=>{const e=$(q);if(e)e.classList.add('statue')});if(typeof setFPose==='function')setFPose('neutral');if(typeof setPose==='function')setPose('neutral')}
+function actSpinOn(){['#aara','#mayil'].forEach(q=>{const e=$(q);if(e){e.classList.remove('statue');e.classList.add('spin')}})}
+function actSpinOff(){['#aara','#mayil'].forEach(q=>{const e=$(q);if(e)e.classList.remove('spin','statue')})}
+async function clapN(n){const els=['#aara','#mayil'].map(q=>$(q)).filter(Boolean);
+ await sleep(150);
+ for(let i=0;i<n;i++){await gate();sfx('clap');if(typeof setFPose==='function')setFPose('cheer');if(typeof setPose==='function')setPose('cheer');
+  els.forEach(e=>e.animate([{transform:'translateY(0) scale(1,1)'},{transform:'translateY(-4%) scale(.96,1.05)',offset:.35},{transform:'translateY(0) scale(1.02,.98)'}],{duration:320,easing:'ease-out'}));
+  await sleep(700)}}
+const STAGE_ACTS={statue:actStatue,spinon:actSpinOn,spinoff:actSpinOff,bump:actBump,squirrel:actSquirrel,sqbow:actSqBow,sqout:actSqOut,headfeather:actHeadFeather,nohead:actNoHead};
 const _runStepsA=runSteps;
 runSteps=async function(steps,node){
  for(const s of steps){
-  if(s[0]==='act'){await gate();const f=STAGE_ACTS[s[1]];if(f)try{await f(...s.slice(2))}catch(e){}}
+  if(s[0]==='clap'){await gate();const n=(typeof V!=='undefined'&&V.n)||3;await Promise.all([_runStepsA([['a','{numcount}!']],node),clapN(n)])}
+  else if(s[0]==='act'){await gate();const f=STAGE_ACTS[s[1]];if(f)try{await f(...s.slice(2))}catch(e){}}
   else await _runStepsA([s],node);
  }
 };
 /* clear leftovers when a show starts or ends */
 const _playA=play;
-play=async function(){document.querySelectorAll('.actg,#maxveh,#xspark').forEach(e=>e.remove());const mm=document.getElementById('mayil');if(mm)mm.style.translate='';['squirrel','sqfall'].forEach(id=>{const g=document.getElementById(id);if(g)g.remove()});const h=document.getElementById('hfeather');if(h)h.remove();
+play=async function(){document.querySelectorAll('.actg,#maxveh,#xspark').forEach(e=>e.remove());['aara','mayil'].forEach(i=>{const e=document.getElementById(i);if(e)e.classList.remove('statue','spin')});const mm=document.getElementById('mayil');if(mm)mm.style.translate='';['squirrel','sqfall'].forEach(id=>{const g=document.getElementById(id);if(g)g.remove()});const h=document.getElementById('hfeather');if(h)h.remove();
  const m=$('#mayil');if(m)m.getAnimations().forEach(a=>{if(a.effect&&a.effect.getKeyframes().some(k=>'translate' in k))a.cancel()});
  return _playA.apply(this,arguments)};
