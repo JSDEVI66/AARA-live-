@@ -6,6 +6,8 @@ const CLIPS={};let curAudio=null;
 const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
 function skKey(){return Object.keys(SIDE).find(x=>SIDE[x]===SK||SIDE[x]===Object.getPrototypeOf(SK))||''}
 const CLIPP={};
+/* Episode 1 has new voices (folders *-v2): Aara + Pip. Other episodes keep the old clips until their new ones are made. */
+const V2=['pip','aara-girl','aara-boy'],v2=k=>(typeof EPD!=='undefined'&&EPD&&EPD.id==='ep01'&&V2.includes(k))?k+'-v2':k;
 function loadClips(k){if(!k||CLIPS[k])return CLIPP[k];CLIPS[k]={};return CLIPP[k]=fetch(`audio/${k}/index.json`).then(r=>r.ok?r.json():[]).then(a=>{a.forEach(h=>CLIPS[k][h]=1)}).catch(()=>{})}
 const clipsReady=k=>Promise.race([loadClips(k)||Promise.resolve(),sleep(3000)]);
 function playClip(src){return new Promise(res=>{const a=new Audio(src);curAudio=a;let done=false;const fin=()=>{if(!done){done=true;curAudio=null;res()}};
@@ -15,7 +17,7 @@ function speakName(t,who){return new Promise(res=>{if(!('speechSynthesis' in win
  let d=false;const f=()=>{if(!d){d=true;res()}};u.onend=f;u.onerror=f;setTimeout(f,1500+t.length*90);speechSynthesis.cancel();speechSynthesis.speak(u)})}
 const _say9=say;
 say=async function(who,text){
- const k=who==='g'?(($('#guest')||{dataset:{}}).dataset.k||''):who==='m'?skKey():who==='a'?`aara-${S.g==='boy'?'boy':'girl'}`:'',C=CLIPS[k];await clipsReady(k);
+ let k=who==='g'?(($('#guest')||{dataset:{}}).dataset.k||''):who==='m'?skKey():who==='a'?`aara-${S.g==='boy'?'boy':'girl'}`:'';k=v2(k);const C=CLIPS[k];await clipsReady(k);
  if(!C||!Object.keys(C).length)return _say9(who,text);
  const raw=alt(text),parts=raw.split(/(\{name\}|\{praise\})/).map(p=>p==='{praise}'?{praise:alt(PRAISE)}:p==='{name}'?{name:1}:{t:p.trim()}).filter(p=>p.name||p.praise||(p.t&&/[A-Za-z0-9]/.test(p.t)));
  // a piece may be recorded whole, or sentence by sentence (Aara's lines are recorded per sentence)
@@ -34,5 +36,5 @@ say=async function(who,text){
  await sleep(250);
 };
 const _useSide9=useSide;
-useSide=function(k){_useSide9(k);loadClips(k);loadClips(`aara-${S.g==='boy'?'boy':'girl'}`)};
+useSide=function(k){_useSide9(k);loadClips(k);if(V2.includes(k))loadClips(k+'-v2');V2.slice(1).forEach(a=>loadClips(a+'-v2'));loadClips(`aara-${S.g==='boy'?'boy':'girl'}`)};
 document.addEventListener('click',e=>{if(e.target&&(e.target.id==='pauseBtn'||e.target.id==='quitBtn')&&curAudio){curAudio.pause();curAudio.onended&&curAudio.onended()}},true);

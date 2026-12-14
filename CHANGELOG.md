@@ -5,9 +5,10 @@ Newest first. Every change gets a line here.
 ## Planned (not built yet)
 - Answer time: kids get too little time to count feathers and do additions. Set a fair wait per task type and age band (longer for counting past 10 and for adding, shorter for colour taps), then tune with the stats scene data. On hold: episodes are being reworked first.
 
-- New voices: fresh recordings for Aara (sweet-b) and all 7 friends in every episode, replacing old clips and device-voice fallback. Waiting for the clip files, then one batch.
+- New voices for the other episodes (Aara + remaining friends). Episode 1 done; the rest wait for clips.
 
 ## Dec 14 (later)
+- New voices for Pip's Lost Feathers (episode 1): Aara and Pip re-recorded (folders audio/*-v2). Other episodes keep the old voices until their new clips are made.
 - Home: skill tags on the featured show (Counting, Adding, Shapes...) and a filter row so parents can list shows by skill.
 
 ## Dec 14
