@@ -1,0 +1,156 @@
+#!/usr/bin/env node
+/* Aara robot tester. Usage: node tester/qa.js [out-dir] [ep01,ep08 | all]
+   Plays each episode in a real browser with a fast clock, on several paths, and writes a plain HTML report. */
+const fs=require('fs'),path=require('path'),http=require('http');
+let pw;try{pw=require('playwright')}catch(e){pw=require('/opt/node-tools/node_modules/playwright')}
+const ROOT=path.resolve(__dirname,'..');
+const OUT=path.resolve(process.argv[2]||path.join(ROOT,'tester-out'));
+const WHICH=(process.argv[3]||'ep01,ep08').split(',');
+const FILES=fs.readdirSync(path.join(ROOT,'content/episodes')).filter(f=>/\.json$/.test(f)).sort();
+const eps=FILES.filter(f=>WHICH[0]==='all'||WHICH.some(w=>f.startsWith(w)));
+const MIME={'.html':'text/html','.js':'text/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.mp3':'audio/mpeg','.webmanifest':'application/json'};
+const srv=http.createServer((q,r)=>{let p=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]));if(p.endsWith('/'))p+='index.html';fs.readFile(p,(e,b)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':MIME[path.extname(p)]||'application/octet-stream'});r.end(b)})});
+
+/* ----- what lines may say -> proof it was drawn (ids of things drawn, or act names played, in the same scene) ----- */
+const DRAWN=[
+ [/squirrel/i,/squirrel|sqbow/],[/raccoon/i,/rascal|rclimb/],[/ladder/i,/ladders|rclimb/],[/foot ?prints?|paw prints?|hand ?prints?/i,/prints|tailprint/],
+ [/\btail\b.*(print|mark)|stray tail/i,/tailprint|hairclue/],[/puddle|mud/i,/puddle|prints/],[/gear ?box|box of gears/i,/gearbox/],[/\bmap\b/i,/tmap/],
+ [/giant magnet|big magnet/i,/bigmag/],[/tunnel/i,/gate|bigmag/],[/tree (shakes|bump)|bonk|bumped the tree/i,/bump/]];
+const CLOSERS={squirrel:'sqout',bigmagnet:'bigmagnetoff',headfeather:'nohead'};
+const BORING_TIPS={talk:'Long stretch of talking with nothing to tap or see. Add a tap game, a move, or a drawn moment.',long:'Very long sentence for a 3-5 year old. Split it or cut it.',repeat:'Same line again. Vary the words.',wait:'Child waits with nothing happening. Shorten the wait or add a gentle prompt.',slow:'Slow start. First tap or movement comes late.'};
+
+const inter=(a,b)=>{const x=Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0])),y=Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]));return x*y};
+const area=b=>b[2]*b[3];
+function check(sn,ctx){const D=[];const add=(type,msg,sev='check')=>D.push({type,msg,sev});
+ const names={aara:'Aara',mayil:'the friend',guest:'the guest',tray:'the collected-items tray',board:'the picture board'};
+ const items=Object.entries(sn.chars).map(([k,b])=>[names[k],b]);if(sn.tray)items.push([names.tray,sn.tray]);
+ for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const [na,a]=items[i],[nb,b]=items[j];const f=inter(a,b)/Math.min(area(a),area(b));
+  const tray=na===names.tray||nb===names.tray;if(f>(tray?.04:.2))add('overlap',`${na} and ${nb} overlap (${Math.round(f*100)}% of the smaller one)`,tray||f>.4?'bad':'check')}
+ for(const p of sn.props.filter(p=>p.id!=='propg')){for(const [nc,c] of Object.entries(sn.chars)){const f=inter(p.b,c)/area(p.b);if(p.id!=='sqfall'&&f>(p.ground?.85:.5)&&area(p.b)<area(c)*1.2)add('overlap',`"${p.id}" drawing sits on top of ${names[nc]} (${Math.round(f*100)}%)`)}
+  if(sn.tray&&inter(p.b,sn.tray)/area(p.b)>.3&&area(p.b)<area(sn.tray)*3)add('overlap',`"${p.id}" drawing sits on the tray`)}
+ for(const [k,b] of [...Object.entries(sn.chars),...(sn.tray?[['tray',sn.tray]]:[]),...sn.props.filter(p=>p.id!=='propg').map(p=>[p.id,p.b])]){const ins=inter(b,[0,0,sn.vw,sn.vh]),a=area(b);
+  if(a>0&&ins/a<.6&&!/leaf|spark/.test(k))add('offscreen',`${names[k]||k} is ${Math.round((1-ins/a)*100)}% outside the screen`,ins/a<.2?'bad':'check')}
+ if(/undefined|NaN|\[object|\bnull\b|\{name\}|\{praise\}/.test(sn.allText))add('undefined','Screen shows broken text: "'+(sn.allText.match(/.{0,25}(undefined|NaN|\[object|\bnull\b|\{name\}|\{praise\}).{0,25}/)||[''])[0].trim()+'"','bad');
+ if(ctx.kind==='transform'){const want=ctx.arg;const ok=want==='robot'?!sn.veh:(sn.veh&&sn.vehKind.includes(want));if(!ok)add('transform',`Transform to "${want}" did not show (friend looks like: ${sn.veh?sn.vehKind||'vehicle':'robot'})`,'bad')}
+ return D}
+
+async function runEp(browser,file,runs){
+ const res={file,runs:[]};
+ const ctx=await browser.newContext({viewport:{width:1280,height:720}});
+ const page=await ctx.newPage();
+ const errors=[];page.on('pageerror',e=>errors.push('Page error: '+e.message));
+ page.on('console',m=>{if(m.type()==='error')errors.push('Console: '+m.text().slice(0,160))});
+ page.on('requestfailed',r=>errors.push('Failed to load: '+r.url().replace(/^https?:\/\/[^/]+/,'')));
+ page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url().replace(/^https?:\/\/[^/]+/,''))});
+ await page.addInitScript(fs.readFileSync(path.join(__dirname,'stubs.js'),'utf8'));
+ await page.addInitScript(f=>{localStorage.setItem('aara.v1',JSON.stringify({g:'girl',name:'Mia',consent:'tap',setupDone:1,ints:[],lv:'4-5',ep:f,noStats:1}))},file);
+ await page.clock.install();
+ await page.goto('http://127.0.0.1:'+srv.address().port+'/index.html');
+ await page.waitForFunction(()=>typeof play==='function'&&typeof SIDE!=='undefined');
+ let cur=null;
+ await page.exposeFunction('qaStep',async e=>{
+  if(!cur)return;const sn=e.snap;delete e.snap;const D=check(sn,{kind:e.kind,arg:e.arg||e.args});
+  const nk=x=>x.type+x.msg.replace(/\d+%/g,'');const pk=new Set(cur.prev||[]);cur.prev=D.map(nk);const D2=D.filter(x=>x.type==='undefined'||x.type==='transform'||pk.has(nk(x)));
+  const rec={i:cur.steps.length,e,sn,D:D2};
+  if(D2.length||cur.shots){const f=`${cur.tag}-${String(rec.i).padStart(3,'0')}.jpg`;try{await page.screenshot({path:path.join(OUT,file.slice(0,4),f),type:'jpeg',quality:55});rec.img=file.slice(0,4)+'/'+f}catch(err){}}
+  cur.steps.push(rec)});
+ await fs.promises.mkdir(path.join(OUT,file.slice(0,4)),{recursive:true});
+ await page.evaluate(fs.readFileSync(path.join(__dirname,'inpage.js'),'utf8'));
+ for(const r of runs){
+  cur={tag:r.tag,steps:[],shots:r.shots};
+  await page.evaluate(([p])=>{__qa.reset();__qa.policy=p},[r.policy]);
+  await page.evaluate(f=>{__qa.start(f)},file);
+  let last=0,lastT=0,stuck=false,vt=0;
+  for(let n=0;n<4000;n++){await page.clock.runFor(500);vt+=500;
+   const st=await page.evaluate(()=>({done:__qa.done,n:__qa.ev.length,t:Date.now()-__qa.t0}));
+   if(st.done)break;if(st.n!==last){last=st.n;lastT=st.t}else if(st.t-lastT>150000){stuck=true;break}
+   if(st.t>40*60000){stuck=true;break}}
+  if(stuck){try{await page.screenshot({path:path.join(OUT,file.slice(0,4),`${r.tag}-STUCK.jpg`),type:'jpeg',quality:55})}catch(e){}}
+  const out=await page.evaluate(()=>({ev:__qa.ev,done:__qa.done,ok:__qa.finishedOk,route:typeof ROUTE!=='undefined'?ROUTE:{},nodes:(EPD.nodes||[]).map(n=>n.id),title:EPD.title,mins:EPD.minutes}));
+  res.title=out.title;res.minutes=out.mins;
+  const run={tag:r.tag,label:r.label,policy:r.policy,stuck,done:out.done&&out.ok,ev:out.ev,steps:cur.steps,route:out.route,nodes:out.nodes,stuckImg:stuck?file.slice(0,4)+`/${r.tag}-STUCK.jpg`:null};
+  analyse(run);res.runs.push(run);
+  if(r.next)await page.evaluate(()=>{document.querySelector('#home')&&0});
+ }
+ res.errors=[...new Set(errors)];await ctx.close();return res}
+
+function analyse(run){
+ const ev=run.ev,D=[];const imgAt=t=>{let b=null;for(const s of run.steps)if(s.img&&s.e.t<=t+1)b=s;return b&&b.img};
+ const push=(d,t,node,img)=>D.push(Object.assign({t,node,img:img||imgAt(t)},d));
+ // step order + skipped steps
+ const byNode={};ev.filter(e=>e.k==='step'&&e.top).forEach(e=>{(byNode[e.n]=byNode[e.n]||[]).push(e)});
+ const order=[];for(const [n,a] of Object.entries(byNode)){order.push(n);
+  const idx=a.map(e=>e.i),of=a[0].of;let ok=idx.length===of&&idx.every((v,i)=>v===i);
+  if(!ok&&!run.stuck)push({type:'steps',sev:'bad',msg:`Scene "${n}" ran steps ${idx.join(',')} but has ${of}: some were skipped or out of order`},a[0].t,n)}
+ if(run.stuck)push({type:'stuck',sev:'bad',msg:'Show got stuck or never finished (no progress for 2.5 minutes)'},ev.length?ev[ev.length-1].t:0,'',run.stuckImg);
+ else if(!run.done)push({type:'stuck',sev:'bad',msg:'Show ended early (error or quit) before the end'},0,'');
+ // snapshot defects (dedupe)
+ const seen=new Set();for(const s of run.steps)for(const d of s.D){const k=d.type+d.msg+s.e.n;if(seen.has(k))continue;seen.add(k);push(d,s.e.t,s.e.n,s.img)}
+ // lines with no recorded clip (the app fell back to the device voice)
+ {const seenT=new Set();for(const e of ev)if(e.k==='tts'&&e.text&&e.text.trim().length>1){const k=e.who+e.text;if(seenT.has(k))continue;seenT.add(k);const n=(ev.filter(x=>x.k==='step'&&x.top&&x.t<=e.t).pop()||{}).n||'';push({type:'voice',sev:'check',msg:`No recorded clip for ${e.who==='a'?'Aara':e.who==='m'?'the friend':'a guest'}: "${e.text.slice(0,80)}" (device voice used)`},e.t,n)}}
+ // said but not drawn, props not cleaned up, empty lines
+ const nodes=Object.keys(byNode);
+ for(const n of nodes){const a=byNode[n],t0=a[0].t,t1=a[a.length-1].t2||a[a.length-1].t;
+  const lines=ev.filter(e=>e.k==='say'&&e.t>=t0&&e.t<=t1);const snaps=run.steps.filter(s=>s.e.n===n);
+  const evid=[...new Set([...snaps.flatMap(s=>s.sn.props.map(p=>p.id)),...snaps.flatMap(s=>s.sn.scenes),...ev.filter(e=>e.k==='step'&&e.n===n&&e.kind==='act').map(e=>e.arg)])].join(' ');
+  const flagged=new Set();
+  for(const l of lines){if(!l.text||!l.text.trim())push({type:'empty',sev:'bad',msg:'An empty line was played'},l.t,n);
+   for(const [re,proof] of DRAWN)if(re.test(l.text)&&!proof.test(evid)&&!flagged.has(proof.source)){flagged.add(proof.source);push({type:'notdrawn',sev:'check',msg:`Line says "${(l.text.match(re)||[''])[0]}" but nothing for it was drawn in this scene: "${l.text.slice(0,70)}"`},l.t,n)}
+   if(/turn(s|ed)? into|changes? into/i.test(l.text)&&!ev.some(e=>e.k==='step'&&e.n===n&&e.kind==='transform'))push({type:'transform',sev:'check',msg:`Line talks about changing shape but the scene has no transform: "${l.text.slice(0,70)}"`},l.t,n)}
+  const last=snaps[snaps.length-1];if(last&&n===nodes[nodes.length-1]){const left=last.sn.props.filter(p=>!/^(leaf|spark|propg|sqfall)/.test(p.id)&&!['sqout','nohead'].includes(p.id));
+   if(left.length)push({type:'leftover',sev:'check',msg:'Still showing at the end of the scene: '+left.map(p=>p.id).join(', ')},t1,n,last.img)}}
+ const first=run.steps[0];if(first&&first.sn.props.length)push({type:'leftover',sev:'bad',msg:'Props from a previous show are still on screen at the start: '+first.sn.props.map(p=>p.id).join(', ')},0,'');
+ const allActs=ev.filter(e=>e.k==='step'&&e.kind==='act').map(e=>e.arg);
+ for(const [o,c] of Object.entries(CLOSERS))if(allActs.includes(o)&&!allActs.includes(c))push({type:'leftover',sev:'check',msg:`"${o}" is shown but never taken away again in the whole show`},0,'');
+ run.defects=D;run.toddler=toddler(run);
+}
+
+function toddler(run){const ev=run.ev;if(!ev.length)return{moments:[],buckets:[],mins:0};
+ const END=ev[ev.length-1].t2||ev[ev.length-1].t,B=10000,nb=Math.ceil(END/B);
+ const act=e=>e.k==='tap'||e.k==='move'||e.k==='get'||(e.k==='sfx'&&e.n!=='ding'&&e.n!=='chime')||(e.k==='step'&&['act','transform','enter','dance','get','move'].includes(e.kind));
+ const buckets=Array.from({length:nb},()=>({a:0,say:0}));
+ for(const e of ev){const b=Math.min(nb-1,Math.floor(e.t/B));if(act(e))buckets[b].a++;else if(e.k==='say')buckets[b].say++}
+ const marks=[],mom=[];let run0=0;
+ for(let i=0;i<nb;i++){const b=buckets[i];if(b.a)run0=0;else run0++;
+  marks.push(b.a>=2?'🤩':b.a?'😀':run0>=3?'😴':'😐');
+  if(run0===3){const t=i*B;const lines=ev.filter(e=>e.k==='say'&&e.t>=t-20000&&e.t<=t+B);mom.push({t:t-20000>0?t-20000:0,type:'talk',why:'About 30 seconds with only talking: nothing to tap, move or see.',line:lines.length?lines[0].text:''})}}
+ const sa=ev.filter(e=>e.k==='say');
+ for(const l of sa){const m=Math.max(0,...l.text.split(/(?<=[.!?])\s+/).map(x=>x.trim().split(/\s+/).length));if(m>=16)mom.push({t:l.t,type:'long',why:`A ${m}-word sentence. Too long for 3-5 year olds.`,line:l.text})}
+ const cnt={};for(const l of sa){const k=l.text.toLowerCase().replace(/[^a-z ]/g,'').slice(0,60);if(k.length>14){cnt[k]=(cnt[k]||0)+1;if(cnt[k]===3)mom.push({t:l.t,type:'repeat',why:'Same line said 3 times.',line:l.text})}}
+ const firstAct=ev.find(e=>e.k==='tap'||e.k==='move'||e.k==='listen');if(firstAct&&firstAct.t>45000)mom.push({t:0,type:'slow',why:`First thing to do comes after ${Math.round(firstAct.t/1000)} seconds.`,line:''});
+ const lis=ev.filter(e=>e.k==='listen'),taps=ev.filter(e=>e.k==='tap');
+ if(run.policy==='silent')lis.forEach(l=>mom.push({t:l.t,type:'wait',why:`Waited ${Math.round(l.ms/1000)} seconds for a tap and got none.`,line:l.labels.join(' / ')}));
+ const talk=sa.reduce((s,e)=>s+((e.t2||e.t)-e.t),0);
+ return{buckets:marks,moments:mom.sort((a,b)=>a.t-b.t),mins:Math.round(END/6000)/10,talkPct:Math.round(100*talk/END),taps:taps.length,excited:marks.filter(m=>m==='🤩'||m==='😀').length,bored:marks.filter(m=>m==='😴').length,total:marks.length}}
+
+const fm=t=>Math.floor(t/60000)+':'+String(Math.floor(t/1000)%60).padStart(2,'0');
+const H=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TYPEN={voice:'Voice clip missing',overlap:'Art overlapping',offscreen:'Off screen',undefined:'Broken text',empty:'Empty line',notdrawn:'Said but not drawn',leftover:'Prop left showing',steps:'Step skipped / out of order',transform:'Transform',stuck:'Stuck / not finished'};
+function report(all){
+ const css=`body{font:16px/1.45 system-ui,sans-serif;max-width:980px;margin:20px auto;padding:0 14px;color:#222}h1{font-size:26px}h2{margin-top:34px;border-bottom:3px solid #ffb627;padding-bottom:4px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f6f1e4}.bad{background:#fde3e0}.check{background:#fff6d6}.pill{display:inline-block;padding:1px 8px;border-radius:9px;font-size:13px;background:#eee}img{width:240px;border-radius:6px;display:block}.tl{font-size:22px;letter-spacing:2px;word-break:break-all}.ok{color:#1a7f3c;font-weight:700}.small{font-size:13px;color:#666}`;
+ let h=`<!doctype html><meta charset=utf-8><title>Aara robot tester report</title><style>${css}</style><h1>Aara robot tester report</h1><p class=small>Made ${new Date().toISOString().slice(0,16).replace('T',' ')} UTC. The robot plays each show on several paths and flags likely problems. "Check" = look at the picture and decide. "Bad" = almost certainly a bug. Toddler marks are a rule-based guess, not real children; your Stats page shows where real kids stop.</p>`;
+ h+='<table><tr><th>Show</th><th>Path</th><th>Finished</th><th>Bad</th><th>Check</th><th>Bored spots</th><th>Console errors</th></tr>';
+ for(const e of all)for(const r of e.runs){const b=r.defects.filter(d=>d.sev==='bad').length,c=r.defects.length-b;h+=`<tr><td>${H(e.title||e.file)}</td><td>${H(r.label)}</td><td>${r.done?'<span class=ok>yes</span>':'<b>NO</b>'}</td><td>${b}</td><td>${c}</td><td>${r.toddler.bored||0}</td><td>${e.errors.length}</td></tr>`}
+ h+='</table>';
+ for(const e of all){h+=`<h2>${H(e.title||e.file)}</h2>`;
+  if(e.errors.length)h+=`<h3>Console / loading errors</h3><ul>${e.errors.map(x=>`<li>${H(x)}</li>`).join('')}</ul>`;
+  for(const r of e.runs){h+=`<h3>Path: ${H(r.label)} <span class=small>(${r.toddler.mins} min, ${r.steps.length} steps checked)</span></h3>`;
+   const seen=new Set();const rows=r.defects.filter(d=>{const k=d.type+d.msg;if(seen.has(k))return false;seen.add(k);return true});
+   if(!rows.length)h+='<p class=ok>No defects found on this path.</p>';else{h+='<table><tr><th>Kind</th><th>Where</th><th>What</th><th>Picture</th></tr>';
+    for(const d of rows.sort((a,b)=>(a.sev==='bad'?0:1)-(b.sev==='bad'?0:1)))h+=`<tr class=${d.sev}><td>${TYPEN[d.type]||d.type}<br><span class=pill>${d.sev}</span></td><td>${H(d.node||'')}<br>${fm(d.t)}</td><td>${H(d.msg)}</td><td>${d.img?`<a href="${d.img}"><img loading=lazy src="${d.img}"></a>`:''}</td></tr>`;h+='</table>'}
+   const t=r.toddler;
+   if(r.label.startsWith('Everything right')||r.label.startsWith('Repeat')){h+=`<h4>Toddler view (guess)</h4><p class=small>Each mark = 10 seconds. 🤩 lots going on, 😀 something to do, 😐 just talking, 😴 30+ seconds of nothing to do. Talking is ${t.talkPct}% of the show; ${t.taps} taps.</p><p class=tl>${t.buckets.join('')}</p>`;
+    if(t.moments.length){h+='<table><tr><th>When</th><th>Boring because</th><th>Line</th><th>Tip</th></tr>';for(const m of t.moments)h+=`<tr><td>${fm(m.t)}</td><td>${H(m.why)}</td><td>${H((m.line||'').slice(0,90))}</td><td>${H(BORING_TIPS[m.type]||'')}</td></tr>`;h+='</table>'}
+    else h+='<p class=ok>No boring spots found.</p>';
+    const ex=r.steps.filter(s=>s.e.kind==='transform'||s.e.kind==='dance'||s.e.kind==='move').length;h+=`<p class=small>Exciting moments the robot saw: ${ex} (moves, dances, transforms), plus ${t.excited} lively 10-second blocks.</p>`}
+   if(r.steps.some(s=>s.img&&!s.D.length)){h+=`<details><summary>Step-by-step pictures (${r.steps.filter(s=>s.img).length})</summary>`;for(const s of r.steps)if(s.img)h+=`<div style="display:inline-block;margin:4px"><img loading=lazy src="${s.img}"><span class=small>${fm(s.e.t)} ${H(s.e.n||'')} ${H(s.e.kind)}</span></div>`;h+='</details>'}}}
+ fs.writeFileSync(path.join(OUT,'index.html'),h);
+ fs.writeFileSync(path.join(OUT,'summary.json'),JSON.stringify(all.map(e=>({ep:e.file,errors:e.errors,runs:e.runs.map(r=>({label:r.label,done:r.done,defects:r.defects.map(({type,sev,msg,node,t,img})=>({type,sev,msg,node,t,img})),toddler:r.toddler}))})),null,1))}
+
+(async()=>{
+ await new Promise(r=>srv.listen(0,'127.0.0.1',r));fs.mkdirSync(OUT,{recursive:true});
+ const browser=await pw.chromium.launch();const all=[];
+ const RUNS=[{tag:'a',label:'Everything right (taps the right answer)',policy:'right',shots:true},{tag:'b',label:'Everything wrong (other choice route, answers revealed)',policy:'wrong'},{tag:'c',label:'Child says nothing (silence)',policy:'silent'},{tag:'d',label:'Repeat play (second time through)',policy:'right',shots:true}];
+ for(const f of eps){process.stderr.write('Playing '+f+'\n');const r=await runEp(browser,f,RUNS);all.push(r)}
+ report(all);await browser.close();srv.close();
+ for(const e of all)for(const r of e.runs)console.log(e.file,r.label,'done='+r.done,'defects='+r.defects.length,'bored='+r.toddler.bored)})();

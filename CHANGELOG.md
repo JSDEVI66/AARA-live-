@@ -8,6 +8,7 @@ Newest first. Every change gets a line here.
 - New voices: fresh recordings for Aara (sweet-b) and all 7 friends in every episode, replacing old clips and device-voice fallback. Waiting for the clip files, then one batch.
 
 ## Dec 14
+- Robot tester (tester/ folder, not part of the app): plays a show on 4 paths and reports overlapping art, off-screen things, broken text, said-but-not-drawn, leftover drawings, skipped steps, failed transforms, stuck shows, missing voice clips, plus a guessed "toddler view" of exciting and boring moments. See tester/README.md.
 - Stats: now records the scene where a child stops and minutes actually watched (pauses excluded). Dashboard shows average minutes, and a scene-by-scene "Where they stopped" table.
 - Stats fix: "stopped halfway" used to count every page close, refresh or tab switch (including our own tests) and show errors as stops. Now split into: End pressed, closed/refreshed, show error. Older numbers are unreliable.
 - Stats page remembers the token on this device, auto-loads, Refresh and Log out buttons.
