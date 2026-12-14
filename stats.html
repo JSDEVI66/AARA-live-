@@ -1,20 +1,33 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Aara Live stats (private)</title><link rel="stylesheet" href="css/site.css"></head><body><div class="wrap">
-<h1>Aara Live stats</h1><p class="small">Anonymous counts only. Enter your token once; this device remembers it.</p>
+<h1>Aara Live stats</h1><p class="small"><a href="changelog.html">Change log</a> · Anonymous counts only. Enter your token once; this device remembers it.</p>
 <div class="row" id="login"><input id="t" type="password" placeholder="token" style="max-width:320px"><button class="btn" id="go">Show</button></div>
 <div class="row" id="bar" hidden><button class="btn" id="refresh">↻ Refresh</button><button class="btn ghost" id="forget">Log out / forget this device</button></div><div id="out"></div></div>
 <script>
 const K='aara.statsToken';
 const T=(h,rows)=>`<h2>${h}</h2><table>${rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')}</table>`;
 const sorted=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]);
+const avg=(sec,n)=>n?(sec/n/60).toFixed(1):'-';
+const EPF=['ep01-pips-lost-feathers','ep02-bunnys-lost-carrots','ep03-ziggys-banana-hunt','ep04-jumbos-balloon-party','ep05-lunas-lost-stars','ep06-rustys-big-rescue','ep07-tukkus-road-trip','ep08-number-town-park-day'];
+let ORDER=null;
+async function order(){if(ORDER)return ORDER;ORDER={};await Promise.all(EPF.map(async f=>{try{const e=await (await fetch('content/episodes/'+f+'.json')).json();ORDER[e.id]={t:e.title,ids:e.nodes.map(n=>n.id)}}catch(x){}}));return ORDER}
+async function where(sa){const o=await order(),keys=Object.keys(sa).sort();if(!keys.length)return '<h2>Where they stopped</h2><p class="small">No scene data yet. It appears after kids watch on the new version.</p>';
+ let h='<h2>Where they stopped</h2><p class="small">Scene by scene, in show order. Big numbers = where interest drops.</p>';
+ for(const ep of keys){const m=sa[ep],info=o[ep]||{t:ep,ids:[]},sc={};
+  for(const [k,v] of Object.entries(m)){const [ev,nid]=k.split(':');(sc[nid]=sc[nid]||{})[ev]=v}
+  const ids=info.ids.filter(i=>sc[i]).concat(Object.keys(sc).filter(i=>!info.ids.includes(i)));
+  h+=T(info.t,[['Step','Scene','Ended early','Closed/refreshed','Error'],...ids.map(i=>[info.ids.indexOf(i)+1||'?',i,sc[i].stop||0,sc[i].left||0,sc[i].err||0])])}
+ return h}
 const $=i=>document.getElementById(i);
 async function load(tok,remember){$('out').textContent='Loading…';
  try{const r=await fetch('/api/stats?t='+encodeURIComponent(tok),{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();
   if(remember)localStorage.setItem(K,tok);$('login').hidden=true;$('bar').hidden=false;
   $('out').innerHTML=`<div class="card"><b>${d.devices}</b> devices · <b>${d.returning}</b> came back <span class="small">· updated ${new Date().toLocaleTimeString()}</span></div>`+
    T('Where they came from',sorted(d.src))+T('Country',sorted(d.country))+T('Region',sorted(d.region).slice(0,30))+T('Age range',sorted(d.age))+
-   T('Episodes',[['Episode','Started','Finished','Stopped halfway','High-fives','Devices that replayed'],...Object.entries(d.ep).sort().map(([k,v])=>[k,v.start,v.finish,v.stop,v.hf,v.repeatDevices])])+
+   T('Episodes',[['Episode','Started','Finished','Ended early (End pressed)','Closed or refreshed','Show error','High-fives','Avg min, finished','Avg min, quit early','Devices that replayed'],...Object.entries(d.ep).sort().map(([k,v])=>[k,v.start,v.finish,v.stop,v.left||0,v.err||0,v.hf,avg(v.finSec,v.finN),avg(v.stopSec+0,v.stopN),v.repeatDevices])])+
+   '<p class="small">Quit early = End, closed or refreshed or error. Minutes count only time actually watching (pauses and hidden tab excluded). Data with scene info starts from the Dec 14 update; older stops have no scene.</p>'+
+   await where(d.stopAt||{})+
    T('Teachers interested ('+d.teachers.length+')',d.teachers.map(t=>[t.d,t.n,t.e,t.p,t.g,t.m]))}
  catch(e){localStorage.removeItem(K);$('login').hidden=false;$('bar').hidden=true;$('out').textContent='Could not load. Check the token and that STATS-SETUP.md is done.'}}
 $('go').onclick=()=>load($('t').value,true);

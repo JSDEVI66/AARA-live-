@@ -3,7 +3,7 @@ export async function onRequestGet({ request, env }) {
   const j = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
   const t = new URL(request.url).searchParams.get('t');
   if (!env.STATS || !env.STATS_TOKEN || t !== env.STATS_TOKEN) return j({ error: 'no' }, 403);
-  const out = { devices: 0, returning: 0, src: {}, country: {}, region: {}, age: {}, ep: {}, teachers: [] };
+  const out = { stopAt: {}, devices: 0, returning: 0, src: {}, country: {}, region: {}, age: {}, ep: {}, teachers: [] };
   const bump = (o, k) => { k = k || '?'; o[k] = (o[k] || 0) + 1; };
   for (const prefix of ['d:', 't:']) {
     let cursor;
@@ -17,8 +17,10 @@ export async function onRequestGet({ request, env }) {
         bump(out.src, r.s || 'direct'); bump(out.country, r.c); bump(out.region, (r.c || '?') + ' ' + (r.r || '?'));
         (r.a || []).forEach(a => bump(out.age, a));
         for (const [ep, c] of Object.entries(r.e || {})) {
-          const e = out.ep[ep] || (out.ep[ep] = { start: 0, finish: 0, stop: 0, hf: 0, repeatDevices: 0 });
-          e.start += c[0]; e.finish += c[1]; e.stop += c[2]; e.hf += c[3]; if (c[0] > 1) e.repeatDevices++;
+          const e = out.ep[ep] || (out.ep[ep] = { start: 0, finish: 0, stop: 0, hf: 0, left: 0, err: 0, repeatDevices: 0, finSec: 0, finN: 0, stopSec: 0, stopN: 0 });
+          e.start += c[0]; e.finish += c[1]; e.stop += c[2]; e.hf += c[3]; e.left += c[4] || 0; e.err += c[5] || 0; if (c[0] > 1) e.repeatDevices++;
+          const m = (r.m || {})[ep]; if (m) { e.finSec += m[0]; e.finN += m[1]; e.stopSec += m[2]; e.stopN += m[3]; }
+          const w = (r.w || {})[ep]; if (w) { const sa = out.stopAt[ep] || (out.stopAt[ep] = {}); for (const [k, v] of Object.entries(w)) sa[k] = (sa[k] || 0) + v; }
         }
       }
       if (l.list_complete) break; cursor = l.cursor;

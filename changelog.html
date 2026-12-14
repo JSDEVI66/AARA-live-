@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Aara Live change log</title><link rel="stylesheet" href="css/site.css"></head><body><div class="wrap">
+<h1>Change log</h1><div id="o">Loading…</div></div>
+<script>
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+fetch('CHANGELOG.md',{cache:'no-store'}).then(r=>r.text()).then(t=>{let h='',ul=0;
+ for(const l of t.split('\n')){if(/^- /.test(l)){if(!ul){h+='<ul>';ul=1}h+='<li>'+esc(l.slice(2))+'</li>'}else{if(ul){h+='</ul>';ul=0}
+  if(/^## /.test(l))h+='<h2>'+esc(l.slice(3))+'</h2>';else if(/^# /.test(l)){}else if(l.trim())h+='<p class="small">'+esc(l)+'</p>'}}
+ document.getElementById('o').innerHTML=h+(ul?'</ul>':'')}).catch(()=>{document.getElementById('o').textContent='Could not load.'});
+</script></body></html>
