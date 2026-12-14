@@ -8,6 +8,7 @@ Newest first. Every change gets a line here.
 - New voices for the other episodes (Aara + remaining friends). Episode 1 done; the rest wait for clips.
 
 ## Dec 14 (later)
+- Pip voices: added the missing replay-level and high-five clips (602 Aara, 145 Pip).
 - New voices for Pip's Lost Feathers (episode 1): Aara and Pip re-recorded (folders audio/*-v2). Other episodes keep the old voices until their new clips are made.
 - Home: skill tags on the featured show (Counting, Adding, Shapes...) and a filter row so parents can list shows by skill.
 
