@@ -1,0 +1,23 @@
+# Aara Live change log
+
+Newest first. Every change gets a line here.
+
+## Dec 14
+- Stats: now records the scene where a child stops and minutes actually watched (pauses excluded). Dashboard shows average minutes, and a scene-by-scene "Where they stopped" table.
+- Stats fix: "stopped halfway" used to count every page close, refresh or tab switch (including our own tests) and show errors as stops. Now split into: End pressed, closed/refreshed, show error. Older numbers are unreliable.
+- Stats page remembers the token on this device, auto-loads, Refresh and Log out buttons.
+
+## Dec 13
+- Profiles: "Who's watching?" for several children, each with own name, age and stars.
+- Anonymous stats (country/region, age range, plays, finishes, high-fives, repeat devices). Opt-out in Privacy.
+- `?s=` source links, press page, teacher interest form, episode numbers on cards, "For Parents" end card with QR.
+- Tukku: Max removed; magnet lesson (stick / no-stick quiz); name signs on buildings.
+- Rusty: fixed "undefined" text. Collected items now sit on a shelf at the bottom.
+
+## Dec 12-13
+- Pip fixes from video review: tree bump, squirrel drawn, gate order, feather back on head.
+- "grown-ups" changed to "Parents".
+- Replay variety: letter pictures, dance music (3 versions).
+- "Let's dance, everybody!" intro. Ziggy colour line fixed.
+- Tukku transforms into race car or tow truck on screen. Rusty clues are drawn (prints, mud, treehouse, raccoon).
+- Closing the laptop lid pauses; Continue / Start again on return.
