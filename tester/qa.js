@@ -30,7 +30,7 @@ function check(sn,ctx){const D=[];const add=(type,msg,sev='check')=>D.push({type
   if(sn.tray&&inter(p.b,sn.tray)/area(p.b)>.3&&area(p.b)<area(sn.tray)*3)add('overlap',`"${p.id}" drawing sits on the tray`)}
  for(const [k,b] of [...Object.entries(sn.chars),...(sn.tray?[['tray',sn.tray]]:[]),...sn.props.filter(p=>p.id!=='propg').map(p=>[p.id,p.b])]){const ins=inter(b,[0,0,sn.vw,sn.vh]),a=area(b);
   if(a>0&&ins/a<.6&&!/leaf|spark/.test(k))add('offscreen',`${names[k]||k} is ${Math.round((1-ins/a)*100)}% outside the screen`,ins/a<.2?'bad':'check')}
- if(/undefined|NaN|\[object|\bnull\b|\{name\}|\{praise\}/.test(sn.allText))add('undefined','Screen shows broken text: "'+(sn.allText.match(/.{0,25}(undefined|NaN|\[object|\bnull\b|\{name\}|\{praise\}).{0,25}/)||[''])[0].trim()+'"','bad');
+ if(/undefined|NaN|\[object|\bnull\b|\{\w+\}/.test(sn.allText))add('undefined','Screen shows broken text: "'+(sn.allText.match(/.{0,25}(undefined|NaN|\[object|\bnull\b|\{\w+\}).{0,25}/)||[''])[0].trim()+'"','bad');
  if(ctx.kind==='transform'){const want=ctx.arg;const ok=want==='robot'?!sn.veh:(sn.veh&&sn.vehKind.includes(want));if(!ok)add('transform',`Transform to "${want}" did not show (friend looks like: ${sn.veh?sn.vehKind||'vehicle':'robot'})`,'bad')}
  return D}
 
@@ -88,6 +88,10 @@ function analyse(run){
  const seen=new Set();for(const s of run.steps)for(const d of s.D){const k=d.type+d.msg+s.e.n;if(seen.has(k))continue;seen.add(k);push(d,s.e.t,s.e.n,s.img)}
  // lines with no recorded clip (the app fell back to the device voice)
  {const seenT=new Set();for(const e of ev)if(e.k==='tts'&&e.text&&e.text.trim().length>1){const k=e.who+e.text;if(seenT.has(k))continue;seenT.add(k);const n=(ev.filter(x=>x.k==='step'&&x.top&&x.t<=e.t).pop()||{}).n||'';push({type:'voice',sev:'check',msg:`No recorded clip for ${e.who==='a'?'Aara':e.who==='m'?'the friend':'a guest'}: "${e.text.slice(0,80)}" (device voice used)`},e.t,n)}}
+ // statue game: nobody talks while frozen; claps really happen
+ {const st=ev.filter(e=>e.k==='step'&&e.kind==='act'&&e.arg==='statue'),sp=ev.filter(e=>e.k==='step'&&e.kind==='act'&&e.arg==='spinon');
+  st.forEach((s,i)=>{const end=(sp.find(x=>x.t>s.t)||{t:1e12}).t;const talk=ev.filter(e=>e.k==='say'&&e.t>(s.t2||s.t)&&e.t<end);if(talk.length)push({type:'statue',sev:'bad',msg:`Someone talks while the statues are frozen: "${talk[0].text.slice(0,70)}"`},talk[0].t,s.n)});
+  const cl=ev.filter(e=>e.k==='step'&&e.kind==='clap');cl.forEach(c=>{const n=ev.filter(e=>e.k==='sfx'&&e.n==='clap'&&e.t>=c.t&&e.t<=(c.t2||c.t+1e5)).length;if(!n)push({type:'statue',sev:'bad',msg:'Clap step played but no clap sound or clapping happened'},c.t,c.n)})}
  // said but not drawn, props not cleaned up, empty lines
  const nodes=Object.keys(byNode);
  for(const n of nodes){const a=byNode[n],t0=a[0].t,t1=a[a.length-1].t2||a[a.length-1].t;
@@ -125,7 +129,7 @@ function toddler(run){const ev=run.ev;if(!ev.length)return{moments:[],buckets:[]
 
 const fm=t=>Math.floor(t/60000)+':'+String(Math.floor(t/1000)%60).padStart(2,'0');
 const H=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const TYPEN={voice:'Voice clip missing',overlap:'Art overlapping',offscreen:'Off screen',undefined:'Broken text',empty:'Empty line',notdrawn:'Said but not drawn',leftover:'Prop left showing',steps:'Step skipped / out of order',transform:'Transform',stuck:'Stuck / not finished'};
+const TYPEN={statue:'Statue / clap game',voice:'Voice clip missing',overlap:'Art overlapping',offscreen:'Off screen',undefined:'Broken text',empty:'Empty line',notdrawn:'Said but not drawn',leftover:'Prop left showing',steps:'Step skipped / out of order',transform:'Transform',stuck:'Stuck / not finished'};
 function report(all){
  const css=`body{font:16px/1.45 system-ui,sans-serif;max-width:980px;margin:20px auto;padding:0 14px;color:#222}h1{font-size:26px}h2{margin-top:34px;border-bottom:3px solid #ffb627;padding-bottom:4px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f6f1e4}.bad{background:#fde3e0}.check{background:#fff6d6}.pill{display:inline-block;padding:1px 8px;border-radius:9px;font-size:13px;background:#eee}img{width:240px;border-radius:6px;display:block}.tl{font-size:22px;letter-spacing:2px;word-break:break-all}.ok{color:#1a7f3c;font-weight:700}.small{font-size:13px;color:#666}`;
  let h=`<!doctype html><meta charset=utf-8><title>Aara robot tester report</title><style>${css}</style><h1>Aara robot tester report</h1><p class=small>Made ${new Date().toISOString().slice(0,16).replace('T',' ')} UTC. The robot plays each show on several paths and flags likely problems. "Check" = look at the picture and decide. "Bad" = almost certainly a bug. Toddler marks are a rule-based guess, not real children; your Stats page shows where real kids stop.</p>`;
