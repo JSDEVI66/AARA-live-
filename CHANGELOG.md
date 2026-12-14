@@ -3,9 +3,12 @@
 Newest first. Every change gets a line here.
 
 ## Planned (not built yet)
-- Answer time: kids get too little time to count feathers and do additions. Set a fair wait per task type and age band (longer for counting past 10 and for adding, shorter for colour taps), then tune with the stats scene data. Waiting for your go.
+- Answer time: kids get too little time to count feathers and do additions. Set a fair wait per task type and age band (longer for counting past 10 and for adding, shorter for colour taps), then tune with the stats scene data. On hold: episodes are being reworked first.
 
 - New voices: fresh recordings for Aara (sweet-b) and all 7 friends in every episode, replacing old clips and device-voice fallback. Waiting for the clip files, then one batch.
+
+## Dec 14 (later)
+- Home: skill tags on the featured show (Counting, Adding, Shapes...) and a filter row so parents can list shows by skill.
 
 ## Dec 14
 - Stats: now records the scene where a child stops and minutes actually watched (pauses excluded). Dashboard shows average minutes, and a scene-by-scene "Where they stopped" table.
