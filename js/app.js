@@ -187,15 +187,22 @@ const epArt=e=>isNT(e)&&typeof numChar==='function'?`<span class="ntrow">${[1,2,
 const epWho=e=>isNT(e)?'with Pip and the Number Town folks':'with '+WHO[e.sk];
 let SEL=null;
 function featEp(){if(SEL)return SEL;const f=S.fav&&EPS.find(e=>epKey(e)===S.fav);return f||EPS.find(x=>x.lv===(S.lv||'4-5'))||EPS[1]}
+/* skill tags per show (parents can filter the list) */
+const TAGS={'ep02':['Counting','Colors','Shapes'],'ep01':['Counting','Shapes','Colors','Letters'],'ep08':['Counting','Numbers'],'ep03':['Counting','Adding','Patterns','Rhymes'],'ep05':['Counting','Adding','Patterns','Rhymes','Letters'],'ep04':['Adding','Shapes','Reading','Counting'],'ep06':['Adding','Time','Patterns','Reading'],'ep07':['Adding','Spelling','Reading','Counting']};
+const epTags=e=>TAGS[(e.file.match(/^(ep\d+)/)||[])[1]]||[];
+let TAGF='';
 const epNo=e=>{const m=/ep0*(\d+)/.exec(e.file);return m?+m[1]:0};
-const epCard=(e,big)=>`<button data-e="${EPS.indexOf(e)}"><span class="ek">${epArt(e)}</span><span class="epn">Episode ${epNo(e)}</span>${e.nu?'<span class="newb">✨ New this week</span>':''}<b>${esc(e.title)}</b><span class="who">${esc(epWho(e))}</span><span class="small">Ages ${e.lv.replace('-','–')}${e.lv===(S.lv||'4-5')?' · your child\'s age':''}</span>${big?`<span class="small">${esc(e.about)}</span>`:''}${big?`<span class="go">${SEL?'▶ Play':'▶ Play today\'s show'}</span>`:''}</button>`;
+const epCard=(e,big)=>`<button data-e="${EPS.indexOf(e)}"><span class="ek">${epArt(e)}</span><span class="epn">Episode ${epNo(e)}</span>${e.nu?'<span class="newb">✨ New this week</span>':''}<b>${esc(e.title)}</b><span class="who">${esc(epWho(e))}</span><span class="small">Ages ${e.lv.replace('-','–')}${e.lv===(S.lv||'4-5')?' · your child\'s age':''}</span>${big?`<span class="small">${esc(e.about)}</span>`:''}${big?`<span class="tags">${epTags(e).map(t=>`<i>${esc(t)}</i>`).join('')}</span>`:''}${big?`<span class="go">${SEL?'▶ Play':'▶ Play today\'s show'}</span>`:''}</button>`;
 function paintEps(){const f=featEp();
  $('#epFeat').innerHTML=epCard(f,1);
- const rest=EPS.filter(e=>e!==f),fav=rest.filter(e=>S.fav&&epKey(e)===S.fav);
+ const all=[...new Set(EPS.flatMap(epTags))].sort();
+ $('#tagf').innerHTML=['All',...all].map(t=>`<button data-t="${t==='All'?'':t}" class="${(t==='All'?'':t)===TAGF?'on':''}">${t}</button>`).join('');
+ const rest=EPS.filter(e=>e!==f&&(!TAGF||epTags(e).includes(TAGF))),fav=rest.filter(e=>S.fav&&epKey(e)===S.fav);
  $('#eps').innerHTML=[...fav,...rest.filter(e=>!fav.includes(e))].map(e=>epCard(e)).join('');
  loadEp(curEp())}
 function unlockAudio(){if(S.consent==='cloud'&&typeof dictReady!=='undefined'&&dictReady){dict=dictReady;startDict()}try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}window.speechSynthesis&&speechSynthesis.speak(new SpeechSynthesisUtterance(''))}
-$('#home').addEventListener('click',async e=>{const t=e.target.closest('#eps button');if(t){SEL=EPS[+t.dataset.e];paintEps();const c=$('#epFeat');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');return}
+$('#home').addEventListener('click',async e=>{const tf=e.target.closest('#tagf button');if(tf){TAGF=tf.dataset.t;paintEps();return}
+ const t=e.target.closest('#eps button');if(t){SEL=EPS[+t.dataset.e];paintEps();const c=$('#epFeat');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');return}
  const b=e.target.closest('#epFeat button');if(!b||b.classList.contains('loading'))return;
  const ep=EPS[+b.dataset.e];unlockAudio();S.ep=ep.file;save();b.classList.add('loading');b.querySelector('.go').textContent='Starting…';
  try{const d=await (await fetch('content/episodes/'+ep.file)).json();EPD=d;SK=SIDE[d.sidekick]||SIDE.pip;b.classList.remove('loading');play()}
