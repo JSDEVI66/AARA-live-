@@ -75,7 +75,7 @@ const STAGE_ACTS={statue:actStatue,spinon:actSpinOn,spinoff:actSpinOff,bump:actB
 const _runStepsA=runSteps;
 runSteps=async function(steps,node){
  for(const s of steps){
-  if(s[0]==='clap'){await gate();const n=(typeof V!=='undefined'&&V.n)||3;await Promise.all([_runStepsA([['a','{numcount}!']],node),clapN(n)])}
+  if(s[0]==='clap'){await gate();const n=(typeof V!=='undefined'&&V.n)||3;await Promise.all([say('a',fill('{numcount}!')),clapN(n)])}
   else if(s[0]==='act'){await gate();const f=STAGE_ACTS[s[1]];if(f)try{await f(...s.slice(2))}catch(e){}}
   else await _runStepsA([s],node);
  }
