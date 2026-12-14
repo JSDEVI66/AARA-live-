@@ -2,6 +2,9 @@
 
 Newest first. Every change gets a line here.
 
+## Planned (not built yet)
+- Answer time: kids get too little time to count feathers and do additions. Set a fair wait per task type and age band (longer for counting past 10 and for adding, shorter for colour taps), then tune with the stats scene data. Waiting for your go.
+
 ## Dec 14
 - Stats: now records the scene where a child stops and minutes actually watched (pauses excluded). Dashboard shows average minutes, and a scene-by-scene "Where they stopped" table.
 - Stats fix: "stopped halfway" used to count every page close, refresh or tab switch (including our own tests) and show errors as stops. Now split into: End pressed, closed/refreshed, show error. Older numbers are unreliable.
