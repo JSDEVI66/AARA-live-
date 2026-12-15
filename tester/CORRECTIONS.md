@@ -16,6 +16,7 @@ New rule? Add a line below. Wording rules: `TEXTRULES` in qa.js. Other checks: `
 - [auto] 11 Music never over speech; song plays to its end (not cut)
 - [auto] 12 No dead air at the start of a clip (over 1 s) or a long gap inside; "friend" and names are recorded clips (no device voice)
 - [auto] 19 A line must not be only "say it or tap it" with nothing to say
+- [auto] 27 A question must not give away its answer (answer word spoken in the 3 lines before it, or in the question itself)
 - [auto] 21 Wording: "Parents" not "grown-ups"; no "Winnipeg" or "twins"; US English
 - [auto] 22 No sound-effect words (wee, hmm, ooh) in lines
 - [auto] All paths incl. replay: no device-voice lines, no overlaps, nothing off screen, no stuck or skipped steps, no console errors
@@ -34,6 +35,7 @@ New rule? Add a line below. Wording rules: `TEXTRULES` in qa.js. Other checks: `
 - [listen] Two's red scrape and Nurse Ten's star band-aid on the same spot; Doctor Nine says concrete things (16)
 - [listen] Each friend holds an ice pop; Pip has a clear role and his own voice, and speaks several times (17)
 - [listen] Every number is introduced before it shows up (Thirteen as Dad); no unexplained characters (18)
+- [listen] Questions are real puzzles, not giveaways: a clue, then the child finds the answer; the answer is told only after (27)
 - [listen] Questions make sense to a child: what to say is told ("Can you find Eight?") (19)
 - [listen] Sing-along is the Number Town song only (20)
 - [listen] Pip is a boy; Aara has no gendered words; Aara's name sample is "Ahrah" (21, 22)
