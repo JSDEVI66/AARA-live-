@@ -56,3 +56,4 @@ Newest first. Every change gets a line here.
 - Number Town: fixed 3 s dead air in One's clip, trimmed leading silence on all new clips, reworded the 'find Eight' question.
 - Number Town: the Find-Eight question is now a riddle (siren, snowman shape, white hat) and no longer gives away the answer.
 - Number Town: removed the clap scene; after Two's fall Aara says why we look around before we run; Aara explains the ambulance; Nurse Ten says the hospital is nothing to fear; kids thank Eleven and Uncle Four says thanking is polite; parents' shout-out and subscribe line at the end.
+- Number Town: removed the count-to-ten-with-clap star scene (restored the helpers' clap); Two runs back to his friends after the clinic; Pip no longer names the three kids right before the count question; Aara's parents shout-out and subscribe line kept at the end.

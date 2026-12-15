@@ -99,7 +99,7 @@
     ],
     [
      "m",
-     "Say hi to One, Two and Three! Wave hello!"
+     "Say hi to the number kids! Wave hello!"
     ],
     [
      "move",
@@ -891,6 +891,10 @@
    "scene": "gate",
    "steps": [
     [
+     "a",
+     "Two is all better now, and he runs back to join his friends."
+    ],
+    [
      "m",
      "Two was so brave! Let's show our brave muscles!"
     ],
@@ -1070,6 +1074,18 @@
         "Bye, friends!"
        ],
        [
+        "act",
+        "clapn",
+        3
+       ],
+       [
+        "move",
+        "Thank you!",
+        "Clap for the helpers",
+        3,
+        "Let's clap for the helpers! Thank you, thank you!"
+       ],
+       [
         "get",
         1
        ]
@@ -1146,34 +1162,6 @@
     11
    ],
    "showh": 55
-  },
-  {
-   "id": "countall",
-   "skill": "Counting to 10",
-   "scene": "pond",
-   "board": "f10",
-   "where": "shining over Number Town",
-   "steps": [
-    [
-     "a",
-     [
-      "Look up, {name}! Gold stars over Number Town! Let's collect them all!",
-      "Gold stars in the sky! Let's count them all!"
-     ]
-    ],
-    [
-     "count",
-     10,
-     "Clap"
-    ],
-    [
-     "m",
-     [
-      "Ten gold stars! Number Town says thank you!",
-      "All ten stars! What a day!"
-     ]
-    ]
-   ]
   },
   {
    "id": "dance",
