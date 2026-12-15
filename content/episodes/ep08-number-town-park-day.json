@@ -663,6 +663,10 @@
      "Don't worry, Two. It's just a little scrape. Helpers are on the way."
     ],
     [
+     "a",
+     "That's why we look around before we run in the park. Slow feet are safe feet."
+    ],
+    [
      "m",
      "Uncle Four is calling the helpers. Ring, ring!"
     ]
@@ -755,6 +759,10 @@
      "Here comes Eight, never late! Eight drives the ambulance, carefully, to the park. Siren on!"
     ],
     [
+     "a",
+     "An ambulance is a special vehicle that helps people in emergencies. When we hear its siren, we move aside so it can go fast."
+    ],
+    [
      "sfx",
      "siren"
     ],
@@ -815,7 +823,7 @@
        [
         "n",
         10,
-        "Here is a bandage with stars on it. Hold still, Two. There! Your knee is covered."
+        "Here is a bandage with stars on it. Hold still, Two. There! Your knee is covered. And don't be afraid of the hospital. It's a good place where people help you get better soon."
        ],
        [
         "act",
@@ -851,7 +859,7 @@
        [
         "n",
         10,
-        "Here is a bandage with stars on it. Hold still, Two. There! Your knee is covered."
+        "Here is a bandage with stars on it. Hold still, Two. There! Your knee is covered. And don't be afraid of the hospital. It's a good place where people help you get better soon."
        ],
        [
         "act",
@@ -986,6 +994,25 @@
     ],
     [
      "a",
+     "Everyone says, Thank you, Eleven!"
+    ],
+    [
+     "n",
+     1,
+     "Thank you, Eleven!"
+    ],
+    [
+     "n",
+     3,
+     "Thank you, Eleven!"
+    ],
+    [
+     "n",
+     4,
+     "It's polite to say thank you to people who help us, like our delivery helpers."
+    ],
+    [
+     "a",
      "Eleven hands out the ice pops, one for each friend."
     ],
     [
@@ -1041,18 +1068,6 @@
         "n",
         10,
         "Bye, friends!"
-       ],
-       [
-        "act",
-        "clapn",
-        3
-       ],
-       [
-        "move",
-        "Thank you!",
-        "Clap for the helpers",
-        3,
-        "Let's clap for the helpers! Thank you, thank you!"
        ],
        [
         "get",
@@ -1226,6 +1241,10 @@
     [
      "m",
      "Hey, listen... tomorrow, Postmaster Six has a mystery letter for the kids! Who sent it? Come back and see!"
+    ],
+    [
+     "a",
+     "And a big shout-out to the parents, for choosing Aara Live for your kids! Please subscribe and like, so you can find our new stories."
     ],
     [
      "move",

@@ -55,3 +55,4 @@ Newest first. Every change gets a line here.
 - Number Town relabelled ages 3-4 (story-led, basic questions; her decision Dec 15).
 - Number Town: fixed 3 s dead air in One's clip, trimmed leading silence on all new clips, reworded the 'find Eight' question.
 - Number Town: the Find-Eight question is now a riddle (siren, snowman shape, white hat) and no longer gives away the answer.
+- Number Town: removed the clap scene; after Two's fall Aara says why we look around before we run; Aara explains the ambulance; Nurse Ten says the hospital is nothing to fear; kids thank Eleven and Uncle Four says thanking is polite; parents' shout-out and subscribe line at the end.
