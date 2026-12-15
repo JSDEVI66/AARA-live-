@@ -72,30 +72,22 @@
    "steps": [
     [
      "a",
-     "Meet the kids of Number Town! This is One. One is the littlest. She is two years old."
+     "Meet the kids of Number Town! Let's say hello to each one."
     ],
     [
      "n",
      1,
-     "Hi! I'm One! I'm two years old!"
-    ],
-    [
-     "a",
-     "This is Two. He is three years old, and he loves his blue cap."
+     "Hi! I'm One! I'm two years old, and I'm the littlest."
     ],
     [
      "n",
      2,
-     "Hello! Do you like my blue cap? It's my favorite!"
-    ],
-    [
-     "a",
-     "And this is Three, the big sister. She is five, and she takes care of the little ones."
+     "Hello! I'm Two! I'm three years old. Do you like my blue cap? It's my favorite!"
     ],
     [
      "n",
      3,
-     "Hi there! I'm Three. I look after my little brother and sister."
+     "Hi there! I'm Three. I'm five years old, and I look after my little brother and sister."
     ],
     [
      "m",
