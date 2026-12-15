@@ -59,3 +59,4 @@ Newest first. Every change gets a line here.
 - Number Town: removed the count-to-ten-with-clap star scene (restored the helpers' clap); Two runs back to his friends after the clinic; Pip no longer names the three kids right before the count question; Aara's parents shout-out and subscribe line kept at the end.
 - Number Town: the number kids now introduce themselves (One, Two and Three say their own name and age) instead of repeating Aara.
 - Number Town clinic scene: Two now sits between Doctor Nine and Nurse Ten, Nurse Ten walks in after the right answer (so the answer isn't shown early), the star band-aid appears on the red scrape, calm background instead of the traffic light, shorter caption lines.
+- Number Town clinic: Two's red scrape now shows at the clinic before the star band-aid covers it.

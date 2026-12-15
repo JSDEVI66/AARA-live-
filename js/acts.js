@@ -82,10 +82,11 @@ function ntRepaint(){document.querySelectorAll('#board .ntc').forEach(el=>{const
 async function actScrape(){NTHURT=1;ntRepaint();sfx('bonk')}
 async function actBandaid(){NTHURT=2;ntRepaint();sfx('pop')}
 async function actNurseIn(){const r=document.querySelector('#board .ntc');if(!r||document.querySelector('#board .ntc[data-n="10"]'))return;const c=r.cloneNode(true);c.dataset.n=10;c.innerHTML=numChar(10).replace('<svg','<svg style="height:100%;overflow:visible"');r.parentNode.appendChild(c);sfx('pop')}
+async function actRepaint(){ntRepaint()}
 async function actPopsOn(){NTPOP=1;ntRepaint();sfx('pop')}
 async function actPopsOff(){NTPOP=0;ntRepaint()}
 async function actClapN(n){await clapN(n||3)}
-const STAGE_ACTS={swingson:actSwingsOn,swingsoff:actSwingsOff,scrape:actScrape,bandaid:actBandaid,nursein:actNurseIn,popson:actPopsOn,popsoff:actPopsOff,clapn:actClapN,statue:actStatue,spinon:actSpinOn,spinoff:actSpinOff,bump:actBump,squirrel:actSquirrel,sqbow:actSqBow,sqout:actSqOut,headfeather:actHeadFeather,nohead:actNoHead};
+const STAGE_ACTS={swingson:actSwingsOn,swingsoff:actSwingsOff,scrape:actScrape,bandaid:actBandaid,repaint:actRepaint,nursein:actNurseIn,popson:actPopsOn,popsoff:actPopsOff,clapn:actClapN,statue:actStatue,spinon:actSpinOn,spinoff:actSpinOff,bump:actBump,squirrel:actSquirrel,sqbow:actSqBow,sqout:actSqOut,headfeather:actHeadFeather,nohead:actNoHead};
 const _runStepsA=runSteps;
 runSteps=async function(steps,node){
  for(const s of steps){

@@ -785,6 +785,10 @@
    "scene": "pond",
    "steps": [
     [
+     "act",
+     "repaint"
+    ],
+    [
      "a",
      "At the clinic, Doctor Nine takes a careful look."
     ],
