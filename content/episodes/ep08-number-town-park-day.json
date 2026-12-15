@@ -359,6 +359,10 @@
    "scene": "tree",
    "steps": [
     [
+     "act",
+     "roadon"
+    ],
+    [
      "a",
      "Everyone holds hands. The uncles walk on the outside, and the little ones stay in the middle."
     ],
@@ -388,6 +392,10 @@
     [
      "m",
      "We're at the park! I see swings and a slide!"
+    ],
+    [
+     "act",
+     "roadoff"
     ]
    ],
    "show": [
