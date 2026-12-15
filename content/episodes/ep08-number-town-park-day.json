@@ -782,7 +782,7 @@
    "kind": "q7",
    "gen": "fixed",
    "skill": "What comes after 9",
-   "scene": "gate",
+   "scene": "pond",
    "steps": [
     [
      "a",
@@ -813,13 +813,22 @@
         "Ten! {praise} Here comes Nurse Ten!"
        ],
        [
+        "act",
+        "nursein"
+       ],
+       [
         "n",
         10,
-        "Here is a bandage with stars on it. Hold still, Two. There! Your knee is covered. And don't be afraid of the hospital. It's a good place where people help you get better soon."
+        "Here is a bandage with stars on it. Hold still, Two. There!"
        ],
        [
         "act",
         "bandaid"
+       ],
+       [
+        "n",
+        10,
+        "Don't be afraid of the hospital. It's a good place where people help you get better soon."
        ],
        [
         "n",
@@ -849,13 +858,22 @@
         "It's ten! Seven, eight, nine, ten."
        ],
        [
+        "act",
+        "nursein"
+       ],
+       [
         "n",
         10,
-        "Here is a bandage with stars on it. Hold still, Two. There! Your knee is covered. And don't be afraid of the hospital. It's a good place where people help you get better soon."
+        "Here is a bandage with stars on it. Hold still, Two. There!"
        ],
        [
         "act",
         "bandaid"
+       ],
+       [
+        "n",
+        10,
+        "Don't be afraid of the hospital. It's a good place where people help you get better soon."
        ],
        [
         "get",
@@ -868,7 +886,7 @@
    ],
    "show": [
     9,
-    10
+    2
    ],
    "ans": 10,
    "pool": [
@@ -880,7 +898,7 @@
   {
    "id": "brave",
    "skill": null,
-   "scene": "gate",
+   "scene": "pond",
    "steps": [
     [
      "a",
