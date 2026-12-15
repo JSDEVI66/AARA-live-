@@ -15,6 +15,9 @@ Newest first. Every change gets a line here.
 - "What number comes next" now starts at 5 or higher (no more 3 to 4).
 - End of show: removed the doubled high-five prompt (Aara asks once, with the tap hand).
 
+## Dec 15
+- New voices for Tukku's Road Trip (episode 7): Aara and Tukku re-recorded, normal and replay level. Other episodes keep the old voices.
+
 ## Dec 14 (later)
 - Pip voices: added the missing replay-level and high-five clips (602 Aara, 145 Pip).
 - New voices for Pip's Lost Feathers (episode 1): Aara and Pip re-recorded (folders audio/*-v2). Other episodes keep the old voices until their new clips are made.
