@@ -53,3 +53,4 @@ Newest first. Every change gets a line here.
 - Doctor Nine's lines rewritten. Each friend holds an ice pop. Pip is introduced as the gold star keeper. Counting "clap" now really claps on screen.
 - Kid number voices no longer pitched down.
 - Number Town relabelled ages 3-4 (story-led, basic questions; her decision Dec 15).
+- Number Town: fixed 3 s dead air in One's clip, trimmed leading silence on all new clips, reworded the 'find Eight' question.

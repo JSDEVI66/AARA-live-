@@ -687,8 +687,8 @@
      "ask",
      {
       "prompt": [
-       "{name}, which number is the ambulance driver? Find Eight!",
-       "Where is Eight, {name}? Tap Eight or say it!"
+       "Which number drives the ambulance, {name}? Can you find Eight?",
+       "Can you find Eight, {name}? You can tap it or say Eight!"
       ],
       "right": [],
       "wrongw": [],
