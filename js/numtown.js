@@ -17,6 +17,14 @@ const NT={
 };
 /* legs start inside the bottom of each digit's own shape (measured per digit), so feet are planted under the body */
 const NTLEG={1:[54,64,118],2:[40,67,117],3:[41,57,119],4:[61,71,118],5:[42,59,119],6:[47,61,119],7:[42,52,118],8:[44,62,119],9:[40,54,119],10:[34,66,108],11:[43,70,107],12:[40,64,108],13:[38,63,108]};
+/* story props drawn on the number: Two's red scrape (NTHURT=1) then the star band-aid on the same spot (NTHURT=2); an ice pop in each friend's hand (NTPOP) */
+let NTHURT=0,NTPOP=0;
+const POPCOL={1:['#ff5c8a','#ffb3c9'],2:['#29b6f6','#b3e5fc'],3:['#ffca28','#fff3b0'],4:['#66bb6a','#c8e6c9'],5:['#ab47bc','#e1bee7']};
+function ntExtras(n){let x='';
+ if(n==2&&NTHURT===1)x+='<g><circle cx="36" cy="108" r="7" fill="#e53935" stroke="#b71c1c" stroke-width="1.5"/><circle cx="34" cy="106" r="2" fill="#ff8a80"/></g>';
+ if(n==2&&NTHURT===2)x+='<g transform="rotate(-25 36 108)"><rect x="21" y="101" width="30" height="14" rx="5" fill="#ffd9a8" stroke="#d9a066" stroke-width="1.5"/><rect x="31" y="101" width="10" height="14" fill="#f6c58a"/><path d="M36 103.5 l1.8 3.6 4 .5 -2.9 2.8 .7 4 -3.6 -1.9 -3.6 1.9 .7 -4 -2.9 -2.8 4 -.5z" fill="#ffca28" stroke="#e0a800" stroke-width=".6"/></g>';
+ if(NTPOP&&POPCOL[n]){const c=POPCOL[n];x+=`<path d="M62 86 Q74 88 77 73" stroke="#3b2a4a" stroke-width="4" fill="none" stroke-linecap="round"/><g transform="translate(78 62) rotate(14)"><rect x="-6" y="-22" width="12" height="30" rx="6" fill="${c[0]}" stroke="#3b2a4a" stroke-width="2"/><rect x="-3" y="-18" width="3" height="14" rx="1.5" fill="${c[1]}"/><rect x="-2.5" y="8" width="5" height="8" rx="2" fill="#e0b97a" stroke="#3b2a4a" stroke-width="1.5"/></g><circle cx="77" cy="72" r="5" fill="#ffd9a8" stroke="#3b2a4a" stroke-width="1.5"/>`}
+ return x}
 function numChar(n){const N=NT[n],t=String(n),fs=t.length>1?84:118,L=NTLEG[n]||[40,60,118];
  return svgw(`<ellipse cx="50" cy="137" rx="26" ry="4" fill="#0003"/>
   <g stroke="#3b2a4a" stroke-width="4" stroke-linecap="round"><path d="M${L[0]} ${L[2]} L${L[0]-1} 132"/><path d="M${L[1]} ${L[2]} L${L[1]+1} 132"/></g><g fill="#3b2a4a"><ellipse cx="${L[0]-5}" cy="133" rx="7" ry="4"/><ellipse cx="${L[1]+5}" cy="133" rx="7" ry="4"/></g>
@@ -24,7 +32,7 @@ function numChar(n){const N=NT[n],t=String(n),fs=t.length>1?84:118,L=NTLEG[n]||[
   <g><circle cx="41" cy="48" r="7" fill="#fff" stroke="#3b2a4a" stroke-width="1.5"/><circle cx="59" cy="48" r="7" fill="#fff" stroke="#3b2a4a" stroke-width="1.5"/><circle cx="42" cy="49" r="3.4" fill="#222"/><circle cx="60" cy="49" r="3.4" fill="#222"/><circle cx="43" cy="47.5" r="1.2" fill="#fff"/><circle cx="61" cy="47.5" r="1.2" fill="#fff"/></g>
   ${N.must?'<path d="M40 62 q5 -5 10 0 q5 -5 10 0 q-5 5 -10 1 q-5 4 -10 -1Z" fill="#3b2a4a"/>':''}
   <path class="ntsm" d="M42 ${N.must?68:64} q8 7 16 0" stroke="#3b2a4a" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse class="ntmo" cx="50" cy="${N.must?70:66}" rx="6" ry="5" fill="#7a2335" stroke="#3b2a4a" stroke-width="2"/><g fill="#ff8a8a" opacity=".5"><ellipse cx="33" cy="60" rx="4" ry="2.5"/><ellipse cx="67" cy="60" rx="4" ry="2.5"/></g>
-  ${N.hat?`<g transform="translate(0 ${t.length>1?28:18})">${N.acc}</g>`:N.acc}${N.hat2?`<g transform="translate(0 ${t.length>1?28:18})">${N.hat2}</g>`:''}`,'0 0 100 142')}
+  ${N.hat?`<g transform="translate(0 ${t.length>1?28:18})">${N.acc}</g>`:N.acc}${N.hat2?`<g transform="translate(0 ${t.length>1?28:18})">${N.hat2}</g>`:''}${ntExtras(n)}`,'0 0 100 142')}
 const ntRow=(ns,h)=>`<div style="display:flex;align-items:flex-end;justify-content:center;gap:${ns.length>3?5:3}%;height:${h||(ns.length>3?72:88)}%;width:100%">${ns.map(n=>`<span class="ntc" data-n="${n}" style="height:100%;aspect-ratio:100/142;animation-delay:-${n*.37}s">${numChar(n).replace('<svg','<svg style="height:100%;overflow:visible"')}</span>`).join('')}</div>`;
 for(let n=1;n<=13;n++)PIC['nt'+n]=NT[n]?numChar(n):tile(String(n));
 /* a question with a set answer (the story needs the real numbers): node.ans, node.pool, node.show */

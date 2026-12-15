@@ -46,10 +46,14 @@
      "pop"
     ],
     [
+     "a",
+     "And look who is here! It's my best friend, Pip the peacock."
+    ],
+    [
      "m",
      [
-      "Hi, hi! It's me, Pip! I love Number Town. Every time we help, we get a gold star!",
-      "Pip here! Number Town is my favorite! Let's collect gold stars!"
+      "Hi, hi! It's me, Pip! I'm the gold star keeper of Number Town. Every time we help, you get a gold star from me!",
+      "Pip here! I'm the gold star keeper. Help the numbers, and I'll give you gold stars!"
      ]
     ]
    ],
@@ -364,12 +368,20 @@
    "steps": [
     [
      "a",
-     "Everyone holds hands. Big ones walk on the outside, little ones in the middle."
+     "Everyone holds hands. The uncles walk on the outside, and the little ones stay in the middle."
     ],
     [
      "n",
      4,
      "Hold hands, everybody. Safe walking!"
+    ],
+    [
+     "a",
+     "We walk on the sidewalk, and we stop at the road. We look left, then right, and we cross only when it is safe."
+    ],
+    [
+     "m",
+     "I'll fly up high and check the road for you. All clear!"
     ],
     [
      "move",
@@ -387,10 +399,10 @@
     ]
    ],
    "show": [
-    3,
-    1,
-    2,
     4,
+    1,
+    3,
+    2,
     5
    ],
    "showact": "march"
@@ -462,8 +474,12 @@
    "scene": "tree",
    "steps": [
     [
+     "act",
+     "swingson"
+    ],
+    [
      "a",
-     "One and Two are on the swings. Uncle Four is pushing."
+     "One and Three are on the swings. Uncle Four is pushing."
     ],
     [
      "m",
@@ -482,7 +498,7 @@
       "onRight": [
        [
         "a",
-        "Two! {praise} One and Two are swinging!"
+        "Two! {praise} One and Three are swinging!"
        ],
        [
         "move",
@@ -511,7 +527,7 @@
       "reveal": [
        [
         "a",
-        "Two kids! One and Two are swinging."
+        "Two kids! One and Three are swinging."
        ],
        [
         "get",
@@ -523,11 +539,7 @@
     ]
    ],
    "route": "play:swing",
-   "show": [
-    1,
-    2,
-    4
-   ],
+   "show": [],
    "ans": 2,
    "pool": [
     1,
@@ -542,6 +554,10 @@
    "skill": "Counting at the slide",
    "scene": "tree",
    "steps": [
+    [
+     "act",
+     "swingsoff"
+    ],
     [
      "a",
      "Three and Two zoom down the slide! Uncle Five catches them at the bottom."
@@ -622,12 +638,20 @@
    "scene": "tree",
    "steps": [
     [
+     "act",
+     "swingsoff"
+    ],
+    [
      "sfx",
      "whoosh"
     ],
     [
      "a",
      "Oh! Two was running fast... and he tripped. Bump! He scraped his knee."
+    ],
+    [
+     "act",
+     "scrape"
     ],
     [
      "n",
@@ -758,12 +782,12 @@
    "steps": [
     [
      "a",
-     "At the clinic... Doctor Nine, you'll be fine!"
+     "At the clinic, Doctor Nine takes a careful look."
     ],
     [
      "n",
      9,
-     "Hello, Two. Let me look at that knee. Just a little scrape. You'll be fine!"
+     "Hello, Two. Let me look at your knee. It's a small scrape, so I'll clean it gently. Then Nurse Ten will cover it with a bandage."
     ],
     [
      "a",
@@ -782,12 +806,16 @@
       "onRight": [
        [
         "a",
-        "Ten! {praise} Nurse Ten, all better again!"
+        "Ten! {praise} Here comes Nurse Ten!"
        ],
        [
         "n",
         10,
-        "Here is a bandage with stars on it. All better!"
+        "Here is a bandage with stars on it. Hold still, Two. There! Your knee is covered."
+       ],
+       [
+        "act",
+        "bandaid"
        ],
        [
         "n",
@@ -819,7 +847,11 @@
        [
         "n",
         10,
-        "Here is a bandage with stars on it. All better!"
+        "Here is a bandage with stars on it. Hold still, Two. There! Your knee is covered."
+       ],
+       [
+        "act",
+        "bandaid"
        ],
        [
         "get",
@@ -899,10 +931,6 @@
         "Five! {praise} Five ice pops for five friends!"
        ],
        [
-        "m",
-        "Yum! Cold and sweet! Gold star!"
-       ],
-       [
         "get",
         1
        ]
@@ -941,6 +969,32 @@
     3,
     4,
     6
+   ]
+  },
+  {
+   "id": "popsout",
+   "skill": null,
+   "scene": "gate",
+   "steps": [
+    [
+     "act",
+     "popson"
+    ],
+    [
+     "a",
+     "Eleven hands out the ice pops, one for each friend."
+    ],
+    [
+     "m",
+     "Yum! Cold and sweet! Gold star!"
+    ]
+   ],
+   "show": [
+    1,
+    2,
+    3,
+    4,
+    5
    ]
   },
   {
@@ -983,6 +1037,11 @@
         "n",
         10,
         "Bye, friends!"
+       ],
+       [
+        "act",
+        "clapn",
+        3
        ],
        [
         "move",
@@ -1041,224 +1100,19 @@
    "scene": "pond",
    "steps": [
     [
-     "sing",
-     {
-      "intro": "Sing-along time! The whole of Number Town is singing. Pip sings a line, then you sing it back!",
-      "lines": [
-       "One, two, three, the kids are here,",
-       "Uncle Four and Five are near!",
-       "Eight drives fast and Nine says hi,",
-       "Ten has bandages, wave goodbye!"
-      ],
-      "hook": "Number Town, Number Town, come on down to Number Town!",
-      "hookcall": "Everybody, sing the Number Town song!",
-      "theme": 1,
-      "tune": {
-       "bpm": 112,
-       "chords": [
-        [
-         60,
-         64,
-         67
-        ],
-        [
-         65,
-         69,
-         72
-        ],
-        [
-         67,
-         71,
-         74
-        ],
-        [
-         60,
-         64,
-         67
-        ]
-       ],
-       "lines": [
-        [
-         [
-          76,
-          2
-         ],
-         [
-          79,
-          2
-         ],
-         [
-          81,
-          2
-         ],
-         [
-          79,
-          1
-         ],
-         [
-          81,
-          1
-         ],
-         [
-          79,
-          1
-         ],
-         [
-          76,
-          3
-         ]
-        ],
-        [
-         [
-          74,
-          1
-         ],
-         [
-          76,
-          1
-         ],
-         [
-          77,
-          2
-         ],
-         [
-          76,
-          1
-         ],
-         [
-          74,
-          1
-         ],
-         [
-          72,
-          1
-         ],
-         [
-          74,
-          5
-         ]
-        ],
-        [
-         [
-          79,
-          2
-         ],
-         [
-          79,
-          1
-         ],
-         [
-          81,
-          1
-         ],
-         [
-          84,
-          1
-         ],
-         [
-          81,
-          2
-         ],
-         [
-          79,
-          1
-         ],
-         [
-          76,
-          4
-         ]
-        ],
-        [
-         [
-          79,
-          1
-         ],
-         [
-          79,
-          1
-         ],
-         [
-          81,
-          1
-         ],
-         [
-          79,
-          1
-         ],
-         [
-          76,
-          1
-         ],
-         [
-          74,
-          2
-         ],
-         [
-          76,
-          1
-         ],
-         [
-          72,
-          4
-         ]
-        ]
-       ],
-       "hook": [
-        [
-         84,
-         1
-        ],
-        [
-         81,
-         1
-        ],
-        [
-         79,
-         2
-        ],
-        [
-         84,
-         1
-        ],
-        [
-         81,
-         1
-        ],
-        [
-         79,
-         2
-        ],
-        [
-         76,
-         1
-        ],
-        [
-         79,
-         1
-        ],
-        [
-         81,
-         2
-        ],
-        [
-         79,
-         1
-        ],
-        [
-         76,
-         1
-        ],
-        [
-         74,
-         1
-        ],
-        [
-         72,
-         3
-        ]
-       ]
-      }
-     }
+     "act",
+     "popsoff"
+    ],
+    [
+     "a",
+     "Sing-along time! Everybody sing the Number Town song with me!"
+    ],
+    [
+     "theme"
+    ],
+    [
+     "m",
+     "Great singing, Number Town!"
     ]
    ],
    "show": [

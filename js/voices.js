@@ -10,8 +10,10 @@ const CLIPP={};
 const V2=['pip','aara-girl','aara-boy'],V2EPS=['ep01','ep08'],v2=k=>(typeof EPD!=='undefined'&&EPD&&V2EPS.includes(EPD.id)&&V2.includes(k))?k+'-v2':k;
 function loadClips(k){if(!k||CLIPS[k])return CLIPP[k];CLIPS[k]={};return CLIPP[k]=fetch(`audio/${k}/index.json`).then(r=>r.ok?r.json():[]).then(a=>{a.forEach(h=>CLIPS[k][h]=1)}).catch(()=>{})}
 const clipsReady=k=>Promise.race([loadClips(k)||Promise.resolve(),sleep(3000)]);
-function playClip(src){return new Promise(res=>{const a=new Audio(src);curAudio=a;let done=false;const fin=()=>{if(!done){done=true;curAudio=null;res()}};
- a.onended=fin;a.onerror=fin;a.play().catch(fin);setTimeout(fin,15000)})}
+function playClip(src){return new Promise(res=>{const a=new Audio(src);curAudio=a;let done=false,t;const fin=()=>{if(!done){done=true;clearTimeout(t);try{if(!a.ended)a.pause()}catch(e){}curAudio=null;res()}};
+ /* safety timeout follows the clip's real length (the 33 s song used to be cut off at 15 s while it kept playing under the next lines) */
+ t=setTimeout(fin,20000);a.onloadedmetadata=()=>{clearTimeout(t);t=setTimeout(fin,Math.max(15,(a.duration||15)+2)*1000)};
+ a.onended=fin;a.onerror=fin;a.play().catch(fin)})}
 function speakName(t,who){return new Promise(res=>{if(!('speechSynthesis' in window))return setTimeout(res,500);
  const v=who==='a'?voice:mvoice,u=new SpeechSynthesisUtterance(t);if(v)u.voice=v;u.lang=v?v.lang:'en-US';u.rate=1;u.pitch=1.05;
  let d=false;const f=()=>{if(!d){d=true;res()}};u.onend=f;u.onerror=f;setTimeout(f,1500+t.length*90);speechSynthesis.cancel();speechSynthesis.speak(u)})}
@@ -30,7 +32,7 @@ say=async function(who,text){
   $('#cap').innerHTML=`<span class="who">${(who==='g'?((SIDE[($('#guest')||{dataset:{}}).dataset.k]||{}).name||'Friend'):who==='m'?SK.name:'Aara')}:</span> ${esc(full)}`;
   const el=(who==='g'?$('#guest'):who==='m'?$('#mayil'):$('#aara'));el.classList.add('talk');if(who==='g')gPose('talk');
   for(const p of parts){if(interrupted||quit)break;
-   if(p.name)await speakName(nm(),who);else for(const c of p.clips){if(interrupted||quit)break;await playClip(`audio/${k}/${fnv(c)}.mp3`)}}
+   if(p.name){const fk=C[fnv('friend')];if(fk&&nm()==='friend')await playClip(`audio/${k}/${fnv('friend')}.mp3`);else await speakName(nm(),who)}else for(const c of p.clips){if(interrupted||quit)break;await playClip(`audio/${k}/${fnv(c)}.mp3`)}}
   el.classList.remove('talk');if(who==='g')gPose('happy');
  }while(interrupted);
  await sleep(250);

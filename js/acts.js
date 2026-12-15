@@ -71,7 +71,20 @@ async function clapN(n){const els=['#aara','#mayil'].map(q=>$(q)).filter(Boolean
  for(let i=0;i<n;i++){await gate();sfx('clap');if(typeof setFPose==='function')setFPose('cheer');if(typeof setPose==='function')setPose('cheer');
   els.forEach(e=>e.animate([{transform:'translateY(0) scale(1,1)'},{transform:'translateY(-4%) scale(.96,1.05)',offset:.35},{transform:'translateY(0) scale(1.02,.98)'}],{duration:320,easing:'ease-out'}));
   await sleep(700)}}
-const STAGE_ACTS={statue:actStatue,spinon:actSpinOn,spinoff:actSpinOff,bump:actBump,squirrel:actSquirrel,sqbow:actSqBow,sqout:actSqOut,headfeather:actHeadFeather,nohead:actNoHead};
+
+/* Number Town park: One and Three on the swings (Uncle Four pushing), Two's scrape, the star band-aid, ice pops, clapping */
+function actSwingsOn(){const e=document.getElementById('emptyswings');if(e)e.style.display='none';
+ const kid=(n,x)=>`<g class="swk" style="transform-origin:${x}px 420px;transform-box:view-box"><path d="M${x-24} 420 L${x-24} 598 M${x+24} 420 L${x+24} 598" stroke="#555" stroke-width="4"/><rect x="${x-34}" y="598" width="68" height="12" rx="5" fill="#e53935" stroke="#b71c1c"/><svg x="${x-45}" y="478" width="90" height="128" viewBox="0 0 100 142">${numChar(n).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`;
+ const g=inScene('tree','swingkids',kid(1,780)+kid(3,930)+`<svg x="1000" y="574" width="80" height="114" viewBox="0 0 100 142">${numChar(4).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`);
+ if(g){g.querySelectorAll('.swk').forEach((k,i)=>k.animate([{transform:'rotate(-12deg)'},{transform:'rotate(12deg)'}],{duration:1500,iterations:Infinity,direction:'alternate',easing:'ease-in-out',delay:i*400}))}sfx('pop')}
+function actSwingsOff(){const g=document.getElementById('swingkids');if(g)g.remove();const e=document.getElementById('emptyswings');if(e)e.style.display=''}
+function ntRepaint(){document.querySelectorAll('#board .ntc').forEach(el=>{const n=+el.dataset.n;el.innerHTML=numChar(n).replace('<svg','<svg style="height:100%;overflow:visible"')})}
+async function actScrape(){NTHURT=1;ntRepaint();sfx('bonk')}
+async function actBandaid(){NTHURT=2;ntRepaint();sfx('pop')}
+async function actPopsOn(){NTPOP=1;ntRepaint();sfx('pop')}
+async function actPopsOff(){NTPOP=0;ntRepaint()}
+async function actClapN(n){await clapN(n||3)}
+const STAGE_ACTS={swingson:actSwingsOn,swingsoff:actSwingsOff,scrape:actScrape,bandaid:actBandaid,popson:actPopsOn,popsoff:actPopsOff,clapn:actClapN,statue:actStatue,spinon:actSpinOn,spinoff:actSpinOff,bump:actBump,squirrel:actSquirrel,sqbow:actSqBow,sqout:actSqOut,headfeather:actHeadFeather,nohead:actNoHead};
 const _runStepsA=runSteps;
 runSteps=async function(steps,node){
  for(const s of steps){
@@ -82,6 +95,6 @@ runSteps=async function(steps,node){
 };
 /* clear leftovers when a show starts or ends */
 const _playA=play;
-play=async function(){document.querySelectorAll('.actg,#maxveh,#xspark').forEach(e=>e.remove());['aara','mayil'].forEach(i=>{const e=document.getElementById(i);if(e)e.classList.remove('statue','spin')});const mm=document.getElementById('mayil');if(mm)mm.style.translate='';['squirrel','sqfall'].forEach(id=>{const g=document.getElementById(id);if(g)g.remove()});const h=document.getElementById('hfeather');if(h)h.remove();
+play=async function(){if(typeof NTHURT!=='undefined'){NTHURT=0;NTPOP=0}document.querySelectorAll('.actg,#maxveh,#xspark').forEach(e=>e.remove());['aara','mayil'].forEach(i=>{const e=document.getElementById(i);if(e)e.classList.remove('statue','spin')});const mm=document.getElementById('mayil');if(mm)mm.style.translate='';['squirrel','sqfall'].forEach(id=>{const g=document.getElementById(id);if(g)g.remove()});const h=document.getElementById('hfeather');if(h)h.remove();
  const m=$('#mayil');if(m)m.getAnimations().forEach(a=>{if(a.effect&&a.effect.getKeyframes().some(k=>'translate' in k))a.cancel()});
  return _playA.apply(this,arguments)};
