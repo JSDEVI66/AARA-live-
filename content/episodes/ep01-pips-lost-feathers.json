@@ -33,19 +33,19 @@
      "pop"
     ],
     [
-     "m",
-     [
-      "Hello, hello! I'm Pip, the peacock! Aara and I do everything together!",
-      "Ta-da! It's me, Pip! Aara's best friend, and the best dancer in the whole garden!"
-     ]
-    ],
-    [
      "act",
      "bump"
     ],
     [
      "m",
      "Oops! I bumped into the tree. Hello, tree! Sorry, tree!"
+    ],
+    [
+     "m",
+     [
+      "Hello, hello! I'm Pip, the peacock! Aara and I do everything together!",
+      "Ta-da! It's me, Pip! Aara's best friend, and the best dancer in the whole garden!"
+     ]
     ],
     [
      "a",
@@ -328,7 +328,10 @@
       "onRight": [
        [
         "a",
-        "{Num}! {praise} Let's clap {num} times. {numcount}!"
+        "{Num}! {praise} Let's clap {num} times."
+       ],
+       [
+        "clap"
        ],
        [
         "m",
@@ -409,7 +412,10 @@
       "onRight": [
        [
         "a",
-        "{Num}! {praise} Let's clap {num} times. {numcount}!"
+        "{Num}! {praise} Let's clap {num} times."
+       ],
+       [
+        "clap"
        ],
        [
         "m",
@@ -1027,11 +1033,19 @@
      "Freeze! Be a statue!"
     ],
     [
+     "act",
+     "statue"
+    ],
+    [
      "move",
      "Freeze!",
      "Stand still like a statue",
      3,
      ""
+    ],
+    [
+     "act",
+     "spinon"
     ],
     [
      "move",
@@ -1041,23 +1055,12 @@
      "Now spin around, slowly!"
     ],
     [
-     "a",
-     "Freeze!"
-    ],
-    [
-     "move",
-     "Freeze!",
-     "Statue!",
-     3,
-     ""
+     "act",
+     "spinoff"
     ],
     [
      "m",
      "You're the best statue! Ha ha!"
-    ],
-    [
-     "m",
-     "Did you see me? I froze in the middle of a sneeze! Ah... ah... still frozen!"
     ]
    ]
   },
@@ -1202,13 +1205,6 @@
     [
      "m",
      "Oh! And guess what? Tomorrow my cousin is coming to visit. He is very, very noisy! See you then!"
-    ],
-    [
-     "move",
-     "High five!",
-     "Give the screen a high five",
-     3,
-     "Bye-bye! Give the screen a big high five!"
     ]
    ]
   }
@@ -1230,8 +1226,8 @@
    "star"
   ],
   "addMax": 5,
-  "afterMin": 2,
-  "afterMax": 8
+  "afterMin": 5,
+  "afterMax": 9
  },
  "theme": "meadow",
  "replay": {

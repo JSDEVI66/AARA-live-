@@ -19,6 +19,7 @@ function setFPose(p){const m=$('#mayil');if(!m)return;const ims=m.querySelectorA
  if(p===fPoseNow)return;ims.forEach(i=>i.classList.toggle('on',i.dataset.p===p));fPoseNow=p}
 function fTick(){
  const m=$('#mayil'),st=$('#stage');if(!m||!st||!st.classList.contains('on')||!m.querySelector('image.fpose'))return;
+ if(m.classList.contains('statue')){setFPose('neutral');return}
  const now=Date.now(),out=m.classList.contains('out'),cap=($('#cap')||{}).textContent||'';
  if(fWasOut&&!out){fUntil=now+2600;setFPose('wave')}fWasOut=out;
  hookBurst();if(burstAt>fBurst){fBurst=burstAt;fUntil=now+1200;setFPose('cheer');return}

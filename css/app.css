@@ -356,3 +356,8 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 
 .tags{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:6px}.tags i{font-style:normal;font-size:.72rem;font-weight:700;background:#fff3c4;color:#6a4a00;border-radius:10px;padding:2px 8px}
 .tagf{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:5px;margin-bottom:8px;padding-bottom:4px}.tagf button{flex:none}.tagf button{font:inherit;font-size:.72rem;font-weight:700;border:2px solid #e0c36a;background:#fff;color:#6a4a00;border-radius:12px;padding:2px 9px;cursor:pointer}.tagf button.on{background:#ffb627;border-color:#ffb627;color:#3b2a00}
+
+/* statue game: frozen friends hold perfectly still; spin = a quick turn-around */
+#stage #aara.statue,#stage #mayil.statue,#stage #aara.statue *,#stage #mayil.statue *{animation:none!important}
+@keyframes turnround{0%{transform:scaleX(1)}25%{transform:scaleX(.04)}50%{transform:scaleX(-1)}75%{transform:scaleX(.04)}100%{transform:scaleX(1)}}
+#stage #aara.spin,#stage #mayil.spin{animation:turnround .9s ease-in-out infinite!important}
