@@ -1,7 +1,7 @@
 {
  "id": "ep08",
  "title": "Number Town: Park Day",
- "ages": "4-6",
+ "ages": "3-4",
  "sidekick": "pip",
  "minutes": 10,
  "theme": "town",
@@ -46,10 +46,14 @@
      "pop"
     ],
     [
+     "a",
+     "And look who is here! It's my best friend, Pip the peacock."
+    ],
+    [
      "m",
      [
-      "Hi, hi! It's me, Pip! I love Number Town. Every time we help, we get a gold star!",
-      "Pip here! Number Town is my favorite! Let's collect gold stars!"
+      "Hi, hi! It's me, Pip! I'm the gold star keeper of Number Town. Every time we help, you get a gold star from me!",
+      "Pip here! I'm the gold star keeper. Help the numbers, and I'll give you gold stars!"
      ]
     ]
    ],
@@ -68,34 +72,26 @@
    "steps": [
     [
      "a",
-     "Meet the kids of Number Town! This is One. One is the littlest. She is two years old."
+     "Meet the kids of Number Town! Let's say hello to each one."
     ],
     [
      "n",
      1,
-     "Hi! I'm One! I'm two years old!"
-    ],
-    [
-     "a",
-     "This is Two. He is three years old, and he loves his blue cap."
+     "Hi! I'm One! I'm two years old, and I'm the littlest."
     ],
     [
      "n",
      2,
-     "Hello! Do you like my blue cap? It's my favorite!"
-    ],
-    [
-     "a",
-     "And this is Three, the big sister. She is five, and she takes care of the little ones."
+     "Hello! I'm Two! I'm three years old. Do you like my blue cap? It's my favorite!"
     ],
     [
      "n",
      3,
-     "Hi there! I'm Three. I look after my little brother and sister."
+     "Hi there! I'm Three. I'm five years old, and I look after my little brother and sister."
     ],
     [
      "m",
-     "Say hi to One, Two and Three! Wave hello!"
+     "Say hi to the number kids! Wave hello!"
     ],
     [
      "move",
@@ -363,13 +359,25 @@
    "scene": "tree",
    "steps": [
     [
+     "act",
+     "roadon"
+    ],
+    [
      "a",
-     "Everyone holds hands. Big ones walk on the outside, little ones in the middle."
+     "Everyone holds hands. The uncles walk on the outside, and the little ones stay in the middle."
     ],
     [
      "n",
      4,
      "Hold hands, everybody. Safe walking!"
+    ],
+    [
+     "a",
+     "We walk on the sidewalk, and we stop at the road. We look left, then right, and we cross only when it is safe."
+    ],
+    [
+     "m",
+     "I'll fly up high and check the road for you. All clear!"
     ],
     [
      "move",
@@ -384,13 +392,17 @@
     [
      "m",
      "We're at the park! I see swings and a slide!"
+    ],
+    [
+     "act",
+     "roadoff"
     ]
    ],
    "show": [
-    3,
-    1,
-    2,
     4,
+    1,
+    3,
+    2,
     5
    ],
    "showact": "march"
@@ -462,8 +474,12 @@
    "scene": "tree",
    "steps": [
     [
+     "act",
+     "swingson"
+    ],
+    [
      "a",
-     "One and Two are on the swings. Uncle Four is pushing."
+     "One and Three are on the swings. Uncle Four is pushing."
     ],
     [
      "m",
@@ -482,7 +498,7 @@
       "onRight": [
        [
         "a",
-        "Two! {praise} One and Two are swinging!"
+        "Two! {praise} One and Three are swinging!"
        ],
        [
         "move",
@@ -511,7 +527,7 @@
       "reveal": [
        [
         "a",
-        "Two kids! One and Two are swinging."
+        "Two kids! One and Three are swinging."
        ],
        [
         "get",
@@ -523,11 +539,7 @@
     ]
    ],
    "route": "play:swing",
-   "show": [
-    1,
-    2,
-    4
-   ],
+   "show": [],
    "ans": 2,
    "pool": [
     1,
@@ -542,6 +554,10 @@
    "skill": "Counting at the slide",
    "scene": "tree",
    "steps": [
+    [
+     "act",
+     "swingsoff"
+    ],
     [
      "a",
      "Three and Two zoom down the slide! Uncle Five catches them at the bottom."
@@ -622,12 +638,20 @@
    "scene": "tree",
    "steps": [
     [
+     "act",
+     "swingsoff"
+    ],
+    [
      "sfx",
      "whoosh"
     ],
     [
      "a",
      "Oh! Two was running fast... and he tripped. Bump! He scraped his knee."
+    ],
+    [
+     "act",
+     "scrape"
     ],
     [
      "n",
@@ -637,6 +661,10 @@
     [
      "a",
      "Don't worry, Two. It's just a little scrape. Helpers are on the way."
+    ],
+    [
+     "a",
+     "That's why we look around before we run in the park. Slow feet are safe feet."
     ],
     [
      "m",
@@ -652,19 +680,23 @@
    "id": "callhelp",
    "kind": "q7",
    "gen": "fixed",
-   "skill": "Finding the number 8",
+   "skill": "Finding the number 8 by its shape",
    "scene": "tree",
    "steps": [
     [
+     "sfx",
+     "siren"
+    ],
+    [
      "a",
-     "The ambulance driver in Number Town is number Eight!"
+     "Listen! Do you hear a siren? Someone is coming to help Two. The driver's number looks like a snowman, with two round circles. He wears a white hat with a red cross."
     ],
     [
      "ask",
      {
       "prompt": [
-       "{name}, which number is the ambulance driver? Find Eight!",
-       "Where is Eight, {name}? Tap Eight or say it!"
+       "Who is coming to help Two, {name}? Find the number that looks like a snowman!",
+       "Which number looks like a snowman, {name}? Find the driver!"
       ],
       "right": [],
       "wrongw": [],
@@ -672,7 +704,7 @@
       "onRight": [
        [
         "a",
-        "Eight! {praise} You found Eight!"
+        "Eight! {praise} Eight is the ambulance driver, and he is coming fast!"
        ],
        [
         "get",
@@ -682,7 +714,7 @@
       "onWrong": [
        [
         "a",
-        "Eight looks like two circles, one on top of the other, like a snowman."
+        "Look again. The driver's number has two circles, one on top of the other, and a white hat."
        ]
       ],
       "onSilence": [
@@ -694,7 +726,7 @@
       "reveal": [
        [
         "a",
-        "This is Eight! Two circles, like a snowman."
+        "It's Eight! Two circles like a snowman, and a white hat with a red cross."
        ],
        [
         "get",
@@ -727,6 +759,10 @@
      "Here comes Eight, never late! Eight drives the ambulance, carefully, to the park. Siren on!"
     ],
     [
+     "a",
+     "An ambulance is a special vehicle that helps people in emergencies. When we hear its siren, we move aside so it can go fast."
+    ],
+    [
      "sfx",
      "siren"
     ],
@@ -754,16 +790,20 @@
    "kind": "q7",
    "gen": "fixed",
    "skill": "What comes after 9",
-   "scene": "gate",
+   "scene": "pond",
    "steps": [
     [
+     "act",
+     "repaint"
+    ],
+    [
      "a",
-     "At the clinic... Doctor Nine, you'll be fine!"
+     "At the clinic, Doctor Nine takes a careful look."
     ],
     [
      "n",
      9,
-     "Hello, Two. Let me look at that knee. Just a little scrape. You'll be fine!"
+     "Hello, Two. Let me look at your knee. It's a small scrape, so I'll clean it gently. Then Nurse Ten will cover it with a bandage."
     ],
     [
      "a",
@@ -782,12 +822,25 @@
       "onRight": [
        [
         "a",
-        "Ten! {praise} Nurse Ten, all better again!"
+        "Ten! {praise} Here comes Nurse Ten!"
+       ],
+       [
+        "act",
+        "nursein"
        ],
        [
         "n",
         10,
-        "Here is a bandage with stars on it. All better!"
+        "Here is a bandage with stars on it. Hold still, Two. There!"
+       ],
+       [
+        "act",
+        "bandaid"
+       ],
+       [
+        "n",
+        10,
+        "Don't be afraid of the hospital. It's a good place where people help you get better soon."
        ],
        [
         "n",
@@ -817,9 +870,22 @@
         "It's ten! Seven, eight, nine, ten."
        ],
        [
+        "act",
+        "nursein"
+       ],
+       [
         "n",
         10,
-        "Here is a bandage with stars on it. All better!"
+        "Here is a bandage with stars on it. Hold still, Two. There!"
+       ],
+       [
+        "act",
+        "bandaid"
+       ],
+       [
+        "n",
+        10,
+        "Don't be afraid of the hospital. It's a good place where people help you get better soon."
        ],
        [
         "get",
@@ -832,7 +898,7 @@
    ],
    "show": [
     9,
-    10
+    2
    ],
    "ans": 10,
    "pool": [
@@ -844,8 +910,12 @@
   {
    "id": "brave",
    "skill": null,
-   "scene": "gate",
+   "scene": "pond",
    "steps": [
+    [
+     "a",
+     "Two is all better now, and he runs back to join his friends."
+    ],
     [
      "m",
      "Two was so brave! Let's show our brave muscles!"
@@ -899,10 +969,6 @@
         "Five! {praise} Five ice pops for five friends!"
        ],
        [
-        "m",
-        "Yum! Cold and sweet! Gold star!"
-       ],
-       [
         "get",
         1
        ]
@@ -941,6 +1007,51 @@
     3,
     4,
     6
+   ]
+  },
+  {
+   "id": "popsout",
+   "skill": null,
+   "scene": "gate",
+   "steps": [
+    [
+     "act",
+     "popson"
+    ],
+    [
+     "a",
+     "Everyone says, Thank you, Eleven!"
+    ],
+    [
+     "n",
+     1,
+     "Thank you, Eleven!"
+    ],
+    [
+     "n",
+     3,
+     "Thank you, Eleven!"
+    ],
+    [
+     "n",
+     4,
+     "It's polite to say thank you to people who help us, like our delivery helpers."
+    ],
+    [
+     "a",
+     "Eleven hands out the ice pops, one for each friend."
+    ],
+    [
+     "m",
+     "Yum! Cold and sweet! Gold star!"
+    ]
+   ],
+   "show": [
+    1,
+    2,
+    3,
+    4,
+    5
    ]
   },
   {
@@ -983,6 +1094,11 @@
         "n",
         10,
         "Bye, friends!"
+       ],
+       [
+        "act",
+        "clapn",
+        3
        ],
        [
         "move",
@@ -1041,224 +1157,19 @@
    "scene": "pond",
    "steps": [
     [
-     "sing",
-     {
-      "intro": "Sing-along time! The whole of Number Town is singing. Pip sings a line, then you sing it back!",
-      "lines": [
-       "One, two, three, the kids are here,",
-       "Uncle Four and Five are near!",
-       "Eight drives fast and Nine says hi,",
-       "Ten has bandages, wave goodbye!"
-      ],
-      "hook": "Number Town, Number Town, come on down to Number Town!",
-      "hookcall": "Everybody, sing the Number Town song!",
-      "theme": 1,
-      "tune": {
-       "bpm": 112,
-       "chords": [
-        [
-         60,
-         64,
-         67
-        ],
-        [
-         65,
-         69,
-         72
-        ],
-        [
-         67,
-         71,
-         74
-        ],
-        [
-         60,
-         64,
-         67
-        ]
-       ],
-       "lines": [
-        [
-         [
-          76,
-          2
-         ],
-         [
-          79,
-          2
-         ],
-         [
-          81,
-          2
-         ],
-         [
-          79,
-          1
-         ],
-         [
-          81,
-          1
-         ],
-         [
-          79,
-          1
-         ],
-         [
-          76,
-          3
-         ]
-        ],
-        [
-         [
-          74,
-          1
-         ],
-         [
-          76,
-          1
-         ],
-         [
-          77,
-          2
-         ],
-         [
-          76,
-          1
-         ],
-         [
-          74,
-          1
-         ],
-         [
-          72,
-          1
-         ],
-         [
-          74,
-          5
-         ]
-        ],
-        [
-         [
-          79,
-          2
-         ],
-         [
-          79,
-          1
-         ],
-         [
-          81,
-          1
-         ],
-         [
-          84,
-          1
-         ],
-         [
-          81,
-          2
-         ],
-         [
-          79,
-          1
-         ],
-         [
-          76,
-          4
-         ]
-        ],
-        [
-         [
-          79,
-          1
-         ],
-         [
-          79,
-          1
-         ],
-         [
-          81,
-          1
-         ],
-         [
-          79,
-          1
-         ],
-         [
-          76,
-          1
-         ],
-         [
-          74,
-          2
-         ],
-         [
-          76,
-          1
-         ],
-         [
-          72,
-          4
-         ]
-        ]
-       ],
-       "hook": [
-        [
-         84,
-         1
-        ],
-        [
-         81,
-         1
-        ],
-        [
-         79,
-         2
-        ],
-        [
-         84,
-         1
-        ],
-        [
-         81,
-         1
-        ],
-        [
-         79,
-         2
-        ],
-        [
-         76,
-         1
-        ],
-        [
-         79,
-         1
-        ],
-        [
-         81,
-         2
-        ],
-        [
-         79,
-         1
-        ],
-        [
-         76,
-         1
-        ],
-        [
-         74,
-         1
-        ],
-        [
-         72,
-         3
-        ]
-       ]
-      }
-     }
+     "act",
+     "popsoff"
+    ],
+    [
+     "a",
+     "Sing-along time! Everybody sing the Number Town song with me!"
+    ],
+    [
+     "theme"
+    ],
+    [
+     "m",
+     "Great singing, Number Town!"
     ]
    ],
    "show": [
@@ -1273,34 +1184,6 @@
     11
    ],
    "showh": 55
-  },
-  {
-   "id": "countall",
-   "skill": "Counting to 10",
-   "scene": "pond",
-   "board": "f10",
-   "where": "shining over Number Town",
-   "steps": [
-    [
-     "a",
-     [
-      "Look up, {name}! Gold stars over Number Town! Let's collect them all!",
-      "Gold stars in the sky! Let's count them all!"
-     ]
-    ],
-    [
-     "count",
-     10,
-     "Clap"
-    ],
-    [
-     "m",
-     [
-      "Ten gold stars! Number Town says thank you!",
-      "All ten stars! What a day!"
-     ]
-    ]
-   ]
   },
   {
    "id": "dance",
@@ -1368,6 +1251,10 @@
     [
      "m",
      "Hey, listen... tomorrow, Postmaster Six has a mystery letter for the kids! Who sent it? Come back and see!"
+    ],
+    [
+     "a",
+     "And a big shout-out to the parents, for choosing Aara Live for your kids! Please subscribe and like, so you can find our new stories."
     ],
     [
      "move",

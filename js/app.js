@@ -121,7 +121,7 @@ async function runSteps(steps,node){
   else if(k==='count'||k==='count2'){const to=s[1],by=k==='count2'?2:1,have=Math.min(feathers,to),where=node.where||'over there',act=s[2]||'Jump';
    if(have>0&&have<to)await say('a',`${SK.name} has ${NUMW[have]} ${have===1?SK.item:SK.items}, and ${NUMW[to-have]} more ${where}. Let's count them all together${by===2?', by twos':''}, up to ${NUMW[to]}! ${act} every time!`);
    else await say('a',`Let's count${by===2?' by twos':''} to ${NUMW[to]}! ${act} every time!`);
-   for(let i=by;i<=to;i+=by){await gate();for(let j=i-by;j<i;j++){if(j<have)flashTail(j);else fly()}await say('a',cap(NUMW[i])+'! '+act+'!')}}
+   for(let i=by;i<=to;i+=by){await gate();for(let j=i-by;j<i;j++){if(j<have)flashTail(j);else fly()}await say('a',cap(NUMW[i])+'!'+(act==='Clap'?'':' '+act+'!'));if(act==='Clap'&&typeof clapN==='function')await clapN(1)}}
   else if(k==='dance'){const line=INT.dance;beat(s[1]);$('#stage').classList.add('dancing');try{await moveBreak('Dance!',`Dance with Aara and ${SK.name}`,s[1],line)}finally{$('#stage').classList.remove('dancing')}}
   else if(k==='ask')await ask(s[1],node);
  }
@@ -175,7 +175,7 @@ $('#homeBtn').onclick=goHome;
 const EPS=[
  {lv:'3-4',file:'ep02-bunnys-lost-carrots.json',title:"Bunny's Lost Carrots",sk:'bunny',about:'Counting to 5, colors, circles and squares, big and small, lots of hopping.'},
  {lv:'4-5',file:'ep01-pips-lost-feathers.json',title:"Pip's Lost Feathers",sk:'pip',about:'Counting to 10, what comes next, shapes, mixing colors, letter sounds.'},
- {lv:'4-5',nu:1,file:'ep08-number-town-park-day.json',title:'Number Town: Park Day',sk:'pip',about:'The numbers are people! Count the kids, add up friends, find number 8, and what comes after 9.'},
+ {lv:'3-4',nu:1,file:'ep08-number-town-park-day.json',title:'Number Town: Park Day',sk:'pip',about:'The numbers are people! Meet the number kids, go to the park, help a friend with a scrape, and sing the Number Town song.'},
  {lv:'5-6',file:'ep03-ziggys-banana-hunt.json',title:"Ziggy's Banana Hunt",sk:'ziggy',about:'Counting to 20, adding and taking away, patterns, rhymes. Jokes!'},
  {lv:'5-6',file:'ep05-lunas-lost-stars.json',title:"Luna's Lost Stars",sk:'luna',about:'Counting to 20, adding, patterns, rhymes, letter sounds. Magic!'},
  {lv:'6-7',file:'ep04-jumbos-balloon-party.json',title:"Jumbo and the Balloon Bandit",sk:'jumbo',about:'Adding to 20, ten frames, story problems, reading words, counting by twos.'},

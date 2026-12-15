@@ -39,3 +39,25 @@ Newest first. Every change gets a line here.
 - "Let's dance, everybody!" intro. Ziggy colour line fixed.
 - Tukku transforms into race car or tow truck on screen. Rusty clues are drawn (prints, mud, treehouse, raccoon).
 - Closing the laptop lid pauses; Continue / Start again on return.
+
+## Dec 15 (Number Town new voices)
+- Number Town: Park Day now uses the new locked voices: Aara (sweet-b), Pip, and three shared voices for the number characters (kid for 1, 2, 3 with tiny pitch shifts; warm woman for Mom Seven, Doctor Nine, Nurse Ten; gentle man for Uncles Four and Five, Dad Thirteen, Eight, Eleven).
+- New clips in audio/nt<N>-v2, plus new lines added to audio/aara-*-v2 and audio/pip-v2. Old clips stay as fallback for other episodes.
+
+## Dec 15 (Number Town fixes, her feedback)
+- Fixed: the app stopped waiting for any sound after 15 seconds, so the 33 second Number Town song kept playing under the intro. Clips now wait for their real length (and are stopped if they time out).
+- Number Town: song plays once (start and sing-along), line-by-line sing-along removed.
+- "friend" (no name set) is now a recorded clip, no pause.
+- Walk: uncles on the outside (4 and 5 at the ends), two sentences on safe walking, Pip checks the road.
+- Park only: clock building removed, swing set added. One and Three sit on swings, Two trips: red scrape on Two, then a star band-aid on the same spot after Nurse Ten.
+- Doctor Nine's lines rewritten. Each friend holds an ice pop. Pip is introduced as the gold star keeper. Counting "clap" now really claps on screen.
+- Kid number voices no longer pitched down.
+- Number Town relabelled ages 3-4 (story-led, basic questions; her decision Dec 15).
+- Number Town: fixed 3 s dead air in One's clip, trimmed leading silence on all new clips, reworded the 'find Eight' question.
+- Number Town: the Find-Eight question is now a riddle (siren, snowman shape, white hat) and no longer gives away the answer.
+- Number Town: removed the clap scene; after Two's fall Aara says why we look around before we run; Aara explains the ambulance; Nurse Ten says the hospital is nothing to fear; kids thank Eleven and Uncle Four says thanking is polite; parents' shout-out and subscribe line at the end.
+- Number Town: removed the count-to-ten-with-clap star scene (restored the helpers' clap); Two runs back to his friends after the clinic; Pip no longer names the three kids right before the count question; Aara's parents shout-out and subscribe line kept at the end.
+- Number Town: the number kids now introduce themselves (One, Two and Three say their own name and age) instead of repeating Aara.
+- Number Town clinic scene: Two now sits between Doctor Nine and Nurse Ten, Nurse Ten walks in after the right answer (so the answer isn't shown early), the star band-aid appears on the red scrape, calm background instead of the traffic light, shorter caption lines.
+- Number Town clinic: Two's red scrape now shows at the clinic before the star band-aid covers it.
+- Number Town walk: a road with a zebra crossing and sidewalk is now drawn when Aara talks about stopping at the road, and it goes away at the park.
