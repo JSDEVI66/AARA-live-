@@ -54,3 +54,4 @@ Newest first. Every change gets a line here.
 - Kid number voices no longer pitched down.
 - Number Town relabelled ages 3-4 (story-led, basic questions; her decision Dec 15).
 - Number Town: fixed 3 s dead air in One's clip, trimmed leading silence on all new clips, reworded the 'find Eight' question.
+- Number Town: the Find-Eight question is now a riddle (siren, snowman shape, white hat) and no longer gives away the answer.

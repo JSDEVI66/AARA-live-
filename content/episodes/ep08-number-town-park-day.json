@@ -676,19 +676,23 @@
    "id": "callhelp",
    "kind": "q7",
    "gen": "fixed",
-   "skill": "Finding the number 8",
+   "skill": "Finding the number 8 by its shape",
    "scene": "tree",
    "steps": [
     [
+     "sfx",
+     "siren"
+    ],
+    [
      "a",
-     "The ambulance driver in Number Town is number Eight!"
+     "Listen! Do you hear a siren? Someone is coming to help Two. The driver's number looks like a snowman, with two round circles. He wears a white hat with a red cross."
     ],
     [
      "ask",
      {
       "prompt": [
-       "Which number drives the ambulance, {name}? Can you find Eight?",
-       "Can you find Eight, {name}? You can tap it or say Eight!"
+       "Who is coming to help Two, {name}? Find the number that looks like a snowman!",
+       "Which number looks like a snowman, {name}? Find the driver!"
       ],
       "right": [],
       "wrongw": [],
@@ -696,7 +700,7 @@
       "onRight": [
        [
         "a",
-        "Eight! {praise} You found Eight!"
+        "Eight! {praise} Eight is the ambulance driver, and he is coming fast!"
        ],
        [
         "get",
@@ -706,7 +710,7 @@
       "onWrong": [
        [
         "a",
-        "Eight looks like two circles, one on top of the other, like a snowman."
+        "Look again. The driver's number has two circles, one on top of the other, and a white hat."
        ]
       ],
       "onSilence": [
@@ -718,7 +722,7 @@
       "reveal": [
        [
         "a",
-        "This is Eight! Two circles, like a snowman."
+        "It's Eight! Two circles like a snowman, and a white hat with a red cross."
        ],
        [
         "get",
