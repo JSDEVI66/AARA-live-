@@ -52,3 +52,4 @@ Newest first. Every change gets a line here.
 - Park only: clock building removed, swing set added. One and Three sit on swings, Two trips: red scrape on Two, then a star band-aid on the same spot after Nurse Ten.
 - Doctor Nine's lines rewritten. Each friend holds an ice pop. Pip is introduced as the gold star keeper. Counting "clap" now really claps on screen.
 - Kid number voices no longer pitched down.
+- Number Town relabelled ages 3-4 (story-led, basic questions; her decision Dec 15).
