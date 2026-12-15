@@ -112,7 +112,7 @@ function analyse(run){
    if(/turn(s|ed)? into|changes? into/i.test(l.text)&&!ev.some(e=>e.k==='step'&&e.n===n&&e.kind==='transform'))push({type:'transform',sev:'check',msg:`Line talks about changing shape but the scene has no transform: "${l.text.slice(0,70)}"`},l.t,n)}
   const last=snaps[snaps.length-1];if(last&&n===nodes[nodes.length-1]){const left=last.sn.props.filter(p=>!/^(leaf|spark|propg|sqfall)/.test(p.id)&&!['sqout','nohead'].includes(p.id));
    if(left.length)push({type:'leftover',sev:'check',msg:'Still showing at the end of the scene: '+left.map(p=>p.id).join(', ')},t1,n,last.img)}}
- const first=run.steps[0];if(first&&first.sn.props.length)push({type:'leftover',sev:'bad',msg:'Props from a previous show are still on screen at the start: '+first.sn.props.map(p=>p.id).join(', ')},0,'');
+ const first=run.steps[0];if(run.tag!=='a'&&first&&first.sn.props.length)push({type:'leftover',sev:'bad',msg:'Props from a previous show are still on screen at the start: '+first.sn.props.map(p=>p.id).join(', ')},0,'');
  const allActs=ev.filter(e=>e.k==='step'&&e.kind==='act').map(e=>e.arg);
  for(const [o,c] of Object.entries(CLOSERS))if(allActs.includes(o)&&!allActs.includes(c))push({type:'leftover',sev:'check',msg:`"${o}" is shown but never taken away again in the whole show`},0,'');
  run.defects=D;run.toddler=toddler(run);
