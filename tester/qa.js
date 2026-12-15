@@ -42,8 +42,13 @@ async function runEp(browser,file,runs){
  page.on('console',m=>{if(m.type()==='error')errors.push('Console: '+m.text().slice(0,160))});
  page.on('requestfailed',r=>errors.push('Failed to load: '+r.url().replace(/^https?:\/\/[^/]+/,'')));
  page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url().replace(/^https?:\/\/[^/]+/,''))});
+ const durCache={};
+ await page.exposeFunction('qaDur',async src=>{const rel=decodeURIComponent((src||'').replace(/^https?:\/\/[^/]+/,'').split('?')[0]).replace(/^\//,'');if(rel in durCache)return durCache[rel];let d=2;
+  try{const f=path.join(ROOT,rel);d=parseFloat(require('child_process').execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',f]).toString())||2}catch(e){try{d=fs.statSync(path.join(ROOT,rel)).size*8/128000}catch(e2){}}
+  return durCache[rel]=d});
  await page.addInitScript(fs.readFileSync(path.join(__dirname,'stubs.js'),'utf8'));
- await page.addInitScript(f=>{localStorage.setItem('aara.v1',JSON.stringify({g:'girl',name:'Mia',consent:'tap',setupDone:1,ints:[],lv:'4-5',ep:f,noStats:1}))},file);
+ await page.addInitScript(([g,l])=>{window.__G=g;window.__LV=l},[process.env.QA_G||'girl',process.env.QA_LV||'4-5']);
+ await page.addInitScript(f=>{localStorage.setItem('aara.v1',JSON.stringify({g:(window.__G||'girl'),name:'Mia',consent:'tap',setupDone:1,ints:[],lv:(window.__LV||'4-5'),ep:f,noStats:1}))},file);
  await page.clock.install();
  await page.goto('http://127.0.0.1:'+srv.address().port+'/index.html');
  await page.waitForFunction(()=>typeof play==='function'&&typeof SIDE!=='undefined');
@@ -66,9 +71,9 @@ async function runEp(browser,file,runs){
    if(st.done)break;if(st.n!==last){last=st.n;lastT=st.t}else if(st.t-lastT>150000){stuck=true;break}
    if(st.t>40*60000){stuck=true;break}}
   if(stuck){try{await page.screenshot({path:path.join(OUT,file.slice(0,4),`${r.tag}-STUCK.jpg`),type:'jpeg',quality:55})}catch(e){}}
-  const out=await page.evaluate(()=>({ev:__qa.ev,done:__qa.done,ok:__qa.finishedOk,route:typeof ROUTE!=='undefined'?ROUTE:{},nodes:(EPD.nodes||[]).map(n=>n.id),title:EPD.title,mins:EPD.minutes}));
+  const out=await page.evaluate(()=>({aud:window.__aud.map(a=>({src:a.src,t:a.t-__qa.t0,end:a.end-__qa.t0})),ev:__qa.ev,done:__qa.done,ok:__qa.finishedOk,route:typeof ROUTE!=='undefined'?ROUTE:{},nodes:(EPD.nodes||[]).map(n=>n.id),title:EPD.title,mins:EPD.minutes}));
   res.title=out.title;res.minutes=out.mins;
-  const run={tag:r.tag,label:r.label,policy:r.policy,stuck,done:out.done&&out.ok,ev:out.ev,steps:cur.steps,route:out.route,nodes:out.nodes,stuckImg:stuck?file.slice(0,4)+`/${r.tag}-STUCK.jpg`:null};
+  const run={aud:out.aud,tag:r.tag,label:r.label,policy:r.policy,stuck,done:out.done&&out.ok,ev:out.ev,steps:cur.steps,route:out.route,nodes:out.nodes,stuckImg:stuck?file.slice(0,4)+`/${r.tag}-STUCK.jpg`:null};
   analyse(run);res.runs.push(run);
   if(r.next)await page.evaluate(()=>{document.querySelector('#home')&&0});
  }
@@ -86,6 +91,10 @@ function analyse(run){
  else if(!run.done)push({type:'stuck',sev:'bad',msg:'Show ended early (error or quit) before the end'},0,'');
  // snapshot defects (dedupe)
  const seen=new Set();for(const s of run.steps)for(const d of s.D){const k=d.type+d.msg+s.e.n;if(seen.has(k))continue;seen.add(k);push(d,s.e.t,s.e.n,s.img)}
+ // music must never play over speech
+ {const isMusic=a=>/music|theme|song|beat|jingle|nttheme/i.test(a.src.split('/').slice(-3).join('/'));const sp=[...run.aud.filter(a=>!isMusic(a)),...ev.filter(e=>e.k==='tts').map(e=>({src:'device voice',t:e.t,end:e.t+350+400*(e.text||'').split(/\s+/).length}))];
+  const seen2=new Set();for(const m of run.aud.filter(isMusic))for(const v of sp){const ov=Math.min(m.end,v.end)-Math.max(m.t,v.t);if(ov>600){const k=m.src+v.src;if(seen2.has(k))continue;seen2.add(k);const n=(ev.filter(x=>x.k==='step'&&x.top&&x.t<=v.t).pop()||{}).n||'';push({type:'music',sev:'bad',msg:`Music (${m.src.split('/').pop()}, ${Math.round((m.end-m.t)/1000)}s) plays over speech (${v.src.split('/').pop()}) for ${(ov/1000).toFixed(1)}s`},Math.max(m.t,v.t),n)}}
+  const vs=run.aud.filter(a=>!isMusic(a)).sort((a,b)=>a.t-b.t);for(let i=1;i<vs.length;i++){const ov=vs[i-1].end-vs[i].t;if(ov>400&&vs[i-1].src!==vs[i].src)push({type:'music',sev:'check',msg:`Two voice clips overlap for ${(ov/1000).toFixed(1)}s (${vs[i-1].src.split('/').pop()} and ${vs[i].src.split('/').pop()})`},vs[i].t,'')}}
  // lines with no recorded clip (the app fell back to the device voice)
  {const seenT=new Set();for(const e of ev)if(e.k==='tts'&&e.text&&e.text.trim().length>1){const k=e.who+e.text;if(seenT.has(k))continue;seenT.add(k);const n=(ev.filter(x=>x.k==='step'&&x.top&&x.t<=e.t).pop()||{}).n||'';push({type:'voice',sev:'check',msg:`No recorded clip for ${e.who==='a'?'Aara':e.who==='m'?'the friend':'a guest'}: "${e.text.slice(0,80)}" (device voice used)`},e.t,n)}}
  // statue game: nobody talks while frozen; claps really happen
@@ -129,7 +138,7 @@ function toddler(run){const ev=run.ev;if(!ev.length)return{moments:[],buckets:[]
 
 const fm=t=>Math.floor(t/60000)+':'+String(Math.floor(t/1000)%60).padStart(2,'0');
 const H=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const TYPEN={statue:'Statue / clap game',voice:'Voice clip missing',overlap:'Art overlapping',offscreen:'Off screen',undefined:'Broken text',empty:'Empty line',notdrawn:'Said but not drawn',leftover:'Prop left showing',steps:'Step skipped / out of order',transform:'Transform',stuck:'Stuck / not finished'};
+const TYPEN={music:'Music over speech',statue:'Statue / clap game',voice:'Voice clip missing',overlap:'Art overlapping',offscreen:'Off screen',undefined:'Broken text',empty:'Empty line',notdrawn:'Said but not drawn',leftover:'Prop left showing',steps:'Step skipped / out of order',transform:'Transform',stuck:'Stuck / not finished'};
 function report(all){
  const css=`body{font:16px/1.45 system-ui,sans-serif;max-width:980px;margin:20px auto;padding:0 14px;color:#222}h1{font-size:26px}h2{margin-top:34px;border-bottom:3px solid #ffb627;padding-bottom:4px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f6f1e4}.bad{background:#fde3e0}.check{background:#fff6d6}.pill{display:inline-block;padding:1px 8px;border-radius:9px;font-size:13px;background:#eee}img{width:240px;border-radius:6px;display:block}.tl{font-size:22px;letter-spacing:2px;word-break:break-all}.ok{color:#1a7f3c;font-weight:700}.small{font-size:13px;color:#666}`;
  let h=`<!doctype html><meta charset=utf-8><title>Aara robot tester report</title><style>${css}</style><h1>Aara robot tester report</h1><p class=small>Made ${new Date().toISOString().slice(0,16).replace('T',' ')} UTC. The robot plays each show on several paths and flags likely problems. "Check" = look at the picture and decide. "Bad" = almost certainly a bug. Toddler marks are a rule-based guess, not real children; your Stats page shows where real kids stop.</p>`;

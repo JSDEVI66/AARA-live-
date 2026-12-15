@@ -41,6 +41,6 @@ runSteps=async function(steps,node){
   if(top||['act','transform','get','move','dance'].includes(s[0]))await window.qaStep(Object.assign({},e,{snap:Q.snap()}));
  }};
 const _fin=finish;finish=async function(d){Q.ev.push({k:'finish',ok:!!d,t:T()});await _fin.apply(this,arguments);Q.done=true;Q.finishedOk=!!d};
-Q.reset=()=>{Q.ev=[];Q.done=false;Q.t0=Date.now();Q.seen=new Set()};
+Q.reset=()=>{window.__aud.length=0;Q.ev=[];Q.done=false;Q.t0=Date.now();Q.seen=new Set()};
 Q.start=async(file)=>{const d=await (await fetch('content/episodes/'+file)).json();EPD=d;SK=SIDE[d.sidekick]||SIDE.pip;S.ep=file;unlockAudio();play()};
 })();

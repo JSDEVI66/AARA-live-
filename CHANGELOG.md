@@ -11,6 +11,9 @@ Newest first. Every change gets a line here.
 - New voices for Pip's Lost Feathers (episode 1): Aara and Pip re-recorded (folders audio/*-v2). Other episodes keep the old voices until their new clips are made.
 - Home: skill tags on the featured show (Counting, Adding, Shapes...) and a filter row so parents can list shows by skill.
 
+## Dec 15
+- Robot tester: now flags music playing over speech (uses real clip lengths), statue/clap checks, missing voice clips, girl/boy and age options.
+
 ## Dec 14
 - Robot tester (tester/ folder, not part of the app): plays a show on 4 paths and reports overlapping art, off-screen things, broken text, said-but-not-drawn, leftover drawings, skipped steps, failed transforms, stuck shows, missing voice clips, plus a guessed "toddler view" of exciting and boring moments. See tester/README.md.
 - Stats: now records the scene where a child stops and minutes actually watched (pauses excluded). Dashboard shows average minutes, and a scene-by-scene "Where they stopped" table.
