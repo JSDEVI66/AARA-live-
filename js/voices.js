@@ -6,8 +6,8 @@ const CLIPS={};let curAudio=null;
 const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
 function skKey(){return Object.keys(SIDE).find(x=>SIDE[x]===SK||SIDE[x]===Object.getPrototypeOf(SK))||''}
 const CLIPP={};
-/* Episode 1 has new voices (folders *-v2): Aara + Pip. Other episodes keep the old clips until their new ones are made. */
-const V2=['pip','aara-girl','aara-boy'],v2=k=>(typeof EPD!=='undefined'&&EPD&&EPD.id==='ep01'&&V2.includes(k))?k+'-v2':k;
+/* Episodes 1 and 8 (Number Town) have new voices (folders *-v2): Aara + Pip (+ Number Town folks, see ntvoice.js). Other episodes keep the old clips until their new ones are made. */
+const V2=['pip','aara-girl','aara-boy'],V2EPS=['ep01','ep08'],v2=k=>(typeof EPD!=='undefined'&&EPD&&V2EPS.includes(EPD.id)&&V2.includes(k))?k+'-v2':k;
 function loadClips(k){if(!k||CLIPS[k])return CLIPP[k];CLIPS[k]={};return CLIPP[k]=fetch(`audio/${k}/index.json`).then(r=>r.ok?r.json():[]).then(a=>{a.forEach(h=>CLIPS[k][h]=1)}).catch(()=>{})}
 const clipsReady=k=>Promise.race([loadClips(k)||Promise.resolve(),sleep(3000)]);
 function playClip(src){return new Promise(res=>{const a=new Audio(src);curAudio=a;let done=false;const fin=()=>{if(!done){done=true;curAudio=null;res()}};

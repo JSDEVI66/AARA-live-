@@ -1,5 +1,5 @@
 /* Aara Live: Number Town numbers talk. Step ["n", number, text]: the number bounces and its mouth moves while its own
-   pre-recorded voice plays (audio/nt<number>/, Kokoro clips made ahead of time, sentence by sentence).
+   pre-recorded voice plays (audio/nt<number>-v2/, Qwen3-TTS clips: kid voice 1-3, woman 7/9/10, man 4/5/8/11/13 made ahead of time, sentence by sentence).
    If the number is not on screen it pops up in the corner to speak. Falls back to the device voice if a clip is missing. */
 'use strict';
 const NTNAME={1:'One',2:'Two',3:'Three',4:'Uncle Four',5:'Uncle Five',6:'Postmaster Six',7:'Mom Seven',13:'Dad Thirteen',8:'Eight',9:'Doctor Nine',10:'Nurse Ten',11:'Eleven'};
@@ -11,7 +11,7 @@ function ntDevice(n,t){return new Promise(res=>{if(!('speechSynthesis' in window
  const u=new SpeechSynthesisUtterance(t),v=mvoice||voice;if(v)u.voice=v;u.lang=v?v.lang:'en-US';u.rate=1;u.pitch=NTPITCH[n]||1;
  let d=false;const f=()=>{if(!d){d=true;res()}};u.onend=f;u.onerror=f;setTimeout(f,2000+t.length*90);speechSynthesis.cancel();speechSynthesis.speak(u)})}
 async function nsay(n,text){
- const k='nt'+n;await clipsReady(k);const C=CLIPS[k]||{},raw=fill(text);
+ const k='nt'+n+'-v2';await clipsReady(k);const C=CLIPS[k]||{},raw=fill(text);
  const sents=raw.split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(x=>/[A-Za-z0-9]/.test(x));
  const ok=sents.length&&sents.every(x=>C[fnv(x)]);
  do{await gate();interrupted=false;
@@ -25,4 +25,4 @@ async function nsay(n,text){
 const _runStepsN=runSteps;
 runSteps=async function(steps,node){for(const s of steps){if(s[0]==='n'){await gate();await nsay(s[1],s[2])}else await _runStepsN([s],node)}};
 // preload every number's clips with the episode
-const _useSideN=useSide;useSide=function(k){_useSideN(k);if(EPD&&EPD.collect)for(const n in NTNAME)if(n!=='6')loadClips('nt'+n)};
+const _useSideN=useSide;useSide=function(k){_useSideN(k);if(EPD&&EPD.collect)for(const n in NTNAME)if(n!=='6')loadClips('nt'+n+'-v2')};

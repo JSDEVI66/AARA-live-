@@ -39,3 +39,7 @@ Newest first. Every change gets a line here.
 - "Let's dance, everybody!" intro. Ziggy colour line fixed.
 - Tukku transforms into race car or tow truck on screen. Rusty clues are drawn (prints, mud, treehouse, raccoon).
 - Closing the laptop lid pauses; Continue / Start again on return.
+
+## Dec 15 (Number Town new voices)
+- Number Town: Park Day now uses the new locked voices: Aara (sweet-b), Pip, and three shared voices for the number characters (kid for 1, 2, 3 with tiny pitch shifts; warm woman for Mom Seven, Doctor Nine, Nurse Ten; gentle man for Uncles Four and Five, Dad Thirteen, Eight, Eleven).
+- New clips in audio/nt<N>-v2, plus new lines added to audio/aara-*-v2 and audio/pip-v2. Old clips stay as fallback for other episodes.
