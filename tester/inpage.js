@@ -35,7 +35,7 @@ const _rs=runSteps;
 runSteps=async function(steps,node){
  const top=!!node&&steps===node.steps;
  for(let i=0;i<steps.length;i++){const s=steps[i];
-  const e={k:'step',n:node&&node.id,top,i,of:steps.length,kind:s[0],arg:typeof s[1]==='string'?s[1]:'',t:T()};Q.ev.push(e);
+  const e={k:'step',n:node&&node.id,top,i,of:steps.length,kind:s[0],arg:typeof s[1]==='string'?s[1]:'',num:typeof s[1]==='number'?s[1]:undefined,txt:typeof s[2]==='string'?s[2]:'',t:T()};Q.ev.push(e);
   await _rs([s],node);
   e.t2=T();
   if(top||['act','transform','get','move','dance'].includes(s[0]))await window.qaStep(Object.assign({},e,{snap:Q.snap()}));

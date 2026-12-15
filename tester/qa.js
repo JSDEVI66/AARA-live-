@@ -83,7 +83,7 @@ async function runEp(browser,file,runs){
   const out=await page.evaluate(()=>({aud:window.__aud.map(a=>({src:a.src,len:a.len,t:a.t-__qa.t0,end:a.end-__qa.t0})),ev:__qa.ev,done:__qa.done,ok:__qa.finishedOk,route:typeof ROUTE!=='undefined'?ROUTE:{},nodes:(EPD.nodes||[]).map(n=>n.id),title:EPD.title,mins:EPD.minutes}));
   res.title=out.title;res.minutes=out.mins;
   const run={aud:out.aud,tag:r.tag,label:r.label,policy:r.policy,stuck,done:out.done&&out.ok,ev:out.ev,steps:cur.steps,route:out.route,nodes:out.nodes,stuckImg:stuck?file.slice(0,4)+`/${r.tag}-STUCK.jpg`:null};
-  analyse(run);res.runs.push(run);try{fs.writeFileSync(path.join(OUT,file.slice(0,4),`script-${r.tag}.txt`),run.ev.filter(e=>e.k==='say'||e.k==='listen'||(e.k==='step'&&e.top&&e.i===0)).map(e=>e.k==='say'?`${fm(e.t)}  ${e.who==='a'?'AARA':e.who==='m'?'FRIEND':'GUEST'}: ${e.text}`:e.k==='listen'?`${fm(e.t)}  [child chooses: ${e.labels.join(' / ')}]`:`\n== scene ${e.n} ==`).join('\n'))}catch(e){}
+  analyse(run);res.runs.push(run);try{fs.writeFileSync(path.join(OUT,file.slice(0,4),`script-${r.tag}.txt`),run.ev.filter(e=>e.k==='say'||e.k==='listen'||(e.k==='step'&&(e.top&&e.i===0||e.kind==='n'||e.kind==='act'))).map(e=>e.k==='step'&&e.kind==='n'?`${fm(e.t)}  NUMBER ${e.num}: ${e.txt}`:e.k==='step'&&e.kind==='act'?`${fm(e.t)}  [draws/acts: ${e.arg}]`:e.k==='say'?`${fm(e.t)}  ${e.who==='a'?'AARA':e.who==='m'?'FRIEND':'GUEST'}: ${e.text}`:e.k==='listen'?`${fm(e.t)}  [child chooses: ${e.labels.join(' / ')}]`:`\n== scene ${e.n} ==`).join('\n'))}catch(e){}
   if(r.next)await page.evaluate(()=>{document.querySelector('#home')&&0});
  }
  res.errors=[...new Set(errors)];await ctx.close();return res}
@@ -189,7 +189,7 @@ function report(all){
     const ex=r.steps.filter(s=>s.e.kind==='transform'||s.e.kind==='dance'||s.e.kind==='move').length;h+=`<p class=small>Exciting moments the robot saw: ${ex} (moves, dances, transforms), plus ${t.excited} lively 10-second blocks.</p>`}
    if(r.steps.some(s=>s.img&&!s.D.length)){h+=`<details><summary>Step-by-step pictures (${r.steps.filter(s=>s.img).length})</summary>`;for(const s of r.steps)if(s.img)h+=`<div style="display:inline-block;margin:4px"><img loading=lazy src="${s.img}"><span class=small>${fm(s.e.t)} ${H(s.e.n||'')} ${H(s.e.kind)}</span></div>`;h+='</details>'}}}
  fs.writeFileSync(path.join(OUT,'index.html'),h);
- fs.writeFileSync(path.join(OUT,'summary.json'),JSON.stringify(all.map(e=>({ep:e.file,errors:e.errors,runs:e.runs.map(r=>({label:r.label,done:r.done,defects:r.defects.map(({type,sev,msg,node,t,img})=>({type,sev,msg,node,t,img})),toddler:r.toddler}))})),null,1))}
+ fs.writeFileSync(path.join(OUT,'summary.json'),JSON.stringify(all.map(e=>({ep:e.file,errors:e.errors,runs:e.runs.map(r=>({steps:r.steps.filter(s=>s.img).map(s=>({t:s.e.t,kind:s.e.kind,arg:s.e.arg,node:s.e.n,img:s.img})),label:r.label,done:r.done,defects:r.defects.map(({type,sev,msg,node,t,img})=>({type,sev,msg,node,t,img})),toddler:r.toddler}))})),null,1))}
 
 (async()=>{
  await new Promise(r=>srv.listen(0,'127.0.0.1',r));fs.mkdirSync(OUT,{recursive:true});
