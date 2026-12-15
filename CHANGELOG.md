@@ -12,6 +12,7 @@ Newest first. Every change gets a line here.
 - Home: skill tags on the featured show (Counting, Adding, Shapes...) and a filter row so parents can list shows by skill.
 
 ## Dec 15
+- Robot tester: her corrections list is now permanent (tester/CORRECTIONS.md). New automatic checks: dead air in clips, wording rules, red+pink, action cues shown, Pip bump/sorry order, song cut short; video check script. Reports end with a "her listen" tick-list.
 - Robot tester: now flags music playing over speech (uses real clip lengths), statue/clap checks, missing voice clips, girl/boy and age options.
 
 ## Dec 14

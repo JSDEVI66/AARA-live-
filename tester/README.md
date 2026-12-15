@@ -16,6 +16,8 @@ lines that name something that was not drawn, drawings left on screen, steps ski
 console and loading errors, and lines with no recorded voice clip (device voice used).
 "Toddler view" marks each 10 seconds exciting or boring by rules. It is a guess, not real children.
 
+Her corrections: CORRECTIONS.md (the list the robot checks every run).  Video check: `python3 tester/video.py file.mp4 [--short]`.  Dead-air scan: `tester/silence.py audio-folder`.
+
 Files: `qa.js` (runner + report), `inpage.js` (recorder inside the page), `stubs.js` (fake voice so the clock can fast-forward).
 Nothing here is loaded by the app. The "said but not drawn" list is `DRAWN` at the top of `qa.js`: add a word and the drawing that proves it.
 

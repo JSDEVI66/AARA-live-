@@ -17,6 +17,14 @@ const DRAWN=[
  [/\btail\b.*(print|mark)|stray tail/i,/tailprint|hairclue/],[/puddle|mud/i,/puddle|prints/],[/gear ?box|box of gears/i,/gearbox/],[/\bmap\b/i,/tmap/],
  [/giant magnet|big magnet/i,/bigmag/],[/tunnel/i,/gate|bigmag/],[/tree (shakes|bump)|bonk|bumped the tree/i,/bump/]];
 const CLOSERS={squirrel:'sqout',bigmagnet:'bigmagnetoff',headfeather:'nohead'};
+
+/* her wording rules: [regex, message]. Add new ones here and in CORRECTIONS.md */
+const NUMI={zero:0,one:1,two:2,three:3,four:4};
+const TEXTRULES=[[/grown-?ups?/i,'Says "grown-ups". Use "Parents".'],[/winnipeg/i,'Says "Winnipeg". Never in public copy.'],[/\btwins?\b/i,'Says "twins". Use "our kids".'],
+ [/\bclaps\b/i,'Says "claps". The cue word is "clap".'],[/\b(w+e+e+|whee+|hmm+|mmm+|ooh+|woo+hoo+)\b/i,'Sound-effect word in a line (it gets spelled out): '],
+ [/\b(colour|favourite|neighbour|grey|mum|centre)\b/i,'UK spelling. Use US English.'],[/unfreeze|unfroze|you can move now/i,'"Unfreeze" line. Pip stays silent until Spin.'],
+ [/(?:right after|comes after|what comes after|number after) (zero|one|two|three|four)\b/i,'"What comes next" starts too low (should start at 5 or more): '],
+ [/^(?:tap it or say it|say it,? or tap it)\.?$/i,'Line only says "say it or tap it" (say what to say?): ']];
 const BORING_TIPS={talk:'Long stretch of talking with nothing to tap or see. Add a tap game, a move, or a drawn moment.',long:'Very long sentence for a 3-5 year old. Split it or cut it.',repeat:'Same line again. Vary the words.',wait:'Child waits with nothing happening. Shorten the wait or add a gentle prompt.',slow:'Slow start. First tap or movement comes late.'};
 
 const inter=(a,b)=>{const x=Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0])),y=Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]));return x*y};
@@ -61,6 +69,7 @@ async function runEp(browser,file,runs){
   cur.steps.push(rec)});
  await fs.promises.mkdir(path.join(OUT,file.slice(0,4)),{recursive:true});
  await page.evaluate(fs.readFileSync(path.join(__dirname,'inpage.js'),'utf8'));
+ res.epNo=await page.evaluate(f=>{try{const e=EPS.find(x=>x.file===f);return e?{ok:/Episode\s+\d+/.test(epCard(e)),n:epNo(e)}:{ok:false}}catch(x){return{ok:false}}},file);
  for(const r of runs){
   cur={tag:r.tag,steps:[],shots:r.shots};
   await page.evaluate(([p])=>{__qa.reset();__qa.policy=p},[r.policy]);
@@ -71,7 +80,7 @@ async function runEp(browser,file,runs){
    if(st.done)break;if(st.n!==last){last=st.n;lastT=st.t}else if(st.t-lastT>150000){stuck=true;break}
    if(st.t>40*60000){stuck=true;break}}
   if(stuck){try{await page.screenshot({path:path.join(OUT,file.slice(0,4),`${r.tag}-STUCK.jpg`),type:'jpeg',quality:55})}catch(e){}}
-  const out=await page.evaluate(()=>({aud:window.__aud.map(a=>({src:a.src,t:a.t-__qa.t0,end:a.end-__qa.t0})),ev:__qa.ev,done:__qa.done,ok:__qa.finishedOk,route:typeof ROUTE!=='undefined'?ROUTE:{},nodes:(EPD.nodes||[]).map(n=>n.id),title:EPD.title,mins:EPD.minutes}));
+  const out=await page.evaluate(()=>({aud:window.__aud.map(a=>({src:a.src,len:a.len,t:a.t-__qa.t0,end:a.end-__qa.t0})),ev:__qa.ev,done:__qa.done,ok:__qa.finishedOk,route:typeof ROUTE!=='undefined'?ROUTE:{},nodes:(EPD.nodes||[]).map(n=>n.id),title:EPD.title,mins:EPD.minutes}));
   res.title=out.title;res.minutes=out.mins;
   const run={aud:out.aud,tag:r.tag,label:r.label,policy:r.policy,stuck,done:out.done&&out.ok,ev:out.ev,steps:cur.steps,route:out.route,nodes:out.nodes,stuckImg:stuck?file.slice(0,4)+`/${r.tag}-STUCK.jpg`:null};
   analyse(run);res.runs.push(run);
@@ -91,12 +100,25 @@ function analyse(run){
  else if(!run.done)push({type:'stuck',sev:'bad',msg:'Show ended early (error or quit) before the end'},0,'');
  // snapshot defects (dedupe)
  const seen=new Set();for(const s of run.steps)for(const d of s.D){const k=d.type+d.msg+s.e.n;if(seen.has(k))continue;seen.add(k);push(d,s.e.t,s.e.n,s.img)}
+ // dead air inside or at the start of a played clip
+ {const cs=require('child_process');const seenD=new Set();for(const a of run.aud){if(seenD.has(a.src))continue;seenD.add(a.src);const rel=decodeURIComponent(a.src.replace(/^https?:\/\/[^/]+/,'').split('?')[0]).replace(/^\//,'');let o='';try{o=cs.spawnSync('ffmpeg',['-hide_banner','-i',path.join(ROOT,rel),'-af','silencedetect=noise=-45dB:d=0.7','-f','null','-'],{encoding:'utf8'}).stderr||''}catch(e){}
+   const st=[...o.matchAll(/silence_start: ([\d.]+)/g)].map(m=>+m[1]),du=[...o.matchAll(/silence_duration: ([\d.]+)/g)].map(m=>+m[1]);
+   st.forEach((s,i)=>{const l=du[i]||0;if((s<0.3&&l>1.0)||(s>=0.3&&l>1.5))push({type:'deadair',sev:'check',msg:`Clip ${rel.split('/').slice(-2).join('/')} has ${l.toFixed(1)}s of silence ${s<0.3?'at the start':'at '+s.toFixed(1)+'s'}`},a.t,'')})}}
  // music must never play over speech
  {const isMusic=a=>/music|theme|song|beat|jingle|nttheme/i.test(a.src.split('/').slice(-3).join('/'));const sp=[...run.aud.filter(a=>!isMusic(a)),...ev.filter(e=>e.k==='tts').map(e=>({src:'device voice',t:e.t,end:e.t+350+400*(e.text||'').split(/\s+/).length}))];
   const seen2=new Set();for(const m of run.aud.filter(isMusic))for(const v of sp){const ov=Math.min(m.end,v.end)-Math.max(m.t,v.t);if(ov>600){const k=m.src+v.src;if(seen2.has(k))continue;seen2.add(k);const n=(ev.filter(x=>x.k==='step'&&x.top&&x.t<=v.t).pop()||{}).n||'';push({type:'music',sev:'bad',msg:`Music (${m.src.split('/').pop()}, ${Math.round((m.end-m.t)/1000)}s) plays over speech (${v.src.split('/').pop()}) for ${(ov/1000).toFixed(1)}s`},Math.max(m.t,v.t),n)}}
   const vs=run.aud.filter(a=>!isMusic(a)).sort((a,b)=>a.t-b.t);for(let i=1;i<vs.length;i++){const ov=vs[i-1].end-vs[i].t;if(ov>400&&vs[i-1].src!==vs[i].src)push({type:'music',sev:'check',msg:`Two voice clips overlap for ${(ov/1000).toFixed(1)}s (${vs[i-1].src.split('/').pop()} and ${vs[i].src.split('/').pop()})`},vs[i].t,'')}}
+ // her wording rules on every line
+ {const seenW=new Set();for(const l of ev.filter(e=>e.k==='say'&&e.text)){for(const [re,msg] of TEXTRULES){const m=l.text.match(re);if(!m)continue;const key=msg+l.text;if(seenW.has(key))continue;seenW.add(key);const n=(ev.filter(x=>x.k==='step'&&x.top&&x.t<=l.t).pop()||{}).n||'';push({type:'wording',sev:'check',msg:msg+(/:\s*$/.test(msg)?'\"'+l.text.slice(0,60)+'\"':' (\"'+l.text.slice(0,60)+'\")')},l.t,n)}}}
+ // action cues must be demonstrated on screen
+ for(const m of ev.filter(e=>e.k==='move'&&e.act!==undefined&&!e.act&&!e.demo))push({type:'demo',sev:'check',msg:`Action cue \"${m.big}\" has no character or prop showing it on screen`},m.t,'')
+ // Pip bump -> sorry -> intro order, and the song must play to its end
+ {const sayT=ev.filter(e=>e.k==='say'),bump=ev.find(e=>e.k==='step'&&e.kind==='act'&&e.arg==='bump');if(bump){const sorry=sayT.find(s=>s.t>=bump.t&&/sorry/i.test(s.text)),intro=sayT.find(s=>s.who==='m'&&/I'?m Pip|I am Pip/i.test(s.text));if(!sorry)push({type:'order',sev:'check',msg:'Friend bumps the tree but never says sorry'},bump.t,bump.n);else if(intro&&intro.t<sorry.t)push({type:'order',sev:'bad',msg:'Friend introduces himself before saying sorry to the tree'},intro.t,bump.n)}
+  for(const a of run.aud)if(/music|theme|song/i.test(a.src)&&a.len>5&&(a.end-a.t)<a.len*1000-800)push({type:'music',sev:'bad',msg:`Song ${a.src.split('/').pop()} was cut off after ${Math.round((a.end-a.t)/1000)}s of ${Math.round(a.len)}s`},a.t,'')}
  // lines with no recorded clip (the app fell back to the device voice)
  {const seenT=new Set();for(const e of ev)if(e.k==='tts'&&e.text&&e.text.trim().length>1){const k=e.who+e.text;if(seenT.has(k))continue;seenT.add(k);const n=(ev.filter(x=>x.k==='step'&&x.top&&x.t<=e.t).pop()||{}).n||'';push({type:'voice',sev:'check',msg:`No recorded clip for ${e.who==='a'?'Aara':e.who==='m'?'the friend':'a guest'}: "${e.text.slice(0,80)}" (device voice used)`},e.t,n)}}
+ // red and pink must never be offered together
+ for(const l of ev.filter(e=>e.k==='listen')){const L=l.labels.map(x=>x.toLowerCase());if(L.some(x=>/\bred\b/.test(x))&&L.some(x=>/\bpink\b/.test(x)))push({type:'colour',sev:'bad',msg:'Red and pink offered together: '+l.labels.join(', ')},l.t,'')}
  // statue game: nobody talks while frozen; claps really happen
  {const st=ev.filter(e=>e.k==='step'&&e.kind==='act'&&e.arg==='statue'),sp=ev.filter(e=>e.k==='step'&&e.kind==='act'&&e.arg==='spinon');
   st.forEach((s,i)=>{const end=(sp.find(x=>x.t>s.t)||{t:1e12}).t;const talk=ev.filter(e=>e.k==='say'&&e.t>(s.t2||s.t)&&e.t<end);if(talk.length)push({type:'statue',sev:'bad',msg:`Someone talks while the statues are frozen: "${talk[0].text.slice(0,70)}"`},talk[0].t,s.n)});
@@ -138,14 +160,17 @@ function toddler(run){const ev=run.ev;if(!ev.length)return{moments:[],buckets:[]
 
 const fm=t=>Math.floor(t/60000)+':'+String(Math.floor(t/1000)%60).padStart(2,'0');
 const H=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const TYPEN={music:'Music over speech',statue:'Statue / clap game',voice:'Voice clip missing',overlap:'Art overlapping',offscreen:'Off screen',undefined:'Broken text',empty:'Empty line',notdrawn:'Said but not drawn',leftover:'Prop left showing',steps:'Step skipped / out of order',transform:'Transform',stuck:'Stuck / not finished'};
+const TYPEN={wording:'Her wording rules',demo:'Action not shown',order:'Out of order',deadair:'Dead air in a clip',colour:'Colours',epno:'Episode number',music:'Music over speech',statue:'Statue / clap game',voice:'Voice clip missing',overlap:'Art overlapping',offscreen:'Off screen',undefined:'Broken text',empty:'Empty line',notdrawn:'Said but not drawn',leftover:'Prop left showing',steps:'Step skipped / out of order',transform:'Transform',stuck:'Stuck / not finished'};
+function listenList(){try{return fs.readFileSync(path.join(__dirname,'CORRECTIONS.md'),'utf8').split('\n').filter(l=>/^- \[listen\]/.test(l)).map(l=>l.replace(/^- \[listen\]\s*/,''))}catch(e){return[]}}
 function report(all){
  const css=`body{font:16px/1.45 system-ui,sans-serif;max-width:980px;margin:20px auto;padding:0 14px;color:#222}h1{font-size:26px}h2{margin-top:34px;border-bottom:3px solid #ffb627;padding-bottom:4px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f6f1e4}.bad{background:#fde3e0}.check{background:#fff6d6}.pill{display:inline-block;padding:1px 8px;border-radius:9px;font-size:13px;background:#eee}img{width:240px;border-radius:6px;display:block}.tl{font-size:22px;letter-spacing:2px;word-break:break-all}.ok{color:#1a7f3c;font-weight:700}.small{font-size:13px;color:#666}`;
  let h=`<!doctype html><meta charset=utf-8><title>Aara robot tester report</title><style>${css}</style><h1>Aara robot tester report</h1><p class=small>Made ${new Date().toISOString().slice(0,16).replace('T',' ')} UTC. The robot plays each show on several paths and flags likely problems. "Check" = look at the picture and decide. "Bad" = almost certainly a bug. Toddler marks are a rule-based guess, not real children; your Stats page shows where real kids stop.</p>`;
+ h+=`<h3>Your listen / look checklist (the robot can't judge these)</h3><ul>${listenList().map(x=>'<li>&#9744; '+H(x)+'</li>').join('')}</ul>`;
  h+='<table><tr><th>Show</th><th>Path</th><th>Finished</th><th>Bad</th><th>Check</th><th>Bored spots</th><th>Console errors</th></tr>';
  for(const e of all)for(const r of e.runs){const b=r.defects.filter(d=>d.sev==='bad').length,c=r.defects.length-b;h+=`<tr><td>${H(e.title||e.file)}</td><td>${H(r.label)}</td><td>${r.done?'<span class=ok>yes</span>':'<b>NO</b>'}</td><td>${b}</td><td>${c}</td><td>${r.toddler.bored||0}</td><td>${e.errors.length}</td></tr>`}
  h+='</table>';
  for(const e of all){h+=`<h2>${H(e.title||e.file)}</h2>`;
+  h+=`<p class=small>Episode number on the show card: ${e.epNo&&e.epNo.ok?'<span class=ok>yes (Episode '+e.epNo.n+')</span>':'<b>MISSING</b>'}</p>`;
   if(e.errors.length)h+=`<h3>Console / loading errors</h3><ul>${e.errors.map(x=>`<li>${H(x)}</li>`).join('')}</ul>`;
   for(const r of e.runs){h+=`<h3>Path: ${H(r.label)} <span class=small>(${r.toddler.mins} min, ${r.steps.length} steps checked)</span></h3>`;
    const seen=new Set();const rows=r.defects.filter(d=>{const k=d.type+d.msg;if(seen.has(k))return false;seen.add(k);return true});

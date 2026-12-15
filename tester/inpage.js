@@ -23,7 +23,7 @@ const _say=say;say=async function(who,text){const t=T();const r=await _say.apply
 const _tts=speak;speak=function(who,text){Q.ev.push({k:'tts',who,text,t:T()});return _tts.apply(this,arguments)};
 const _sfx=sfx;sfx=function(n){Q.ev.push({k:'sfx',n,t:T()});return _sfx.apply(this,arguments)};
 const _getF=getF;getF=function(n){Q.ev.push({k:'get',n,t:T()});return _getF.apply(this,arguments)};
-const _mb=moveBreak;moveBreak=function(b,s,secs,l){Q.ev.push({k:'move',big:b,secs,t:T()});return _mb.apply(this,arguments)};
+const _mb=moveBreak;moveBreak=function(b,s,secs,l){const e={k:'move',big:b,secs,t:T()};Q.ev.push(e);setTimeout(()=>{const st=document.getElementById('stage'),d=document.getElementById('demo');e.act=(st&&st.dataset.act)||'';e.demo=!!(d&&d.className&&d.innerHTML)},2500);return _mb.apply(this,arguments)};
 const _listen=listen;listen=function(q,ms){
  const key=q.choices.map(c=>c.lab).join('|');Q.ev.push({k:'listen',labels:q.choices.map(c=>c.lab),ms,t:T()});
  const pol=Q.policy,p=_listen(q,ms),first=!Q.seen.has(key);Q.seen.add(key);
