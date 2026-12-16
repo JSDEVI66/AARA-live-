@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free printables: Aara Live colouring sheets</title>
+<meta name="description" content="Free colouring sheets from Aara Live: Number Town friends, Pip, and Aara. Print at home. Add your child's name to Pip.">
+<meta property="og:title" content="Free Aara Live colouring sheets"><meta property="og:image" content="https://aaralive.pages.dev/art/og-share.jpg"><meta property="og:type" content="website">
+<link rel="icon" href="art/icon.svg"><link rel="stylesheet" href="css/site.css">
+<style>
+.sheet{position:relative;background:#fff;border-radius:16px;padding:10px;max-width:460px;margin:12px auto;text-align:center;color:#000}
+.sheet h2{color:#000;margin:.2em 0}.sheet img{width:100%;display:block}
+.belly{position:absolute;left:0;right:0;top:79%;text-align:center;font:800 clamp(1.4rem,6vw,2.4rem)/1 Inter,Quicksand,sans-serif;color:#fff;-webkit-text-stroke:2px #000;paint-order:stroke fill;word-break:break-word;padding:0 22%}
+@media print{body{background:#fff}.wrap>*:not(#ps){display:none!important}.sheet{max-width:7.5in;margin:0 auto;padding:0}.sheet img{height:9in;width:auto;margin:0 auto}.belly{font-size:34pt}}
+</style></head><body><div class="wrap">
+<h1>Free colouring sheets</h1>
+<p>From Aara Live. For ages 3 to 4. Ask a Parent to print. No sign-up, no email.</p>
+<div class="row"><a class="btn" href="printables/number-town-colouring.pdf" download>⬇ Download all 5 pages (PDF)</a><a class="btn ghost" href="./?s=printables">▶ Play Aara Live</a></div>
+<p class="small">Inside: Number Town friends One to Ten, a count-and-draw page, Pip the peacock, and Aara (girl and boy).</p>
+<h2>Make Pip's page special</h2>
+<p>Type your child's first name and it appears on Pip's tummy. It stays in your browser: nothing is sent or saved.</p>
+<label for="nm">Child's first name</label><input id="nm" maxlength="12" placeholder="Pip" autocomplete="off">
+<div id="ps"><div class="sheet"><h2>Pip the Peacock!</h2><div style="position:relative"><img src="printables/pip-line.png" alt="Pip the peacock to colour"><div class="belly" id="bl">Pip</div></div></div>
+<div class="row" style="justify-content:center"><button class="btn" id="pr">🖨 Print this page</button></div></div>
+<h2>Follow Aara</h2>
+<div class="row"><a class="btn ghost" href="https://www.facebook.com/profile.php?id=61597148356058" rel="noopener">Facebook</a><a class="btn ghost" href="https://www.instagram.com/aaralive.kids" rel="noopener">Instagram @aaralive.kids</a><a class="btn ghost" href="https://youtu.be/QHpYlCXRu4Q" rel="noopener">YouTube</a></div>
+<p class="small">Free to print and share with your family or class. Please keep the Aara Live footer on the page.</p>
+</div>
+<script>
+const nm=document.getElementById('nm'),bl=document.getElementById('bl');
+try{const n=(JSON.parse(localStorage.getItem('aara.v1')||'{}').name||'').trim();if(n&&n.length<=12){nm.value=n}}catch(e){}
+function up(){bl.textContent=nm.value.trim()||'Pip'}nm.addEventListener('input',up);up();
+document.getElementById('pr').onclick=()=>print();
+</script></body></html>
