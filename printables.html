@@ -5,20 +5,28 @@
 <meta property="og:title" content="Free Aara Live colouring sheets"><meta property="og:image" content="https://aaralive.pages.dev/art/og-share.jpg"><meta property="og:type" content="website">
 <link rel="icon" href="art/icon.svg"><link rel="stylesheet" href="css/site.css">
 <style>
-.sheet{position:relative;background:#fff;border-radius:16px;padding:10px;max-width:460px;margin:12px auto;text-align:center;color:#000}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.sheet{position:relative;background:#fff;border-radius:16px;padding:10px;text-align:center;color:#000}.cap{font-weight:800;margin-top:6px;font-size:.95rem}
 .sheet h2{color:#000;margin:.2em 0}.sheet img{width:100%;display:block}
-.belly{position:absolute;left:0;right:0;top:79%;text-align:center;font:800 clamp(1.4rem,6vw,2.4rem)/1 Inter,Quicksand,sans-serif;color:#fff;-webkit-text-stroke:2px #000;paint-order:stroke fill;word-break:break-word;padding:0 22%}
-@media print{body{background:#fff}.wrap>*:not(#ps){display:none!important}.sheet{max-width:7.5in;margin:0 auto;padding:0}.sheet img{height:9in;width:auto;margin:0 auto}.belly{font-size:34pt}}
+.belly{position:absolute;left:0;right:0;top:79%;text-align:center;font:800 clamp(.9rem,3.2vw,1.5rem)/1 Inter,Quicksand,sans-serif;color:#fff;-webkit-text-stroke:2px #000;paint-order:stroke fill;word-break:break-word;padding:0 22%}
+@media print{body{background:#fff}body *{visibility:hidden}#ps,#ps *{visibility:visible}#ps{position:absolute;left:0;top:0;width:7.5in;padding:0}#ps img{width:auto;height:9in;margin:0 auto}.belly{font-size:34pt!important}.cap{display:none}}
 </style></head><body><div class="wrap">
 <h1>Free colouring sheets</h1>
 <p>From Aara Live. For ages 3 to 4. Ask a Parent to print. No sign-up, no email.</p>
 <div class="row"><a class="btn" href="printables/number-town-colouring.pdf" download>⬇ Download all 5 pages (PDF)</a><a class="btn ghost" href="./?s=printables">▶ Play Aara Live</a></div>
 <p class="small">Inside: Number Town friends One to Ten, a count-and-draw page, Pip the peacock, and Aara (girl and boy).</p>
+<h2>All 5 pages</h2>
+<div class="pages">
+<div class="sheet"><img src="printables/page1.webp" alt="Page 1: Number Town friends One to Six" loading="lazy"><div class="cap">1 · Number Town friends</div></div>
+<div class="sheet"><img src="printables/page2.webp" alt="Page 2: Seven to Ten, count and draw" loading="lazy"><div class="cap">2 · Count and colour</div></div>
+<div class="sheet" id="ps"><div style="position:relative"><img src="printables/pip-line.png" alt="Pip the peacock to colour"><div class="belly" id="bl">Pip</div></div><div class="cap">3 · Pip the peacock</div></div>
+<div class="sheet"><img src="printables/page4.webp" alt="Page 4: Aara, girl" loading="lazy"><div class="cap">4 · Aara (girl)</div></div>
+<div class="sheet"><img src="printables/page5.webp" alt="Page 5: Aara, boy" loading="lazy"><div class="cap">5 · Aara (boy)</div></div>
+</div>
+<div class="row" style="justify-content:center"><a class="btn" href="printables/number-town-colouring.pdf" download>⬇ Download all 5 pages (PDF)</a></div>
 <h2>Make Pip's page special</h2>
-<p>Type your child's first name and it appears on Pip's tummy. It stays in your browser: nothing is sent or saved.</p>
+<p>Type your child's first name and it appears on Pip's tummy (page 3 above). It stays in your browser: nothing is sent or saved.</p>
 <label for="nm">Child's first name</label><input id="nm" maxlength="12" placeholder="Pip" autocomplete="off">
-<div id="ps"><div class="sheet"><h2>Pip the Peacock!</h2><div style="position:relative"><img src="printables/pip-line.png" alt="Pip the peacock to colour"><div class="belly" id="bl">Pip</div></div></div>
-<div class="row" style="justify-content:center"><button class="btn" id="pr">🖨 Print this page</button></div></div>
+<div class="row"><button class="btn" id="pr">🖨 Print Pip's page</button></div>
 <h2>Follow Aara</h2>
 <div class="row"><a class="btn ghost" href="https://www.facebook.com/profile.php?id=61597148356058" rel="noopener">Facebook</a><a class="btn ghost" href="https://www.instagram.com/aaralive.kids" rel="noopener">Instagram @aaralive.kids</a><a class="btn ghost" href="https://youtu.be/QHpYlCXRu4Q" rel="noopener">YouTube</a></div>
 <p class="small">Free to print and share with your family or class. Please keep the Aara Live footer on the page.</p>
