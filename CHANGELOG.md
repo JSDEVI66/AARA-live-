@@ -13,6 +13,8 @@ Newest first. Every change gets a line here.
 - Removed: stolen-metal mystery, giant tunnel magnet, Jumbo visit, reading sign, spelling map, sing-along, ferry/ramp, toaster joke, M sticker. About 7 to 8 minutes now.
 - Second magnet set (leaf and sock) plays on about every other run and always on a repeat.
 - New Aara and Tukku voice clips for the whole show.
+## Dec 16 (free printables)
+- New page /printables.html: free colouring sheets (12-page PDF: Number Town friends One to Ten, count-and-draw (Seven to Eleven: Ambulance Driver Eight, Delivery Boy Eleven), then one big tall page each for Pip, Aara girl, Aara boy, Bunny, Ziggy, Jumbo, Luna, Rusty, Tukku and Aara girl+boy together, each with a small coloured picture in the corner to copy; every page also downloads on its own). Name box at the top puts a child's first name on any character and prints it; it stays in the browser, nothing is sent or saved.
 
 ## Dec 14 (Pip clean-up)
 - Pip's Lost Feathers: Pip now bumps the tree as he comes in, says sorry to the tree, then introduces himself.
