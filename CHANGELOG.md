@@ -7,6 +7,10 @@ Newest first. Every change gets a line here.
 
 - New voices for the other episodes (Aara + remaining friends). Episode 1 done; the rest wait for clips.
 
+## Dec 16 (menu order)
+- Printables page: child name now prints top-left in a calligraphy font (Dancing Script, self-hosted, OFL) on every character page.
+- Home menu: Share with a friend, Follow Aara and a new Free printables link now sit at the top; How to watch and For parents next; Add to Home Screen, For teachers, About and Privacy moved to the bottom. sw v78.
+
 ## Dec 16 (free printables)
 - New page /printables.html: free colouring sheets (12-page PDF: Number Town friends One to Ten, count-and-draw (Seven to Eleven: Ambulance Driver Eight, Delivery Boy Eleven), then one big tall page each for Pip, Aara girl, Aara boy, Bunny, Ziggy, Jumbo, Luna, Rusty, Tukku and Aara girl+boy together, each with a small coloured picture in the corner to copy; every page also downloads on its own). Name box at the top puts a child's first name on any character and prints it; it stays in the browser, nothing is sent or saved.
 
@@ -64,3 +68,4 @@ Newest first. Every change gets a line here.
 - Number Town clinic scene: Two now sits between Doctor Nine and Nurse Ten, Nurse Ten walks in after the right answer (so the answer isn't shown early), the star band-aid appears on the red scrape, calm background instead of the traffic light, shorter caption lines.
 - Number Town clinic: Two's red scrape now shows at the clinic before the star band-aid covers it.
 - Number Town walk: a road with a zebra crossing and sidewalk is now drawn when Aara talks about stopping at the road, and it goes away at the park.
+- Printables name box: shows "up to 12 letters" and a live 0/12 counter so names fit when printed (PR 26).
