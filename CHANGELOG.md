@@ -8,6 +8,7 @@ Newest first. Every change gets a line here.
 - New voices for the other episodes (Aara + remaining friends). Episode 1 done; the rest wait for clips.
 
 ## Dec 16 (menu order)
+- Printables page: child name now prints top-left in a calligraphy font (Dancing Script, self-hosted, OFL) on every character page.
 - Home menu: Share with a friend, Follow Aara and a new Free printables link now sit at the top; How to watch and For parents next; Add to Home Screen, For teachers, About and Privacy moved to the bottom. sw v78.
 
 ## Dec 16 (free printables)
