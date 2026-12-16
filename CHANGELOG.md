@@ -68,3 +68,4 @@ Newest first. Every change gets a line here.
 - Number Town clinic scene: Two now sits between Doctor Nine and Nurse Ten, Nurse Ten walks in after the right answer (so the answer isn't shown early), the star band-aid appears on the red scrape, calm background instead of the traffic light, shorter caption lines.
 - Number Town clinic: Two's red scrape now shows at the clinic before the star band-aid covers it.
 - Number Town walk: a road with a zebra crossing and sidewalk is now drawn when Aara talks about stopping at the road, and it goes away at the park.
+- Printables name box: shows "up to 12 letters" and a live 0/12 counter so names fit when printed (PR 26).
