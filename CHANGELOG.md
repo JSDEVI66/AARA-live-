@@ -8,6 +8,7 @@ Newest first. Every change gets a line here.
 - New voices for the other episodes (Aara + remaining friends). Episode 1 done; the rest wait for clips.
 
 ## Dec 16 (Tukku and the Lost Gears)
+- End of every show: "Want to print this? 🖨" with that friend's coloring sheet preview, Print (child's saved name on it) and More sheets. New "Coloring sheets" item in the menu.
 - Tukku's episode rebuilt as one clear story: Tukku's 20 gears pop out when he transforms too fast and roll away. The child finds them (crossroads left/right, repair shed or car wash addition), then at the river bank picks a race car or a tow truck. Either way Tukku transforms on screen. The race car gets stuck in the mud, so he transforms again into the tow truck, and the magnet lesson (stick or no stick) pulls the gears out. Mud stays behind.
 - Opens straight on Tukku rolling in as a car and transforming. Gear Box counter ("n of 20") shows at the top the whole show. Gear intro, early promise, rumble before the river, co-pilot badge with the child's name, treasure map, fridge tip, Tukku coloring page button on the Parents card.
 - Removed: stolen-metal mystery, giant tunnel magnet, Jumbo visit, reading sign, spelling map, sing-along, ferry/ramp, toaster joke, M sticker. About 7 to 8 minutes now.

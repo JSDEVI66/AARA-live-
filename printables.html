@@ -42,4 +42,5 @@ const nm=document.getElementById('nm');
 try{const n=(JSON.parse(localStorage.getItem('aara.v1')||'{}').name||'').trim();if(n&&n.length<=12){nm.value=n}}catch(e){}
 function up(){const v=nm.value.trim();document.querySelectorAll('.nm').forEach(d=>{d.textContent=v||d.dataset.d})}nm.addEventListener('input',up);up();
 document.querySelectorAll('.pbtn').forEach(b=>b.onclick=async()=>{const c=b.closest('.sheet');const im=[...c.querySelectorAll('img')];im.forEach(i=>i.loading='eager');await Promise.all(im.map(i=>i.decode().catch(()=>{})));c.classList.add('pc');print();setTimeout(()=>c.classList.remove('pc'),800)});
+try{const u=new URLSearchParams(location.search),k=u.get('sheet');if(k){const c=k==='numtown'?document.querySelector('.sheet'):document.querySelector('.sheet[data-k="'+k+'"]');if(c){c.scrollIntoView();c.style.outline='4px solid #ffb81c';if(u.get('print')==='1'){const im=[...c.querySelectorAll('img')];im.forEach(i=>i.loading='eager');Promise.all(im.map(i=>i.decode().catch(()=>{}))).then(()=>{c.classList.add('pc');print();setTimeout(()=>c.classList.remove('pc'),800)})}}}}catch(e){}
 </script></body></html>
