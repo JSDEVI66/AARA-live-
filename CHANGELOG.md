@@ -7,6 +7,13 @@ Newest first. Every change gets a line here.
 
 - New voices for the other episodes (Aara + remaining friends). Episode 1 done; the rest wait for clips.
 
+## Dec 16 (Tukku and the Lost Gears)
+- Tukku's episode rebuilt as one clear story: Tukku's 20 gears pop out when he transforms too fast and roll away. The child finds them (crossroads left/right, repair shed or car wash addition), then at the river bank picks a race car or a tow truck. Either way Tukku transforms on screen. The race car gets stuck in the mud, so he transforms again into the tow truck, and the magnet lesson (stick or no stick) pulls the gears out. Mud stays behind.
+- Opens straight on Tukku rolling in as a car and transforming. Gear Box counter ("n of 20") shows at the top the whole show. Gear intro, early promise, rumble before the river, co-pilot badge with the child's name, treasure map, fridge tip, Tukku coloring page button on the Parents card.
+- Removed: stolen-metal mystery, giant tunnel magnet, Jumbo visit, reading sign, spelling map, sing-along, ferry/ramp, toaster joke, M sticker. About 7 to 8 minutes now.
+- Second magnet set (leaf and sock) plays on about every other run and always on a repeat.
+- New Aara and Tukku voice clips for the whole show.
+
 ## Dec 14 (Pip clean-up)
 - Pip's Lost Feathers: Pip now bumps the tree as he comes in, says sorry to the tree, then introduces himself.
 - Claps are real: Aara and Pip clap (with a clap sound) once for each counted number.

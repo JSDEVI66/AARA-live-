@@ -180,7 +180,7 @@ const EPS=[
  {lv:'5-6',file:'ep05-lunas-lost-stars.json',title:"Luna's Lost Stars",sk:'luna',about:'Counting to 20, adding, patterns, rhymes, letter sounds. Magic!'},
  {lv:'6-7',file:'ep04-jumbos-balloon-party.json',title:"Jumbo and the Balloon Bandit",sk:'jumbo',about:'Adding to 20, ten frames, story problems, reading words, counting by twos.'},
  {lv:'6-7',file:'ep06-rustys-big-rescue.json',title:"Rusty and the Missing Badges",sk:'rusty',about:'Taking away, telling time, patterns, bigger numbers, reading words, counting by fives.'},
- {lv:'6-7',file:'ep07-tukkus-road-trip.json',title:"Tukku and the Mystery Magnet",sk:'tukku',about:'Adding to 20, left and right, spelling, counting by tens, reading words. Transform!'}];
+ {lv:'6-7',file:'ep07-tukkus-road-trip.json',title:"Tukku and the Lost Gears",sk:'tukku',about:'Adding, left and right, magnets (stick or no stick), counting by tens. Tukku transforms!'}];
 const WAIT=()=>(EPD.level&&EPD.level.wait)||9000;
 function curEp(){return EPS.find(x=>x.file===S.ep)||EPS.find(x=>x.lv===S.lv)||EPS[1]}
 const isNT=e=>/number-town/.test(e.file);

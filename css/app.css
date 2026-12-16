@@ -361,3 +361,4 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 #stage #aara.statue,#stage #mayil.statue,#stage #aara.statue *,#stage #mayil.statue *{animation:none!important}
 @keyframes turnround{0%{transform:scaleX(1)}25%{transform:scaleX(.04)}50%{transform:scaleX(-1)}75%{transform:scaleX(.04)}100%{transform:scaleX(1)}}
 #stage #aara.spin,#stage #mayil.spin{animation:turnround .9s ease-in-out infinite!important}
+#tray.ep7{top:9%;bottom:auto;max-width:70%;flex-wrap:nowrap;align-items:center;gap:2px;padding:3px 14px;border-radius:999px}#tray.ep7 span{height:min(3.6vh,2.5vw)}#tray .cnt{margin-right:8px;font:800 min(2.4vh,1.7vw) Quicksand,sans-serif;color:#fff3e0;white-space:nowrap}

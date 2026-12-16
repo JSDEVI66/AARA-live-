@@ -40,7 +40,7 @@ const GEN={
  skip5(){return skipBy(5,HARD?rnd(5,14):rnd(1,6))},
  skip10(){return skipBy(10,HARD?rnd(3,7):rnd(1,6))},
  add2(){const a=HARD?rnd(7,9):rnd(6,9),b=HARD?rnd(6,9):rnd(4,8),ans=a+b,c=numChoices(ans,[ans-2,ans-1,ans+1,ans+2,ans+10],HK());
-  return {...c,right:numRight(ans),tok:{qx:numW(a),qy:numW(b),qa:numW(ans),Qa:cap(numW(ans)),qten:numW(10-a),qleft:numW(b-(10-a))},board:signRow([String(a),'+',String(b),'=','?'])}},
+  return {...c,right:numRight(ans),tok:{qx:numW(a),qy:numW(b),qa:numW(ans),Qa:cap(numW(ans)),qn:String(ans),qten:numW(10-a),qleft:numW(b-(10-a))},board:signRow([String(a),'+',String(b),'=','?'])}},
  lr(){const d=pick(['left','right']),o=['left','right'];o.forEach(x=>PIC['w'+x]=tile(x.toUpperCase()));
   return {choices:o.map(x=>({pic:'w'+x,lab:'',ok:x===d})),right:[d],wrongw:[o.find(x=>x!==d)],opts:'left or right',tok:{qa:d,Qa:cap(d)},
    board:bigSVG(svgw(`<rect x="44" y="50" width="12" height="48" fill="#90a4ae"/><rect x="8" y="12" width="84" height="44" rx="10" fill="#1e88e5" stroke="#fff" stroke-width="4"/><path d="${d==='right'?'M22 34 H64 M54 22 L70 34 L54 46':'M78 34 H36 M46 22 L30 34 L46 46'}" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`))}}

@@ -79,7 +79,7 @@ const MITEM={
  gear:`<g transform="scale(1.35)"><circle r="14" fill="#ffb300" stroke="#e65100" stroke-width="2.5"/>${Array.from({length:8},(_,i)=>`<rect x="-2.6" y="-19" width="5.2" height="7" fill="#ffb300" stroke="#e65100" stroke-width="1.6" transform="rotate(${i*45})"/>`).join('')}<circle r="5" fill="#fff3e0" stroke="#e65100" stroke-width="1.5"/></g>`};
 function setMag(){const d=MAGD,mm=$('#mmag'),rp=$('#mrope');if(!mm)return;mm.setAttribute('transform',`translate(${d.mx} ${d.my}) scale(1.6)`);rp.setAttribute('x2',d.mx);rp.setAttribute('y2',d.my-8)}
 async function actMagIn(){ // Tukku the tow truck swings out his magnet
- const m=$('#mayil'),r=m.getBoundingClientRect(),want=innerWidth*.56,tipx=r.left+208/220*r.width;
+ const m=$('#mayil'),r=m.getBoundingClientRect(),want=innerWidth*((typeof EPD!=='undefined'&&EPD&&EPD.id==='ep07')?.74:.56),tipx=r.left+208/220*r.width;
  if(tipx>want){const tk=m.querySelector('#tkveh');spinWheels(tk,true);await slide(m,'0px 0px',(want-tipx)+'px 0px',1300);spinWheels(tk,false)}
  const [tx,ty]=hookPoint(),gy=748;const hk=m.querySelector('.hk');if(hk)hk.style.display='none';
  MAGD={tx,ty,gy,mx:tx+60,my:ty+40,items:{}};

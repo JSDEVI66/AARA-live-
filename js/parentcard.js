@@ -2,4 +2,4 @@
 'use strict';
 const TIP0=$('#tipText')?$('#tipText').textContent:'';
 const _finishPC=finish;
-finish=async function(){const r=await _finishPC.apply(this,arguments);try{const t=$('#tipText');if(t)t.textContent=(EPD&&EPD.tip)||TIP0}catch(e){}return r};
+finish=async function(){const r=await _finishPC.apply(this,arguments);try{const t=$('#tipText');if(t)t.textContent=(EPD&&EPD.tip)||TIP0;const cb=$('#colorBox');if(cb)cb.hidden=!(EPD&&EPD.id==='ep07')}catch(e){}return r};
