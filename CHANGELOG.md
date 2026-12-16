@@ -7,6 +7,9 @@ Newest first. Every change gets a line here.
 
 - New voices for the other episodes (Aara + remaining friends). Episode 1 done; the rest wait for clips.
 
+## Dec 16 (menu order)
+- Home menu: Share with a friend, Follow Aara and a new Free printables link now sit at the top; How to watch and For parents next; Add to Home Screen, For teachers, About and Privacy moved to the bottom. sw v78.
+
 ## Dec 16 (free printables)
 - New page /printables.html: free colouring sheets (12-page PDF: Number Town friends One to Ten, count-and-draw (Seven to Eleven: Ambulance Driver Eight, Delivery Boy Eleven), then one big tall page each for Pip, Aara girl, Aara boy, Bunny, Ziggy, Jumbo, Luna, Rusty, Tukku and Aara girl+boy together, each with a small coloured picture in the corner to copy; every page also downloads on its own). Name box at the top puts a child's first name on any character and prints it; it stays in the browser, nothing is sent or saved.
 

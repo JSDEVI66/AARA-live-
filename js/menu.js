@@ -46,7 +46,7 @@ function shareAara(){const u='https://wa.me/?text='+encodeURIComponent(SHARE_TXT
 $('#infoBack').onclick=()=>goHome();
 (function(){const m=$('#hmenu');
  /* friend faces as menu bullets */
- const FACE={tv:'pip',wall:'luna',laptop:'ziggy',phone:'bunny',reports:'jumbo',settings:'tukku',feedback:'rusty',share:'pip',install:'bunny',about:'luna',privacy:'jumbo',follow:'ziggy',teachers:'rusty'};
+ const FACE={tv:'pip',wall:'luna',laptop:'ziggy',phone:'bunny',reports:'jumbo',settings:'tukku',feedback:'rusty',share:'pip',install:'bunny',about:'luna',privacy:'jumbo',follow:'ziggy',teachers:'rusty',printables:'pip'};
  $$('#hmenu button[data-w],#hmenu button[data-lock],#hmenu button[data-i]').forEach(b=>{const k=b.dataset.w||b.dataset.lock||b.dataset.i,f=FACE[k],ic=b.querySelector('.ic');if(f&&ic)ic.innerHTML=`<img src="art/friends/${f}-happy.webp" alt="">`});if(FEEDBACK_URL)$('#fbItem').hidden=false;
  const close=()=>m.classList.remove('open');
  $('#menuBtn').onclick=()=>m.classList.add('open');$('#menuClose').onclick=close;
@@ -55,4 +55,5 @@ $('#infoBack').onclick=()=>goHome();
   if(b.dataset.lock)return grownUp(b.dataset.lock==='reports'?openReports:b.dataset.lock==='settings'?openSettings:()=>openInfo('feedback'));
   if(b.dataset.i==='share')return shareAara();
   if(b.dataset.i==='teachers'){location.href='teachers.html';return}
+  if(b.dataset.i==='printables'){location.href='printables.html';return}
   if(b.dataset.i)openInfo(b.dataset.i)}})();
