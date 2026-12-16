@@ -8,7 +8,7 @@ Newest first. Every change gets a line here.
 - New voices for the other episodes (Aara + remaining friends). Episode 1 done; the rest wait for clips.
 
 ## Dec 16 (free printables)
-- New page /printables.html: free colouring sheets (11-page PDF: Number Town friends One to Ten, count-and-draw, then one big page each for Pip, Aara girl, Aara boy, Bunny, Ziggy, Jumbo, Luna, Rusty and Tukku, each with a small coloured picture in the corner to copy; every page also downloads on its own). Name box at the top puts a child's first name on any character and prints it; it stays in the browser, nothing is sent or saved.
+- New page /printables.html: free colouring sheets (11-page PDF: Number Town friends One to Ten, count-and-draw (Seven to Eleven: Ambulance Driver Eight, Delivery Boy Eleven), then one big tall page each for Pip, Aara girl, Aara boy, Bunny, Ziggy, Jumbo, Luna, Rusty and Tukku, each with a small coloured picture in the corner to copy; every page also downloads on its own). Name box at the top puts a child's first name on any character and prints it; it stays in the browser, nothing is sent or saved.
 
 ## Dec 14 (Pip clean-up)
 - Pip's Lost Feathers: Pip now bumps the tree as he comes in, says sorry to the tree, then introduces himself.
