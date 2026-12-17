@@ -39,7 +39,7 @@
  <div class="hero duo"><div data-av="girl"></div><div data-av="boy"></div></div>
  <h1>Welcome to Aara Live!</h1>
  <p>Aara is a little star friend with a halo of light. Together with animal friends, Aara tells your child a story, sings, dances, and plays counting, color, shape and letter games.</p>
- <ul class="ticks"><li>Your child answers out loud or by tapping</li><li>Every show is about 7 minutes</li><li>No ads. No AI chat: every word is pre-written</li><li>Your child's voice is never recorded or saved</li></ul>
+ <ul class="ticks"><li>Your child answers out loud or by tapping</li><li>Every game is about 7 minutes</li><li>No ads. No AI chat: every word is pre-written</li><li>Your child's voice is never recorded or saved</li></ul>
  <div class="row"><button id="wGo" class="big">Let's set up (1 minute)</button></div>
 </div></section>
 <!-- STEP 1: AARA -->
@@ -60,7 +60,7 @@
  <p class="small">Aara says this name in the story. Leave it empty and Aara says "friend".</p>
  <h2>Child's age</h2>
  <div class="chips lvl"><button data-l="3-4" aria-pressed="false">3–4</button><button data-l="4-5" aria-pressed="false">4–5</button><button data-l="5-6" aria-pressed="false">5–6</button><button data-l="6-7" aria-pressed="false">6–7</button></div>
- <p class="small">Sets how hard the questions are and which show comes first. Your child can still play any show.</p>
+ <p class="small">Sets how hard the questions are and which game comes first. Your child can still play any show.</p>
  <div class="row"><button id="s2Next">Next</button><button class="ghost" data-go="setup">Back</button></div>
 </div></section>
 <!-- STEP 3: MIC -->
@@ -78,25 +78,25 @@
  <p class="step" id="watchStep">Step 4 of 4</p>
  <h1>Where will your child watch?</h1>
  <div class="how">
-  <details id="w-phone" open><summary>📱 Just the phone or tablet</summary><ol><li>Turn the phone sideways.</li><li>Turn the volume up.</li><li>Tap a show.</li></ol></details>
-  <details id="w-laptop"><summary>💻 Laptop</summary><ol><li>Open this link in Chrome.</li><li>Press F11 for full screen.</li><li>Allow the microphone when Chrome asks.</li><li>Tap a show.</li></ol></details>
+  <details id="w-phone" open><summary>📱 Just the phone or tablet</summary><ol><li>Turn the phone sideways.</li><li>Turn the volume up.</li><li>Tap a game.</li></ol></details>
+  <details id="w-laptop"><summary>💻 Laptop</summary><ol><li>Open this link in Chrome.</li><li>Press F11 for full screen.</li><li>Allow the microphone when Chrome asks.</li><li>Tap a game.</li></ol></details>
   <details id="w-tv"><summary>📺 TV</summary><ul><li><b>Android phone:</b> swipe down from the top, tap Cast, Smart View or Screen mirror, then pick your TV.</li><li><b>iPhone</b> (Apple TV or AirPlay TV): swipe down from the top right, tap Screen Mirroring, then pick your TV.</li><li><b>Laptop:</b> in Chrome, open the menu (⋮), then Cast, save and share, then Cast, and pick your TV. Or plug in an HDMI cable.</li><li>Keep the phone or laptop near your child so Aara can hear them.</li></ul></details>
   <details id="w-wall"><summary>🎥 Projector on a wall</summary><ul><li>Point the projector at a plain, light-colored wall and dim the lights.</li><li><b>Projector with Chromecast, Android TV or a streaming stick:</b> cast to it the same way as a TV (see TV).</li><li><b>Laptop:</b> plug the HDMI cable into the projector, open this link in Chrome and press F11.</li><li><b>Phone:</b> use Screen mirroring / Smart View if your projector supports it.</li><li>Projector speakers are often quiet: plug in a speaker, or keep the phone or laptop sound on.</li><li>Keep the phone or laptop near your child so Aara can hear them.</li></ul></details>
  </div>
- <div class="row"><button id="s4Done" class="big">Done, go to shows</button><button class="ghost" id="watchBack">Back</button></div>
+ <div class="row"><button id="s4Done" class="big">Done, go to games</button><button class="ghost" id="watchBack">Back</button></div>
 </div></section>
 <!-- HOME -->
 <section id="home" class="scr"><nav class="hmenu" id="hmenu" aria-label="Menu"><button class="ghost mclose" id="menuClose" aria-label="Close menu">✕</button><div class="brand"><img src="art/aara/girl-happy.webp" alt="" class="bimg"><div><span class="bname"><span class="aa">Aara</span> <em>Live</em><i class="spark">✨</i></span><span class="btag">Story · Songs · Games</span></div></div><p class="mh">Share and follow</p><button data-i="share"><i class="ic" style="--c:#ff6fa3">💌</i><span>Share with a friend</span></button><button data-i="follow"><i class="ic" style="--c:#ec407a">💌</i><span>Follow Aara</span></button><button data-i="printables"><i class="ic" style="--c:#ffb627">🖨️</i><span>Free printables</span></button><p class="mh">How to watch</p><button data-w="tv"><i class="ic" style="--c:#7c6cff">📺</i><span>TV</span></button><button data-w="wall"><i class="ic" style="--c:#ff8a5c">🎥</i><span>Projector on a wall</span></button><button data-w="laptop"><i class="ic" style="--c:#36c2b4">💻</i><span>Laptop</span></button><button data-w="phone"><i class="ic" style="--c:#ff6fa3">📱</i><span>Mobile phone</span></button><p class="mh">For parents <span class="lock">🔒</span></p><button data-lock="reports"><i class="ic" style="--c:#ffb627">📊</i><span>Reports</span></button><button data-lock="settings"><i class="ic" style="--c:#8fa3ff">⚙️</i><span>Settings</span></button><button data-lock="feedback" id="fbItem" hidden><i class="ic" style="--c:#5cc8ff">💬</i><span>Send us feedback</span></button><p class="mh">About and privacy</p><button data-i="install"><i class="ic" style="--c:#36c2b4">📲</i><span>Add to Home Screen</span></button><button data-i="teachers"><i class="ic" style="--c:#29b6f6">🍎</i><span>For teachers</span></button><button data-i="about"><i class="ic" style="--c:#ffb627">💛</i><span>About Aara</span></button><button data-i="privacy"><i class="ic" style="--c:#7c6cff">🛡️</i><span>Privacy</span></button></nav><div class="col">
  <div class="topbar"><div class="hero" id="homeHero"></div><div class="tbtns"><button class="ghost" id="switchKid" aria-label="Who's watching? Switch or add a child">👋 Who's watching?</button><button class="ghost" id="menuBtn" aria-label="Menu">☰ Menu</button><button class="ghost" id="gear" aria-label="Settings for parents">⚙ Settings</button></div></div>
  <h1 id="hello">Hi friend!</h1>
- <p class="small intro">Tap a show to start. About 7 minutes each. Numbers, colors, shapes and letters change every time.</p>
+ <p class="small intro">Tap a game to start. About 7 minutes each. Numbers, colors, shapes and letters change every time.</p>
  <div class="homeMain"><div class="center"><div class="eps feat" id="epFeat"></div></div>
- <aside class="side"><h2>More shows</h2><div class="tagf" id="tagf" aria-label="Filter by skill"></div><div class="eps thumbs" id="eps"></div></aside></div>
+ <aside class="side"><h2>More games</h2><div class="tagf" id="tagf" aria-label="Filter by skill"></div><div class="eps thumbs" id="eps"></div></aside></div>
   <div class="box" id="lastSum" hidden></div>
- <button id="play" hidden>Play episode</button>
+ <button id="play" hidden>Play game</button>
 </div></section>
 <!-- INFO PAGES (about, privacy, install, feedback) -->
-<section id="info" class="scr"><div class="col"><div id="infoBody"></div><div class="row"><button id="infoBack" class="big">Back to shows</button></div></div></section>
+<section id="info" class="scr"><div class="col"><div id="infoBody"></div><div class="row"><button id="infoBack" class="big">Back to games</button></div></div></section>
 <!-- WHO'S WATCHING -->
 <section id="who" class="scr"><div class="col"><h1>Who's watching?</h1><div id="whoList" class="wgrid"></div></div></section>
 <!-- REPORTS -->
@@ -104,7 +104,7 @@
  <h1 id="repTitle">Reports</h1>
  <p class="small">Kept only on this device. Nothing is sent anywhere.</p>
  <div id="repBody"></div>
- <div class="row"><button id="repBack" class="big">Back to shows</button><button class="ghost" id="repClear">Clear reports</button></div>
+ <div class="row"><button id="repBack" class="big">Back to games</button><button class="ghost" id="repClear">Clear reports</button></div>
 </div></section>
 <!-- SETTINGS -->
 <section id="settings" class="scr"><div class="col">
@@ -122,7 +122,7 @@
  <p class="small">Words at the bottom of the screen. Great for early readers.</p>
  <h2>Sleep timer 🌙</h2>
  <div class="chips" id="sleepPick"><button data-m="0">Off</button><button data-m="15">15 min</button><button data-m="30">30 min</button><button data-m="45">45 min</button></div>
- <p class="small">When time is up, Aara finishes the show and says goodnight.</p>
+ <p class="small">When time is up, Aara finishes the game and says goodnight.</p>
  <h2>Favorite friend <span class="small">(optional)</span></h2>
  <p class="small">Set this once your child has met the friends. Their favorite's shows come first.</p>
  <div class="ftiles" id="favs"></div>
@@ -158,14 +158,14 @@
  <div id="choices"></div>
  <div id="cap"></div>
  <div id="hud"><span id="ear">Aara is listening… <span id="heard"></span></span><span id="micmode" class="mm"></span><span><button id="micbtn">Tap so Aara can hear</button> <button class="ghost" id="pauseBtn">Pause</button></span></div>
- <div id="pausecard"><div><h1>Paused</h1><div class="row" style="justify-content:center"><button id="resumeBtn">Keep playing</button><button class="ghost" id="quitBtn">End episode</button></div></div></div>
+ <div id="pausecard"><div><h1>Paused</h1><div class="row" style="justify-content:center"><button id="resumeBtn">Keep playing</button><button class="ghost" id="quitBtn">End game</button></div></div></div>
 </section>
 
 <!-- SUMMARY -->
 <section id="summary" class="scr"><div class="col">
  <h1>Today with Aara</h1>
  <div id="sumBody"></div>
- <div class="box" id="parentCard"><h2 style="margin:.1em 0">For Parents 💛</h2><p>Did your child enjoy it? Follow Aara for new shows, and share us with a friend.</p>
+ <div class="box" id="parentCard"><h2 style="margin:.1em 0">For Parents 💛</h2><p>Did your child enjoy it? Follow Aara for new games, and share us with a friend.</p>
   <div class="pcRow"><div class="pcLinks"><a class="pcb" href="https://youtu.be/pfhT3HTAIYU" target="_blank" rel="noopener">▶ YouTube</a><a class="pcb" href="https://www.facebook.com/profile.php?id=61597148356058" target="_blank" rel="noopener">Facebook</a><a class="pcb" href="https://www.instagram.com/aaralive.kids" target="_blank" rel="noopener">Instagram @aaralive.kids</a></div>
   <div class="pcQr"><img src="art/qr-links.svg" alt="QR code: all Aara links"><span class="small">Scan for all our links<br>aaralive.pages.dev/press</span></div></div></div>
  <div class="box"><b>Try today at home</b><br><span id="tipText">Count 5 spoons at dinner. Find 3 blue things. Draw circles in the sand or on paper. Hunt for things that start with today's letter.</span></div>
