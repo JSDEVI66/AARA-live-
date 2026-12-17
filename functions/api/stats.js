@@ -26,5 +26,6 @@ export async function onRequestGet({ request, env }) {
       if (l.list_complete) break; cursor = l.cursor;
     }
   }
+  try { out.print = JSON.parse((await env.STATS.get('p:tot')) || '{}'); } catch (e) { out.print = {}; }
   return j(out);
 }

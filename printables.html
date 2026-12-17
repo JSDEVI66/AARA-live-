@@ -42,5 +42,10 @@
 const nm=document.getElementById('nm');
 try{const n=(JSON.parse(localStorage.getItem('aara.v1')||'{}').name||'').trim();if(n&&n.length<=12){nm.value=n}}catch(e){}
 function up(){const v=nm.value.trim();const c=document.getElementById('cnt');if(c){c.textContent=nm.value.length+'/12'+(nm.value.length>=12?' (max)':'')}document.querySelectorAll('.nm').forEach(d=>{d.textContent=v||d.dataset.d})}nm.addEventListener('input',up);up();
-document.querySelectorAll('.pbtn').forEach(b=>b.onclick=async()=>{const c=b.closest('.sheet');const im=[...c.querySelectorAll('img')];im.forEach(i=>i.loading='eager');await Promise.all(im.map(i=>i.decode().catch(()=>{})));c.classList.add('pc');print();setTimeout(()=>c.classList.remove('pc'),800)});
+document.querySelectorAll('.pbtn').forEach(b=>b.onclick=async()=>{const c=b.closest('.sheet');const im=[...c.querySelectorAll('img')];im.forEach(i=>i.loading='eager');await Promise.all(im.map(i=>i.decode().catch(()=>{})));pc('pr',({pip:'03',girl:'04',boy:'05',bunny:'06',ziggy:'07',jumbo:'08',luna:'09',rusty:'10',tukku:'11',both:'12'})[c.dataset.k]||'all');c.classList.add('pc');print();setTimeout(()=>c.classList.remove('pc'),800)});
+
+/* anonymous counts only (page views, downloads, prints per sheet): no name, no ID. Off if a parent switched stats off. */
+function pc(e,k){try{if(!/^https:/.test(location.protocol)||(JSON.parse(localStorage.getItem('aara.v1')||'{}').noStats))return;const s=(new URLSearchParams(location.search).get('s')||'').toLowerCase();const b=JSON.stringify({e,k,s});navigator.sendBeacon?navigator.sendBeacon('/api/pstat',new Blob([b],{type:'text/plain'})):fetch('/api/pstat',{method:'POST',body:b,keepalive:true})}catch(x){}}
+try{if(!sessionStorage.getItem('pv')){sessionStorage.setItem('pv','1');pc('view')}}catch(x){pc('view')}
+document.querySelectorAll('a[download]').forEach(a=>a.addEventListener('click',()=>{const m=(a.getAttribute('href')||'').match(/colouring-(\d\d)-/);pc('dl',m?m[1]:'all')}));
 </script></body></html>

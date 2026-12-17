@@ -69,3 +69,6 @@ Newest first. Every change gets a line here.
 - Number Town clinic: Two's red scrape now shows at the clinic before the star band-aid covers it.
 - Number Town walk: a road with a zebra crossing and sidewalk is now drawn when Aara talks about stopping at the road, and it goes away at the park.
 - Printables name box: shows "up to 12 letters" and a live 0/12 counter so names fit when printed (PR 26).
+
+## Dec 17 (printables stats)
+- Printables page now counts visits, downloads and prints per sheet (anonymous totals, no device code, no name; respects the stats-off setting). New /api/pstat; /stats.html has a Printables section. Privacy text updated. sw v79.
