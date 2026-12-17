@@ -250,74 +250,44 @@
    "Take your time, friends. No hurry!"
   ],
   [
-   "say",
-   "luna",
-   "Yum! The pudding is so sweet!"
-  ],
-  [
-   "xbite",
-   0,
-   1
-  ],
-  [
-   "say",
-   "bunny",
-   "Yum! The cucumber is so crisp!"
-  ],
-  [
-   "xbite",
-   1,
-   1
-  ],
-  [
-   "say",
-   "pip",
-   "Yum! The cookies are yummy!"
-  ],
-  [
-   "xbite",
-   2,
-   1
-  ],
-  [
-   "say",
-   "jumbo",
-   "Yum! The turkey is so juicy and so good!"
-  ],
-  [
-   "xbite",
-   3,
-   1
-  ],
-  [
-   "say",
-   "ziggy",
-   "Yum! The fruit is so fresh!"
-  ],
-  [
-   "xbite",
-   4,
-   1
-  ],
-  [
-   "say",
-   "tukku",
-   "Yum! The hot cocoa is warm and yummy!"
-  ],
-  [
-   "xbite",
-   5,
-   1
-  ],
-  [
-   "say",
-   "rusty",
-   "Woof! So yummy! Can I have one more?"
-  ],
-  [
-   "xbite",
-   6,
-   1
+   "xdine",
+   [
+    [
+     "luna",
+     "Yum! The pudding is so sweet!",
+     0
+    ],
+    [
+     "bunny",
+     "Yum! The cucumber is so crisp!",
+     1
+    ],
+    [
+     "pip",
+     "Yum! The cookies are yummy!",
+     2
+    ],
+    [
+     "jumbo",
+     "Yum! The turkey is so juicy and so good!",
+     3
+    ],
+    [
+     "ziggy",
+     "Yum! The fruit is so fresh!",
+     4
+    ],
+    [
+     "tukku",
+     "Yum! The hot cocoa is warm and yummy!",
+     5
+    ],
+    [
+     "rusty",
+     "Woof! So yummy! Can I have one more?",
+     6
+    ]
+   ]
   ],
   [
    "xbite",

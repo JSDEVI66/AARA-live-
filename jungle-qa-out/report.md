@@ -3,21 +3,21 @@
 ## No problems found by the robot
 
 ## Notes
-- taps: 52 sounds, 373 s of show, longest quiet stretch 42.6 s at 368 s
-- notap: 51 sounds, 345 s of show, longest quiet stretch 30.9 s at 282 s
-- pause: 52 sounds, 362 s of show, longest quiet stretch 41.3 s at 359 s
-- replay: 52 sounds, 364 s of show, longest quiet stretch 41.9 s at 359 s
-- phone: 49 sounds, 314 s of show, longest quiet stretch 28.5 s at 265 s
+- taps: 51 sounds, 443 s of show, longest quiet stretch 109.0 s at 439 s
+- notap: 51 sounds, 346 s of show, longest quiet stretch 31.1 s at 283 s
+- pause: 52 sounds, 435 s of show, longest quiet stretch 110.7 s at 430 s
+- replay: 52 sounds, 436 s of show, longest quiet stretch 110.2 s at 431 s
+- phone: 49 sounds, 317 s of show, longest quiet stretch 28.7 s at 267 s
 
 Overlapping voices (should be only the "Hi, Tukku!" and "Yum, yum!" group lines):
-- taps: two voices overlap (luna + bunny) at 1797528978.4s (ok only for "Everybody" lines)
-- taps: two voices overlap (luna + pip) at 1797528978.4s (ok only for "Everybody" lines)
-- taps: two voices overlap (bunny + pip) at 1797528978.4s (ok only for "Everybody" lines)
-- taps: two voices overlap (luna + bunny) at 1797529198.1s (ok only for "Everybody" lines)
-- taps: two voices overlap (luna + pip) at 1797529198.1s (ok only for "Everybody" lines)
-- taps: two voices overlap (luna + jumbo) at 1797529198.1s (ok only for "Everybody" lines)
-- taps: two voices overlap (luna + ziggy) at 1797529198.1s (ok only for "Everybody" lines)
-- taps: two voices overlap (luna + tukku) at 1797529198.1s (ok only for "Everybody" lines)
+- taps: two voices overlap (luna + bunny) at 1797530575.8s (ok only for "Everybody" lines)
+- taps: two voices overlap (luna + pip) at 1797530575.8s (ok only for "Everybody" lines)
+- taps: two voices overlap (bunny + pip) at 1797530575.8s (ok only for "Everybody" lines)
+- taps: two voices overlap (luna + bunny) at 1797530800.1s (ok only for "Everybody" lines)
+- taps: two voices overlap (luna + pip) at 1797530800.1s (ok only for "Everybody" lines)
+- taps: two voices overlap (luna + jumbo) at 1797530800.1s (ok only for "Everybody" lines)
+- taps: two voices overlap (luna + ziggy) at 1797530800.1s (ok only for "Everybody" lines)
+- taps: two voices overlap (luna + tukku) at 1797530800.2s (ok only for "Everybody" lines)
 
 ## Her listen / look list (the robot cannot judge these)
 - Voices sound right for each friend, young/old, nice; Aara sounds like Aara

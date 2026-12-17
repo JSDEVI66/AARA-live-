@@ -10,6 +10,7 @@ Newest first. Every change gets a line here.
 ## Dec 17 (Christmas Dinner v4, Aara Jungle)
 - New long rectangular table scene (art/jungle/scene3.webp): all friends sit in one row behind it, legs hidden. Food laid out on the table top.
 - Fix round: Aara wears a Santa hat, food sits fully on the table top, friends eat one after another (about 30 s, calm lines like "the turkey is so juicy"), Santa carries the bag on his shoulder and the gifts come out of it.
+- Round 2: Santa hats removed, food moved to the middle of the table, friends eat in a random order, slow walk-off at bye.
 - New big-tummy Santa art. Santa carries a big red bag and pulls the gift boxes out one by one onto the table.
 
 ## Dec 17 (new series: Aara Jungle)
