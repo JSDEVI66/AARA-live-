@@ -641,7 +641,7 @@
        ],
        [
         "m",
-        "A {mixC} feather! So pretty!"
+        "{MixC} feather! So pretty!"
        ],
        [
         "get",
@@ -1100,7 +1100,7 @@
    "steps": [
     [
      "m",
-     "Let me think. Aara... I counted again. I think one feather is still missing!"
+     "Wait, Aara... my shiny bonus feather is still missing! That makes eleven!"
     ],
     [
      "a",

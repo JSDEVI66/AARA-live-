@@ -61,7 +61,7 @@ function makeRun(){
  const idPool=lets.filter(x=>x!==let_),idLet=idPool.length?pick(idPool):let_; // letter quiz (letterid) uses a different letter from the letter-sound game, so no letter shows twice
  LA[EPD.id]={n,col,shape,let_,pname,mix:mix[2],side:sideShape};S.lastRun=LA;save();
  const nOpts=optsOf(n,[n-2,n-1,n+1,n+2,n+3].filter(x=>x>0&&x<=12),K);
- const cOpts=optsOf(col,cols,K),sOpts=optsOf(shape,shapes,K),idOpts=optsOf(idLet,lets,K),lOpts=optsOf(LT.pic,lets.map(x=>LETS[x].pic),K),pOpts=optsOf(pname,pics,K);
+ const cOpts=optsOf(col,cols,K),sOpts=optsOf(shape,shapes,K),idOpts=optsOf(idLet,lets,K),lOpts=optsOf(LT.pic,lets.map(x=>LETS[x].pic),K),LW=LT.w.filter(x=>x!==LT.pic&&!lOpts.some(o=>o===x)),pOpts=optsOf(pname,pics,K);
  const aOpts=optsOf(aftA+1,[aftA-1,aftA,aftA+2,aftA+3].filter(x=>x>0),K),addOpts=optsOf(sum,[sum-2,sum-1,sum+1,sum+2].filter(x=>x>0),K);
  const mixOpts=optsOf(mix[2],['green','orange','purple','pink','red','blue','yellow'].filter(x=>x!==mix[0]&&x!==mix[1]),K),sideOpts=optsOf(sideN,[3,4,5,6,7],K),fOpts=optsOf(fLet,lets,K);
  const guessPool=cOpts.filter(x=>x!==col&&!(CLASH[x]&&CLASH[x]===col)),Sk=SK; // Pip's wrong guess is always one of the shown choices
@@ -70,7 +70,7 @@ function makeRun(){
   n:String(n),num:NUMW[n],Num:cap(NUMW[n]),numcount:cap(NUMW.slice(1,n+1).join(', ')),
   col,Col:cap(col),colLike:COLS[col].like,colHint:COLS[col].hint,colMayil:(Sk.name==='Pip'&&PIPMAY[col])||COLS[col].may,colGuess:guessPool.length?pick(guessPool):pick(Object.keys(COLS),col),colOpts:optsTxt(cOpts),
   shape,Shape:cap(shape),aShape:an(shape),AShape:cap(an(shape)),shapeClue:SHAPES[shape].clue,shapeHint:SHAPES[shape].hint,shapeOpts:optsTxt(sOpts,an),
-  Let:let_,IdLet:idLet,letIdOpts:optsTxt(idOpts),letMayil:Sk.name[0]===let_?`${let_}! My name starts with ${let_}! ${let_} for ${Sk.name}!`:LT.may,letAct:LT.act,letBig:LT.big,letSmall:LT.small,lw1:cap(LT.w[0]),lw2:LT.w[1],lw3:LT.w[2],pic:LT.pic,Pic:cap(LT.pic),letOpts:cap(optsTxt(lOpts)),
+  Let:let_,IdLet:idLet,letIdOpts:optsTxt(idOpts),letMayil:Sk.name[0]===let_?`${let_}! My name starts with ${let_}! ${let_} for ${Sk.name}!`:LT.may,letAct:LT.act,letBig:LT.big,letSmall:LT.small,lw1:cap(LW[0]),lw2:LW[1],lw3:LW[2]||LT.pic,pic:LT.pic,Pic:cap(LT.pic),letOpts:cap(optsTxt(lOpts)),
   pname,Pname:cap(pname),pHint:PICH[pname]||'',picOpts:cap(optsTxt(pOpts)),
   aftA:NUMW[aftA],AftA:cap(NUMW[aftA]),aftB:NUMW[aftA+1],AftB:cap(NUMW[aftA+1]),aftOpts:optsTxt(aOpts,x=>NUMW[x]),aftCount:cap(NUMW.slice(Math.max(1,aftA-2),aftA+2).join(', ')),
   addA:NUMW[addA],addB:NUMW[addB],addS:NUMW[sum],n_sum:String(sum),AddS:cap(NUMW[sum]),addOpts:optsTxt(addOpts,x=>NUMW[x]),addCount:cap(NUMW.slice(addA,sum+1).join(', ')),
