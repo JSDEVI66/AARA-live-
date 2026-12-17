@@ -6,7 +6,7 @@ const initIds=new Set([...document.querySelectorAll('#scene [id]')].map(e=>e.id)
 const vis=e=>{for(let x=e;x&&x!==document.documentElement;x=x.parentElement){const c=getComputedStyle(x);if(c.display==='none'||c.visibility==='hidden'||+c.opacity<.15)return false}return true};
 const box=e=>{const r=e.getBoundingClientRect();return[r.left,r.top,r.width,r.height].map(Math.round)};
 Q.snap=()=>{
- try{document.getAnimations().forEach(a=>{if(a.constructor.name==='CSSAnimation')return;try{a.finish()}catch(e){}})}catch(e){}
+ try{if(!window.__VIDEO)document.getAnimations().forEach(a=>{if(a.constructor.name==='CSSAnimation')return;try{a.finish()}catch(e){}})}catch(e){}
  const o={t:T(),chars:{},props:[],text:{}};
  for(const id of['aara','mayil','guest']){const e=document.getElementById(id);if(e&&vis(e)&&!e.classList.contains('out')&&(id!=='guest'||e.classList.contains('in'))){const b=box(e);if(b[2]>4)o.chars[id]=b}}
  const tr=document.getElementById('tray');if(tr&&tr.children.length&&vis(tr)){const b=box(tr);if(b[2]>4)o.tray=b}

@@ -39,13 +39,15 @@ function check(sn,ctx){const D=[];const add=(type,msg,sev='check')=>D.push({type
  for(const [k,b] of [...Object.entries(sn.chars),...(sn.tray?[['tray',sn.tray]]:[]),...sn.props.filter(p=>p.id!=='propg').map(p=>[p.id,p.b])]){const ins=inter(b,[0,0,sn.vw,sn.vh]),a=area(b);
   if(a>0&&ins/a<.6&&!/leaf|spark/.test(k))add('offscreen',`${names[k]||k} is ${Math.round((1-ins/a)*100)}% outside the screen`,ins/a<.2?'bad':'check')}
  if(/undefined|NaN|\[object|\bnull\b|\{\w+\}/.test(sn.allText))add('undefined','Screen shows broken text: "'+(sn.allText.match(/.{0,25}(undefined|NaN|\[object|\bnull\b|\{\w+\}).{0,25}/)||[''])[0].trim()+'"','bad');
+ if(!['ask','choose'].includes(ctx.kind)&&(sn.text.choices||'').trim().length>1&&!ctx.nested)add('staleq','Answered question still on screen: "'+sn.text.choices.trim().replace(/\\s+/g,' ').slice(0,50)+'"');
  if(ctx.kind==='transform'){const want=ctx.arg;const ok=want==='robot'?!sn.veh:(sn.veh&&sn.vehKind.includes(want));if(!ok)add('transform',`Transform to "${want}" did not show (friend looks like: ${sn.veh?sn.vehKind||'vehicle':'robot'})`,'bad')}
  return D}
 
-async function runEp(browser,file,runs){
- const res={file,runs:[]};
- const ctx=await browser.newContext({viewport:{width:1280,height:720}});
- const page=await ctx.newPage();
+async function runEp(browser,file,runs,opts={}){
+ const res={file,runs:[],segs:[]};
+ const vdir=opts.video?path.join(OUT,file.slice(0,4),'video-tmp-'+opts.name):null;
+ const ctx=await browser.newContext(Object.assign({viewport:{width:1280,height:720}},opts.video?{recordVideo:{dir:vdir,size:{width:1280,height:720}}}:{}));
+ const page=await ctx.newPage();const vStart=Date.now();if(opts.video)await page.addInitScript(()=>{window.__VIDEO=1;try{Element.prototype.requestFullscreen=function(){return Promise.resolve()}}catch(e){}});
  const errors=[];page.on('pageerror',e=>errors.push('Page error: '+e.message));
  page.on('console',m=>{if(m.type()==='error')errors.push('Console: '+m.text().slice(0,160))});
  page.on('requestfailed',r=>errors.push('Failed to load: '+r.url().replace(/^https?:\/\/[^/]+/,'')));
@@ -57,7 +59,7 @@ async function runEp(browser,file,runs){
  await page.addInitScript(fs.readFileSync(path.join(__dirname,'stubs.js'),'utf8'));
  await page.addInitScript(([g,l])=>{window.__G=g;window.__LV=l},[process.env.QA_G||'girl',process.env.QA_LV||'4-5']);
  await page.addInitScript(f=>{localStorage.setItem('aara.v1',JSON.stringify({g:(window.__G||'girl'),name:'Mia',consent:'tap',setupDone:1,ints:[],lv:(window.__LV||'4-5'),ep:f,noStats:1}))},file);
- await page.clock.install();
+ if(!opts.video)await page.clock.install();
  await page.goto('http://127.0.0.1:'+srv.address().port+'/index.html');
  await page.waitForFunction(()=>typeof play==='function'&&typeof SIDE!=='undefined');
  let cur=null;
@@ -65,7 +67,7 @@ async function runEp(browser,file,runs){
   if(!cur)return;const sn=e.snap;delete e.snap;const D=check(sn,{kind:e.kind,arg:e.arg||e.args});
   const nk=x=>x.type+x.msg.replace(/\d+%/g,'');const pk=new Set(cur.prev||[]);cur.prev=D.map(nk);const D2=D.filter(x=>x.type==='undefined'||x.type==='transform'||pk.has(nk(x)));
   const rec={i:cur.steps.length,e,sn,D:D2};
-  if(D2.length||cur.shots){const f=`${cur.tag}-${String(rec.i).padStart(3,'0')}.jpg`;try{await page.screenshot({path:path.join(OUT,file.slice(0,4),f),type:'jpeg',quality:55});rec.img=file.slice(0,4)+'/'+f}catch(err){}}
+  if(!opts.video&&(D2.length||cur.shots)){const f=`${cur.tag}-${String(rec.i).padStart(3,'0')}.jpg`;try{await page.screenshot({path:path.join(OUT,file.slice(0,4),f),type:'jpeg',quality:55});rec.img=file.slice(0,4)+'/'+f}catch(err){}}
   cur.steps.push(rec)});
  await fs.promises.mkdir(path.join(OUT,file.slice(0,4)),{recursive:true});
  await page.evaluate(fs.readFileSync(path.join(__dirname,'inpage.js'),'utf8'));
@@ -75,20 +77,28 @@ async function runEp(browser,file,runs){
   await page.evaluate(([p])=>{__qa.reset();__qa.policy=p},[r.policy]);
   await page.evaluate(f=>{__qa.start(f)},file);
   let last=0,lastT=0,stuck=false,vt=0;
-  for(let n=0;n<4000;n++){await page.clock.runFor(500);vt+=500;
+  for(let n=0;n<40000;n++){if(opts.video)await page.waitForTimeout(1000);else await page.clock.runFor(500);vt+=500;
    const st=await page.evaluate(()=>({done:__qa.done,n:__qa.ev.length,t:Date.now()-__qa.t0}));
    if(st.done)break;if(st.n!==last){last=st.n;lastT=st.t}else if(st.t-lastT>150000){stuck=true;break}
    if(st.t>40*60000){stuck=true;break}}
   if(stuck){try{await page.screenshot({path:path.join(OUT,file.slice(0,4),`${r.tag}-STUCK.jpg`),type:'jpeg',quality:55})}catch(e){}}
-  const out=await page.evaluate(()=>({aud:window.__aud.map(a=>({src:a.src,len:a.len,t:a.t-__qa.t0,end:a.end-__qa.t0})),ev:__qa.ev,done:__qa.done,ok:__qa.finishedOk,route:typeof ROUTE!=='undefined'?ROUTE:{},nodes:(EPD.nodes||[]).map(n=>n.id),title:EPD.title,mins:EPD.minutes}));
+  const out=await page.evaluate(()=>({t0:__qa.t0,aud:window.__aud.map(a=>({src:a.src,len:a.len,t:a.t-__qa.t0,end:a.end-__qa.t0})),ev:__qa.ev,done:__qa.done,ok:__qa.finishedOk,route:typeof ROUTE!=='undefined'?ROUTE:{},nodes:(EPD.nodes||[]).map(n=>n.id),title:EPD.title,mins:EPD.minutes}));
   res.title=out.title;res.minutes=out.mins;
   const run={aud:out.aud,tag:r.tag,label:r.label,policy:r.policy,stuck,done:out.done&&out.ok,ev:out.ev,steps:cur.steps,route:out.route,nodes:out.nodes,stuckImg:stuck?file.slice(0,4)+`/${r.tag}-STUCK.jpg`:null};
-  analyse(run);res.runs.push(run);try{fs.writeFileSync(path.join(OUT,file.slice(0,4),`script-${r.tag}.txt`),run.ev.filter(e=>e.k==='say'||e.k==='listen'||(e.k==='step'&&(e.top&&e.i===0||e.kind==='n'||e.kind==='act'))).map(e=>e.k==='step'&&e.kind==='n'?`${fm(e.t)}  NUMBER ${e.num}: ${e.txt}`:e.k==='step'&&e.kind==='act'?`${fm(e.t)}  [draws/acts: ${e.arg}]`:e.k==='say'?`${fm(e.t)}  ${e.who==='a'?'AARA':e.who==='m'?'FRIEND':'GUEST'}: ${e.text}`:e.k==='listen'?`${fm(e.t)}  [child chooses: ${e.labels.join(' / ')}]`:`\n== scene ${e.n} ==`).join('\n'))}catch(e){}
+  res.segs.push({t0:out.t0,aud:out.aud.map(a=>({src:a.src,t:out.t0+a.t,end:out.t0+a.end})),tts:out.ev.filter(e=>e.k==='tts').length});
+  run.t0abs=out.t0;pending.push(run);res.runs.push(run);try{fs.writeFileSync(path.join(OUT,file.slice(0,4),`script-${r.tag}.txt`),run.ev.filter(e=>e.k==='say'||e.k==='listen'||(e.k==='step'&&(e.top&&e.i===0||e.kind==='n'||e.kind==='act'))).map(e=>e.k==='step'&&e.kind==='n'?`${fm(e.t)}  NUMBER ${e.num}: ${e.txt}`:e.k==='step'&&e.kind==='act'?`${fm(e.t)}  [draws/acts: ${e.arg}]`:e.k==='say'?`${fm(e.t)}  ${e.who==='a'?'AARA':e.who==='m'?'FRIEND':'GUEST'}: ${e.text}`:e.k==='listen'?`${fm(e.t)}  [child chooses: ${e.labels.join(' / ')}]`:`\n== scene ${e.n} ==`).join('\n'))}catch(e){}
   if(r.next)await page.evaluate(()=>{document.querySelector('#home')&&0});
  }
- res.errors=[...new Set(errors)];await ctx.close();return res}
+ res.errors=[...new Set(errors)];res.vStart=vStart;res.vEnd=Date.now();await ctx.close();
+ if(opts.video){try{res.videoPath=await page.video().path()}catch(e){}}
+ // facts about clips and pictures, then the checks
+ const allAud=[...new Set(runs0(res).flatMap(r=>r.aud.map(a=>a.src)))];res.clipStats=clipFacts(allAud);
+ res.imgStats=imgFacts(res);
+ for(const r of res.runs)analyse(r,res);return res}
+function runs0(res){return res.runs}
+const pending=[];
 
-function analyse(run){
+function analyse(run,res){res=res||{clipStats:{},imgStats:{}};
  const ev=run.ev,D=[];const imgAt=t=>{let b=null;for(const s of run.steps)if(s.img&&s.e.t<=t+1)b=s;return b&&b.img};
  const push=(d,t,node,img)=>D.push(Object.assign({t,node,img:img||imgAt(t)},d));
  // step order + skipped steps
@@ -121,6 +131,17 @@ function analyse(run){
  // Pip bump -> sorry -> intro order, and the song must play to its end
  {const sayT=ev.filter(e=>e.k==='say'),bump=ev.find(e=>e.k==='step'&&e.kind==='act'&&e.arg==='bump');if(bump){const sorry=sayT.find(s=>s.t>=bump.t&&/sorry/i.test(s.text)),intro=sayT.find(s=>s.who==='m'&&/I'?m Pip|I am Pip/i.test(s.text));if(!sorry)push({type:'order',sev:'check',msg:'Friend bumps the tree but never says sorry'},bump.t,bump.n);else if(intro&&intro.t<sorry.t)push({type:'order',sev:'bad',msg:'Friend introduces himself before saying sorry to the tree'},intro.t,bump.n)}
   for(const a of run.aud)if(/music|theme|song/i.test(a.src)&&a.len>5&&(a.end-a.t)<a.len*1000-800)push({type:'music',sev:'bad',msg:`Song ${a.src.split('/').pop()} was cut off after ${Math.round((a.end-a.t)/1000)}s of ${Math.round(a.len)}s`},a.t,'')}
+ // sound facts: cut-off clips, loud/quiet clips, silent stretches
+ {const cs=res.clipStats||{};const seenC=new Set();const dbs=Object.values(cs).filter(x=>x&&x.db>-90).map(x=>x.db).sort((a,b)=>a-b),med=dbs.length?dbs[dbs.length>>1]:0;
+  for(const a of run.aud){const c=cs[a.src];if(!c||seenC.has(a.src))continue;seenC.add(a.src);const nm=a.src.split('/').slice(-2).join('/');
+   if(c.cut&&c.dur>0.5)push({type:'cutoff',sev:'check',msg:`Clip ${nm} ends while still loud, so it sounds cut off (${c.dur}s)`},a.t,'');
+   if(c.db<-90)push({type:'cutoff',sev:'bad',msg:`Clip ${nm} is silent or empty`},a.t,'');
+   else if(Math.abs(c.db-med)>7)push({type:'loudness',sev:'check',msg:`Clip ${nm} is ${c.db>med?'much louder':'much quieter'} than the others (${c.db} dB vs typical ${med} dB)`},a.t,'')}
+  // silent stretches: nothing playing, nobody waiting for a tap, no move break
+  {const iv=[...run.aud.map(a=>[a.t,a.end]),...ev.filter(e=>e.k==='tts').map(e=>[e.t,e.t+350+400*(e.text||'').split(/\s+/).length]),...ev.filter(e=>e.k==='move').map(e=>[e.t,e.t+e.secs*1000+600]),...ev.filter(e=>e.k==='listen').map(e=>[e.t,e.t+(e.ms||9000)+300]),...ev.filter(e=>e.k==='sfx').map(e=>[e.t,e.t+700])].sort((x,y)=>x[0]-y[0]);let end=0;
+   for(const [s,e] of iv){if(s-end>4000&&end>0)push({type:'silence',sev:'check',msg:`${((s-end)/1000).toFixed(1)}s with no sound at all (nothing speaking, no music, no move break)`},end,(ev.filter(x=>x.k==='step'&&x.top&&x.t<=end).pop()||{}).n||'');end=Math.max(end,e)}}}
+ // dark or empty pictures
+ {const is=res.imgStats||{};const seenI=new Set();for(const s of run.steps){if(!s.img)continue;const f=is[path.join(OUT,s.img)];if(!f||seenI.has(s.e.n))continue;if(f.lum<55||f.flat<22){seenI.add(s.e.n);push({type:'dark',sev:'check',msg:`Scene looks ${f.lum<55?'too dark':'nearly empty'} (brightness ${f.lum}/255, variety ${f.flat})`},s.e.t,s.e.n,s.img)}}}
  // lines with no recorded clip (the app fell back to the device voice)
  {const seenT=new Set();for(const e of ev)if(e.k==='tts'&&e.text&&e.text.trim().length>1){const k=e.who+e.text;if(seenT.has(k))continue;seenT.add(k);const n=(ev.filter(x=>x.k==='step'&&x.top&&x.t<=e.t).pop()||{}).n||'';push({type:'voice',sev:'check',msg:`No recorded clip for ${e.who==='a'?'Aara':e.who==='m'?'the friend':'a guest'}: "${e.text.slice(0,80)}" (device voice used)`},e.t,n)}}
  // red and pink must never be offered together
@@ -164,9 +185,15 @@ function toddler(run){const ev=run.ev;if(!ev.length)return{moments:[],buckets:[]
  const talk=sa.reduce((s,e)=>s+((e.t2||e.t)-e.t),0);
  return{buckets:marks,moments:mom.sort((a,b)=>a.t-b.t),mins:Math.round(END/6000)/10,talkPct:Math.round(100*talk/END),taps:taps.length,excited:marks.filter(m=>m==='🤩'||m==='😀').length,bored:marks.filter(m=>m==='😴').length,total:marks.length}}
 
+
+const cp=require('child_process');
+const relOf=src=>decodeURIComponent((src||'').replace(/^https?:\/\/[^/]+/,'').split('?')[0]).replace(/^\//,'');
+function pyJson(script,list){try{return JSON.parse(cp.execFileSync('python3',[path.join(__dirname,script)],{input:JSON.stringify(list),maxBuffer:1<<26}).toString())}catch(e){return{}}}
+function clipFacts(srcs){const files=srcs.map(s=>path.join(ROOT,relOf(s)));const o=pyJson('clipstats.py',files),r={};srcs.forEach((s,i)=>{r[s]=o[files[i]]});return r}
+function imgFacts(res){const imgs=[...new Set(res.runs.flatMap(r=>r.steps.filter(s=>s.img).map(s=>path.join(OUT,s.img))))];return pyJson('imgcheck.py',imgs)}
 const fm=t=>Math.floor(t/60000)+':'+String(Math.floor(t/1000)%60).padStart(2,'0');
 const H=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const TYPEN={giveaway:'Question gives the answer',wording:'Her wording rules',demo:'Action not shown',order:'Out of order',deadair:'Dead air in a clip',colour:'Colours',epno:'Episode number',music:'Music over speech',statue:'Statue / clap game',voice:'Voice clip missing',overlap:'Art overlapping',offscreen:'Off screen',undefined:'Broken text',empty:'Empty line',notdrawn:'Said but not drawn',leftover:'Prop left showing',steps:'Step skipped / out of order',transform:'Transform',stuck:'Stuck / not finished'};
+const TYPEN={cutoff:'Clip cut off / silent',loudness:'Loudness',silence:'Silent stretch',dark:'Dark / empty picture',staleq:'Question stays on screen',giveaway:'Question gives the answer',wording:'Her wording rules',demo:'Action not shown',order:'Out of order',deadair:'Dead air in a clip',colour:'Colours',epno:'Episode number',music:'Music over speech',statue:'Statue / clap game',voice:'Voice clip missing',overlap:'Art overlapping',offscreen:'Off screen',undefined:'Broken text',empty:'Empty line',notdrawn:'Said but not drawn',leftover:'Prop left showing',steps:'Step skipped / out of order',transform:'Transform',stuck:'Stuck / not finished'};
 function listenList(){try{return fs.readFileSync(path.join(__dirname,'CORRECTIONS.md'),'utf8').split('\n').filter(l=>/^- \[listen\]/.test(l)).map(l=>l.replace(/^- \[listen\]\s*/,''))}catch(e){return[]}}
 function report(all){
  const css=`body{font:16px/1.45 system-ui,sans-serif;max-width:980px;margin:20px auto;padding:0 14px;color:#222}h1{font-size:26px}h2{margin-top:34px;border-bottom:3px solid #ffb627;padding-bottom:4px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f6f1e4}.bad{background:#fde3e0}.check{background:#fff6d6}.pill{display:inline-block;padding:1px 8px;border-radius:9px;font-size:13px;background:#eee}img{width:240px;border-radius:6px;display:block}.tl{font-size:22px;letter-spacing:2px;word-break:break-all}.ok{color:#1a7f3c;font-weight:700}.small{font-size:13px;color:#666}`;
@@ -191,10 +218,30 @@ function report(all){
  fs.writeFileSync(path.join(OUT,'index.html'),h);
  fs.writeFileSync(path.join(OUT,'summary.json'),JSON.stringify(all.map(e=>({ep:e.file,errors:e.errors,runs:e.runs.map(r=>({steps:r.steps.filter(s=>s.img).map(s=>({t:s.e.t,kind:s.e.kind,arg:s.e.arg,node:s.e.n,img:s.img})),label:r.label,done:r.done,defects:r.defects.map(({type,sev,msg,node,t,img})=>({type,sev,msg,node,t,img})),toddler:r.toddler}))})),null,1))}
 
+function mux(res,name){ // webm picture + soundtrack from the played clips -> one mp4 (device-voice lines stay silent)
+ try{const dir=path.join(OUT,res.file.slice(0,4));if(!res.videoPath)return null;const items=res.segs.flatMap(s=>s.aud);const mj=path.join(dir,'mix-'+name+'.json'),wav=path.join(dir,'mix-'+name+'.wav'),mp4=path.join(dir,name+'.mp4');
+  fs.writeFileSync(mj,JSON.stringify({root:ROOT,vstart_ms:res.vStart,total_ms:res.vEnd-res.vStart,items}));
+  cp.execFileSync('python3',[path.join(__dirname,'mixaudio.py'),mj,wav]);
+  cp.execFileSync('ffmpeg',['-y','-v','error','-i',res.videoPath,'-i',wav,'-c:v','libx264','-preset','veryfast','-crf','31','-vf','scale=960:-2','-pix_fmt','yuv420p','-c:a','aac','-b:a','96k','-shortest',mp4]);
+  fs.rmSync(path.dirname(res.videoPath),{recursive:true,force:true});fs.unlinkSync(wav);fs.unlinkSync(mj);return path.relative(OUT,mp4)}catch(e){return null}}
+function verdict(all){ // one line per show: YES or NO plus the biggest problems
+ const lines=[];for(const e of all){const bad=[],chk=[];for(const r of e.runs)for(const d of r.defects){(d.sev==='bad'?bad:chk).push(d)}
+  const uniq=a=>[...new Map(a.map(d=>[d.type+d.msg,d])).values()];const b=uniq(bad),c=uniq(chk);const notDone=e.runs.filter(r=>!r.done).length;
+  const top=[...b,...c].slice(0,5).map(d=>`${TYPEN[d.type]||d.type}${d.node?' ('+d.node+')':''}`);const yes=!b.length&&!notDone&&!e.errors.filter(x=>!/Failed to load: .*\.mp3/.test(x)).length;
+  lines.push(`${e.title||e.file}: ${yes?'YES':'NO'} - ${b.length} bad, ${c.length} to check${notDone?', '+notDone+' path(s) did not finish':''}${top.length?'. Top: '+top.join('; '):''}`)}
+ return lines.join('\n')}
 (async()=>{
  await new Promise(r=>srv.listen(0,'127.0.0.1',r));fs.mkdirSync(OUT,{recursive:true});
  const browser=await pw.chromium.launch();const all=[];
  const RUNS=[{tag:'a',label:'Everything right (taps the right answer)',policy:'right',shots:true},{tag:'b',label:'Everything wrong (other choice route, answers revealed)',policy:'wrong'},{tag:'c',label:'Child says nothing (silence)',policy:'silent'},{tag:'d',label:'Repeat play (second time through)',policy:'right',shots:true}];
- for(const f of eps){process.stderr.write('Playing '+f+'\n');const r=await runEp(browser,f,process.env.QA_ONLY?RUNS.filter(x=>process.env.QA_ONLY.includes(x.tag)):RUNS);all.push(r)}
- report(all);await browser.close();srv.close();
- for(const e of all)for(const r of e.runs)console.log(e.file,r.label,'done='+r.done,'defects='+r.defects.length,'bored='+r.toddler.bored)})();
+ let which=process.env.QA_QUICK?RUNS.filter(x=>'ab'.includes(x.tag)):process.env.QA_ONLY?RUNS.filter(x=>process.env.QA_ONLY.includes(x.tag)):RUNS;
+ let list=eps;
+ if(WHICH[0]==='changed'){let ch='';try{ch=cp.execFileSync('git',['diff','--name-only','origin/main...HEAD'],{cwd:ROOT}).toString()}catch(e){}
+  const jsChanged=/(^|\n)(js|css|index\.html)/.test(ch);list=FILES.filter(f=>jsChanged||ch.includes(f)||ch.includes('audio/'+(f.match(/ep\d+/)||[''])[0]));if(!list.length)console.log('No game changed.')}
+ for(const f of list){process.stderr.write((process.env.QA_VIDEO?'Recording ':'Playing ')+f+'\n');let r;
+  if(process.env.QA_VIDEO){const [r1,r2]=await Promise.all([runEp(browser,f,RUNS.filter(x=>'ad'.includes(x.tag)),{video:true,name:'play1-then-replay'}),runEp(browser,f,RUNS.filter(x=>x.tag==='b'),{video:true,name:'wrong-answers-route'})]);
+   r=Object.assign({},r1,{runs:[...r1.runs,...r2.runs],errors:[...new Set([...r1.errors,...r2.errors])]});r.videos=[mux(r1,'play1-then-replay'),mux(r2,'wrong-answers-route')].filter(Boolean)}
+  else r=await runEp(browser,f,which);
+  all.push(r)}
+ report(all);const v=verdict(all);fs.writeFileSync(path.join(OUT,'verdict.txt'),v+'\n'+all.flatMap(e=>(e.videos||[]).map(x=>'video: '+x)).join('\n')+'\n');console.log(v);
+ await browser.close();srv.close()})();

@@ -11,6 +11,9 @@ Newest first. Every change gets a line here.
 - New voices for Pip's Lost Feathers (episode 1): Aara and Pip re-recorded (folders audio/*-v2). Other episodes keep the old voices until their new clips are made.
 - Home: skill tags on the featured show (Counting, Adding, Shapes...) and a filter row so parents can list shows by skill.
 
+## Dec 17
+- Tester: video recording of every path, one-line YES/NO verdict, quick/changed-only runs, picture and sound checks (dark scenes, silence, cut-off and loud clips).
+
 ## Dec 15
 - Robot tester: her corrections list is now permanent (tester/CORRECTIONS.md). New automatic checks: dead air in clips, wording rules, red+pink, action cues shown, Pip bump/sorry order, song cut short; video check script. Reports end with a "her listen" tick-list.
 - Robot tester: now flags music playing over speech (uses real clip lengths), statue/clap checks, missing voice clips, girl/boy and age options.
