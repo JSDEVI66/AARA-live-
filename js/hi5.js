@@ -14,7 +14,7 @@ finish=async function(done){
   if(r.kind==='right'){S.hi5=S.hi5||{};S.hi5[EPD.id]=(S.hi5[EPD.id]||0)+1;save();burst();sfx('ding');await say('a',['Hooray! High five! You made my halo sparkle!','What a high five! The best one ever!'])}
  }catch(e){}finally{finish.busy=0}
  _finish11(done);
- const n=(S.hi5||{})[EPD.id]||0;$('#sumBody').insertAdjacentHTML('beforeend',`<p class="small">High fives for this show on this device: <b>${n}</b></p>`);
+ const n=(S.hi5||{})[EPD.id]||0;$('#sumBody').insertAdjacentHTML('beforeend',`<p class="small">High fives for this game on this device: <b>${n}</b></p>`);
 };
 function paintHi5(){const col=$('#settings .col');if(!col)return;let b=$('#hi5box');if(!b){b=document.createElement('div');b.id='hi5box';b.className='box';col.appendChild(b)}
  const H=S.hi5||{},rows=(typeof EPS!=='undefined'?EPS:[]).map(e=>{const id=(e.file.match(/^(ep\d+)/)||[])[1];return [e.title,H[id]||0]});
