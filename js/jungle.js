@@ -10,7 +10,7 @@ const CH={luna:{h:34},pip:{h:30},bunny:{h:31},ziggy:{h:34},jumbo:{h:42},tukku:{h
 const NAME={luna:'Luna',pip:'Pip',bunny:'Bunny',ziggy:'Ziggy',jumbo:'Jumbo',tukku:'Tukku',rusty:'Rusty',aara:'Aara',santa:'Santa'};
 /* where each friend stands at the gate / sits at the table (x centre %, feet y %) */
 const GATE={luna:[9,94],pip:[21,90],bunny:[33,96],ziggy:[45,90],jumbo:[57,96],tukku:[69,90],rusty:[81,96],aara:[92,96]};
-const SEATSC=.8,SEAT={luna:[12,63],bunny:[23,63],pip:[34,63],jumbo:[45,63],aara:[56,63],ziggy:[67,63],tukku:[78,63],rusty:[89,63],santa:[9,99]},BAGX=25;
+const SEATSC=.8,SEAT={luna:[12,63],bunny:[23,63],pip:[34,63],jumbo:[45,63],aara:[56,63],ziggy:[67,63],tukku:[78,63],rusty:[89,63],santa:[17,99]},BAGX=25;
 /* where a friend holds food (x %, y % of picture) */
 const HAND={pip:[38,60],ziggy:[50,59],jumbo:[63,60],bunny:[35,86],tukku:[50,88],rusty:[65,87],luna:[16,78],aara:[86,80]};
 const FOODW={pizza:10,veggies:13,icecream:10,fruit:11.5,juice:11,balloons:9};
@@ -40,7 +40,7 @@ function decor(){
  for(let i=0;i<34;i++){sn+=`<b style="left:${Math.random()*100}%;width:${4+Math.random()*6}px;height:${4+Math.random()*6}px;animation-duration:${9+Math.random()*9}s;animation-delay:-${Math.random()*14}s;opacity:${.5+Math.random()*.4}"></b>`}
  S2.innerHTML=sn;box.appendChild(S2);
  const T=document.createElement('img');T.className='jtree';T.src='art/jungle/xm-tree.svg';T.alt='';T.style.display='none';box.appendChild(T)}
-const HATP={luna:[34,-1,52],pip:[50,9,50],bunny:[52,9,46],ziggy:[44,7,52],jumbo:[50,3.6,50],tukku:[50,0,46],rusty:[50,8,56]};
+const HATP={luna:[34,-1,52],pip:[50,9,50],bunny:[52,9,46],ziggy:[44,7,52],jumbo:[50,3.6,50],tukku:[50,0,46],rusty:[50,8,56],aara:[50,6,34]};
 function hats(){for(const k in HATP){const c=chars[k];if(!c||c.querySelector('.jhat'))continue;const [x,t,w]=HATP[k],h=document.createElement('div');h.className='jhat';
   h.innerHTML='<svg viewBox="0 0 100 80"><path d="M10 62 Q22 14 62 8 Q74 6 80 20 Q86 34 92 62Z" fill="#e57373" stroke="#b71c1c" stroke-width="4" stroke-linejoin="round"/><circle cx="82" cy="20" r="9" fill="#fff" stroke="#cfd8dc" stroke-width="3"/><rect x="4" y="56" width="92" height="20" rx="10" fill="#fff" stroke="#cfd8dc" stroke-width="3"/></svg>';
   h.style.left=x+'%';h.style.top=t+'%';h.style.width=w+'%';c.appendChild(h)}}
@@ -227,34 +227,29 @@ async function sillyHat(k){const c=chars[k];c._base='cheer';setP(k,'cheer');
  c.animate([{rotate:'-6deg'},{rotate:'6deg'},{rotate:'-6deg'}],{duration:260,iterations:4});await sl(1000);
  await hat.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'}).finished.catch(()=>{});hat.remove();c._base='happy';setP(k,'happy')}
 /* ---------- Christmas dinner: everything on the table at once, everybody seated and calm ---------- */
-const XFOOD=[['xm-turkey.svg',9,240/170,50,61],['veggies.webp',7.2,543/342,36,61.5],['fruit.webp',6.8,493/407,64,61.5],['xm-cookies.svg',6.8,200/150,24,61.5],['xm-pudding.svg',5.4,160/150,76,61.5],['xm-cocoa.svg',4.4,140/150,15,61.5],['xm-cocoa.svg',4.4,140/150,85,61.5]];
+const XFOOD=[['xm-pudding.svg',4.2,160/150,13,60.5],['veggies.webp',5.6,543/342,25,60.5],['xm-cookies.svg',5,200/150,36,60.5],['xm-turkey.svg',6.6,240/170,50,60.5],['fruit.webp',5.2,493/407,64,60.5],['xm-cocoa.svg',3.6,140/150,77,60.5],['xm-cookies.svg',5,200/150,88,60.5]];
 let xitems=[];
 async function xfood(){xitems=XFOOD.map(([f,w,ar,x,y],i)=>{const e=document.createElement('img');e.className='jfood';e.src='art/jungle/'+f;e.alt='';e.draggable=false;e.style.width=w+'%';e.style.aspectRatio=String(ar);e.style.left=x+'%';e.style.top=y+'%';e.style.opacity=0;box.appendChild(e);
   e.animate([{scale:.2,opacity:0},{scale:1.08,opacity:1,offset:.7},{scale:1,opacity:1}],{duration:600,delay:i*60,fill:'forwards',easing:'ease-out'});return e});
  sfx('chime');await sl(1400)}
-async function xeat(){const ks=['luna','pip','ziggy','jumbo','aara','rusty','tukku','bunny'].filter(k=>chars[k]&&chars[k].style.display!=='none');
- for(let i=0;i<5;i++){await chk();
-  ks.forEach(k=>{chars[k]._base='happy';setP(k,i%2?'happy':'talk')});
-  xitems.forEach(e=>e.animate([{scale:1-i*.17},{scale:1-(i+1)*.17}],{duration:900,fill:'forwards',easing:'ease-in-out'}));
-  await sl(900)}
- ks.forEach(k=>{chars[k]._base='happy';setP(k,'happy')});
- await Promise.all(xitems.map(e=>e.animate([{opacity:1,scale:.15},{opacity:0,scale:0}],{duration:500,fill:'forwards'}).finished.catch(()=>{})));
+async function xbite(idx,n=1){const e=xitems[idx];if(!e)return;e._b=(e._b||0)+n;sfx('pop');
+ e.animate([{scale:1-(e._b-n)*.2},{scale:1-e._b*.2}],{duration:700,fill:'forwards',easing:'ease-in-out'});await sl(300)}
+async function xeat(){await Promise.all(xitems.map(e=>e.animate([{opacity:1},{opacity:0,scale:0}],{duration:900,fill:'forwards'}).finished.catch(()=>{})));
  xitems.forEach(e=>e.remove());xitems=[];await sl(500)}
 async function santaEnter(){const c=showC('santa',-14,99,1);c.classList.add('idle');
- const bag=document.createElement('div');bag.className='jbag';bag.innerHTML=BAGSVG;bag.style.left=(BAGX-42)+'%';bag.style.top='99%';box.appendChild(bag);
- bag.animate([{left:(BAGX-42)+'%'},{left:BAGX+'%'}],{duration:2200,easing:'ease-in-out',fill:'forwards'}).finished.then(()=>{bag.style.left=BAGX+'%'}).catch(()=>{});
+ if(!c.querySelector('.jbag')){const bag=document.createElement('div');bag.className='jbag';bag.innerHTML=BAGSVG;c.insertBefore(bag,c.firstChild)}
  await walkTo('santa',SEAT.santa[0],SEAT.santa[1],2200);wave('santa',1400);await sl(900)}
 const BAGSVG='<svg viewBox="0 0 120 140"><path d="M22 40 Q-4 90 8 124 Q60 142 112 124 Q124 90 98 40Z" fill="#c62828" stroke="#8e1b1b" stroke-width="4"/><path d="M30 70 Q24 100 30 128" stroke="#e57373" stroke-width="5" fill="none" opacity=".5"/><rect x="26" y="24" width="68" height="14" rx="7" fill="#fff" stroke="#cfd8dc" stroke-width="3"/><path d="M26 40 Q60 52 94 40" stroke="#6d4c41" stroke-width="5" fill="none"/><rect x="34" y="6" width="22" height="22" rx="3" fill="#90caf9"/><rect x="43" y="6" width="4" height="22" fill="#fff"/><rect x="60" y="2" width="22" height="26" rx="3" fill="#ffd54f"/><rect x="69" y="2" width="4" height="26" fill="#e57373"/></svg>';
 let gifts=[];
 async function giftsShow(){const cols=[['#e57373','#fff'],['#81c784','#ffd54f'],['#90caf9','#fff'],['#ffd54f','#e57373'],['#ce93d8','#fff'],['#ffb74d','#fff'],['#e57373','#ffd54f'],['#81c784','#fff']];
- const bag=box.querySelector('.jbag'),order=['luna','bunny','pip','jumbo','aara','ziggy','tukku','rusty'],sa=chars.santa;gifts=[];
+ const bag=chars.santa.querySelector('.jbag'),order=['luna','bunny','pip','jumbo','aara','ziggy','tukku','rusty'],sa=chars.santa;gifts=[];
  for(let i=0;i<order.length;i++){await chk();const tx=SEAT[order[i]][0];
   const g=document.createElement('div');g.className='jgift';g.style.setProperty('--b',cols[i][0]);g.style.setProperty('--r',cols[i][1]);g.innerHTML='<div class="gb"></div><div class="gl"></div>';
-  g.style.left=BAGX+'%';g.style.top='80%';g.style.opacity=0;box.appendChild(g);gifts.push(g);
+  const br=bag.getBoundingClientRect(),bb=box.getBoundingClientRect(),bx=(br.left+br.width*.45-bb.left)/bb.width*100,by=(br.top+br.height*.1-bb.top)/bb.height*100;g.style.left=bx+'%';g.style.top=by+'%';g.style.opacity=0;box.appendChild(g);gifts.push(g);
   if(bag)bag.animate([{scale:'1 1'},{scale:'1.08 .9'},{scale:'.96 1.06'},{scale:'1 1'}],{duration:360,transformOrigin:'50% 100%'});
   sa.animate([{rotate:'0deg'},{rotate:'-3deg'},{rotate:'0deg'}],{duration:360});setP('santa',i%2?'talk':'wave');sa._base='wave';
   sfx('pop');
-  g.animate([{left:BAGX+'%',top:'82%',scale:.3,opacity:0},{left:BAGX+'%',top:'72%',scale:.8,opacity:1,offset:.25},{left:(BAGX+tx)/2+'%',top:'46%',scale:1,opacity:1,offset:.55},{left:tx+'%',top:'61%',scale:1,opacity:1}],{duration:850,easing:'ease-in-out',fill:'forwards'});
+  g.animate([{left:bx+'%',top:(by+3)+'%',scale:.3,opacity:0},{left:bx+'%',top:(by-6)+'%',scale:.8,opacity:1,offset:.25},{left:(bx+tx)/2+'%',top:'40%',scale:1,opacity:1,offset:.55},{left:tx+'%',top:'61%',scale:1,opacity:1}],{duration:850,easing:'ease-in-out',fill:'forwards'});
   await sl(520)}
  setP('santa','neutral');sa._base='neutral';
  sfx('chime');await sl(900)}
@@ -314,6 +309,7 @@ async function runJungle(){
   case 'pause':await sl(a);break
   case 'xfood':await xfood();break
   case 'xeat':await xeat();break
+  case 'xbite':await xbite(a,b||1);break
   case 'santaenter':await santaEnter();break
   case 'gifts':await giftsShow();break
   case 'tapgifts':await giftsOpen();break

@@ -241,43 +241,97 @@
   ],
   [
    "say",
-   "jumbo",
-   "Yum, turkey!"
-  ],
-  [
-   "say",
-   "bunny",
-   "Yum, carrots!"
-  ],
-  [
-   "say",
-   "pip",
-   "Yum, cookies!"
-  ],
-  [
-   "say",
-   "luna",
-   "Yum, pudding!"
-  ],
-  [
-   "say",
-   "tukku",
-   "Yum, hot cocoa!"
-  ],
-  [
-   "say",
-   "ziggy",
-   "Yum, fruit!"
-  ],
-  [
-   "say",
-   "rusty",
-   "Woof! Yum, yum!"
+   "aara",
+   "Let's eat, everybody!"
   ],
   [
    "say",
    "aara",
-   "Let's eat, everybody!"
+   "Take your time, friends. No hurry!"
+  ],
+  [
+   "say",
+   "luna",
+   "Mmm, the pudding is so sweet!"
+  ],
+  [
+   "xbite",
+   0,
+   1
+  ],
+  [
+   "say",
+   "bunny",
+   "Mmm, the cucumber is so crisp!"
+  ],
+  [
+   "xbite",
+   1,
+   1
+  ],
+  [
+   "say",
+   "pip",
+   "Mmm, the cookies are yummy!"
+  ],
+  [
+   "xbite",
+   2,
+   1
+  ],
+  [
+   "say",
+   "jumbo",
+   "Mmm, the turkey is so juicy and so good!"
+  ],
+  [
+   "xbite",
+   3,
+   1
+  ],
+  [
+   "say",
+   "ziggy",
+   "Mmm, the fruit is so fresh!"
+  ],
+  [
+   "xbite",
+   4,
+   1
+  ],
+  [
+   "say",
+   "tukku",
+   "Mmm, the hot cocoa is warm and yummy!"
+  ],
+  [
+   "xbite",
+   5,
+   1
+  ],
+  [
+   "say",
+   "rusty",
+   "Woof! So yummy! Can I have one more?"
+  ],
+  [
+   "xbite",
+   6,
+   1
+  ],
+  [
+   "xbite",
+   3,
+   1
+  ],
+  [
+   "xbite",
+   6,
+   1
+  ],
+  [
+   "pause",
+   600
   ],
   [
    "xeat"

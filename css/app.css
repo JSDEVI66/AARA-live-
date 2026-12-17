@@ -429,4 +429,4 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 .jgift .gl::before{content:'';position:absolute;left:42%;width:16%;top:0;bottom:0;background:var(--r)}
 .jgift .gl::after{content:'';position:absolute;left:30%;width:40%;top:-55%;height:60%;border-radius:50%;border:5px solid var(--r);box-sizing:border-box}
 
-.jbag{position:absolute;width:12%;aspect-ratio:120/140;translate:-50% -100%;z-index:995;pointer-events:none;filter:drop-shadow(0 6px 6px #0004)}.jbag svg{width:100%;height:100%;display:block}
+.jbag{position:absolute;width:62%;aspect-ratio:120/140;left:-34%;top:9%;rotate:12deg;z-index:-1;pointer-events:none;filter:drop-shadow(0 4px 4px #0004)}.jbag svg{width:100%;height:100%;display:block}
