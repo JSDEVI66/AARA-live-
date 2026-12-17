@@ -383,3 +383,8 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 @media(max-height:900px){#sumBody p.small{display:none}#summary .box+.box{margin-top:4px}}
 @media(max-height:700px){#sumBody .rate{display:none}}
 @media(max-height:460px){#summary .col{gap:3px}#parentCard p{display:none}#parentCard{padding:6px 10px}#summary .row button{padding:6px 12px}}
+/* result rows as compact chips, two per line */
+#sumBody>.box:not(.rate){flex:1 1 46%;margin:1px 0!important;padding:3px 9px;font-size:clamp(.68rem,1.55vh,.82rem);line-height:1.2;gap:6px!important}
+@media(max-width:700px){#sumBody>.box:not(.rate){flex-basis:100%}}
+@media(max-height:820px),(max-width:700px){#sumBody>.box:not(.rate){display:none!important}}
+@media(max-height:1100px){#sumBody p.small{display:none}}
