@@ -173,7 +173,7 @@ const LYR=LY1.concat(LY1.map(([t,x])=>[t+16,x]));
 const L2=['Aara Jungle, come and play!','Pip, Bunny, Ziggy, Jumbo, hooray!','Luna, Tukku, Rusty too,','Aara Jungle is here for you!'];
 const LYS=[[4.6,L2[0]],[15.7,L2[1]],[24.5,L2[2]],[39.8,L2[3]]];
 const MCA='Merry Christmas, Merry Christmas, happy Christmas day!',MCB="Merry Christmas, Merry Christmas, let's all clap and play!";
-let lyList=null;const LYM=[[8,'🎄 '+MCA],[12,'👏 '+MCA],[16,'🎄 '+MCB],[20,'👏 '+MCB],[32,'🎄 '+MCA],[36,'👏 '+MCA],[40,'🎄 '+MCB],[44,'👏 '+MCB],[48,"🎄 Let's all clap and play!"],[52,'🎄 Happy Christmas day!'],[56,'🎄 Merry Christmas everyone!'],[60,'👏 Merry Christmas everyone!']];
+let lyList=null;const LYM=[[8.1,'🎄 '+MCA],[12,'👏 '+MCA],[16.4,'🎄 '+MCB],[20.4,'👏 '+MCB],[32.1,'🎄 '+MCA],[36,'👏 '+MCA],[40.5,'🎄 '+MCB],[44.4,'👏 '+MCB],[48.4,"🎄 Let's all clap and play!"],[52.5,'🎄 Happy Christmas day!'],[54.3,'🎄 Merry Christmas everyone!'],[56.5,'👏 Merry Christmas everyone!'],[59,'']];
 function lyric(el,dance){const d=$('#jglyr');if(!d)return;let cur=null;for(const [t,x] of (dance?(lyList||LYS):LYR)){if(t<=el)cur=x;else break}
  if(cur!==d._cur){d._cur=cur;d.textContent=cur||'';d.classList.toggle('on',!!cur);if(cur)d.animate([{scale:'.9',opacity:.2},{scale:'1',opacity:1}],{duration:260})}}
 async function playSong(src,cues,dance){
@@ -214,7 +214,7 @@ const SPOT={luna:[21.8,42.5,15,36],bunny:[33.8,36,13,29],pip:[46.4,35,14,29],jum
 const spotEls={};
 function spotOn(ks,mode){if(!PICN())return;ks.forEach((k,i)=>{const s=SPOT[k];if(!s||spotEls[k])return;const[cx,cy,w,h]=s;
   const g=document.createElement('div');g.className='jglow';g.style.cssText=`left:${cx}%;top:${cy}%;width:${w*1.5}%;height:${h*1.4}%`;
-  const d=document.createElement('div');d.className='jspot';d.style.cssText=`left:${cx}%;top:${cy}%;width:${w}%;height:${h}%;background-size:${10000/w}% ${10000/h}%;background-position:${(cx-w/2)/(100-w)*100}% ${(cy-h/2)/(100-h)*100}%`;
+  const d=document.createElement('div');d.className='jspot';d.style.cssText=`left:${cx}%;top:${cy}%;width:${w}%;height:${h}%;background-image:url(${box.querySelector('.jgbg').src});background-size:${10000/w}% ${10000/h}%;background-position:${(cx-w/2)/(100-w)*100}% ${(cy-h/2)/(100-h)*100}%`;
   box.appendChild(g);box.appendChild(d);spotEls[k]=[g,d];
   d.animate([{translate:'-50% -50%'},{translate:'-50% calc(-50% - 2.4%)'},{translate:'-50% -50%'}],{duration:mode==='dance'?520:760,delay:mode==='dance'?i*70:0,iterations:Infinity,easing:'ease-in-out'});
   g.animate([{opacity:.35},{opacity:.85},{opacity:.35}],{duration:900,iterations:Infinity})})}
@@ -248,7 +248,11 @@ async function xfood(){if(PICN()){sfx('chime');await sl(1400);return}xitems=XFOO
  sfx('chime');await sl(1400)}
 async function xbite(idx,n=1){if(PICN()){sfx('pop');await sl(300);return}const e=xitems[idx];if(!e)return;e._b=(e._b||0)+n;sfx('pop');
  e.animate([{scale:1-(e._b-n)*.2},{scale:1-e._b*.2}],{duration:700,fill:'forwards',easing:'ease-in-out'});await sl(300)}
-async function xeat(){if(PICN()){sfx('pop');await sl(500);return}await Promise.all(xitems.map(e=>e.animate([{opacity:1},{opacity:0,scale:0}],{duration:900,fill:'forwards'}).finished.catch(()=>{})));
+async function swapPic(name){const bg=box.querySelector('.jgbg'),u=`art/jungle/${name}.webp`;
+ const ok=await new Promise(r=>{const i=new Image();i.onload=()=>r(1);i.onerror=()=>r(0);i.src=u});if(!ok)return;
+ await bg.animate([{opacity:1},{opacity:.15}],{duration:450,fill:'forwards'}).finished.catch(()=>{});bg.src=u;
+ await bg.animate([{opacity:.15},{opacity:1}],{duration:550,fill:'forwards'}).finished.catch(()=>{})}
+async function xeat(){if(PICN()){sfx('chime');await swapPic('scene6');await sl(300);return}await Promise.all(xitems.map(e=>e.animate([{opacity:1},{opacity:0,scale:0}],{duration:900,fill:'forwards'}).finished.catch(()=>{})));
  xitems.forEach(e=>e.remove());xitems=[];await sl(500)}
 async function santaEnter(){const c=showC('santa',-14,99,.8);c.classList.add('idle');
  if(!c.querySelector('.jbag')){const bag=document.createElement('div');bag.className='jbag';bag.innerHTML=BAGSVG;c.insertBefore(bag,c.firstChild)}
