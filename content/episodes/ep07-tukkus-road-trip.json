@@ -210,26 +210,6 @@
      "I always get my directions mixed up. Once I kept turning one way all day and drove in a circle!"
     ],
     [
-     "a",
-     "Here's a trick for left and right! Hold up both hands. Stick out your thumb and your pointer finger."
-    ],
-    [
-     "act",
-     "lrhands"
-    ],
-    [
-     "a",
-     "Your left hand makes the letter L! So that one is left, and the other one is right."
-    ],
-    [
-     "a",
-     "Try it, {name}!"
-    ],
-    [
-     "act",
-     "lrhandsoff"
-    ],
-    [
      "ask",
      {
       "prompt": [
@@ -460,14 +440,6 @@
        [
         "a",
         "The rest of the gears rolled all the way down to the river. Let's go!"
-       ],
-       [
-        "m",
-        "Wait... the ground is rumbling! Something is shining down by the river!"
-       ],
-       [
-        "act",
-        "rumble"
        ]
       ],
       "onWrong": [
@@ -514,17 +486,10 @@
        [
         "a",
         "The rest of the gears rolled all the way down to the river. Let's go!"
-       ],
-       [
-        "m",
-        "Wait... the ground is rumbling! Something is shining down by the river!"
-       ],
-       [
-        "act",
-        "rumble"
        ]
       ],
-      "tries": 2
+      "tries": 2,
+      "wait": 22000
      }
     ]
    ],
@@ -600,14 +565,6 @@
        [
         "a",
         "The rest of the gears rolled all the way down to the river. Let's go!"
-       ],
-       [
-        "m",
-        "Wait... the ground is rumbling! Something is shining down by the river!"
-       ],
-       [
-        "act",
-        "rumble"
        ]
       ],
       "onWrong": [
@@ -654,17 +611,10 @@
        [
         "a",
         "The rest of the gears rolled all the way down to the river. Let's go!"
-       ],
-       [
-        "m",
-        "Wait... the ground is rumbling! Something is shining down by the river!"
-       ],
-       [
-        "act",
-        "rumble"
        ]
       ],
-      "tries": 2
+      "tries": 2,
+      "wait": 22000
      }
     ]
    ],
@@ -718,39 +668,15 @@
         "then": [
          [
           "m",
-          "Tukku... TRANSFORM! Race car mode! Ready, set, go!"
+          "Tukku... TRANSFORM! Race car mode! Zoom! I will get my gears!"
          ],
          [
           "transform",
           "race"
          ],
          [
-          "a",
-          "Count the laps with me!"
-         ],
-         [
           "act",
-          "racelap"
-         ],
-         [
-          "a",
-          "One!"
-         ],
-         [
-          "act",
-          "racelap"
-         ],
-         [
-          "a",
-          "Two!"
-         ],
-         [
-          "act",
-          "racelap"
-         ],
-         [
-          "a",
-          "Three!"
+          "racedrive"
          ],
          [
           "act",
@@ -758,7 +684,7 @@
          ],
          [
           "m",
-          "Zoom! I got the loose gears! But my wheels are spinning in the mud. The rest are stuck deep!"
+          "I got some gears! But my wheels are stuck in the mud! Oh no!"
          ],
          [
           "act",

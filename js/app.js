@@ -130,7 +130,7 @@ async function ask(q,node){
  const tries=q.tries||2;let wrongs=0,silences=0,result='helped';
  await say('a',q.prompt);
  for(;;){
-  const r=await listen(q,WAIT());
+  const r=await listen(q,q.wait||WAIT());
   if(r.kind==='right'){burst();sfx('ding');result=wrongs+silences?'second':'first';if(r.tap)result+='-tap';await runSteps(q.onRight,node);break}
   if(r.kind==='wrong'){wrongs++;if(wrongs>=tries){sfx('chime');await runSteps(q.reveal,node);break}await runSteps(q.onWrong,node)}
   else{silences++;if(silences>=2){sfx('chime');await runSteps(q.reveal,node);break}

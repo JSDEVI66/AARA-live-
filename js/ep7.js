@@ -84,6 +84,8 @@ STAGE_ACTS.lrhands=async()=>{const bd=$('#board');if(bd)bd.style.visibility='hid
  const g=inScene('tree','lrh',`<rect x="300" y="150" width="800" height="470" rx="36" fill="#fff" opacity=".95" stroke="#1b1450" stroke-width="6"/>${hand(470,false)}${hand(900,true)}<text x="520" y="270" font-size="190" font-weight="800" fill="#1e88e5" font-family="Quicksand,sans-serif" text-anchor="middle">L</text><text x="470" y="590" font-size="52" font-weight="800" fill="#1b1450" font-family="Quicksand,sans-serif" text-anchor="middle">LEFT hand</text><text x="900" y="590" font-size="52" font-weight="800" fill="#1b1450" font-family="Quicksand,sans-serif" text-anchor="middle">RIGHT hand</text>`);if(g)popIn(g,400);sfx('pop');await sleep(500)};
 STAGE_ACTS.lrhandsoff=async()=>{const bd=$('#board');if(bd)bd.style.visibility='';const e=document.getElementById('lrh');if(e)e.remove()};
 STAGE_ACTS.boardoff=async()=>{const b=$('#board');if(b){b.innerHTML='';b.className=''}};
+/* the race car drives into the mud for the gears and gets stuck */
+STAGE_ACTS.racedrive=async()=>{const m=$('#mayil'),mud=document.getElementById('bankm');if(!m||!mud)return;const r=m.getBoundingClientRect(),mr=mud.getBoundingClientRect(),cur=parseFloat((m.style.translate||'0').split(' ')[0])||0,dx=(mr.right-mr.width*.18)-r.left;if(dx<-6){const tk=m.querySelector('#tkveh');spinWheels(tk,true);sfx('whoosh');await slide(m,cur+'px 0px',(cur+dx)+'px 0px',1500,'ease-in');spinWheels(tk,false)}};
 /* the car drives up close to the mud before Tukku says he cannot go in */
 STAGE_ACTS.carnear=async()=>{const m=$('#mayil'),mud=document.getElementById('bankm');if(!m||!mud)return;const r=m.getBoundingClientRect(),mr=mud.getBoundingClientRect(),dx=(mr.right+14)-r.left;if(dx<-6){const tk=m.querySelector('#tkveh');spinWheels(tk,true);await slide(m,'0px 0px',dx+'px 0px',1400);spinWheels(tk,false)}};
 /* the big transformation car: glamorous, shiny, our own classic luxury design (no brand shapes) */
@@ -108,3 +110,6 @@ const _play7=play;play=function(){clear();try{stopDance()}catch(e){}const st=$('
 /* the second set of magnet guesses (leaf and sock) plays on about every other run, and always on a repeat */
 const _mk7=makeRun;makeRun=function(){const run=_mk7();S.magN=(S.magN||0)+1;const useB=S.magN%2===0;try{if(typeof save==='function')save()}catch(e){}return run.filter(n=>!(n.alt&&!useB)&&!(useB&&n.id==='magnet'))};
 })();
+
+/* Aara really jumps when she says "Jump!" while counting by tens */
+const _sayJ7=say;say=async function(who,t){try{if(ep7()&&who==='a'&&/Jump!?\s*$/.test(String(t))){const a=$('#aara');if(a)a.animate([{translate:'0 0'},{translate:'0 -60px'},{translate:'0 0'}],{duration:420,iterations:3,easing:'ease-out'})}}catch(e){}return _sayJ7.apply(this,arguments)};
