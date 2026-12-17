@@ -91,3 +91,4 @@ Newest first. Every change gets a line here.
 - Dec 17 (Christmas Dinner): goodbye is now one chorus, all friends say "Merry Christmas!" together, then Aara says "Have fun, friends! See you soon!".
 - Dec 17 (Christmas Dinner v5): dinner, dance and Santa now use the ChatGPT picnic picture (friends sit on a checked blanket with food, some eating). The talking friend glows and bounces, all eight bounce for the dances. At goodbye the picture fades to the empty table and Aara stays for the high five. Sw v86.
 - Dec 17 (Christmas Dinner v6): "Sit on the blanket" line, hot cocoa is "hot", presents land beside each friend, Merry Christmas song lyrics (from the song's own subtitles) shown to sing along, hi five stays on the picnic picture.
+- Dec 17 (Christmas Dinner v7): after dinner the picnic picture fades to an "after eating" one (empty hands, empty plates). Song lyrics re-timed to the real singing. Sw v87.
