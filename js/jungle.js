@@ -24,7 +24,7 @@ const img=(k,p)=>k==='aara'?`art/aara/${S.g==='boy'?'boy':'girl'}-${p}.webp`:`ar
 function build(){
  if(jg)jg.remove();
  jg=document.createElement('div');jg.id='jg';
- jg.innerHTML='<div id="jgbox"><img class="jgbg" alt=""><img class="jgtable" alt=""><div class="jgbadge"></div></div>';
+ jg.innerHTML='<div id="jgbox"><img class="jgbg" alt=""><img class="jgtable" alt=""><div class="jgbadge"></div><div id="jgprompt"></div><div id="jglyr"></div></div>';
  $('#stage').appendChild(jg);box=$('#jgbox');
  chars={};items={};pose={};
  for(const k in CH){const c=document.createElement('div');c.className='jc';c.dataset.k=k;c.innerHTML=`<img alt="${NAME[k]}" draggable="false">`;
@@ -95,13 +95,13 @@ function wobbleAll(){Object.values(chars).forEach(c=>{if(c.style.display!=='none
 /* ---------- taps ---------- */
 function setHintPulse(sel,on){$$('.jhint').forEach(e=>e.classList.remove('jhint'));if(on)sel.forEach(e=>e&&e.classList.add('jhint'))}
 /* wait for a tap anywhere on the stage (not the Pause button). After a few seconds Aara reminds; later it goes on by itself. */
-async function waitTap(targets,hintText){
- let tapped=false;const h=e=>{if(e.target.closest('#hud,#pausecard,#lidcard'))return;tapped=true};
+async function waitTap(targets,hintText,promptText){
+ let tapped=false;const pr=$('#jgprompt');if(pr&&promptText){pr.textContent='👆 '+promptText;pr.classList.add('on')}const h=e=>{if(e.target.closest('#hud,#pausecard,#lidcard'))return;tapped=true};
  document.addEventListener('pointerdown',h,true);setHintPulse(targets,1);
  try{let t=0,said=0;while(!tapped){await chk();await sl(100);if(paused)continue;t+=100;
   if(t===5000&&!said){said=1;await say('aara',hintText);}
   if(t>=12000)break}}
- finally{document.removeEventListener('pointerdown',h,true);setHintPulse([],0)}
+ finally{document.removeEventListener('pointerdown',h,true);setHintPulse([],0);if(pr)pr.classList.remove('on')}
  sfx('pop')}
 
 /* ---------- food ---------- */
@@ -116,6 +116,32 @@ async function give(n,from,to){const e=mkItem(n,from);sfx('pop');e.animate([{sca
 async function eat(n,who,n2){for(const k of [n,n2]){const e=items[k];if(!e)continue;
   e.animate([{scale:1,rotate:'0deg'},{scale:1.12,rotate:'-5deg',offset:.25},{scale:.9,rotate:'5deg',offset:.5},{scale:0,rotate:'0deg',opacity:0}],{duration:900,fill:'forwards'}).finished.then(()=>{e.remove();delete items[k]}).catch(()=>{})}
  sfx('pop');setP(who,'happy');chars[who]._base='happy';await sl(900)}
+/* everybody at the table gets some, passes it around, and eats or drinks together */
+const SEATED=['luna','pip','ziggy','jumbo','aara','rusty','tukku','bunny'];
+function copyItem(n,from){const w=FOODW[n]*.78,[iw,ih]=FOODIMG[n],e=document.createElement('img');e.className='jfood';e.src=`art/jungle/${n}.webp`;e.alt=n;e.draggable=false;
+ e.style.width=w+'%';e.style.aspectRatio=iw+'/'+ih;const [x,y]=HAND[from];e._x=x;e._y=y;setItem(e,x,y);e.style.opacity=0;box.appendChild(e);return e}
+function flyTo(e,x1,y1,ms=900){const x0=e._x,y0=e._y;e.style.opacity=1;
+ return e.animate([{left:x0+'%',top:y0+'%'},{left:(x0+x1)/2+'%',top:(Math.min(y0,y1)-9)+'%',offset:.5},{left:x1+'%',top:y1+'%'}],{duration:ms,easing:'ease-in-out',fill:'forwards'}).finished.then(()=>{e.getAnimations().forEach(an=>an.cancel());e._x=x1;e._y=y1;setItem(e,x1,y1)}).catch(()=>{})}
+async function feast(n,from,n2){
+ const names=[n,n2].filter(Boolean);
+ for(const k of names){const o=items[k];if(o){o.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'}).finished.then(()=>{o.remove();delete items[k]}).catch(()=>{})}}
+ await sl(250);
+ const ks=SEATED.filter(k=>chars[k]&&chars[k].style.display!=='none');
+ const all=[];
+ /* pass 1: from the giver out to everybody */
+ await Promise.all(ks.map(async(k,i)=>{await sl(i*140);for(const f of names){const e=copyItem(f,from);all.push([k,e,f]);sfx('pop');await flyTo(e,HAND[k][0]+(f==='juice'?4:0),HAND[k][1],850)}}));
+ /* pass 2: a few swap around the table, here and there */
+ const sw=ks.slice().sort(()=>Math.random()-.5).slice(0,4);
+ await Promise.all(sw.map(async(k,i)=>{const mine=all.filter(a=>a[0]===k);const tgt=ks[(ks.indexOf(k)+1)%ks.length];await sl(i*180);
+  for(const [,e] of mine.slice(0,1)){await flyTo(e,HAND[tgt][0],HAND[tgt][1],800);await flyTo(e,HAND[k][0],HAND[k][1],800)}}));
+ /* everybody eats or drinks */
+ const drink=names.includes('juice')||n==='icecream';
+ await Promise.all(all.map(async([k,e,f],i)=>{await sl((i%ks.length)*110);
+  chars[k]._base='happy';setP(k,'happy');
+  const bite=f==='juice'?'pop':(f==='icecream'?'pop':'crunch');
+  for(let j=0;j<2;j++){e.animate([{scale:1,rotate:'0deg'},{scale:1.12,rotate:'-6deg'},{scale:.95,rotate:'5deg'},{scale:1,rotate:'0deg'}],{duration:420});sfx(bite);await sl(430)}
+  await e.animate([{scale:1,opacity:1},{scale:0,opacity:0}],{duration:420,fill:'forwards'}).finished.catch(()=>{});e.remove()}));
+ await sl(300)}
 function carrot(who){const e=document.createElement('div');e.className='jcarrot';e.innerHTML='<svg viewBox="0 0 60 120"><path d="M30 4 Q22 -8 14 2 M30 4 Q30 -10 34 -6 M30 4 Q38 -8 46 0" stroke="#43a047" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M14 22 Q30 6 46 22 L34 112 Q30 118 26 112Z" fill="#fb8c00" stroke="#c25e00" stroke-width="3"/><path d="M22 40 h14 M26 62 h12 M28 84 h8" stroke="#c25e00" stroke-width="3" stroke-linecap="round"/></svg>';
  const [x,y]=HAND[who];e.style.left=(x-1)+'%';e.style.top=(y-14)+'%';box.appendChild(e);items.carrot=e;
  e.animate([{rotate:'0deg',translate:'0 0'},{rotate:'-12deg',translate:'0 -4px'},{rotate:'0deg',translate:'0 0'}],{duration:420,iterations:6});
@@ -125,26 +151,62 @@ sfx=function(n){if(n==='crunch'){try{actx=actx||new (window.AudioContext||window
 
 /* ---------- the show ---------- */
 let pending=[];
+const LY1=[[0,'Aara Jungle, come and play!'],[4.3,'Pip, Bunny, Ziggy, Jumbo, hooray!'],[8.2,'Luna, Tukku, Rusty too,'],[12.2,'Aara Jungle is here for you!']];
+const LYR=LY1.concat(LY1.map(([t,x])=>[t+16,x]));
+function lyric(el){const d=$('#jglyr');if(!d)return;let cur=null;for(const [t,x] of LYR){if(t<=el)cur=x;else break}
+ if(cur!==d._cur){d._cur=cur;d.textContent=cur||'';d.classList.toggle('on',!!cur);if(cur)d.animate([{scale:'.9',opacity:.2},{scale:'1',opacity:1}],{duration:260})}}
 async function playSong(src,cues,dance){
- await chk();$('#cap').innerHTML=`<span class="who">♪</span> Aara Jungle`;
+ await chk();$('#cap').innerHTML='';
  const t0=Date.now(),list=(cues||[]).slice().sort((a,b)=>a[0]-b[0]);let ci=0,done=false;
  const song=playClip(src).then(()=>done=true);const th=e=>{if(!e.target.closest('#hud,#pausecard,#lidcard')&&chars.luna&&chars.luna.style.display!=='none')stars('luna',8)};if(!dance)document.addEventListener('pointerdown',th,true);
- const tick=async()=>{while(!done){await sl(60);if(paused||quit)continue;const el=(Date.now()-t0)/1000;while(ci<list.length&&list[ci][0]<=el){const c=list[ci++];if(c[1]==='enter')enter(c[2]);else if(c[1]==='stars')stars(c[2]);else if(c[1]==='bounce')bounce(c[2]);else if(c[1]==='waveall')Object.keys(chars).forEach(k=>{if(chars[k].style.display!=='none')wave(k,1500)})}}};
- await Promise.all([song,tick()]);document.removeEventListener('pointerdown',th,true);
+ const tick=async()=>{while(!done){await sl(60);if(paused||quit)continue;const el=(Date.now()-t0)/1000;lyric(el);while(ci<list.length&&list[ci][0]<=el){const c=list[ci++];if(c[1]==='enter')enter(c[2]);else if(c[1]==='stars')stars(c[2]);else if(c[1]==='bounce')bounce(c[2]);else if(c[1]==='waveall')Object.keys(chars).forEach(k=>{if(chars[k].style.display!=='none')wave(k,1500)})}}};
+ await Promise.all([song,tick()]);document.removeEventListener('pointerdown',th,true);{const d=$('#jglyr');if(d){d._cur=null;d.classList.remove('on')}}
  for(;ci<list.length;ci++){const c=list[ci];if(c[1]==='enter')await enter(c[2])}
 }
-async function waitBalloons(b){let tapped=false;const h=e=>{if(e.target.closest('#hud,#pausecard,#lidcard'))return;tapped=true};document.addEventListener('pointerdown',h,true);
- b.style.display='';b.classList.add('jhint');b.animate([{translate:'0 0'},{translate:'0 -2%'},{translate:'0 0'}],{duration:1600,iterations:4});
- try{let t=0;while(!tapped&&t<7000){await chk();await sl(100);if(!paused)t+=100}}finally{document.removeEventListener('pointerdown',h,true);b.classList.remove('jhint')}
- sfx('chime');await b.animate([{translate:'0 0',opacity:1},{translate:'0 -90%',opacity:0}],{duration:1800,easing:'ease-in',fill:'forwards'}).finished.catch(()=>{});b.remove();delete items.balloons}
+/* lots of soft-color balloons float up from the table; tap anywhere to pop them */
+async function balloonShow(){
+ await say('aara',JE.tapHints.balloons);
+ const cols=['#ff9a9a','#ffcc80','#fff29a','#a5dfa8','#8fe0ea','#9cc7f5','#d3a4e6','#f7a8c8'],N=48,list=[];
+ const pr=$('#jgprompt');if(pr){pr.textContent='👆 Tap the balloons!';pr.style.top='70%';pr.classList.add('on')}
+ for(let i=0;i<N;i++){const b=document.createElement('div');b.className='jbal';const col=cols[i%cols.length];b.style.setProperty('--c',col);
+  const x0=30+Math.random()*40,y0=60+Math.random()*7,x1=5+(i/(N-1))*90+(Math.random()-.5)*6,y1=6+Math.random()*32;
+  b.style.left=x0+'%';b.style.top=y0+'%';b.style.opacity=0;box.appendChild(b);b._x1=x1;b._y1=y1;list.push(b);
+  b.animate([{left:x0+'%',top:y0+'%',scale:.2,opacity:0},{opacity:1,offset:.15},{left:x1+'%',top:y1+'%',scale:1,opacity:1}],{duration:2600+Math.random()*900,delay:i*70,easing:'ease-out',fill:'forwards'}).finished.then(()=>{if(b.isConnected){b.style.left=b._x1+'%';b.style.top=b._y1+'%';b.style.opacity=1;b.getAnimations().forEach(a=>a.cancel());b.style.animation=`jgb ${2.4+Math.random()*1.5}s ease-in-out infinite`}}).catch(()=>{});
+  if(i%5===0)setTimeout(()=>sfx('pop'),i*70)}
+ const pop=b=>{if(!b.isConnected||b._p)return;b._p=1;const r=b.getBoundingClientRect(),bb=box.getBoundingClientRect();sfx('pop');
+  const s2=document.createElement('i');s2.className='jstar';s2.textContent='✦';s2.style.color=b.style.getPropertyValue('--c');s2.style.left=((r.left+r.width/2-bb.left)/bb.width*100)+'%';s2.style.top=((r.top+r.height/2-bb.top)/bb.height*100)+'%';box.appendChild(s2);
+  s2.animate([{transform:'scale(.5)',opacity:1},{transform:'scale(2.2)',opacity:0}],{duration:500}).onfinish=()=>s2.remove();
+  b.animate([{scale:1,opacity:1},{scale:1.5,opacity:0}],{duration:200,fill:'forwards'}).onfinish=()=>b.remove()};
+ let taps=0;const h=e=>{if(e.target.closest('#hud,#pausecard,#lidcard'))return;taps++;const b=e.target.closest('.jbal');
+  if(b)pop(b);else{const bb=box.getBoundingClientRect(),px=e.clientX,py=e.clientY;list.filter(x=>x.isConnected&&!x._p).sort((a,c)=>{const ra=a.getBoundingClientRect(),rc=c.getBoundingClientRect();return Math.hypot(ra.left-px,ra.top-py)-Math.hypot(rc.left-px,rc.top-py)}).slice(0,3).forEach(pop)}};
+ document.addEventListener('pointerdown',h,true);
+ try{let t=0;while(t<12000&&list.some(x=>x.isConnected&&!x._p)){await chk();await sl(100);if(!paused)t+=100}}finally{document.removeEventListener('pointerdown',h,true);if(pr){pr.classList.remove('on');pr.style.top=''}}
+ /* the rest pop together */
+ sfx('chime');stars('aara',10);list.forEach((b,i)=>setTimeout(()=>pop(b),i*40));await sl(40*N+700)}
 async function clapN(n){for(let i=0;i<n;i++){await chk();sfx('clap');Object.keys(chars).forEach(k=>{if(chars[k].style.display!=='none'){chars[k]._base='cheer';setP(k,'cheer')}});burst2();await sl(330);Object.keys(chars).forEach(k=>{if(chars[k].style.display!=='none'){chars[k]._base='happy';setP(k,'happy')}});await sl(330)}}
 function burst2(){const s=document.createElement('div');s.className='jclap';s.textContent='👏';box.appendChild(s);s.animate([{scale:.4,opacity:1},{scale:1.5,opacity:0}],{duration:600}).onfinish=()=>s.remove()}
 function notes(k,on){const c=chars[k];if(!on){clearInterval(c._n);return}c._n=setInterval(()=>{const n=document.createElement('i');n.className='jnote';n.textContent=['♪','♫'][Math.random()*2|0];n.style.left=(c._x+(Math.random()-.5)*8)+'%';n.style.top=(c._y-CH[k].h-2)+'%';box.appendChild(n);
  n.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-90px) rotate(20deg)',opacity:0}],{duration:1800}).onfinish=()=>n.remove()},450)}
 function setScene(n){box.querySelector('.jgbg').src=`art/jungle/${n==='gate'?'scene1':'scene2'}.webp`;box.classList.toggle('party',n==='party');
  if(n==='party'){box.querySelector('.jgtable').src='art/jungle/scene2.webp';box.querySelector('.jgtable').style.display='block';
-  const b=mkBalloons();}else box.querySelector('.jgtable').style.display='none'}
+  }else box.querySelector('.jgtable').style.display='none'}
 function mkBalloons(){if(items.balloons)return;const e=mkItem('balloons','aara');e.style.left='21%';e.style.top='54%';e._x=21;e._y=54;e.style.zIndex=600;e.classList.add('jbob');items.balloons=e}
+/* Ziggy's silly party hat: a pizza on his head, sways, slides off, bounces on the table, and Ziggy spins dizzy */
+async function sillyHat(k){const c=chars[k];c._base='cheer';setP(k,'cheer');
+ const hx=c._x,hy=c._y-CH[k].h+2,hat=document.createElement('img');hat.className='jfood';hat.src='art/jungle/pizza.webp';hat.style.width='9%';hat.style.aspectRatio='519/405';
+ hat.style.left=hx+'%';hat.style.top=hy+'%';hat.style.zIndex=1200;box.appendChild(hat);sfx('pop');
+ await hat.animate([{scale:.1,opacity:0},{scale:1.1,opacity:1,offset:.6},{scale:1,opacity:1}],{duration:500,fill:'forwards'}).finished.catch(()=>{});
+ /* sway: Ziggy tilts one way, the hat the other */
+ const sw=[-14,14,-18,18,-22,22];
+ for(const d of sw){c.animate([{rotate:'0deg'},{rotate:d+'deg'},{rotate:'0deg'}],{duration:420});hat.animate([{translate:'-50% -50%',rotate:'0deg'},{translate:`calc(-50% + ${d*-.35}%) -50%`,rotate:(d*-1.6)+'deg'},{translate:'-50% -50%',rotate:'0deg'}],{duration:420});sfx('pop');await sl(430)}
+ /* slides off, bounces on the table */
+ sfx('chime');const dx=(Math.random()<.5?-1:1)*10;
+ const drop=hat.animate([{left:hx+'%',top:hy+'%',rotate:'0deg'},{left:(hx+dx*.6)+'%',top:(hy-5)+'%',rotate:'90deg',offset:.25},{left:(hx+dx)+'%',top:'56%',rotate:'200deg',offset:.55},{left:(hx+dx*1.2)+'%',top:'50%',rotate:'250deg',offset:.7},{left:(hx+dx*1.4)+'%',top:'57%',rotate:'330deg',offset:.85},{left:(hx+dx*1.5)+'%',top:'57%',rotate:'340deg'}],{duration:1600,easing:'ease-in',fill:'forwards'});
+ const spin=c.animate([{rotate:'0deg',translate:'-50% 0',transformOrigin:'50% 55%'},{rotate:'360deg',translate:'-50% -9%',transformOrigin:'50% 55%',offset:.35},{rotate:'720deg',translate:'-50% 0',transformOrigin:'50% 55%',offset:.7},{rotate:'720deg',translate:'-50% 0',transformOrigin:'50% 55%'}],{duration:1600,easing:'ease-in-out'});
+ await Promise.all([drop.finished.catch(()=>{}),spin.finished.catch(()=>{})]);
+ /* dizzy */
+ c.animate([{rotate:'-6deg'},{rotate:'6deg'},{rotate:'-6deg'}],{duration:260,iterations:4});await sl(1000);
+ await hat.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'}).finished.catch(()=>{});hat.remove();c._base='happy';setP(k,'happy')}
 async function dance(){const ks=Object.keys(chars).filter(k=>chars[k].style.display!=='none');ks.forEach(k=>{chars[k]._base='dance';setP(k,'dance');chars[k].classList.add('dancing')})}
 async function runJungle(){
  const my=++run;preload();build();
@@ -163,24 +225,25 @@ async function runJungle(){
   case 'song':await playSong('audio/jungle/'+(a==='theme'?'theme.mp3':a+'.mp3'),b);break;
   case 'say':await say(a,b);break;
   case 'sayall':await sayAll(a,b);break;
-  case 'waveall':{await waitTap(Object.values(chars),JE.hints[1]);Object.keys(CH).forEach(k=>wave(k,1600));sfx('chime');await sl(1800);break}
-  case 'tapgo':await waitTap([chars.aara],JE.tapHints.go);break;
-  case 'tapsit':{await waitTap(Object.values(chars),JE.tapHints.sit);sfx('pop');
+  case 'waveall':{if(a==='tap')await waitTap(Object.values(chars),JE.hints[1],'Tap the screen to say Hi!');else await sl(500);Object.keys(CH).forEach(k=>wave(k,1600));sfx('chime');await sl(1800);break}
+  case 'tapgo':await waitTap([chars.aara],JE.tapHints.go,'Tap to go to the party!');break;
+  case 'tapsit':{await sl(500);sfx('pop');
    const order=['pip','ziggy','jumbo','bunny','tukku','rusty','luna','aara'];
    await Promise.all(order.map(async(k,i)=>{await sl(i*160);await hop(k,SEAT[k][0],SEAT[k][1])}));
    Object.keys(chars).forEach(k=>chars[k].classList.remove('idle'));await sl(300);break}
   case 'foods':{let n=0;for(const f of foods){nodeStart('food_'+f);await say('aara',n===foods.length-1?JE.cues.last:JE.cues.normal);for(const st of JE.foods[f])await doStep(st);n++}break}
   case 'sip':{const e=items[a];if(e)e.animate([{rotate:'0deg'},{rotate:'-28deg'},{rotate:'0deg'},{rotate:'-28deg'},{rotate:'0deg'}],{duration:1600});sfx('pop');await sl(1500);break}
-  case 'balloons':{const b=items.balloons;await say('aara',JE.tapHints.balloons);if(b){b.classList.remove('jbob');await waitBalloons(b)}await sl(600);break}
+  case 'balloons':await balloonShow();break
   case 'give':await give(a,b,c);break;
   case 'pass':await glide(a,b,a==='juice'?4:0);break;
-  case 'tappass':{await waitTap([items[a],chars[b]],JE.hints[0]);await glide(a,b);if(c)await glide(c,b,4);break}
+  case 'tappass':case 'autopass':{if(op==='tappass')await waitTap([items[a],chars[b]],JE.hints[0],'Tap to pass it on!');else await sl(400);await Promise.all([glide(a,b),c?glide(c,b,4):0]);break}
   case 'eat':await eat(a,b,c);break;
+  case 'feast':await feast(a,b,c);break;
   case 'carrot':carrot(a);sfx('crunch');setTimeout(()=>sfx('crunch'),700);break;
   case 'shiver':{const e=chars[a];e.animate([{rotate:'-3deg'},{rotate:'3deg'},{rotate:'-3deg'}],{duration:140,iterations:10});break}
-  case 'wiggle':{const e=chars[a];e._base='cheer';setP(a,'cheer');e.animate([{rotate:'-9deg',scale:'1 1'},{rotate:'9deg',scale:'1.06 .94'},{rotate:'-9deg',scale:'1 1'}],{duration:360,iterations:6});sfx('pop');await sl(2200);e._base='happy';setP(a,'happy');break}
+  case 'wiggle':await sillyHat(a);break
   case 'laugh':{chars.jumbo.animate([{translate:'-50% 0'},{translate:'-50% -4%'},{translate:'-50% 0'}],{duration:260,iterations:6});wobbleAll();sfx('chime');await sl(1600);break}
-  case 'taplaugh':{await waitTap([chars[a]],JE.tapHints.laugh);wobbleAll();chars.jumbo.animate([{translate:'-50% 0'},{translate:'-50% -4%'},{translate:'-50% 0'}],{duration:260,iterations:6});await say(a,b);break}
+  case 'taplaugh':{await waitTap([chars[a]],JE.tapHints.laugh,'Tap Jumbo!');wobbleAll();chars.jumbo.animate([{translate:'-50% 0'},{translate:'-50% -4%'},{translate:'-50% 0'}],{duration:260,iterations:6});await say(a,b);break}
   case 'clap':await clapN(a);break;
   case 'dancesong':{await dance();notes('tukku',1);
    let taps=0;const h=e=>{if(e.target.closest('#hud,#pausecard,#lidcard'))return;sfx('clap');burst2()};document.addEventListener('pointerdown',h,true);
@@ -194,7 +257,6 @@ async function runJungle(){
    await sl(500);$('#cap').innerHTML='';
    await Promise.all([...ks,'aara'].map((k,i)=>{const dir=SEAT[k][0]<50?-1:1;return sl(i*120).then(()=>walkTo(k,dir<0?-22:122,SEAT[k][1],2200))}));
    Object.values(chars).forEach(c=>c.style.display='none');
-   const b=items.balloons;if(b){b.animate([{translate:'0 0'},{translate:'0 -3%'},{translate:'0 0'}],{duration:2400,iterations:2});}
    sfx('chime');await sl(600);break}
   }};
  try{
@@ -217,6 +279,7 @@ finish=async function(done){const jungle=EPD&&EPD.kind==='jungle';
  if(jungle){S.jgRuns=(S.jgRuns||0)+(done?1:0);
   Object.values(chars).forEach(c=>{clearInterval(c._t);clearInterval(c._n)});$$('.jhint').forEach(e=>e.classList.remove('jhint'))}
  const r=await _finJ.apply(this,arguments);
+ try{$('#summary').classList.toggle('sumJ',!!jungle)}catch(e){}
  if(jungle){const old=$('#sumBody').innerHTML;$('#stage').classList.remove('jg');if(jg){jg.remove();jg=null}
   const mins=Math.max(1,Math.round((Date.now()-t0)/60000));
   $('#sumBody').innerHTML=`<p><b>${esc(nm())}</b> ${done?'enjoyed':'played part of'} <b>${esc(EPD.title)}</b> in about ${mins} min: a jungle party with all the friends, with sharing, giggles and dancing.</p><p class="small">Ages ${esc(EPD.ages)}. Taps only, no questions.</p>`+((/<p class="small">High fives[\s\S]*$/.exec(old)||[''])[0])}
