@@ -473,20 +473,12 @@
      "sqbow"
     ],
     [
-     "a",
-     "The squirrel looks at Pip... takes a big bow... and drops the feather! Ha ha!"
-    ],
-    [
      "sfx",
      "pop"
     ],
     [
      "get",
      1
-    ],
-    [
-     "m",
-     "Thank you! Wait, did he just wink at me? Silly squirrel!"
     ],
     [
      "act",
@@ -1200,6 +1192,10 @@
     [
      "m",
      "Oh! And guess what? Tomorrow my cousin is coming to visit. He is very, very noisy! See you then!"
+    ],
+    [
+     "a",
+     "Parents, try this at home: find three things that start with F, like feather and fan!"
     ]
    ]
   }
