@@ -328,8 +328,8 @@
      {
       "key": "hunt",
       "prompt": [
-       "The tracks split in two! The repair shed, or the car wash, {name}?",
-       "Repair shed or car wash, {name}? Where do the tracks go?"
+       "Some gears are hiding in one of these places. Tap one, {name}! The repair shed, or the car wash?",
+       "The gears are in the repair shed, or in the car wash. Tap one to look, {name}!"
       ],
       "opts": [
        {
@@ -408,10 +408,7 @@
     ],
     [
      "a",
-     [
-      "On the repair shed shelf! Some of my gears!",
-      "Gears, next to the toolbox!"
-     ]
+     "Look! Some gears are inside the repair shed! Solve the problem to get them."
     ],
     [
      "m",
@@ -551,10 +548,7 @@
     ],
     [
      "a",
-     [
-      "In the bubbles! Some of my gears!",
-      "Gears, all soapy in the car wash!"
-     ]
+     "Look! Some gears are inside the car wash! Solve the problem to get them."
     ],
     [
      "m",
@@ -707,8 +701,8 @@
      {
       "key": "veh",
       "prompt": [
-       "{name}, which should Tukku turn into? A race car, or a tow truck with a magnet?",
-       "Race car or tow truck, {name}?"
+       "Tap one, {name}! Tukku can turn into a race car, or a tow truck with a magnet. Which one?",
+       "Race car, or tow truck with a magnet? Tap one, {name}!"
       ],
       "opts": [
        {
