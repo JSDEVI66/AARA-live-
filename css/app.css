@@ -368,7 +368,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 #jg{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:#2f8f46}
 #jgbox{position:relative;width:min(100%,calc(100vh*16/9));aspect-ratio:16/9;max-height:100%;overflow:hidden;background:#4cb050}
 #jgbox>img.jgbg,#jgbox>img.jgtable{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;pointer-events:none}
-#jgbox>img.jgtable{display:none;z-index:650;clip-path:inset(57% 4% 12.5% 4%)}
+#jgbox>img.jgtable{display:none;z-index:650;clip-path:inset(49.3% 2.8% 11.8% 3%)}
 .jc{position:absolute;translate:-50% 0;pointer-events:none;transform-origin:50% 100%}
 .jc img{height:100%;width:auto;display:block;user-select:none;-webkit-user-drag:none}
 .jc.idle{animation:jgb 2.6s ease-in-out infinite}
@@ -430,3 +430,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 .jgift .gl::after{content:'';position:absolute;left:30%;width:40%;top:-55%;height:60%;border-radius:50%;border:5px solid var(--r);box-sizing:border-box}
 
 .jbag{position:absolute;width:62%;aspect-ratio:120/140;left:-34%;top:9%;rotate:12deg;z-index:-1;pointer-events:none;filter:drop-shadow(0 4px 4px #0004)}.jbag svg{width:100%;height:100%;display:block}
+
+.jwel{display:none;position:absolute;left:50%;top:30.5%;translate:-50% 0;z-index:700;pointer-events:none;font-weight:800;font-size:min(4.4vw,7.8vh);color:#8d3a12;letter-spacing:.02em;-webkit-text-stroke:min(.5vw,.9vh) #fff6dc;paint-order:stroke fill;text-shadow:0 .4vh 0 #0002;white-space:nowrap}
+.jsign{display:none;position:absolute;left:49.5%;top:28.8%;translate:-50% 0;z-index:640;pointer-events:none;text-align:center;font-weight:800;font-size:min(2.1vw,3.7vh);line-height:1.15;color:#7a3210;text-shadow:0 1px 0 #ffe9b0}

@@ -338,6 +338,11 @@
    "Look! Santa is here!"
   ],
   [
+   "bgm",
+   "jingle",
+   0.3
+  ],
+  [
    "santaenter"
   ],
   [
@@ -360,6 +365,13 @@
   ],
   [
    "tapgifts"
+  ],
+  [
+   "bgmstop"
+  ],
+  [
+   "dancesong",
+   "merry"
   ],
   [
    "xballoons"
