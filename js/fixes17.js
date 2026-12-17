@@ -4,7 +4,7 @@
    - Acts: sneeze (feathers fly off, tail goes), tailon (tail comes back), patch / patchoff (carrot patch with a feather).
    Classic script, loaded after acts.js. */
 'use strict';
-const FILLERS=[]; // e.g. ['audio/filler/f01.mp3', ...] once she picks Gemini samples; empty = built-in soft sounds only
+const FILLERS=Array.from({length:10},(_,i)=>'audio/filler/f'+String(i+1).padStart(2,'0')+'.mp3'); // shared soft music bits (Gemini), rotate across all games
 let _msStop=null,_fillerN=0;
 function msCtx(){actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx}
 function msKind(label){const b=String(label||'').toLowerCase();
