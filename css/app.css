@@ -409,3 +409,4 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 #summary.sumJ .col>p.small{grid-area:note;margin:2px 0;text-align:center}
 #summary.sumJ .col>.row{grid-area:btn;justify-content:center;margin:2px 0}
 @media (max-width:700px){#summary.sumJ .col{grid-template-columns:1fr;grid-template-areas:'h' 'tip' 'body' 'card' 'note' 'btn';min-height:0}}
+#stage.jg #choices{bottom:34%;z-index:1500}

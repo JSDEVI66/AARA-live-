@@ -139,8 +139,8 @@ async function feast(n,from,n2){
  await Promise.all(all.map(async([k,e,f],i)=>{await sl((i%ks.length)*110);
   chars[k]._base='happy';setP(k,'happy');
   const bite=f==='juice'?'pop':(f==='icecream'?'pop':'crunch');
-  for(let j=0;j<2;j++){e.animate([{scale:1,rotate:'0deg'},{scale:1.12,rotate:'-6deg'},{scale:.95,rotate:'5deg'},{scale:1,rotate:'0deg'}],{duration:420});sfx(bite);await sl(430)}
-  await e.animate([{scale:1,opacity:1},{scale:0,opacity:0}],{duration:420,fill:'forwards'}).finished.catch(()=>{});e.remove()}));
+  for(let j=0;j<3;j++){setP(k,j%2?'happy':'talk');e.animate([{scale:1,rotate:'0deg'},{scale:1.12,rotate:'-6deg'},{scale:.95,rotate:'5deg'},{scale:1,rotate:'0deg'}],{duration:420});sfx(bite);await sl(430)}
+  setP(k,'happy');await e.animate([{scale:1,opacity:1},{scale:0,opacity:0}],{duration:420,fill:'forwards'}).finished.catch(()=>{});e.remove()}));
  await sl(300)}
 function carrot(who){const e=document.createElement('div');e.className='jcarrot';e.innerHTML='<svg viewBox="0 0 60 120"><path d="M30 4 Q22 -8 14 2 M30 4 Q30 -10 34 -6 M30 4 Q38 -8 46 0" stroke="#43a047" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M14 22 Q30 6 46 22 L34 112 Q30 118 26 112Z" fill="#fb8c00" stroke="#c25e00" stroke-width="3"/><path d="M22 40 h14 M26 62 h12 M28 84 h8" stroke="#c25e00" stroke-width="3" stroke-linecap="round"/></svg>';
  const [x,y]=HAND[who];e.style.left=(x-1)+'%';e.style.top=(y-14)+'%';box.appendChild(e);items.carrot=e;
