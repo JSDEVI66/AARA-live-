@@ -11,6 +11,32 @@
    "scene": "tree",
    "steps": [
     [
+     "enter"
+    ],
+    [
+     "sfx",
+     "pop"
+    ],
+    [
+     "m",
+     [
+      "Hello, hello! I'm Pip, the peacock!",
+      "Ta-da! It's me, Pip! Aara's best friend!"
+     ]
+    ],
+    [
+     "act",
+     "sneeze"
+    ],
+    [
+     "m",
+     [
+      "Oh no! A big wind! Aara, help! It blew away all my tail feathers!",
+      "A big sneeze! Oh no! I sneezed so hard, all my tail feathers flew away!",
+      "I was dancing so fast, I spun round and round, and oops! My feathers flew everywhere!"
+     ]
+    ],
+    [
      "a",
      [
       "Hi there, {name}! I'm Aara. See my halo? It glows when you play!",
@@ -27,42 +53,6 @@
     [
      "a",
      "{praise} My halo is glowing already!"
-    ],
-    [
-     "a",
-     [
-      "Now, here comes my best friend!",
-      "Shh... Do you hear little footsteps? Here comes my best friend!"
-     ]
-    ],
-    [
-     "enter"
-    ],
-    [
-     "sfx",
-     "pop"
-    ],
-    [
-     "act",
-     "bump"
-    ],
-    [
-     "m",
-     "Oops! I bumped into the tree. Hello, tree! Sorry, tree!"
-    ],
-    [
-     "m",
-     [
-      "Hello, hello! I'm Pip, the peacock!",
-      "Ta-da! It's me, Pip! Aara's best friend!"
-     ]
-    ],
-    [
-     "m",
-     [
-      "And I love to dance! When I open my tail, it's like a big rainbow fan!",
-      "And when I open my tail feathers, it's a rainbow fan!"
-     ]
     ]
    ]
   },
@@ -71,18 +61,6 @@
    "skill": "Joining in",
    "scene": "tree",
    "steps": [
-    [
-     "act",
-     "sneeze"
-    ],
-    [
-     "m",
-     [
-      "Oh no! A big wind! Aara, help! It blew away all my tail feathers!",
-      "A big sneeze! Oh no! I sneezed so hard, all my tail feathers flew away!",
-      "I was dancing so fast, I spun round and round, and oops! My feathers flew everywhere!"
-     ]
-    ],
     [
      "m",
      [
@@ -1137,7 +1115,15 @@
    "steps": [
     [
      "sing",
-     {}
+     {
+      "audio": "audio/song/pip-turns-around.mp3",
+      "lines": [
+       "Feathers blue and feathers green,",
+       "the brightest tail you've ever seen!",
+       "Spread it wide and turn around,",
+       "Pip is dancing round and round!"
+      ]
+     }
     ]
    ]
   },

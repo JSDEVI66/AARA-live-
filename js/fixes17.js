@@ -25,12 +25,12 @@ function moveSound(label,secs){
  try{if(_msStop)_msStop();const A=msCtx(),kind=msKind(label);if(kind==='none')return()=>{};
   const out=A.createGain();out.gain.value=.5;out.connect(A.destination);const T=A.currentTime+.05;let dead=0;
   const stop=()=>{if(dead)return;dead=1;try{out.gain.cancelScheduledValues(A.currentTime);out.gain.setTargetAtTime(0,A.currentTime,.06)}catch(e){}setTimeout(()=>{try{out.disconnect()}catch(e){}},400);if(_msStop===stop)_msStop=null};
-  _msStop=stop;
+  let fa=null;_msStop=stop;
   const tone=(f,t,d,v,type='sine',f2)=>{const o=A.createOscillator(),g=A.createGain();o.type=type;o.frequency.setValueAtTime(f,T+t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,T+t+d);g.gain.setValueAtTime(.0001,T+t);g.gain.exponentialRampToValueAtTime(v,T+t+.015);g.gain.exponentialRampToValueAtTime(.0001,T+t+d);o.connect(g).connect(out);o.start(T+t);o.stop(T+t+d+.05)};
   const nb=A.createBuffer(1,A.sampleRate*1.5,A.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
   const noise=(t,d,v,f1,f2,q=1)=>{const s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();s.buffer=nb;f.type='bandpass';f.Q.value=q;f.frequency.setValueAtTime(f1,T+t);f.frequency.exponentialRampToValueAtTime(f2,T+t+d);g.gain.setValueAtTime(.0001,T+t);g.gain.exponentialRampToValueAtTime(v,T+t+d*.4);g.gain.exponentialRampToValueAtTime(.0001,T+t+d);s.connect(f).connect(g).connect(out);s.start(T+t);s.stop(T+t+d+.05)};
   const pent=[523,587,659,784,880,1047];
-  if(FILLERS.length&&(kind==='bell'||kind==='marimba'||kind==='twinkle')){const a=new Audio(FILLERS[_fillerN++%FILLERS.length]);a.volume=.35;a.play().catch(()=>{});const _s=stop;_msStop=()=>{try{a.pause()}catch(e){}_s()}}
+  if(FILLERS.length&&(kind==='bell'||kind==='marimba'||kind==='twinkle')){const a=new Audio(FILLERS[_fillerN++%FILLERS.length]);fa=a;a.volume=.35;a.play().catch(()=>{});const _s=stop;_msStop=()=>{try{a.pause()}catch(e){}_s()}}
   if(kind==='twinkle'){for(let t=0,i=0;t<secs;t+=.5,i++){tone(pent[(i*2)%6]*1.5,t,.28,.1,'triangle');tone(pent[(i*2+3)%6]*2,t+.12,.2,.05)}}
   else if(kind==='boing'){for(let t=0;t<secs;t+=.7){tone(200,t,.2,.28,'sine',520);tone(520,t+.2,.14,.16,'sine',330);noise(t,.08,.07,300,150)}}
   else if(kind==='flap'){for(let t=0;t<secs;t+=.45){noise(t,.2,.22,700,1900,.9)}}
@@ -41,7 +41,7 @@ function moveSound(label,secs){
   else if(kind==='marimba'){for(let t=0,i=0;t<secs;t+=.4,i++)tone(pent[i%6],t,.35,.15,'triangle')}
   else if(kind==='groove'){const b=.5;for(let t=0,i=0;t<secs;t+=b/2,i++){if(i%2===0){tone(150,t,.18,.4,'sine',50)}else noise(t,.05,.1,5000,8000,2);if(i%4===3)tone(pent[(i>>2)%6]*2,t,.2,.09,'triangle');if(i%2)tone(pent[(i*3)%6],t,.14,.05,'square')}}
   else{for(let t=0,i=0;t<secs;t+=1,i++)tone(pent[i%6]*1.5,t,.5,.1,'triangle')}
-  return stop}catch(e){return()=>{}}}
+  return ()=>{try{if(fa){fa.pause();fa=null}}catch(e){}stop()}}catch(e){return()=>{}}}
 /* ---- Pip's tail ---- */
 const PIP_NT={neutral:'neutral',talk:'talk',blink:'blink',happy:'happy',think:'think',explain:'explain',cheer:'happy',dance:'happy',wave:'neutral'};
 ['neutral','talk','blink','happy','think','explain'].forEach(p=>{const i=new Image();i.src='art/friends/pip-'+p+'-nt.webp'});
