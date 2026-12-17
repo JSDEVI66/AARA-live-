@@ -85,7 +85,7 @@ async function actNurseIn(){const r=document.querySelector('#board .ntc');if(!r|
 async function actRepaint(){ntRepaint()}
 function actRoadOn(){let z='';for(let i=0;i<7;i++)z+=`<rect x="${590+i*16}" y="568" width="9" height="54" fill="#fff"/>`;
  inScene('tree','roadg',`<rect x="-400" y="536" width="2000" height="26" fill="#e9dcc3"/><rect x="-400" y="562" width="2000" height="62" fill="#6b6f78"/><rect x="-400" y="624" width="2000" height="8" fill="#e9dcc3"/>`+[-300,-180,-60,60,180,300,420,860,980,1100,1220,1340].map(x=>`<rect x="${x-24}" y="591" width="48" height="6" rx="3" fill="#ffe26a"/>`).join('')+z+`<rect x="574" y="562" width="6" height="62" fill="#fff"/><rect x="706" y="562" width="6" height="62" fill="#fff"/>`);sfx('pop')}
-function actRoadOff(){const g=document.getElementById('roadg');if(g)g.remove()}
+function actRoadOff(){const g=document.getElementById('roadg');if(g)g.remove();const e=document.getElementById('emptyswings');if(e)e.style.display=''}
 async function actPopsOn(){NTPOP=1;ntRepaint();sfx('pop')}
 async function actPopsOff(){NTPOP=0;ntRepaint()}
 async function actClapN(n){await clapN(n||3)}

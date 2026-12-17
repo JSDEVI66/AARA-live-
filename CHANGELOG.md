@@ -2,6 +2,12 @@
 
 Newest first. Every change gets a line here.
 
+## Dec 17 (Number Town redo, preview)
+- Number Town opens with the 4-second "Number Town, Number Town" song while the number kids pop up, then Aara and Pip (first gold star). The kids are counted first, then they say hello (no ages: One is the littlest, Three is the big sis). New question: which kid is the littlest.
+- Uncle Five's zero joke replaced by a friendly line. Safe walking now says look left, right, and left again. The helper van replaces the ambulance and siren. The 8 clue is said once with no name, and Eight's name comes after the tap. Doctor Nine has a wipe and a big breath. The ice pop question is now two ice pops. Parents get a try-at-home tip at the end.
+- Fixes: theme song re-cut so it ends cleanly (no cut-off), 1 second of silence trimmed from one Aara clip, empty swings no longer show at the start, slide line no longer names the kids before asking.
+- 57 new voice lines in the locked voices.
+
 ## Dec 17 (app bundle, with the Pip redo)
 - Wording: episodes are now "games" on cards, menu, captions, reports, stats page, press page. (Spoken lines still say "show" until re-voiced.)
 - End card: stronger follow ask ("Loved it? Follow Aara so you never miss a new game"), free colouring sheets button, "Play again with new surprises" button. Everything fits on one screen on TV, laptop and phone, no scrolling.
