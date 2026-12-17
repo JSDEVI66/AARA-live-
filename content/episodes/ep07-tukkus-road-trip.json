@@ -493,7 +493,8 @@
      }
     ]
    ],
-   "route": "hunt:tree"
+   "route": "hunt:tree",
+   "pos": "sumtop"
   },
   {
    "id": "add_bush",
@@ -619,7 +620,7 @@
     ]
    ],
    "route": "hunt:bush",
-   "pos": "atbush2"
+   "pos": "sumtop"
   },
   {
    "id": "bank",
