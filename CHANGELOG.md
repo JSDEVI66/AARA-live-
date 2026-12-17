@@ -89,3 +89,4 @@ Newest first. Every change gets a line here.
 - Printables name box: shows "up to 12 letters" and a live 0/12 counter so names fit when printed (PR 26).
 
 - Dec 17 (Christmas Dinner): goodbye is now one chorus, all friends say "Merry Christmas!" together, then Aara says "Have fun, friends! See you soon!".
+- Dec 17 (Christmas Dinner v5): dinner, dance and Santa now use the ChatGPT picnic picture (friends sit on a checked blanket with food, some eating). The talking friend glows and bounces, all eight bounce for the dances. At goodbye the picture fades to the empty table and Aara stays for the high five. Sw v86.

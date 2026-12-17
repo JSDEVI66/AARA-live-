@@ -10,7 +10,7 @@ const CH={luna:{h:34},pip:{h:30},bunny:{h:31},ziggy:{h:34},jumbo:{h:42},tukku:{h
 const NAME={luna:'Luna',pip:'Pip',bunny:'Bunny',ziggy:'Ziggy',jumbo:'Jumbo',tukku:'Tukku',rusty:'Rusty',aara:'Aara',santa:'Santa'};
 /* where each friend stands at the gate / sits at the table (x centre %, feet y %) */
 const GATE={luna:[9,94],pip:[21,90],bunny:[33,96],ziggy:[45,90],jumbo:[57,96],tukku:[69,90],rusty:[81,96],aara:[92,96]};
-const SEATSC=.8,SEAT={luna:[12,57],bunny:[23,57],pip:[34,57],jumbo:[45,57],aara:[56,57],ziggy:[67,57],tukku:[78,57],rusty:[89,57],santa:[13,99]},BAGX=25;
+const SEATSC=.8,SEAT={luna:[12,57],bunny:[23,57],pip:[34,57],jumbo:[45,57],aara:[56,57],ziggy:[67,57],tukku:[78,57],rusty:[89,57],santa:[93,101]},BAGX=25;
 /* where a friend holds food (x %, y % of picture) */
 const HAND={pip:[38,60],ziggy:[50,59],jumbo:[63,60],bunny:[35,86],tukku:[50,88],rusty:[65,87],luna:[16,78],aara:[86,80]};
 const FOODW={pizza:10,veggies:13,icecream:10,fruit:11.5,juice:11,balloons:9};
@@ -68,21 +68,21 @@ async function say(k,text){
  do{await chk();interrupted=false;
   $('#cap').innerHTML=`<span class="who">${NAME[k]}:</span> ${esc(t)}`;
   chars[k]._base=chars[k]._base||'neutral';
-  const c0=chars[k];c0.classList.add('speaking');
-  if(k!=='aara'){c0._base='wave';setP(k,'wave');await sl(900);c0._base='neutral'}else await sl(300);
+  const c0=chars[k];c0.classList.add('speaking');spotOn([k]);
+  if(PICN())await sl(500);else if(k!=='aara'){c0._base='wave';setP(k,'wave');await sl(900);c0._base='neutral'}else await sl(300);
   const mo=has&&MOUTH&&MOUTH[`${k}/${FNV(t)}`];
   if(!mo)talkAnim(k,1);else chars[k].classList.add('talk');
   if(has)await playJ(clipSrc(k,t),k);else await sl(Math.max(1200,t.length*70));
   if(!mo)talkAnim(k,0);else{chars[k].classList.remove('talk');setP(k,chars[k]._base||'neutral')}
  }while(interrupted);
- chars[k].classList.remove('speaking');
+ chars[k].classList.remove('speaking');spotOff([k]);
  await sl(800);
 }
 async function sayAll(ks,t){
  await chk();$('#cap').innerHTML=`<span class="who">Everybody:</span> ${esc(t)}`;
- await MP;
+ await MP;spotOn(ks);
  await Promise.all(ks.map(async k=>{const has=(await loadJ(k)).has(FNV(t));has?await playJ(clipSrc(k,t),k):await sl(1100)}));
- ks.forEach(k=>setP(k,chars[k]._base||'neutral'));await sl(260);
+ ks.forEach(k=>setP(k,chars[k]._base||'neutral'));spotOff(ks);await sl(260);
 }
 
 /* ---------- moving the friends ---------- */
@@ -207,7 +207,19 @@ async function clapN(n){for(let i=0;i<n;i++){await chk();sfx('clap');Object.keys
 function burst2(){const s=document.createElement('div');s.className='jclap';s.textContent='👏';box.appendChild(s);s.animate([{scale:.4,opacity:1},{scale:1.5,opacity:0}],{duration:600}).onfinish=()=>s.remove()}
 function notes(k,on){const c=chars[k];if(!on){clearInterval(c._n);return}c._n=setInterval(()=>{const n=document.createElement('i');n.className='jnote';n.textContent=['♪','♫'][Math.random()*2|0];n.style.left=(c._x+(Math.random()-.5)*8)+'%';n.style.top=(c._y-CH[k].h-2)+'%';box.appendChild(n);
  n.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-90px) rotate(20deg)',opacity:0}],{duration:1800}).onfinish=()=>n.remove()},450)}
-function setScene(n){box.querySelector('.jgbg').src=`art/jungle/${n==='gate'?'scene1':'scene4'}.webp`;box.classList.toggle('party',n==='party');box.querySelector('.jwel').style.display=n==='gate'?'block':'none';box.querySelector('.jsign').style.display=n==='party'?'block':'none';box.querySelector('.jsign').style.opacity=1;
+/* ---------- picnic picture: the friends are baked into scene5; a cut-out of each one bounces / glows when they talk or dance ---------- */
+const PICN=()=>box.classList.contains('picnic');
+const SPOT={luna:[21.8,42.5,15,36],bunny:[33.8,36,13,29],pip:[46.4,35,14,29],jumbo:[60.4,35,16,31],aara:[74.5,39.3,15,32],ziggy:[77.2,74.4,15,30],tukku:[32.9,78.6,15,32],rusty:[18.5,73.3,15,32]};
+const spotEls={};
+function spotOn(ks,mode){if(!PICN())return;ks.forEach((k,i)=>{const s=SPOT[k];if(!s||spotEls[k])return;const[cx,cy,w,h]=s;
+  const g=document.createElement('div');g.className='jglow';g.style.cssText=`left:${cx}%;top:${cy}%;width:${w*1.5}%;height:${h*1.4}%`;
+  const d=document.createElement('div');d.className='jspot';d.style.cssText=`left:${cx}%;top:${cy}%;width:${w}%;height:${h}%;background-size:${10000/w}% ${10000/h}%;background-position:${(cx-w/2)/(100-w)*100}% ${(cy-h/2)/(100-h)*100}%`;
+  box.appendChild(g);box.appendChild(d);spotEls[k]=[g,d];
+  d.animate([{translate:'-50% -50%'},{translate:'-50% calc(-50% - 2.4%)'},{translate:'-50% -50%'}],{duration:mode==='dance'?520:760,delay:mode==='dance'?i*70:0,iterations:Infinity,easing:'ease-in-out'});
+  g.animate([{opacity:.35},{opacity:.85},{opacity:.35}],{duration:900,iterations:Infinity})})}
+function spotOff(ks){(ks||Object.keys(spotEls)).forEach(k=>{const e=spotEls[k];if(!e)return;e.forEach(x=>x.remove());delete spotEls[k]})}
+const ALL8=['luna','bunny','pip','jumbo','aara','ziggy','tukku','rusty'];
+function setScene(n){box.querySelector('.jgbg').src=`art/jungle/${n==='gate'?'scene1':n==='party'?'scene5':'scene4'}.webp`;box.classList.toggle('party',n==='party');box.classList.toggle('picnic',n==='party');if(n==='party'){box.querySelector('.jsign').style.display='none';box.querySelector('.jwel').style.display='none';box.querySelector('.jgtable').style.display='none';return}box.querySelector('.jwel').style.display=n==='gate'?'block':'none';box.querySelector('.jsign').style.display='none';
  if(n==='party'){hats();const T=box.querySelector('.jtree');if(T)T.style.display='none';box.querySelector('.jgtable').src='art/jungle/scene4.webp';box.querySelector('.jgtable').style.display='block';
   }else box.querySelector('.jgtable').style.display='none'}
 function mkBalloons(){if(items.balloons)return;const e=mkItem('balloons','aara');e.style.left='21%';e.style.top='54%';e._x=21;e._y=54;e.style.zIndex=600;e.classList.add('jbob');items.balloons=e}
@@ -230,22 +242,22 @@ async function sillyHat(k){const c=chars[k];c._base='cheer';setP(k,'cheer');
 /* ---------- Christmas dinner: everything on the table at once, everybody seated and calm ---------- */
 const XFOOD=[['xm-pudding.svg',5.4,160/150,22,60.5],['veggies.webp',7.2,543/342,32,60.5],['xm-cookies.svg',6.4,200/150,42,60.5],['xm-turkey.svg',8.6,240/170,51,60.5],['fruit.webp',6.8,493/407,61,60.5],['xm-cocoa.svg',4.6,140/150,70,60.5],['xm-cookies.svg',6.4,200/150,79,60.5]];
 let xitems=[];
-async function xfood(){xitems=XFOOD.map(([f,w,ar,x,y],i)=>{const e=document.createElement('img');e.className='jfood';e.src='art/jungle/'+f;e.alt='';e.draggable=false;e.style.width=w+'%';e.style.aspectRatio=String(ar);e.style.left=x+'%';e.style.top=y+'%';e.style.opacity=0;box.appendChild(e);
+async function xfood(){if(PICN()){sfx('chime');await sl(1400);return}xitems=XFOOD.map(([f,w,ar,x,y],i)=>{const e=document.createElement('img');e.className='jfood';e.src='art/jungle/'+f;e.alt='';e.draggable=false;e.style.width=w+'%';e.style.aspectRatio=String(ar);e.style.left=x+'%';e.style.top=y+'%';e.style.opacity=0;box.appendChild(e);
   e.animate([{scale:.2,opacity:0},{scale:1.08,opacity:1,offset:.7},{scale:1,opacity:1}],{duration:600,delay:i*60,fill:'forwards',easing:'ease-out'});return e});
  sfx('chime');await sl(1400)}
-async function xbite(idx,n=1){const e=xitems[idx];if(!e)return;e._b=(e._b||0)+n;sfx('pop');
+async function xbite(idx,n=1){if(PICN()){sfx('pop');await sl(300);return}const e=xitems[idx];if(!e)return;e._b=(e._b||0)+n;sfx('pop');
  e.animate([{scale:1-(e._b-n)*.2},{scale:1-e._b*.2}],{duration:700,fill:'forwards',easing:'ease-in-out'});await sl(300)}
-async function xeat(){await Promise.all(xitems.map(e=>e.animate([{opacity:1},{opacity:0,scale:0}],{duration:900,fill:'forwards'}).finished.catch(()=>{})));
+async function xeat(){if(PICN()){sfx('pop');await sl(500);return}await Promise.all(xitems.map(e=>e.animate([{opacity:1},{opacity:0,scale:0}],{duration:900,fill:'forwards'}).finished.catch(()=>{})));
  xitems.forEach(e=>e.remove());xitems=[];await sl(500)}
-async function santaEnter(){const c=showC('santa',-14,99,1);c.classList.add('idle');
+async function santaEnter(){const c=showC('santa',-14,101,.8);c.classList.add('idle');
  if(!c.querySelector('.jbag')){const bag=document.createElement('div');bag.className='jbag';bag.innerHTML=BAGSVG;c.insertBefore(bag,c.firstChild)}
  await walkTo('santa',SEAT.santa[0],SEAT.santa[1],2200);wave('santa',1400);await sl(900)}
 const BAGSVG='<svg viewBox="0 0 120 140"><path d="M22 40 Q-4 90 8 124 Q60 142 112 124 Q124 90 98 40Z" fill="#c62828" stroke="#8e1b1b" stroke-width="4"/><path d="M30 70 Q24 100 30 128" stroke="#e57373" stroke-width="5" fill="none" opacity=".5"/><rect x="26" y="24" width="68" height="14" rx="7" fill="#fff" stroke="#cfd8dc" stroke-width="3"/><path d="M26 40 Q60 52 94 40" stroke="#6d4c41" stroke-width="5" fill="none"/><rect x="34" y="6" width="22" height="22" rx="3" fill="#90caf9"/><rect x="43" y="6" width="4" height="22" fill="#fff"/><rect x="60" y="2" width="22" height="26" rx="3" fill="#ffd54f"/><rect x="69" y="2" width="4" height="26" fill="#e57373"/></svg>';
 const BLK={luna:[25,89],pip:[42,89],aara:[59,89],tukku:[76,89],bunny:[33,98],jumbo:[50,98],ziggy:[67,98],rusty:[84,98]};
-async function toBlanket(){let b=box.querySelector('.jblanket');if(!b){b=document.createElement('div');b.className='jblanket';box.appendChild(b)}
+async function toBlanket(){if(PICN())return;let b=box.querySelector('.jblanket');if(!b){b=document.createElement('div');b.className='jblanket';box.appendChild(b)}
  b.animate([{opacity:0},{opacity:1}],{duration:700,fill:'forwards'});sfx('pop');
  await Promise.all(Object.keys(BLK).map((k,i)=>sl(i*140).then(()=>hop(k,BLK[k][0],BLK[k][1],.85))));await sl(300)}
-async function fromBlanket(){const b=box.querySelector('.jblanket');
+async function fromBlanket(){if(PICN())return;const b=box.querySelector('.jblanket');
  await Promise.all(Object.keys(BLK).map((k,i)=>sl(i*120).then(()=>hop(k,SEAT[k][0],SEAT[k][1],SEATSC,true))));
  if(b)await b.animate([{opacity:1},{opacity:0}],{duration:600,fill:'forwards'}).finished.catch(()=>{});if(b)b.remove();await sl(300)}
 let bgm=null,bgmT=null;
@@ -255,13 +267,13 @@ function bgmPlay(src,vol,loop){bgmStop();const a=new Audio(src);a.volume=vol;a.l
 let gifts=[];
 async function giftsShow(){const cols=[['#e57373','#fff'],['#81c784','#ffd54f'],['#90caf9','#fff'],['#ffd54f','#e57373'],['#ce93d8','#fff'],['#ffb74d','#fff'],['#e57373','#ffd54f'],['#81c784','#fff']];
  const bag=chars.santa.querySelector('.jbag'),order=['luna','bunny','pip','jumbo','aara','ziggy','tukku','rusty'],sa=chars.santa;gifts=[];
- for(let i=0;i<order.length;i++){await chk();const tx=23+i*8.7;
+ for(let i=0;i<order.length;i++){await chk();const tx=12+i*9.5;
   const g=document.createElement('div');g.className='jgift';g.style.setProperty('--b',cols[i][0]);g.style.setProperty('--r',cols[i][1]);g.innerHTML='<div class="gb"></div><div class="gl"></div>';
   const br=bag.getBoundingClientRect(),bb=box.getBoundingClientRect(),bx=(br.left+br.width*.45-bb.left)/bb.width*100,by=(br.top+br.height*.1-bb.top)/bb.height*100;g.style.left=bx+'%';g.style.top=by+'%';g.style.opacity=0;box.appendChild(g);gifts.push(g);
   if(bag)bag.animate([{scale:'1 1'},{scale:'1.08 .9'},{scale:'.96 1.06'},{scale:'1 1'}],{duration:360,transformOrigin:'50% 100%'});
   sa.animate([{rotate:'0deg'},{rotate:'-3deg'},{rotate:'0deg'}],{duration:360});setP('santa',i%2?'talk':'wave');sa._base='wave';
   sfx('pop');
-  g.animate([{left:bx+'%',top:(by+3)+'%',scale:.3,opacity:0},{left:bx+'%',top:(by-6)+'%',scale:.8,opacity:1,offset:.25},{left:(bx+tx)/2+'%',top:'38%',scale:1,opacity:1,offset:.55},{left:tx+'%',top:'67.5%',scale:1,opacity:1}],{duration:850,easing:'ease-in-out',fill:'forwards'});
+  g.animate([{left:bx+'%',top:(by+3)+'%',scale:.3,opacity:0},{left:bx+'%',top:(by-6)+'%',scale:.8,opacity:1,offset:.25},{left:(bx+tx)/2+'%',top:'38%',scale:1,opacity:1,offset:.55},{left:tx+'%',top:'86%',scale:1,opacity:1}],{duration:850,easing:'ease-in-out',fill:'forwards'});
   await sl(520)}
  setP('santa','neutral');sa._base='neutral';
  sfx('chime');await sl(900)}
@@ -274,7 +286,7 @@ async function giftsOpen(){
   for(let j=0;j<5;j++){const t=document.createElement('i');t.className='jstar';t.textContent='✦';t.style.left=((r.left+r.width/2-bb.left)/bb.width*100)+'%';t.style.top=((r.top-bb.top)/bb.height*100)+'%';box.appendChild(t);
    t.animate([{transform:'translate(0,0) scale(.5)',opacity:1},{transform:`translate(${(Math.random()-.5)*120}px,${-30-Math.random()*80}px) scale(1.4)`,opacity:0}],{duration:1100+Math.random()*500,delay:i*60}).onfinish=()=>t.remove()}});
  Object.keys(chars).forEach(k=>{if(chars[k].style.display!=='none'){chars[k]._base='cheer';setP(k,'cheer')}});
- await sl(1400);
+ spotOn(ALL8,'dance');await sl(1400);spotOff();
  await Promise.all(gifts.map(g=>g.animate([{opacity:1},{opacity:0}],{duration:600,fill:'forwards'}).finished.catch(()=>{})));gifts.forEach(g=>g.remove());gifts=[]}
 /* balloons rise from the table by themselves, everybody says Merry Christmas, then they all pop together */
 async function xballoons(){
@@ -291,7 +303,7 @@ async function xballoons(){
   t.animate([{transform:'scale(.5)',opacity:1},{transform:'scale(2.2)',opacity:0}],{duration:500}).onfinish=()=>t.remove();
   b.animate([{scale:1,opacity:1},{scale:1.5,opacity:0}],{duration:200,fill:'forwards'}).onfinish=()=>b.remove()},i*45));
  await sl(45*N+700)}
-async function dance(){const ks=Object.keys(chars).filter(k=>chars[k].style.display!=='none');ks.forEach(k=>{chars[k]._base='dance';setP(k,'dance');chars[k].classList.add('dancing')})}
+async function dance(){if(PICN()){spotOn(ALL8,'dance');return}const ks=Object.keys(chars).filter(k=>chars[k].style.display!=='none');ks.forEach(k=>{chars[k]._base='dance';setP(k,'dance');chars[k].classList.add('dancing')})}
 async function runJungle(){
  const my=++run;preload();build();
  $('#cap').innerHTML='';$('#stage').classList.add('jg');
@@ -304,7 +316,7 @@ async function runJungle(){
   const [op,a,b,c]=s;
   switch(op){
   case 'node':nodeStart(a);break;
-  case 'scene':setScene(a);if(a==='party'){Object.keys(CH).forEach(k=>{if(chars[k].style.display!=='none')place(k,GATE[k][0],GATE[k][1],1)})}break;
+  case 'scene':setScene(a);if(a==='party'){Object.keys(CH).forEach(k=>{chars[k].style.display='none'})}break;
   case 'enter':{await enter(a);break}
   case 'song':await playSong('audio/jungle/'+(a==='theme'?'theme.mp3':a+'.mp3'),b);break;
   case 'say':await say(a,b);break;
@@ -313,7 +325,7 @@ async function runJungle(){
   case 'tapgo':await waitTap([chars.aara],JE.tapHints.go,'Tap to go to the party!');break;
   case 'tapsit':{await sl(500);sfx('pop');box.querySelector('.jsign').animate([{opacity:1},{opacity:0}],{duration:1200,fill:'forwards'});
    const order=['luna','bunny','pip','jumbo','aara','ziggy','tukku','rusty'];
-   await Promise.all(order.map(async(k,i)=>{await sl(i*160);await hop(k,SEAT[k][0],SEAT[k][1],SEATSC,true)}));
+   if(PICN()){sfx('chime');await sl(900)}else await Promise.all(order.map(async(k,i)=>{await sl(i*160);await hop(k,SEAT[k][0],SEAT[k][1],SEATSC,true)}));
    Object.keys(chars).forEach(k=>chars[k].classList.remove('idle'));await sl(300);break}
   case 'foods':{let n=0;for(const f of foods){nodeStart('food_'+f);await say('aara',n===foods.length-1?JE.cues.last:JE.cues.normal);for(const st of JE.foods[f])await doStep(st);n++}break}
   case 'sip':{const e=items[a];if(e)e.animate([{rotate:'0deg'},{rotate:'-28deg'},{rotate:'0deg'},{rotate:'-28deg'},{rotate:'0deg'}],{duration:1600});sfx('pop');await sl(1500);break}
@@ -346,8 +358,13 @@ async function runJungle(){
   case 'dancesong':{lyList=a==='merry'?LYM:null;await dance();notes('tukku',1);
    let taps=0;const h=e=>{if(e.target.closest('#hud,#pausecard,#lidcard'))return;sfx('clap');burst2()};document.addEventListener('pointerdown',h,true);
    try{await playSong('audio/jungle/'+a+'.mp3',[],true)}finally{document.removeEventListener('pointerdown',h,true);notes('tukku',0)}
-   Object.keys(chars).forEach(k=>{chars[k].classList.remove('dancing');chars[k]._base='happy';setP(k,'happy')});await sl(500);break}
+   spotOff();Object.keys(chars).forEach(k=>{chars[k].classList.remove('dancing');chars[k]._base='happy';setP(k,'happy')});await sl(500);break}
   case 'byeall':{
+   if(PICN()){spotOn(ALL8,'dance');wave('santa',1600);await sl(2200);spotOff();
+    const bg=box.querySelector('.jgbg');await bg.animate([{opacity:1},{opacity:0}],{duration:600,fill:'forwards'}).finished.catch(()=>{});
+    setScene('empty');showC('aara',20,97,1.15);setP('aara','wave');chars.aara._base='wave';chars.aara.classList.remove('idle');
+    bg.animate([{opacity:0},{opacity:1}],{duration:700,fill:'forwards'});
+    await walkTo('santa',122,101,5000);chars.santa.style.display='none';sfx('chime');await sl(600);break}
    const ks=['pip','ziggy','jumbo','bunny','tukku','rusty','luna','santa'];
    for(const k of ks){chars[k]._base='wave';setP(k,'wave')}
    setP('aara','wave');chars.aara._base='wave';
