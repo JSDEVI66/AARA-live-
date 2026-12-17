@@ -5,6 +5,7 @@ Newest first. Every change gets a line here.
 ## Dec 17 (app bundle, with the Pip redo)
 - Wording: episodes are now "games" on cards, menu, captions, reports, stats page, press page. (Spoken lines still say "show" until re-voiced.)
 - End card: stronger follow ask ("Loved it? Follow Aara so you never miss a new game"), free colouring sheets button, "Play again with new surprises" button. Everything fits on one screen on TV, laptop and phone, no scrolling.
+- Clues that gave the answer away fixed in every game: the circle, star and oval clues no longer say "round", "stars" or "egg", and the orange hint no longer says "orange". New clue and hint lines use the device voice until they are re-voiced.
 - Stats: time to first answer (seconds of watching until the first answer) and how many games ended with no answer, per game, on the stats page.
 
 ## Dec 17 (Pip fixes, preview)
