@@ -34,6 +34,10 @@ function check(sn,ctx){const D=[];const add=(type,msg,sev='check')=>D.push({type
  const items=Object.entries(sn.chars).map(([k,b])=>[names[k],b]);if(sn.tray)items.push([names.tray,sn.tray]);
  for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const [na,a]=items[i],[nb,b]=items[j];const f=inter(a,b)/Math.min(area(a),area(b));
   const tray=na===names.tray||nb===names.tray;if(f>(tray?.04:.2))add('overlap',`${na} and ${nb} overlap (${Math.round(f*100)}% of the smaller one)`,tray||f>.4?'bad':'check')}
+ // layer check: nothing (vehicle, prop, side character) may cross a host's face or legs
+ {const host=sn.chars.aara;if(host){const face=[host[0],host[1],host[2],host[3]*.38],legs=[host[0],host[1]+host[3]*.65,host[2],host[3]*.35];
+  const cands=[...Object.entries(sn.chars).filter(([k])=>k!=='aara').map(([k,b])=>[names[k],b]),...sn.props.filter(p=>!p.ground&&!/^(propg|patch|sqfall|leaf|spark)/.test(p.id)&&area(p.b)<area(host)*2).map(p=>['"'+p.id+'"',p.b])];
+  for(const [n,b] of cands){const ff=inter(b,face)/area(face),fl=inter(b,legs)/area(legs);if(ff>.12)add('layer',`${n} crosses the host's face (${Math.round(ff*100)}% of the face area)`,ff>.3?'bad':'check');else if(fl>.25)add('layer',`${n} crosses the host's legs (${Math.round(fl*100)}% of the leg area)`)}}}
  for(const p of sn.props.filter(p=>p.id!=='propg')){for(const [nc,c] of Object.entries(sn.chars)){const f=inter(p.b,c)/area(p.b);if(p.id!=='sqfall'&&f>(p.ground?.85:.5)&&area(p.b)<area(c)*1.2)add('overlap',`"${p.id}" drawing sits on top of ${names[nc]} (${Math.round(f*100)}%)`)}
   if(sn.tray&&inter(p.b,sn.tray)/area(p.b)>.3&&area(p.b)<area(sn.tray)*3)add('overlap',`"${p.id}" drawing sits on the tray`)}
  for(const [k,b] of [...Object.entries(sn.chars),...(sn.tray?[['tray',sn.tray]]:[]),...sn.props.filter(p=>p.id!=='propg').map(p=>[p.id,p.b])]){const ins=inter(b,[0,0,sn.vw,sn.vh]),a=area(b);
@@ -74,7 +78,7 @@ async function runEp(browser,file,runs,opts={}){
  res.epNo=await page.evaluate(f=>{try{const e=EPS.find(x=>x.file===f);return e?{ok:/Episode\s+\d+/.test(epCard(e)),n:epNo(e)}:{ok:false}}catch(x){return{ok:false}}},file);
  for(const r of runs){
   cur={tag:r.tag,steps:[],shots:r.shots};
-  await page.evaluate(([p])=>{__qa.reset();__qa.policy=p},[r.policy]);
+  await page.evaluate(([p,pk])=>{__qa.reset();__qa.policy=p;__qa.pick=pk;__qa.ci=0},[r.policy,r.pick||null]);
   await page.evaluate(f=>{__qa.start(f)},file);
   let last=0,lastT=0,stuck=false,vt=0;
   for(let n=0;n<40000;n++){if(opts.video)await page.waitForTimeout(1000);else await page.clock.runFor(500);vt+=500;
@@ -239,8 +243,14 @@ function verdict(all){ // one line per show: YES or NO plus the biggest problems
  if(WHICH[0]==='changed'){let ch='';try{ch=cp.execFileSync('git',['diff','--name-only','origin/main...HEAD'],{cwd:ROOT}).toString()}catch(e){}
   const jsChanged=/(^|\n)(js|css|index\.html)/.test(ch);list=FILES.filter(f=>jsChanged||ch.includes(f)||ch.includes('audio/'+(f.match(/ep\d+/)||[''])[0]));if(!list.length)console.log('No game changed.')}
  for(const f of list){process.stderr.write((process.env.QA_VIDEO?'Recording ':'Playing ')+f+'\n');let r;
-  if(process.env.QA_VIDEO){const [r1,r2]=await Promise.all([runEp(browser,f,RUNS.filter(x=>'ad'.includes(x.tag)),{video:true,name:'play1-then-replay'}),runEp(browser,f,RUNS.filter(x=>x.tag==='b'),{video:true,name:'wrong-answers-route'})]);
-   r=Object.assign({},r1,{runs:[...r1.runs,...r2.runs],errors:[...new Set([...r1.errors,...r2.errors])]});r.videos=[mux(r1,'play1-then-replay'),mux(r2,'wrong-answers-route')].filter(Boolean)}
+  if(process.env.QA_VIDEO){
+   const fj=JSON.parse(fs.readFileSync(path.join(ROOT,'content/episodes',f),'utf8'));let nc=0;(function w(x){if(Array.isArray(x)){if(x[0]==='choose')nc++;x.forEach(w)}else if(x&&typeof x==='object')Object.values(x).forEach(w)})(fj);
+   const combos=[];const n=Math.min(nc,3);for(let m=0;m<(1<<n);m++)combos.push(Array.from({length:Math.max(nc,1)},(_,i)=>i<n?(m>>i)&1:0));
+   const jobs=[];combos.forEach((pk,i)=>jobs.push({runs:[Object.assign({},RUNS[0],{tag:'r'+i,label:'Route '+pk.join('')+' (all right)',pick:pk})].concat(i===0?[Object.assign({},RUNS[3],{tag:'d'})]:[]),name:i===0?'route'+pk.join('')+'-then-replay':'route'+pk.join('')}));
+   if(!process.env.QA_QUICK||true)jobs.push({runs:[RUNS[1]],name:'wrong-answers-route'});
+   if(process.env.QA_ONE)jobs.splice(1,jobs.length);else if(process.env.QA_QUICK)jobs.splice(2,jobs.length);
+   const res=[];for(let i=0;i<jobs.length;i+=2)res.push(...await Promise.all(jobs.slice(i,i+2).map(j=>runEp(browser,f,j.runs,{video:true,name:j.name}).then(x=>({x,name:j.name})))));
+   r=Object.assign({},res[0].x,{runs:res.flatMap(o=>o.x.runs),errors:[...new Set(res.flatMap(o=>o.x.errors))]});r.videos=res.map(o=>mux(o.x,o.name)).filter(Boolean)}
   else r=await runEp(browser,f,which);
   all.push(r)}
  report(all);const v=verdict(all);fs.writeFileSync(path.join(OUT,'verdict.txt'),v+'\n'+all.flatMap(e=>(e.videos||[]).map(x=>'video: '+x)).join('\n')+'\n');console.log(v);

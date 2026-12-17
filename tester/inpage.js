@@ -28,7 +28,7 @@ const _listen=listen;listen=function(q,ms){
  const key=q.choices.map(c=>c.lab).join('|');Q.ev.push({k:'listen',labels:q.choices.map(c=>c.lab),ok:(q.choices.find(c=>c.ok)||{}).lab||'',right:(q.right||[]).slice(0,8),ms,t:T()});
  const pol=Q.policy,p=_listen(q,ms),first=!Q.seen.has(key);Q.seen.add(key);
  setTimeout(()=>{const bs=[...document.querySelectorAll('#choices button')];if(!bs.length||pol==='silent')return;
-  const ok=q.choices.findIndex(c=>c.ok);let i=ok;if(pol==='wrong'){const w=q.choices.findIndex(c=>!c.ok);if(w>=0)i=w}
+  const ok=q.choices.findIndex(c=>c.ok);let i=ok;if(ok<0&&Q.pick&&Q.pick.length){i=Q.pick[(Q.ci=(Q.ci||0)+1)-1]%q.choices.length;}if(pol==='wrong'){const w=q.choices.findIndex(c=>!c.ok);if(w>=0)i=w}
   Q.ev.push({k:'tap',ok:i===ok,t:T()});bs[i].click()},Q.tapDelay);
  return p};
 const _rs=runSteps;
