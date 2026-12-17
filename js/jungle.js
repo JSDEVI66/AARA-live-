@@ -39,23 +39,33 @@ function preload(){const ks=Object.keys(CH);for(const k of ks)for(const p of ['n
 const FNV=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
 function loadJ(k){if(CLIPJ[k])return CLIPJ[k];return CLIPJ[k]=fetch(`audio/jungle/${k}/index.json`).then(r=>r.ok?r.json():[]).then(a=>new Set(a)).catch(()=>new Set())}
 const clipSrc=(k,t)=>`audio/jungle/${k}/${FNV(t)}.mp3`;
+/* smooth mouth: audio/jungle/mouth.json (made by tools/mouth_env.py from each clip's loudness) says when the mouth is open; we follow the clip's own clock */
+let MOUTH=null;const MP=fetch('audio/jungle/mouth.json').then(r=>r.ok?r.json():{}).then(j=>{MOUTH=j}).catch(()=>{MOUTH={}});
+function playJ(src,k){const key=(/audio\/jungle\/(.+)\.mp3/.exec(src)||[])[1];
+ return new Promise(res=>{const a=new Audio(src);curAudio=a;let done=false,t,raf,cur=-1;const sched=(MOUTH&&MOUTH[key])||null;
+  const fin=()=>{if(!done){done=true;clearTimeout(t);cancelAnimationFrame(raf);try{if(!a.ended)a.pause()}catch(e){}if(curAudio===a)curAudio=null;mouth(k,0);res()}};
+  const mouth=(kk,o)=>{if(o===cur||!chars[kk])return;cur=o;setP(kk,o?'talk':(chars[kk]._base||'neutral'))};
+  const tick=()=>{if(done)return;if(sched){const ms=(a.currentTime||0)*1000;let o=0;for(const [tt,v] of sched){if(tt<=ms)o=v;else break}mouth(k,o)}raf=requestAnimationFrame(tick)};
+  t=setTimeout(fin,20000);a.onloadedmetadata=()=>{clearTimeout(t);t=setTimeout(fin,Math.max(15,(a.duration||15)+2)*1000)};
+  a.onended=fin;a.onerror=fin;a.play().then(()=>{if(sched)tick()}).catch(fin)})}
 function talkAnim(k,on){const c=chars[k];if(!c)return;clearInterval(c._t);if(on){c.classList.add('talk');let f=0;c._t=setInterval(()=>{f^=1;setP(k,f?'talk':(c._base||'neutral'))},170)}else{c.classList.remove('talk');setP(k,c._base||'neutral')}}
 async function say(k,text){
- const t=alt(text),has=(await loadJ(k)).has(FNV(t));
+ await MP;const t=alt(text),has=(await loadJ(k)).has(FNV(t));
  do{await chk();interrupted=false;
   $('#cap').innerHTML=`<span class="who">${NAME[k]}:</span> ${esc(t)}`;
   chars[k]._base=chars[k]._base||'neutral';
-  talkAnim(k,1);
-  if(has)await playClip(clipSrc(k,t));else await sl(Math.max(1200,t.length*70));
-  talkAnim(k,0);
+  const mo=has&&MOUTH&&MOUTH[`${k}/${FNV(t)}`];
+  if(!mo)talkAnim(k,1);else chars[k].classList.add('talk');
+  if(has)await playJ(clipSrc(k,t),k);else await sl(Math.max(1200,t.length*70));
+  if(!mo)talkAnim(k,0);else{chars[k].classList.remove('talk');setP(k,chars[k]._base||'neutral')}
  }while(interrupted);
  await sl(260);
 }
 async function sayAll(ks,t){
  await chk();$('#cap').innerHTML=`<span class="who">Everybody:</span> ${esc(t)}`;
- ks.forEach(k=>talkAnim(k,1));
- await Promise.all(ks.map(async k=>{const has=(await loadJ(k)).has(FNV(t));has?await playClip(clipSrc(k,t)):await sl(1100)}));
- ks.forEach(k=>talkAnim(k,0));await sl(260);
+ await MP;
+ await Promise.all(ks.map(async k=>{const has=(await loadJ(k)).has(FNV(t));has?await playJ(clipSrc(k,t),k):await sl(1100)}));
+ ks.forEach(k=>setP(k,chars[k]._base||'neutral'));await sl(260);
 }
 
 /* ---------- moving the friends ---------- */

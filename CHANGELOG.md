@@ -14,6 +14,7 @@ Newest first. Every change gets a line here.
 - Ziggy's wiggle, Jumbo's giggle (tap Jumbo to make him laugh again), clap-clap-clap, Tukku's music and a dance to the 16 s song, then goodbyes with balloons left floating.
 - New voices (locked Qwen3-TTS): Aara, Luna, Pip, Bunny, Ziggy, Jumbo, Tukku, Rusty. 49 clips in `audio/jungle/`. End-of-show high-five uses Aara's new voice.
 - Script v2 after a Gemini review: Pip greets Ziggy (not Jumbo), shorter replies, two extra "Wave hello!" taps, "please" and "thank you" in veggies and fruit, Rusty asks for the carrot, juice cups tilt for a sip, "Tap Jumbo!" cue, taps sprinkle stars during the song, last food says "One more treat! Pass it on!", "Tap the balloons!" ending, nudge after 5 s and auto-continue after 12 s. 12 new voice clips. The dance now uses the 32 s sing-along from Gemini (the clear sung second half of her favourite take, `audio/jungle/sing.mp3`) instead of the 16 s clip.
+- Smooth mouth movement in Jungle: the mouth opens and closes with each voice clip's loudness (`tools/mouth_env.py` makes `audio/jungle/mouth.json`; the player follows the clip's own clock). Recipe in project files aara-qa/lip-sync-recipe.md for all new games.
 - New player `js/jungle.js` (episode files with `"kind":"jungle"`), robot check `tester/jungle-qa.js`. sw v79.
 
 ## Dec 16 (menu order)
