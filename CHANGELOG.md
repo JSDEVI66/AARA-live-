@@ -7,6 +7,10 @@ Newest first. Every change gets a line here.
 
 - New voices for the other episodes (Aara + remaining friends). Episode 1 done; the rest wait for clips.
 
+## Dec 17 (Christmas Dinner v4, Aara Jungle)
+- New long rectangular table scene (art/jungle/scene3.webp): all friends sit in one row behind it, legs hidden. Food laid out on the table top.
+- New big-tummy Santa art. Santa carries a big red bag and pulls the gift boxes out one by one onto the table.
+
 ## Dec 17 (new series: Aara Jungle)
 - **Christmas Dinner (v3, her notes)**: the show is now Aara Jungle: Christmas Dinner. Santa (new art, 3 poses, deep Ho ho ho voice) comes in after the dance and gives every friend a present; tap the presents once and balloons float up by themselves, everybody says Merry Christmas, balloons pop together. Whoever talks raises a hand, glows, and there is a pause so children can see them. All the Christmas food (turkey, veggies, fruit, cookies, pudding, hot cocoa) appears on the table at once and everybody sits and eats calmly. Santa hats, lights, snow and a tree. Only 2 taps (Hi, presents). Removed: Ziggy wiggle, Tap Jumbo, pass-it-on taps, eating sounds. Sing-along is now the Gemini call-and-response take (Jumbo sings a line, children echo), song words on screen.
 - Jungle Party round 3 (her notes; Gemini video check added: High five card moved up, friends open their mouths when they bite): song words show on screen while the song plays; big "Tap the screen to say Hi!" style prompts on every tap; far fewer taps (hellos, sit and most passing happen by themselves; taps are Hi, go, first pass, Jumbo, balloons); every friend gets food and drink, passes it around the table and eats together; Ziggy's wiggle replaced by a silly pizza hat that slides off while he spins; 48 soft-color balloons float up from the table and pop on tap; last page fits one screen with Try today at home on top.

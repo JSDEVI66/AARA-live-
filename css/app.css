@@ -368,7 +368,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 #jg{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:#2f8f46}
 #jgbox{position:relative;width:min(100%,calc(100vh*16/9));aspect-ratio:16/9;max-height:100%;overflow:hidden;background:#4cb050}
 #jgbox>img.jgbg,#jgbox>img.jgtable{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;pointer-events:none}
-#jgbox>img.jgtable{display:none;z-index:650;clip-path:ellipse(23.2% 12.8% at 49.8% 62.6%)}
+#jgbox>img.jgtable{display:none;z-index:650;clip-path:inset(57% 4% 12.5% 4%)}
 .jc{position:absolute;translate:-50% 0;pointer-events:none;transform-origin:50% 100%}
 .jc img{height:100%;width:auto;display:block;user-select:none;-webkit-user-drag:none}
 .jc.idle{animation:jgb 2.6s ease-in-out infinite}
@@ -428,3 +428,5 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 .jgift .gl{position:absolute;left:0;right:0;top:20%;height:24%;background:var(--b);border-radius:10%;box-shadow:inset 0 -4px 0 #0002}
 .jgift .gl::before{content:'';position:absolute;left:42%;width:16%;top:0;bottom:0;background:var(--r)}
 .jgift .gl::after{content:'';position:absolute;left:30%;width:40%;top:-55%;height:60%;border-radius:50%;border:5px solid var(--r);box-sizing:border-box}
+
+.jbag{position:absolute;width:12%;aspect-ratio:120/140;translate:-50% -100%;z-index:995;pointer-events:none;filter:drop-shadow(0 6px 6px #0004)}.jbag svg{width:100%;height:100%;display:block}
