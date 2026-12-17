@@ -60,7 +60,8 @@ function fly(){const el=$('#board .fl svg');if(!el){getF(1);return}
 async function moveBreak(big,small,secs,line){
  if(line)await say('a',line);
  const m=$('#move');m.style.display='block';$('#aara').classList.add('moving');
- for(let s=secs;s>0;s--){await gate();m.innerHTML=`${esc(big)}<small>${esc(small)} · ${s}</small>`;glow(Math.min(1,baseGlow()+.1+(secs-s)/secs*.4));await sleep(1000)}
+ const _stopSnd=(typeof moveSound==='function'&&!/^dance/i.test(String(big)))?moveSound(big,secs):()=>{};
+ try{for(let s=secs;s>0;s--){await gate();m.innerHTML=`${esc(big)}<small>${esc(small)} · ${s}</small>`;glow(Math.min(1,baseGlow()+.1+(secs-s)/secs*.4));await sleep(1000)}}finally{_stopSnd()}
  m.style.display='none';$('#aara').classList.remove('moving');burst();await sleep(400);
 }
 async function choose(c,node){

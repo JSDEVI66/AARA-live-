@@ -2,6 +2,15 @@
 
 Newest first. Every change gets a line here.
 
+## Dec 17 (Pip fixes, preview)
+- Pip: Bunny removed from this game. Pip finds the feather in a drawn carrot patch and Aara hops with him.
+- Pip: soft daytime sky (no night, no stars). "Getting dark" line changed to "hiding in the shade".
+- Pip: feathers fly off at the sneeze and Pip shows without his tail (new tail-less pictures); tail comes back when all ten are counted.
+- Pip: first wave now comes right after Aara's greeting (about 0:15 instead of 0:53). Shorter opening lines.
+- Pip: Pip's wrong color guess is always one of the shown choices. High five card moved up so it no longer covers the subtitle.
+- All games: soft sounds in every movement break (hop = boing, flap, wave twinkle, march drum, wind...). Freeze Dance: music while wiggling and spinning, silent on Freeze.
+- New short voice clips in the locked Aara and Pip voices (no voice changed).
+
 ## Planned (not built yet)
 - Answer time: kids get too little time to count feathers and do additions. Set a fair wait per task type and age band (longer for counting past 10 and for adding, shorter for colour taps), then tune with the stats scene data. On hold: episodes are being reworked first.
 

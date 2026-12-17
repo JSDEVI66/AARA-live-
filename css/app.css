@@ -361,3 +361,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 #stage #aara.statue,#stage #mayil.statue,#stage #aara.statue *,#stage #mayil.statue *{animation:none!important}
 @keyframes turnround{0%{transform:scaleX(1)}25%{transform:scaleX(.04)}50%{transform:scaleX(-1)}75%{transform:scaleX(.04)}100%{transform:scaleX(1)}}
 #stage #aara.spin,#stage #mayil.spin{animation:turnround .9s ease-in-out infinite!important}
+
+/* Dec 17: high five card sits above the subtitle */
+#choices.hi5{bottom:30%}

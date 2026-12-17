@@ -64,7 +64,7 @@ function makeRun(){
  const cOpts=optsOf(col,cols,K),sOpts=optsOf(shape,shapes,K),idOpts=optsOf(idLet,lets,K),lOpts=optsOf(LT.pic,lets.map(x=>LETS[x].pic),K),pOpts=optsOf(pname,pics,K);
  const aOpts=optsOf(aftA+1,[aftA-1,aftA,aftA+2,aftA+3].filter(x=>x>0),K),addOpts=optsOf(sum,[sum-2,sum-1,sum+1,sum+2].filter(x=>x>0),K);
  const mixOpts=optsOf(mix[2],['green','orange','purple','pink','red','blue','yellow'].filter(x=>x!==mix[0]&&x!==mix[1]),K),sideOpts=optsOf(sideN,[3,4,5,6,7],K),fOpts=optsOf(fLet,lets,K);
- const guessPool=Object.keys(COLS).filter(x=>!cOpts.includes(x)&&!(CLASH[x]&&CLASH[x]===col)),Sk=SK;
+ const guessPool=cOpts.filter(x=>x!==col&&!(CLASH[x]&&CLASH[x]===col)),Sk=SK; // Pip's wrong guess is always one of the shown choices
  V={n,col,shape,let_,idLet,lOpts,pname,fw,addA,addB,mix,sideShape,aft:aftA};
  V.tok={Friend:Sk.name,kind:Sk.kind,item:Sk.item,items:Sk.items,Item:cap(Sk.item),Items:cap(Sk.items),he:Sk.he,He:cap(Sk.he),his:Sk.his,His:cap(Sk.his),him:Sk.him,goal:NUMW[GOAL],Goal:cap(NUMW[GOAL]),
   n:String(n),num:NUMW[n],Num:cap(NUMW[n]),numcount:cap(NUMW.slice(1,n+1).join(', ')),
