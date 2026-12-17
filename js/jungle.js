@@ -89,8 +89,8 @@ async function waitTap(targets,hintText){
  let tapped=false;const h=e=>{if(e.target.closest('#hud,#pausecard,#lidcard'))return;tapped=true};
  document.addEventListener('pointerdown',h,true);setHintPulse(targets,1);
  try{let t=0,said=0;while(!tapped){await chk();await sl(100);if(paused)continue;t+=100;
-  if(t===7000&&!said){said=1;await say('aara',hintText);}
-  if(t>=16000)break}}
+  if(t===5000&&!said){said=1;await say('aara',hintText);}
+  if(t>=12000)break}}
  finally{document.removeEventListener('pointerdown',h,true);setHintPulse([],0)}
  sfx('pop')}
 
@@ -118,11 +118,15 @@ let pending=[];
 async function playSong(src,cues,dance){
  await chk();$('#cap').innerHTML=`<span class="who">♪</span> Aara Jungle`;
  const t0=Date.now(),list=(cues||[]).slice().sort((a,b)=>a[0]-b[0]);let ci=0,done=false;
- const song=playClip(src).then(()=>done=true);
+ const song=playClip(src).then(()=>done=true);const th=e=>{if(!e.target.closest('#hud,#pausecard,#lidcard')&&chars.luna&&chars.luna.style.display!=='none')stars('luna',8)};if(!dance)document.addEventListener('pointerdown',th,true);
  const tick=async()=>{while(!done){await sl(60);if(paused||quit)continue;const el=(Date.now()-t0)/1000;while(ci<list.length&&list[ci][0]<=el){const c=list[ci++];if(c[1]==='enter')enter(c[2]);else if(c[1]==='stars')stars(c[2]);else if(c[1]==='bounce')bounce(c[2]);else if(c[1]==='waveall')Object.keys(chars).forEach(k=>{if(chars[k].style.display!=='none')wave(k,1500)})}}};
- await Promise.all([song,tick()]);
+ await Promise.all([song,tick()]);document.removeEventListener('pointerdown',th,true);
  for(;ci<list.length;ci++){const c=list[ci];if(c[1]==='enter')await enter(c[2])}
 }
+async function waitBalloons(b){let tapped=false;const h=e=>{if(e.target.closest('#hud,#pausecard,#lidcard'))return;tapped=true};document.addEventListener('pointerdown',h,true);
+ b.style.display='';b.classList.add('jhint');b.animate([{translate:'0 0'},{translate:'0 -2%'},{translate:'0 0'}],{duration:1600,iterations:4});
+ try{let t=0;while(!tapped&&t<7000){await chk();await sl(100);if(!paused)t+=100}}finally{document.removeEventListener('pointerdown',h,true);b.classList.remove('jhint')}
+ sfx('chime');await b.animate([{translate:'0 0',opacity:1},{translate:'0 -90%',opacity:0}],{duration:1800,easing:'ease-in',fill:'forwards'}).finished.catch(()=>{});b.remove();delete items.balloons}
 async function clapN(n){for(let i=0;i<n;i++){await chk();sfx('clap');Object.keys(chars).forEach(k=>{if(chars[k].style.display!=='none'){chars[k]._base='cheer';setP(k,'cheer')}});burst2();await sl(330);Object.keys(chars).forEach(k=>{if(chars[k].style.display!=='none'){chars[k]._base='happy';setP(k,'happy')}});await sl(330)}}
 function burst2(){const s=document.createElement('div');s.className='jclap';s.textContent='👏';box.appendChild(s);s.animate([{scale:.4,opacity:1},{scale:1.5,opacity:0}],{duration:600}).onfinish=()=>s.remove()}
 function notes(k,on){const c=chars[k];if(!on){clearInterval(c._n);return}c._n=setInterval(()=>{const n=document.createElement('i');n.className='jnote';n.textContent=['♪','♫'][Math.random()*2|0];n.style.left=(c._x+(Math.random()-.5)*8)+'%';n.style.top=(c._y-CH[k].h-2)+'%';box.appendChild(n);
@@ -155,7 +159,9 @@ async function runJungle(){
    const order=['pip','ziggy','jumbo','bunny','tukku','rusty','luna','aara'];
    await Promise.all(order.map(async(k,i)=>{await sl(i*160);await hop(k,SEAT[k][0],SEAT[k][1])}));
    Object.keys(chars).forEach(k=>chars[k].classList.remove('idle'));await sl(300);break}
-  case 'foods':{let n=0;for(const f of foods){nodeStart('food_'+f);for(const st of JE.foods[f])await doStep(st);n++}break}
+  case 'foods':{let n=0;for(const f of foods){nodeStart('food_'+f);await say('aara',n===foods.length-1?JE.cues.last:JE.cues.normal);for(const st of JE.foods[f])await doStep(st);n++}break}
+  case 'sip':{const e=items[a];if(e)e.animate([{rotate:'0deg'},{rotate:'-28deg'},{rotate:'0deg'},{rotate:'-28deg'},{rotate:'0deg'}],{duration:1600});sfx('pop');await sl(1500);break}
+  case 'balloons':{const b=items.balloons;await say('aara',JE.tapHints.balloons);if(b){b.classList.remove('jbob');await waitBalloons(b)}await sl(600);break}
   case 'give':await give(a,b,c);break;
   case 'pass':await glide(a,b,a==='juice'?4:0);break;
   case 'tappass':{await waitTap([items[a],chars[b]],JE.hints[0]);await glide(a,b);if(c)await glide(c,b,4);break}
@@ -168,7 +174,7 @@ async function runJungle(){
   case 'clap':await clapN(a);break;
   case 'dancesong':{await dance();notes('tukku',1);
    let taps=0;const h=e=>{if(e.target.closest('#hud,#pausecard,#lidcard'))return;sfx('clap');burst2()};document.addEventListener('pointerdown',h,true);
-   try{await playSong('audio/jungle/'+a+'.mp3',[])}finally{document.removeEventListener('pointerdown',h,true);notes('tukku',0)}
+   try{await playSong('audio/jungle/'+a+'.mp3',[],true)}finally{document.removeEventListener('pointerdown',h,true);notes('tukku',0)}
    Object.keys(chars).forEach(k=>{chars[k].classList.remove('dancing');chars[k]._base='happy';setP(k,'happy')});await sl(500);break}
   case 'byeall':{
    const ks=['pip','ziggy','jumbo','bunny','tukku','rusty','luna'];
@@ -179,7 +185,7 @@ async function runJungle(){
    await Promise.all([...ks,'aara'].map((k,i)=>{const dir=SEAT[k][0]<50?-1:1;return sl(i*120).then(()=>walkTo(k,dir<0?-22:122,SEAT[k][1],2200))}));
    Object.values(chars).forEach(c=>c.style.display='none');
    const b=items.balloons;if(b){b.animate([{translate:'0 0'},{translate:'0 -3%'},{translate:'0 0'}],{duration:2400,iterations:2});}
-   sfx('chime');await sl(5200);break}
+   sfx('chime');await sl(600);break}
   }};
  try{
   for(const s of stepsList){if(my!==run)return;await doStep(s)}

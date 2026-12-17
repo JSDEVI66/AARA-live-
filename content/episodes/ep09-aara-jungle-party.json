@@ -6,93 +6,487 @@
  "sidekick": "luna",
  "minutes": 4,
  "theme": "jungle",
- "level": {"goal": 0, "choices": 1, "wait": 9000},
- "foodOrder": ["pizza", "veggies", "icecream", "fruit"],
+ "level": {
+  "goal": 0,
+  "choices": 1,
+  "wait": 9000
+ },
+ "foodOrder": [
+  "pizza",
+  "veggies",
+  "icecream",
+  "fruit"
+ ],
  "steps": [
-  ["node", "song"],
-  ["scene", "gate"],
-  ["enter", "luna"],
-  ["song", "theme", [[0.3, "stars", "luna"], [4.4, "enter", "pip"], [4.9, "enter", "bunny"], [5.4, "enter", "ziggy"], [5.9, "enter", "jumbo"], [8.1, "stars", "luna"], [8.8, "enter", "tukku"], [9.8, "enter", "rusty"], [12.4, "enter", "aara"], [16.0, "stars", "luna"], [20.0, "bounce", "pip"], [20.4, "bounce", "bunny"], [20.9, "bounce", "ziggy"], [21.4, "bounce", "jumbo"], [23.4, "waveall"]]],
-  ["node", "hellos"],
-  ["say", "luna", "Welcome! Hi, Bunny rabbit!"],
-  ["say", "bunny", "Hi, Luna unicorn!"],
-  ["say", "jumbo", "Hi, Ziggy monkey!"],
-  ["say", "ziggy", "Hi, Jumbo elephant!"],
-  ["say", "ziggy", "Hi, Pip peacock!"],
-  ["say", "pip", "Hi, Jumbo elephant!"],
-  ["say", "luna", "Hi, Rusty puppy!"],
-  ["say", "rusty", "Woof! Hi, Luna unicorn!"],
-  ["say", "tukku", "Beep boop! Hi, everybody!"],
-  ["sayall", ["luna", "bunny", "pip"], "Hi, Tukku!"],
-  ["say", "aara", ["Hi, friends! Wave hello!", "Hello, friends! Wave hello!"]],
-  ["waveall"],
-  ["node", "sit"],
-  ["say", "aara", ["Follow me to the party! Tap to go!", "Come to the party! Tap to go!"]],
-  ["tapgo"],
-  ["scene", "party"],
-  ["say", "aara", "Sit, sit, sit on the bench! Everybody sit!"],
-  ["tapsit"],
-  ["foods"],
-  ["node", "giggle"],
-  ["say", "ziggy", "Look at my silly wiggle!"],
-  ["wiggle", "ziggy"],
-  ["say", "jumbo", "Ha ha ha! So funny!"],
-  ["laugh"],
-  ["taplaugh", "jumbo", "Ho ho ho!"],
-  ["node", "dance"],
-  ["say", "tukku", "Music time! Let's dance, everybody!"],
-  ["say", "aara", "Clap, clap, clap, it's party time!"],
-  ["clap", 3],
-  ["dancesong", "theme16"],
-  ["node", "bye"],
-  ["say", "aara", ["Bye bye, friends! See you soon!", "Goodbye, friends! See you soon!"]],
-  ["byeall"]
+  [
+   "node",
+   "song"
+  ],
+  [
+   "scene",
+   "gate"
+  ],
+  [
+   "enter",
+   "luna"
+  ],
+  [
+   "song",
+   "theme",
+   [
+    [
+     0.3,
+     "stars",
+     "luna"
+    ],
+    [
+     4.4,
+     "enter",
+     "pip"
+    ],
+    [
+     4.9,
+     "enter",
+     "bunny"
+    ],
+    [
+     5.4,
+     "enter",
+     "ziggy"
+    ],
+    [
+     5.9,
+     "enter",
+     "jumbo"
+    ],
+    [
+     8.1,
+     "stars",
+     "luna"
+    ],
+    [
+     8.8,
+     "enter",
+     "tukku"
+    ],
+    [
+     9.8,
+     "enter",
+     "rusty"
+    ],
+    [
+     12.4,
+     "enter",
+     "aara"
+    ],
+    [
+     16.0,
+     "stars",
+     "luna"
+    ],
+    [
+     20.0,
+     "bounce",
+     "pip"
+    ],
+    [
+     20.4,
+     "bounce",
+     "bunny"
+    ],
+    [
+     20.9,
+     "bounce",
+     "ziggy"
+    ],
+    [
+     21.4,
+     "bounce",
+     "jumbo"
+    ],
+    [
+     23.4,
+     "waveall"
+    ]
+   ]
+  ],
+  [
+   "node",
+   "hellos"
+  ],
+  [
+   "say",
+   "luna",
+   "Welcome! Hi, Bunny rabbit!"
+  ],
+  [
+   "say",
+   "bunny",
+   "Hi, Luna!"
+  ],
+  [
+   "say",
+   "jumbo",
+   "Hi, Ziggy monkey!"
+  ],
+  [
+   "say",
+   "ziggy",
+   "Hi, Jumbo!"
+  ],
+  [
+   "say",
+   "aara",
+   "Wave hello!"
+  ],
+  [
+   "waveall"
+  ],
+  [
+   "say",
+   "ziggy",
+   "Hi, Pip peacock!"
+  ],
+  [
+   "say",
+   "pip",
+   "Hi, Ziggy!"
+  ],
+  [
+   "say",
+   "luna",
+   "Hi, Rusty puppy!"
+  ],
+  [
+   "say",
+   "rusty",
+   "Woof! Hi, Luna!"
+  ],
+  [
+   "say",
+   "aara",
+   "Wave hello!"
+  ],
+  [
+   "waveall"
+  ],
+  [
+   "say",
+   "tukku",
+   "Beep boop! Hi, everybody!"
+  ],
+  [
+   "sayall",
+   [
+    "luna",
+    "bunny",
+    "pip"
+   ],
+   "Hi, Tukku!"
+  ],
+  [
+   "say",
+   "aara",
+   [
+    "Hi, friends! Wave hello!",
+    "Hello, friends! Wave hello!"
+   ]
+  ],
+  [
+   "waveall"
+  ],
+  [
+   "node",
+   "sit"
+  ],
+  [
+   "say",
+   "aara",
+   [
+    "Follow me to the party! Tap to go!",
+    "Come to the party! Tap to go!"
+   ]
+  ],
+  [
+   "tapgo"
+  ],
+  [
+   "scene",
+   "party"
+  ],
+  [
+   "say",
+   "aara",
+   "Sit, sit, sit on the bench! Everybody sit!"
+  ],
+  [
+   "tapsit"
+  ],
+  [
+   "foods"
+  ],
+  [
+   "node",
+   "giggle"
+  ],
+  [
+   "say",
+   "ziggy",
+   "Look at my silly wiggle!"
+  ],
+  [
+   "wiggle",
+   "ziggy"
+  ],
+  [
+   "say",
+   "jumbo",
+   "Ha ha ha! So funny!"
+  ],
+  [
+   "laugh"
+  ],
+  [
+   "say",
+   "aara",
+   "Tap Jumbo!"
+  ],
+  [
+   "taplaugh",
+   "jumbo",
+   "Ho ho ho!"
+  ],
+  [
+   "node",
+   "dance"
+  ],
+  [
+   "say",
+   "tukku",
+   "Music time! Let's dance, everybody!"
+  ],
+  [
+   "say",
+   "aara",
+   "Clap, clap, clap, it's party time!"
+  ],
+  [
+   "clap",
+   3
+  ],
+  [
+   "dancesong",
+   "theme16"
+  ],
+  [
+   "node",
+   "bye"
+  ],
+  [
+   "say",
+   "aara",
+   [
+    "Bye bye, friends! See you soon!",
+    "Goodbye, friends! See you soon!"
+   ]
+  ],
+  [
+   "byeall"
+  ],
+  [
+   "balloons"
+  ]
  ],
  "foods": {
   "pizza": [
-   ["say", "aara", ["Party time! Pass it on!", "Pass it on! It's party time!"]],
-   ["give", "pizza", "jumbo", "bunny"],
-   ["say", "jumbo", "Pizza time! Here you go, Bunny!"],
-   ["say", "bunny", "Thank you!"],
-   ["tappass", "pizza", "ziggy"],
-   ["say", "ziggy", "Yum! Pizza!"],
-   ["eat", "pizza", "ziggy"]
+   [
+    "give",
+    "pizza",
+    "jumbo",
+    "bunny"
+   ],
+   [
+    "say",
+    "jumbo",
+    "Pizza time! Here you go, Bunny!"
+   ],
+   [
+    "say",
+    "bunny",
+    "Thank you!"
+   ],
+   [
+    "tappass",
+    "pizza",
+    "ziggy"
+   ],
+   [
+    "say",
+    "ziggy",
+    "Yum! Pizza!"
+   ],
+   [
+    "eat",
+    "pizza",
+    "ziggy"
+   ]
   ],
   "veggies": [
-   ["say", "aara", ["Party time! Pass it on!", "Pass it on! It's party time!"]],
-   ["give", "veggies", "pip", "pip"],
-   ["say", "pip", "I have yummy veggies! Carrots, cucumbers and tomatoes!"],
-   ["pass", "veggies", "ziggy"],
-   ["say", "ziggy", "Crunch, crunch!"],
-   ["tappass", "veggies", "rusty"],
-   ["carrot", "rusty"],
-   ["say", "rusty", "Woof! Crunch, crunch! Yummy carrot!"],
-   ["eat", "veggies", "rusty"]
+   [
+    "give",
+    "veggies",
+    "pip",
+    "pip"
+   ],
+   [
+    "say",
+    "pip",
+    "Veggies! Who wants a carrot?"
+   ],
+   [
+    "say",
+    "rusty",
+    "Woof! Me, please!"
+   ],
+   [
+    "tappass",
+    "veggies",
+    "rusty"
+   ],
+   [
+    "carrot",
+    "rusty"
+   ],
+   [
+    "say",
+    "rusty",
+    "Crunch, crunch! Yummy carrot!"
+   ],
+   [
+    "eat",
+    "veggies",
+    "rusty"
+   ]
   ],
   "icecream": [
-   ["say", "aara", ["Party time! Pass it on!", "Pass it on! It's party time!"]],
-   ["give", "icecream", "luna", "luna"],
-   ["say", "luna", "Ice cream for you, Tukku!"],
-   ["pass", "icecream", "tukku"],
-   ["shiver", "tukku"],
-   ["say", "tukku", "Wow, it's so cold! Thank you!"],
-   ["tappass", "icecream", "pip"],
-   ["say", "pip", "Yummy ice cream!"],
-   ["eat", "icecream", "pip"]
+   [
+    "give",
+    "icecream",
+    "luna",
+    "luna"
+   ],
+   [
+    "say",
+    "luna",
+    "Ice cream for you, Tukku!"
+   ],
+   [
+    "pass",
+    "icecream",
+    "tukku"
+   ],
+   [
+    "shiver",
+    "tukku"
+   ],
+   [
+    "say",
+    "tukku",
+    "Wow, it's so cold! Thank you!"
+   ],
+   [
+    "tappass",
+    "icecream",
+    "pip"
+   ],
+   [
+    "say",
+    "pip",
+    "Yummy ice cream!"
+   ],
+   [
+    "eat",
+    "icecream",
+    "pip"
+   ]
   ],
   "fruit": [
-   ["say", "aara", ["Party time! Pass it on!", "Pass it on! It's party time!"]],
-   ["give", "fruit", "bunny", "bunny"],
-   ["give", "juice", "bunny", "bunny"],
-   ["say", "bunny", "Fruit and juice! Apples, bananas and grapes!"],
-   ["pass", "fruit", "luna"],
-   ["pass", "juice", "luna"],
-   ["say", "luna", "Thank you, Bunny!"],
-   ["tappass", "fruit", "jumbo", "juice"],
-   ["sayall", ["jumbo", "luna", "ziggy"], "Yum, yum!"],
-   ["eat", "fruit", "jumbo", "juice"]
+   [
+    "give",
+    "fruit",
+    "bunny",
+    "bunny"
+   ],
+   [
+    "give",
+    "juice",
+    "bunny",
+    "bunny"
+   ],
+   [
+    "say",
+    "bunny",
+    "Fruit and juice for you, Luna!"
+   ],
+   [
+    "pass",
+    "fruit",
+    "luna"
+   ],
+   [
+    "pass",
+    "juice",
+    "luna"
+   ],
+   [
+    "say",
+    "luna",
+    "Yes, please! Thank you, Bunny!"
+   ],
+   [
+    "tappass",
+    "fruit",
+    "jumbo",
+    "juice"
+   ],
+   [
+    "sip",
+    "juice"
+   ],
+   [
+    "sayall",
+    [
+     "jumbo",
+     "luna",
+     "ziggy"
+    ],
+    "Yum, yum!"
+   ],
+   [
+    "eat",
+    "fruit",
+    "jumbo",
+    "juice"
+   ]
   ]
  },
- "hints": ["Tap to pass it on!", "Tap the screen!"],
- "tapHints": {"go": "Tap to go!", "sit": "Tap to sit down!", "laugh": "Tap Jumbo!"}
+ "hints": [
+  "Tap to pass it on!",
+  "Tap the screen!"
+ ],
+ "tapHints": {
+  "go": "Tap to go!",
+  "sit": "Tap to sit down!",
+  "laugh": "Tap Jumbo!",
+  "balloons": "Tap the balloons!"
+ },
+ "cues": {
+  "normal": [
+   "Party time! Pass it on!",
+   "Pass it on! It's party time!"
+  ],
+  "last": [
+   "One more treat! Pass it on!"
+  ]
+ }
 }
