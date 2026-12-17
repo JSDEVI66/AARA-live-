@@ -2,6 +2,11 @@
 
 Newest first. Every change gets a line here.
 
+## Dec 18 (app-level batch)
+- Wording: episodes are now "games" on cards, menu, captions, reports, stats page, press page. (Spoken lines still say "show" until re-voiced.)
+- End card: stronger follow ask ("Loved it? Follow Aara so you never miss a new game"), free colouring sheets button, "Play again with new surprises" button. Everything fits on one screen on TV, laptop and phone, no scrolling.
+- Stats: time to first answer (seconds of watching until the first answer) and how many games ended with no answer, per game, on the stats page.
+
 ## Planned (not built yet)
 - Answer time: kids get too little time to count feathers and do additions. Set a fair wait per task type and age band (longer for counting past 10 and for adding, shorter for colour taps), then tune with the stats scene data. On hold: episodes are being reworked first.
 

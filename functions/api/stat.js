@@ -26,6 +26,10 @@ export async function onRequestPost({ request, env }) {
   if (ep && b.e in EVENTS) { const c = r.e[ep] || [0, 0, 0, 0, 0, 0]; while (c.length < 6) c.push(0); c[EVENTS[b.e]]++; r.e[ep] = c;
     const sec = Math.min(7200, Math.max(0, parseInt(b.sec) || 0)), nid = /^[a-z0-9_]{1,24}$/i.test(b.nid || '') ? b.nid : '';
     if (['finish', 'stop', 'left', 'err'].includes(b.e)) {
+      // time to first answer: [sum of seconds, runs that answered, runs that ended with no answer]
+      r.q = r.q || {}; const q = r.q[ep] || [0, 0, 0];
+      if (b.fa !== undefined && isFinite(b.fa)) { q[0] += Math.min(7200, Math.max(0, parseInt(b.fa) || 0)); q[1]++; } else q[2]++;
+      r.q[ep] = q;
       r.m = r.m || {}; const m = r.m[ep] || [0, 0, 0, 0]; const k = b.e === 'finish' ? 0 : 2; m[k] += sec; m[k + 1]++; r.m[ep] = m;
       if (b.e !== 'finish' && nid) { r.w = r.w || {}; const w = r.w[ep] || {}; const key = b.e + ':' + nid; w[key] = (w[key] || 0) + 1; r.w[ep] = w; }
     } }

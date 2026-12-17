@@ -443,3 +443,16 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 #stage.jg #cap:empty{display:none}
 #stage.jg #cap .who{color:#ffe27a}
 .jgbadge{left:14%!important}
+/* Dec 17: high five card sits above the subtitle */
+#choices.hi5{bottom:30%}
+
+/* end card: everything (follow ask, links, QR, print sheet, tip, buttons) on one screen, no scrolling */
+#summary .col{gap:6px}#summary h1{font-size:clamp(1.3rem,3.2vh,1.9rem);margin:.1em 0}
+#parentCard{padding:10px 14px}#parentCard h2{font-size:clamp(1.05rem,2.6vh,1.4rem)}#parentCard p{margin:.2em 0 .5em;font-size:clamp(.9rem,2.2vh,1.05rem)}
+#parentCard .pcLinks{gap:6px}#parentCard .pcb{padding:8px 14px;font-size:clamp(.85rem,2.1vh,1rem)}.pcb2{background:#fff3c4}
+#parentCard .pcQr img{width:clamp(96px,17vh,170px);padding:6px}
+#summary .box{margin:0;padding:8px 14px;font-size:clamp(.85rem,2.1vh,1rem)}#summary .row{margin-top:2px}
+@media(max-width:700px),(max-height:560px){#parentCard .pcQr{display:none}#summary>.col>.small{display:none}#parentCard .pcLinks{flex-direction:row;flex-wrap:wrap;min-width:0}#parentCard .pcb{flex:1 1 40%;padding:7px 8px}}
+@media(max-height:560px){#sumBody{display:none}#summary .box:last-of-type{display:none}}
+@media(max-height:560px){#summary h1{display:none}}
+#summary .box+.box{margin-top:8px}
