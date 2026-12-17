@@ -1,22 +1,17 @@
 {
  "id": "ep09",
  "kind": "jungle",
- "title": "Aara Jungle Party",
+ "title": "Aara Jungle: Christmas Dinner",
  "ages": "2-3",
  "sidekick": "luna",
- "minutes": 4,
+ "minutes": 5,
  "theme": "jungle",
  "level": {
   "goal": 0,
   "choices": 1,
   "wait": 9000
  },
- "foodOrder": [
-  "pizza",
-  "veggies",
-  "icecream",
-  "fruit"
- ],
+ "foodOrder": [],
  "steps": [
   [
    "node",
@@ -111,6 +106,10 @@
    ]
   ],
   [
+   "pause",
+   1200
+  ],
+  [
    "node",
    "hellos"
   ],
@@ -203,17 +202,18 @@
   [
    "say",
    "aara",
-   [
-    "Follow me to the party! Tap to go!",
-    "Come to the party! Tap to go!"
-   ]
+   "Come to the Christmas dinner!"
   ],
   [
-   "tapgo"
+   "autogo"
   ],
   [
    "scene",
    "party"
+  ],
+  [
+   "pause",
+   800
   ],
   [
    "say",
@@ -224,38 +224,63 @@
    "tapsit"
   ],
   [
-   "foods"
+   "pause",
+   600
   ],
   [
    "node",
-   "giggle"
+   "dinner"
   ],
   [
-   "say",
-   "ziggy",
-   "Look at my silly wiggle!"
-  ],
-  [
-   "wiggle",
-   "ziggy"
-  ],
-  [
-   "say",
-   "jumbo",
-   "Ha ha ha! So funny!"
-  ],
-  [
-   "laugh"
+   "xfood"
   ],
   [
    "say",
    "aara",
-   "Tap Jumbo!"
+   "Look at our Christmas dinner!"
   ],
   [
-   "taplaugh",
+   "say",
    "jumbo",
-   "Ho ho ho!"
+   "Yum, turkey!"
+  ],
+  [
+   "say",
+   "bunny",
+   "Yum, carrots!"
+  ],
+  [
+   "say",
+   "pip",
+   "Yum, cookies!"
+  ],
+  [
+   "say",
+   "luna",
+   "Yum, pudding!"
+  ],
+  [
+   "say",
+   "tukku",
+   "Yum, hot cocoa!"
+  ],
+  [
+   "say",
+   "ziggy",
+   "Yum, fruit!"
+  ],
+  [
+   "say",
+   "rusty",
+   "Woof! Yum, yum!"
+  ],
+  [
+   "say",
+   "aara",
+   "Let's eat, everybody!"
+  ],
+  [
+   "xeat"
   ],
   [
    "node",
@@ -280,7 +305,45 @@
    "sing"
   ],
   [
-   "balloons"
+   "node",
+   "santa"
+  ],
+  [
+   "say",
+   "aara",
+   "Look! Santa is here!"
+  ],
+  [
+   "santaenter"
+  ],
+  [
+   "say",
+   "santa",
+   "Ho ho ho! Merry Christmas, friends!"
+  ],
+  [
+   "say",
+   "santa",
+   "A present for everybody!"
+  ],
+  [
+   "gifts"
+  ],
+  [
+   "say",
+   "aara",
+   "Tap the presents!"
+  ],
+  [
+   "tapgifts"
+  ],
+  [
+   "xballoons"
+  ],
+  [
+   "say",
+   "aara",
+   "Merry Christmas, everybody!"
   ],
   [
    "node",
@@ -298,179 +361,7 @@
    "byeall"
   ]
  ],
- "foods": {
-  "pizza": [
-   [
-    "give",
-    "pizza",
-    "jumbo",
-    "bunny"
-   ],
-   [
-    "say",
-    "jumbo",
-    "Pizza time! Here you go, Bunny!"
-   ],
-   [
-    "say",
-    "bunny",
-    "Thank you!"
-   ],
-   [
-    "tappass",
-    "pizza",
-    "ziggy"
-   ],
-   [
-    "say",
-    "ziggy",
-    "Yum! Pizza!"
-   ],
-   [
-    "feast",
-    "pizza",
-    "ziggy"
-   ]
-  ],
-  "veggies": [
-   [
-    "give",
-    "veggies",
-    "pip",
-    "pip"
-   ],
-   [
-    "say",
-    "pip",
-    "Veggies! Who wants a carrot?"
-   ],
-   [
-    "say",
-    "rusty",
-    "Woof! Me, please!"
-   ],
-   [
-    "autopass",
-    "veggies",
-    "rusty"
-   ],
-   [
-    "carrot",
-    "rusty"
-   ],
-   [
-    "say",
-    "rusty",
-    "Crunch, crunch! Yummy carrot!"
-   ],
-   [
-    "feast",
-    "veggies",
-    "rusty"
-   ]
-  ],
-  "icecream": [
-   [
-    "give",
-    "icecream",
-    "luna",
-    "luna"
-   ],
-   [
-    "say",
-    "luna",
-    "Ice cream for you, Tukku!"
-   ],
-   [
-    "pass",
-    "icecream",
-    "tukku"
-   ],
-   [
-    "shiver",
-    "tukku"
-   ],
-   [
-    "say",
-    "tukku",
-    "Wow, it's so cold! Thank you!"
-   ],
-   [
-    "autopass",
-    "icecream",
-    "pip"
-   ],
-   [
-    "say",
-    "pip",
-    "Yummy ice cream!"
-   ],
-   [
-    "feast",
-    "icecream",
-    "pip"
-   ]
-  ],
-  "fruit": [
-   [
-    "give",
-    "fruit",
-    "bunny",
-    "bunny"
-   ],
-   [
-    "give",
-    "juice",
-    "bunny",
-    "bunny"
-   ],
-   [
-    "say",
-    "bunny",
-    "Fruit and juice for you, Luna!"
-   ],
-   [
-    "pass",
-    "fruit",
-    "luna"
-   ],
-   [
-    "pass",
-    "juice",
-    "luna"
-   ],
-   [
-    "say",
-    "luna",
-    "Yes, please! Thank you, Bunny!"
-   ],
-   [
-    "autopass",
-    "fruit",
-    "jumbo",
-    "juice"
-   ],
-   [
-    "sip",
-    "juice"
-   ],
-   [
-    "sayall",
-    [
-     "jumbo",
-     "luna",
-     "ziggy"
-    ],
-    "Yum, yum!"
-   ],
-   [
-    "feast",
-    "fruit",
-    "jumbo",
-    "juice"
-   ]
-  ]
- },
+ "foods": {},
  "hints": [
   "Tap to pass it on!",
   "Tap the screen!"
@@ -479,7 +370,8 @@
   "go": "Tap to go!",
   "sit": "Tap to sit down!",
   "laugh": "Tap Jumbo!",
-  "balloons": "Tap the balloons!"
+  "balloons": "Tap the balloons!",
+  "presents": "Tap the presents!"
  },
  "cues": {
   "normal": [
@@ -490,5 +382,5 @@
    "One more treat! Pass it on!"
   ]
  },
- "tip": "Pass a snack around the table and say thank you. Wave hello to everyone at home. Clap and dance to the Aara Jungle song."
+ "tip": "Set the table together and say thank you when food is passed. Wave hello to everyone at home. Clap and dance to the Aara Jungle song."
 }

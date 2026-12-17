@@ -410,3 +410,21 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 #summary.sumJ .col>.row{grid-area:btn;justify-content:center;margin:2px 0}
 @media (max-width:700px){#summary.sumJ .col{grid-template-columns:1fr;grid-template-areas:'h' 'tip' 'body' 'card' 'note' 'btn';min-height:0}}
 #stage.jg #choices{bottom:34%;z-index:1500}
+/* Christmas dinner decor */
+.jlights{position:absolute;inset:0;z-index:1300;pointer-events:none}
+.jlights i{position:absolute;width:1.3%;aspect-ratio:3/4;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;box-shadow:0 0 10px 2px currentColor;animation:jtw 1.8s ease-in-out infinite;opacity:.9;color:#fff}
+.jlights i:nth-child(5n+1){color:#ff8a80}.jlights i:nth-child(5n+2){color:#ffd54f}.jlights i:nth-child(5n+3){color:#81c784}.jlights i:nth-child(5n+4){color:#90caf9}.jlights i:nth-child(5n){color:#ffb74d}
+@keyframes jtw{50%{opacity:.45}}
+.jsnowbox{position:absolute;inset:0;z-index:1250;pointer-events:none;overflow:hidden}
+.jsnowbox b{position:absolute;top:-4%;background:#fff;border-radius:50%;animation:jsn linear infinite}
+@keyframes jsn{to{transform:translate(18px,112vh)}}
+.jtree{position:absolute;left:1%;top:40%;width:9%;z-index:610;pointer-events:none;filter:drop-shadow(0 6px 6px #0004)}
+.jhat{position:absolute;translate:-50% -62%;pointer-events:none;z-index:5}
+.jhat svg{width:100%;height:auto;display:block}
+.jc.speaking img{filter:drop-shadow(0 0 12px #ffe680) drop-shadow(0 0 5px #fff)}
+.jgift{position:absolute;width:5.2%;aspect-ratio:1;translate:-50% -50%;z-index:1000;pointer-events:none}
+.jgift .gb{position:absolute;left:6%;right:6%;top:36%;bottom:0;background:var(--b);border-radius:8%;box-shadow:inset 0 -6px 0 #0002,0 4px 6px #0003}
+.jgift .gb::after{content:'';position:absolute;left:42%;width:16%;top:0;bottom:0;background:var(--r)}
+.jgift .gl{position:absolute;left:0;right:0;top:20%;height:24%;background:var(--b);border-radius:10%;box-shadow:inset 0 -4px 0 #0002}
+.jgift .gl::before{content:'';position:absolute;left:42%;width:16%;top:0;bottom:0;background:var(--r)}
+.jgift .gl::after{content:'';position:absolute;left:30%;width:40%;top:-55%;height:60%;border-radius:50%;border:5px solid var(--r);box-sizing:border-box}

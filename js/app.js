@@ -175,7 +175,7 @@ $('#homeBtn').onclick=goHome;
 const EPS=[
  {lv:'3-4',file:'ep02-bunnys-lost-carrots.json',title:"Bunny's Lost Carrots",sk:'bunny',about:'Counting to 5, colors, circles and squares, big and small, lots of hopping.'},
  {lv:'4-5',file:'ep01-pips-lost-feathers.json',title:"Pip's Lost Feathers",sk:'pip',about:'Counting to 10, what comes next, shapes, mixing colors, letter sounds.'},
- {lv:'2-3',nu:1,file:'ep09-aara-jungle-party.json',title:'Aara Jungle Party',sk:'luna',about:'A jungle party with all the friends! Say hi, share the food, giggle and dance. Just tap, no questions.'},
+ {lv:'2-3',nu:1,file:'ep09-aara-jungle-party.json',title:'Aara Jungle: Christmas Dinner',sk:'luna',about:'A Christmas dinner with all the friends and Santa! Say hi, share the food, open presents and dance. Just tap, no questions.'},
  {lv:'3-4',nu:1,file:'ep08-number-town-park-day.json',title:'Number Town: Park Day',sk:'pip',about:'The numbers are people! Meet the number kids, go to the park, help a friend with a scrape, and sing the Number Town song.'},
  {lv:'5-6',file:'ep03-ziggys-banana-hunt.json',title:"Ziggy's Banana Hunt",sk:'ziggy',about:'Counting to 20, adding and taking away, patterns, rhymes. Jokes!'},
  {lv:'5-6',file:'ep05-lunas-lost-stars.json',title:"Luna's Lost Stars",sk:'luna',about:'Counting to 20, adding, patterns, rhymes, letter sounds. Magic!'},
