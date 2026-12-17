@@ -9,7 +9,7 @@
  try{await a.play()}catch(e){return _sing(Object.assign({},o,{audio:null}))}
  const n=o.lines.length,tot=(isFinite(a.duration)&&a.duration>5?a.duration:44)*1000,half=tot/(n*2);
  for(let i=0;i<n;i++){
-  m.style.display='block';m.innerHTML=`${esc(SK.name)} sings!<small>♪ ${esc(o.lines[i])} ♪</small>`;await sleep(half);
+  m.style.display='block';m.innerHTML=`${esc(o.singer||SK.name)} sings!<small>♪ ${esc(o.lines[i])} ♪</small>`;await sleep(half);
   m.innerHTML=`Your turn!<small>♪ ${esc(o.lines[i])} ♪</small>`;$('#aara').classList.add('moving');await sleep(half);$('#aara').classList.remove('moving');
  }
  m.style.display='none';await Promise.race([done,sleep(2500)]);

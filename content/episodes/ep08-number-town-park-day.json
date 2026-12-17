@@ -1216,11 +1216,18 @@
      "popsoff"
     ],
     [
-     "a",
-     "Sing-along time! Everybody sing the Number Town song with me!"
-    ],
-    [
-     "theme"
+     "sing",
+     {
+      "audio": "audio/song/number-town-sing-along.mp3",
+      "intro": "Sing-along time! Everybody sing the Number Town song with me!",
+      "singer": "Number Town",
+      "lines": [
+       "Number Town, Number Town!",
+       "Count with me all around!",
+       "One, two, three, jump up and down!",
+       "It's fun in Number Town!"
+      ]
+     }
     ],
     [
      "m",
