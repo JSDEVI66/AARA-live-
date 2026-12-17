@@ -445,7 +445,7 @@
       "onWrong": [
        [
         "a",
-        "Here's a trick: make ten first! {qx} plus {qten} makes ten. Then add the {qleft} left over."
+        "Here's a trick: start at {qx} and count up {qy} more. Use your fingers!"
        ]
       ],
       "onSilence": [
@@ -461,7 +461,7 @@
        ],
        [
         "a",
-        "It's {qa}! {qx} plus {qten} makes ten, and {qleft} more makes {qa}."
+        "It's {qa}! {qx} plus {qy} makes {qa}."
        ],
        [
         "act",
@@ -570,7 +570,7 @@
       "onWrong": [
        [
         "a",
-        "Here's a trick: make ten first! {qx} plus {qten} makes ten. Then add the {qleft} left over."
+        "Here's a trick: start at {qx} and count up {qy} more. Use your fingers!"
        ]
       ],
       "onSilence": [
@@ -586,7 +586,7 @@
        ],
        [
         "a",
-        "It's {qa}! {qx} plus {qten} makes ten, and {qleft} more makes {qa}."
+        "It's {qa}! {qx} plus {qy} makes {qa}."
        ],
        [
         "act",

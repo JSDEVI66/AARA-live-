@@ -39,7 +39,7 @@ const GEN={
    tok:{qa:L,qw:w,Qw:cap(w),qrest:w.slice(1)},board:`<div style="display:flex;align-items:center;justify-content:center;gap:4%;height:70%;width:100%"><span style="height:100%">${PIC['p'+w].replace('<svg','<svg style="height:100%"')}</span><b style="font-size:min(14vw,26vh);color:#fff;text-shadow:0 6px 0 #0f8b8d;line-height:1">_${w.slice(1)}</b></div>`}},
  skip5(){return skipBy(5,HARD?rnd(5,14):rnd(1,6))},
  skip10(){return skipBy(10,HARD?rnd(3,7):rnd(1,6))},
- add2(){const a=HARD?rnd(7,9):rnd(6,9),b=HARD?rnd(6,9):rnd(4,8),ans=a+b,c=numChoices(ans,[ans-2,ans-1,ans+1,ans+2,ans+10],HK());
+ add2(){const a=HARD?rnd(4,7):rnd(3,6),b=HARD?rnd(3,6):rnd(2,5),ans=a+b,c=numChoices(ans,[ans-2,ans-1,ans+1,ans+2,ans+10],HK());
   return {...c,right:numRight(ans),tok:{qx:numW(a),qy:numW(b),qa:numW(ans),Qa:cap(numW(ans)),qn:String(ans),qten:numW(10-a),qleft:numW(b-(10-a))},board:signRow([String(a),'+',String(b),'=','?'])}},
  lr(){const d=pick(['left','right']),o=['left','right'];o.forEach(x=>PIC['w'+x]=tile(x.toUpperCase()));
   return {choices:o.map(x=>({pic:'w'+x,lab:'',ok:x===d})),right:[d],wrongw:[o.find(x=>x!==d)],opts:'left or right',tok:{qa:d,Qa:cap(d)},
