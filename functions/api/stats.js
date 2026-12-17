@@ -17,14 +17,16 @@ export async function onRequestGet({ request, env }) {
         bump(out.src, r.s || 'direct'); bump(out.country, r.c); bump(out.region, (r.c || '?') + ' ' + (r.r || '?'));
         (r.a || []).forEach(a => bump(out.age, a));
         for (const [ep, c] of Object.entries(r.e || {})) {
-          const e = out.ep[ep] || (out.ep[ep] = { start: 0, finish: 0, stop: 0, hf: 0, left: 0, err: 0, repeatDevices: 0, finSec: 0, finN: 0, stopSec: 0, stopN: 0 });
+          const e = out.ep[ep] || (out.ep[ep] = { start: 0, finish: 0, stop: 0, hf: 0, left: 0, err: 0, repeatDevices: 0, finSec: 0, finN: 0, stopSec: 0, stopN: 0, faSec: 0, faN: 0, noFa: 0 });
           e.start += c[0]; e.finish += c[1]; e.stop += c[2]; e.hf += c[3]; e.left += c[4] || 0; e.err += c[5] || 0; if (c[0] > 1) e.repeatDevices++;
           const m = (r.m || {})[ep]; if (m) { e.finSec += m[0]; e.finN += m[1]; e.stopSec += m[2]; e.stopN += m[3]; }
+          const q = (r.q || {})[ep]; if (q) { e.faSec += q[0]; e.faN += q[1]; e.noFa += q[2]; }
           const w = (r.w || {})[ep]; if (w) { const sa = out.stopAt[ep] || (out.stopAt[ep] = {}); for (const [k, v] of Object.entries(w)) sa[k] = (sa[k] || 0) + v; }
         }
       }
       if (l.list_complete) break; cursor = l.cursor;
     }
   }
+  try { out.print = JSON.parse((await env.STATS.get('p:tot')) || '{}'); } catch (e) { out.print = {}; }
   return j(out);
 }

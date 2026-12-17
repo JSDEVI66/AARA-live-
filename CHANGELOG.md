@@ -2,6 +2,11 @@
 
 Newest first. Every change gets a line here.
 
+## Dec 17 (app bundle, with the Pip redo)
+- Wording: episodes are now "games" on cards, menu, captions, reports, stats page, press page. (Spoken lines still say "show" until re-voiced.)
+- End card: stronger follow ask ("Loved it? Follow Aara so you never miss a new game"), free colouring sheets button, "Play again with new surprises" button. Everything fits on one screen on TV, laptop and phone, no scrolling.
+- Stats: time to first answer (seconds of watching until the first answer) and how many games ended with no answer, per game, on the stats page.
+
 ## Dec 17 (Pip fixes, preview)
 - Pip: Bunny removed from this game. Pip finds the feather in a drawn carrot patch and Aara hops with him.
 - Pip: soft daytime sky (no night, no stars). "Getting dark" line changed to "hiding in the shade".
@@ -78,3 +83,6 @@ Newest first. Every change gets a line here.
 - Number Town clinic: Two's red scrape now shows at the clinic before the star band-aid covers it.
 - Number Town walk: a road with a zebra crossing and sidewalk is now drawn when Aara talks about stopping at the road, and it goes away at the park.
 - Printables name box: shows "up to 12 letters" and a live 0/12 counter so names fit when printed (PR 26).
+
+## Dec 17 (printables stats)
+- Printables page now counts visits, downloads and prints per sheet (anonymous totals, no device code, no name; respects the stats-off setting). New /api/pstat; /stats.html has a Printables section. Privacy text updated. sw v79.
