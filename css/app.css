@@ -361,3 +361,28 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 #stage #aara.statue,#stage #mayil.statue,#stage #aara.statue *,#stage #mayil.statue *{animation:none!important}
 @keyframes turnround{0%{transform:scaleX(1)}25%{transform:scaleX(.04)}50%{transform:scaleX(-1)}75%{transform:scaleX(.04)}100%{transform:scaleX(1)}}
 #stage #aara.spin,#stage #mayil.spin{animation:turnround .9s ease-in-out infinite!important}
+
+/* ===== Aara Jungle (js/jungle.js) ===== */
+#stage.jg #scene,#stage.jg #aara,#stage.jg #mayil,#stage.jg #board,#stage.jg #move,#stage.jg #guest,#stage.jg #tray,#stage.jg #ear,#stage.jg #maxveh{display:none!important}
+#stage.jg #hud{z-index:6}
+#jg{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:#2f8f46}
+#jgbox{position:relative;width:min(100%,calc(100vh*16/9));aspect-ratio:16/9;max-height:100%;overflow:hidden;background:#4cb050}
+#jgbox>img.jgbg,#jgbox>img.jgtable{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;pointer-events:none}
+#jgbox>img.jgtable{display:none;z-index:650;clip-path:ellipse(23.2% 12.8% at 49.8% 62.6%)}
+.jc{position:absolute;translate:-50% 0;pointer-events:none;transform-origin:50% 100%}
+.jc img{height:100%;width:auto;display:block;user-select:none;-webkit-user-drag:none}
+.jc.idle{animation:jgb 2.6s ease-in-out infinite}
+.jc.dancing{animation:jgd .5s ease-in-out infinite}
+@keyframes jgb{50%{transform:translateY(-1.2%)}}
+@keyframes jgd{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-4%) rotate(4deg)}}
+.jfood{position:absolute;z-index:1000;translate:-50% -50%;pointer-events:none;filter:drop-shadow(0 6px 6px #0005);height:auto}
+.jfood.jbob{animation:jgb 3s ease-in-out infinite}
+.jcarrot{position:absolute;z-index:1100;width:2.6%;pointer-events:none;translate:-50% 0}.jcarrot svg{width:100%;display:block;filter:drop-shadow(0 3px 3px #0005)}
+.jstar,.jnote,.jclap{position:absolute;z-index:1200;pointer-events:none;color:#ffd54f;font-size:clamp(14px,3vw,34px);text-shadow:0 2px 0 #b57a00}
+.jnote{color:#fff;text-shadow:0 2px 0 #1565c0,0 0 8px #4fc3f7}
+.jclap{left:50%;top:44%;translate:-50% -50%;font-size:clamp(40px,10vw,110px);text-shadow:none}
+.jhint{animation:jgh 1s ease-in-out infinite}
+.jc.jhint img,.jfood.jhint{filter:drop-shadow(0 0 14px #fff176) drop-shadow(0 0 6px #fff)}
+@keyframes jgh{50%{scale:1.06}}
+.jgbadge{position:absolute;left:2%;top:2%;z-index:1300;background:#0007;color:#fff;border-radius:999px;padding:3px 12px;font-size:clamp(11px,1.6vw,18px);font-weight:700;pointer-events:none}
+#stage.jg #pausecard,#stage.jg #lidcard{z-index:30}

@@ -7,6 +7,14 @@ Newest first. Every change gets a line here.
 
 - New voices for the other episodes (Aara + remaining friends). Episode 1 done; the rest wait for clips.
 
+## Dec 17 (new series: Aara Jungle)
+- New show for ages 2-3: **Aara Jungle Party** (Episode 9). Tap-only party with all seven friends, about 4 minutes, no questions. Luna is the host at the park gate.
+- Theme song (first 32 s of the final take) plays while the friends walk in on their names; Aara walks in on "Aara Jungle is here for you".
+- Hellos, a bench to sit on, then four foods are passed around by tapping (pizza, veggies, ice cream, fruit and juice). Food is drawn, then eaten and gone. Replays shuffle the food order and Aara's lines.
+- Ziggy's wiggle, Jumbo's giggle (tap Jumbo to make him laugh again), clap-clap-clap, Tukku's music and a dance to the 16 s song, then goodbyes with balloons left floating.
+- New voices (locked Qwen3-TTS): Aara, Luna, Pip, Bunny, Ziggy, Jumbo, Tukku, Rusty. 49 clips in `audio/jungle/`. End-of-show high-five uses Aara's new voice.
+- New player `js/jungle.js` (episode files with `"kind":"jungle"`), robot check `tester/jungle-qa.js`. sw v79.
+
 ## Dec 16 (menu order)
 - Printables page: child name now prints top-left in a calligraphy font (Dancing Script, self-hosted, OFL) on every character page.
 - Home menu: Share with a friend, Follow Aara and a new Free printables link now sit at the top; How to watch and For parents next; Add to Home Screen, For teachers, About and Privacy moved to the bottom. sw v78.
