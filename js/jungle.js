@@ -241,6 +241,13 @@ async function santaEnter(){const c=showC('santa',-14,99,1);c.classList.add('idl
  if(!c.querySelector('.jbag')){const bag=document.createElement('div');bag.className='jbag';bag.innerHTML=BAGSVG;c.insertBefore(bag,c.firstChild)}
  await walkTo('santa',SEAT.santa[0],SEAT.santa[1],2200);wave('santa',1400);await sl(900)}
 const BAGSVG='<svg viewBox="0 0 120 140"><path d="M22 40 Q-4 90 8 124 Q60 142 112 124 Q124 90 98 40Z" fill="#c62828" stroke="#8e1b1b" stroke-width="4"/><path d="M30 70 Q24 100 30 128" stroke="#e57373" stroke-width="5" fill="none" opacity=".5"/><rect x="26" y="24" width="68" height="14" rx="7" fill="#fff" stroke="#cfd8dc" stroke-width="3"/><path d="M26 40 Q60 52 94 40" stroke="#6d4c41" stroke-width="5" fill="none"/><rect x="34" y="6" width="22" height="22" rx="3" fill="#90caf9"/><rect x="43" y="6" width="4" height="22" fill="#fff"/><rect x="60" y="2" width="22" height="26" rx="3" fill="#ffd54f"/><rect x="69" y="2" width="4" height="26" fill="#e57373"/></svg>';
+const BLK={luna:[25,89],pip:[42,89],aara:[59,89],tukku:[76,89],bunny:[33,98],jumbo:[50,98],ziggy:[67,98],rusty:[84,98]};
+async function toBlanket(){let b=box.querySelector('.jblanket');if(!b){b=document.createElement('div');b.className='jblanket';box.appendChild(b)}
+ b.animate([{opacity:0},{opacity:1}],{duration:700,fill:'forwards'});sfx('pop');
+ await Promise.all(Object.keys(BLK).map((k,i)=>sl(i*140).then(()=>hop(k,BLK[k][0],BLK[k][1],.85))));await sl(300)}
+async function fromBlanket(){const b=box.querySelector('.jblanket');
+ await Promise.all(Object.keys(BLK).map((k,i)=>sl(i*120).then(()=>hop(k,SEAT[k][0],SEAT[k][1],SEATSC,true))));
+ if(b)await b.animate([{opacity:1},{opacity:0}],{duration:600,fill:'forwards'}).finished.catch(()=>{});if(b)b.remove();await sl(300)}
 let bgm=null,bgmT=null;
 function bgmStop(){clearInterval(bgmT);const a=bgm;bgm=null;if(a){const v0=a.volume;let n=0;const f=setInterval(()=>{n++;a.volume=Math.max(0,v0*(1-n/8));if(n>=8){clearInterval(f);try{a.pause()}catch(e){}}},100)}}
 function bgmPlay(src,vol,loop){bgmStop();const a=new Audio(src);a.volume=vol;a.loop=!!loop;bgm=a;a.play().catch(()=>{});
@@ -316,6 +323,8 @@ async function runJungle(){
   case 'xeat':await xeat();break
   case 'bgm':bgmPlay('audio/jungle/'+a+'.mp3',b||.3,true);break
   case 'bgmstop':bgmStop();break
+  case 'blanket':await toBlanket();break
+  case 'unblanket':await fromBlanket();break
   case 'xbite':await xbite(a,b||1);break
   case 'xdine':{const o=a.slice();for(let i=o.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}for(const [w,t,ix] of o){await say(w,t);await xbite(ix,1)}break}
   case 'santaenter':await santaEnter();break

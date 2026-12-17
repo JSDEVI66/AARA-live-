@@ -311,6 +311,9 @@
    "dance"
   ],
   [
+   "blanket"
+  ],
+  [
    "say",
    "tukku",
    "Music time! Let's dance, everybody!"
@@ -327,6 +330,9 @@
   [
    "dancesong",
    "sing"
+  ],
+  [
+   "unblanket"
   ],
   [
    "node",
@@ -370,8 +376,14 @@
    "bgmstop"
   ],
   [
+   "blanket"
+  ],
+  [
    "dancesong",
    "merry"
+  ],
+  [
+   "unblanket"
   ],
   [
    "xballoons"

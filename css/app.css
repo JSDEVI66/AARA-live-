@@ -433,3 +433,5 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 
 .jwel{display:none;position:absolute;left:50%;top:30.5%;translate:-50% 0;z-index:700;pointer-events:none;font-weight:800;font-size:min(4.4vw,7.8vh);color:#8d3a12;letter-spacing:.02em;-webkit-text-stroke:min(.5vw,.9vh) #fff6dc;paint-order:stroke fill;text-shadow:0 .4vh 0 #0002;white-space:nowrap}
 .jsign{display:none;position:absolute;left:49.5%;top:28.8%;translate:-50% 0;z-index:640;pointer-events:none;text-align:center;font-weight:800;font-size:min(2.1vw,3.7vh);line-height:1.15;color:#7a3210;text-shadow:0 1px 0 #ffe9b0}
+
+.jblanket{position:absolute;left:0;top:0;width:100%;height:100%;z-index:700;pointer-events:none;opacity:0;clip-path:polygon(20% 80%,89% 80%,98% 99.5%,12% 99.5%);background:repeating-conic-gradient(#ea9a96 0 25%,#fff2de 0 50%) 0 0/5% 9%;filter:drop-shadow(0 6px 5px #0004)}
