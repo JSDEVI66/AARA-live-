@@ -11,21 +11,6 @@
    "scene": "tree",
    "steps": [
     [
-     "a",
-     [
-      "Hi there, {name}! I'm Aara. See the light around my head? That's my halo, and it glows brighter every time you play with me!",
-      "Hello hello, {name}! It's me, Aara! Look at my halo. When you play with me, it shines super bright!",
-      "Good to see you, {name}! I'm Aara! Can you see my halo glowing? Help me today, and it will shine like the sun!"
-     ]
-    ],
-    [
-     "a",
-     [
-      "I live in a big, happy garden. And guess what? My best friend lives here too. Here he comes!",
-      "Shh... listen. Do you hear little footsteps? Tap, tap, tap... I think my best friend is coming! Here he comes!"
-     ]
-    ],
-    [
      "enter"
     ],
     [
@@ -33,37 +18,37 @@
      "pop"
     ],
     [
-     "act",
-     "bump"
+     "m",
+     [
+      "Hello, hello! I'm Pip, the peacock!",
+      "Ta-da! It's me, Pip! Aara's best friend!"
+     ]
     ],
     [
-     "m",
-     "Oops! I bumped into the tree. Hello, tree! Sorry, tree!"
+     "act",
+     "sneeze"
     ],
     [
      "m",
      [
-      "Hello, hello! I'm Pip, the peacock! Aara and I do everything together!",
-      "Ta-da! It's me, Pip! Aara's best friend, and the best dancer in the whole garden!"
+      "Oh no! A big wind! Aara, help! It blew away all my tail feathers!",
+      "A big sneeze! Oh no! I sneezed so hard, all my tail feathers flew away!",
+      "I was dancing so fast, I spun round and round, and oops! My feathers flew everywhere!"
      ]
     ],
     [
      "a",
-     "Pip is very curious. He asks lots of questions, just like you!"
-    ],
-    [
-     "m",
      [
-      "And I love to dance! When I open my tail, it's like a big rainbow fan!",
-      "And when I open my tail feathers, it's a rainbow fan!"
+      "Hi there, {name}! I'm Aara. See my halo? It glows when you play!",
+      "Hello, {name}! I'm Aara! See my halo? It shines bright when you play with me!"
      ]
     ],
     [
      "move",
      "Wave!",
-     "Wave hello to Pip",
+     "Wave hello",
      5,
-     "Let's say hello to Pip. Wave your hands high, high, high!"
+     "Let's say hello! Wave your hands high, high, high!"
     ],
     [
      "a",
@@ -76,18 +61,6 @@
    "skill": "Joining in",
    "scene": "tree",
    "steps": [
-    [
-     "sfx",
-     "whoosh"
-    ],
-    [
-     "m",
-     [
-      "Oh no! A big wind! Aara, help! It blew away all my tail feathers!",
-      "A big sneeze! Oh no! I sneezed so hard, all my tail feathers flew away!",
-      "I was dancing so fast, I spun round and round, and oops! My feathers flew everywhere!"
-     ]
-    ],
     [
      "m",
      [
@@ -478,10 +451,6 @@
      "sqbow"
     ],
     [
-     "a",
-     "The squirrel looks at Pip... takes a big bow... and drops the feather! Ha ha!"
-    ],
-    [
      "sfx",
      "pop"
     ],
@@ -490,54 +459,46 @@
      1
     ],
     [
-     "m",
-     "Thank you! Wait, did he just wink at me? Silly squirrel!"
-    ],
-    [
      "act",
      "sqout"
     ]
    ]
   },
   {
-   "id": "guest",
+   "id": "patch",
    "skill": null,
    "scene": "tree",
    "steps": [
     [
-     "guest",
-     "in"
-    ],
-    [
-     "g",
-     "Hi, Pip! Hi, {name}! It's me, Bunny! I found a feather in my carrot patch!"
+     "act",
+     "patch"
     ],
     [
      "m",
-     "My feather! Thank you, Bunny!"
+     "Look, Aara! A feather in the carrot patch!"
     ],
     [
      "get",
      1
     ],
     [
-     "g",
-     "Let's hop for Pip! Hop with me!"
+     "act",
+     "patchoff"
+    ],
+    [
+     "a",
+     "Let's hop for Pip, {name}! Hop, hop, hop!"
     ],
     [
      "move",
      "Hop!",
-     "Hop like Bunny",
+     "Hop like a bunny",
      5,
-     "Hop like Bunny, {name}!"
+     ""
     ],
     [
-     "g",
-     "Good hopping! Bye-bye, friends!"
-    ],
-    [
-     "guest",
-     "out"
+     "m",
+     "Good hopping!"
     ]
    ]
   },
@@ -565,7 +526,7 @@
     ],
     [
      "m",
-     "But it's getting dark, and I'm not sure of the color. Is it {colGuess}? Let me think. I don't think so."
+     "But it's hiding in the shade, and I'm not sure of the color. Is it {colGuess}? Let me think. I don't think so."
     ],
     [
      "ask",
@@ -650,7 +611,7 @@
        ],
        [
         "m",
-        "A {mixC} feather! So pretty!"
+        "{MixC} feather! So pretty!"
        ],
        [
         "get",
@@ -1082,6 +1043,10 @@
      10
     ],
     [
+     "act",
+     "tailon"
+    ],
+    [
      "m",
      [
       "Ten feathers! My tail is all back! Thank you for counting with me!",
@@ -1105,7 +1070,7 @@
    "steps": [
     [
      "m",
-     "Let me think. Aara... I counted again. I think one feather is still missing!"
+     "Wait, Aara... my shiny bonus feather is still missing! That makes eleven!"
     ],
     [
      "a",
@@ -1150,7 +1115,15 @@
    "steps": [
     [
      "sing",
-     {}
+     {
+      "audio": "audio/song/pip-turns-around.mp3",
+      "lines": [
+       "Feathers blue and feathers green,",
+       "the brightest tail you've ever seen!",
+       "Spread it wide and turn around,",
+       "Pip is dancing round and round!"
+      ]
+     }
     ]
    ]
   },
@@ -1205,6 +1178,10 @@
     [
      "m",
      "Oh! And guess what? Tomorrow my cousin is coming to visit. He is very, very noisy! See you then!"
+    ],
+    [
+     "a",
+     "Parents, try this at home: find three things that start with F, like feather and fan!"
     ]
    ]
   }
@@ -1271,5 +1248,5 @@
    ]
   ]
  },
- "guest": "bunny"
+ "guest": null
 }
