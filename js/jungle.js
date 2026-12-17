@@ -91,6 +91,16 @@ function showC(k,x,y,sc){const c=chars[k];c.style.display='';place(k,x,y,sc);ret
 async function walkTo(k,x,y,ms=1400){const c=chars[k],x0=c._x,y0=c._y;c.style.zIndex=Math.round(y*10);
  const a=anim(c,[{left:x0+'%',top:(y0-CH[k].h)+'%',offset:0},{left:(x0+x)/2+'%',top:((y0+y)/2-CH[k].h-2.5)+'%',offset:.5},{left:x+'%',top:(y-CH[k].h)+'%'}],{duration:ms});
  await a;c.getAnimations().forEach(an=>an.cancel());place(k,x,y,c.style.scale||1)}
+/* Santa dances and sings along to the Merry Christmas song, then waves and walks away */
+async function santaDance(){const c=chars.santa,y=99;sdOn=true;notes('santa',1);let f=0;
+ const bo=c.animate([{translate:'-50% 0'},{translate:'-50% -9%'},{translate:'-50% 0'}],{duration:540,iterations:Infinity,easing:'ease-out'});
+ const wo=c.animate([{rotate:'-7deg'},{rotate:'7deg'},{rotate:'-7deg'}],{duration:1080,iterations:Infinity,easing:'ease-in-out'});
+ const pt=setInterval(()=>{if(sdOn)setP('santa',f++%2?'wave':'talk')},380);
+ (async()=>{const path=[70,52,34,52,70,88];let i=0;while(sdOn){const x=path[i++%path.length],x0=c._x;
+   const a=c.animate([{left:x0+'%'},{left:x+'%'}],{duration:2400,fill:'forwards',easing:'ease-in-out'});await a.finished.catch(()=>{});if(!sdOn)break;a.cancel();place('santa',x,y,c.style.scale||1)}})();
+ return async()=>{sdOn=false;clearInterval(pt);notes('santa',0);bo.cancel();wo.cancel();c.getAnimations().forEach(a=>a.cancel());setP('santa','wave');
+  c.classList.add('leaving');await walkTo('santa',122,99,3600);c.style.display='none'}}
+let sdOn=false;
 async function enter(k){const c=showC(k,50,58,.25);c.style.opacity=0;sfx('pop');const [x,y]=GATE[k];c._x=50;c._y=58;
  anim(c,[{opacity:0},{opacity:1}],{duration:300});
  const s0=.28;c.style.scale=s0;
@@ -362,11 +372,13 @@ async function runJungle(){
   case 'clap':await clapN(a);break;
   case 'dancesong':{lyList=a==='merry'?LYM:null;await dance();notes('tukku',1);
    let taps=0;const h=e=>{if(e.target.closest('#hud,#pausecard,#lidcard'))return;sfx('clap');burst2()};document.addEventListener('pointerdown',h,true);
+   const sdStop=(a==='merry'&&PICN()&&chars.santa.style.display!=='none')?await santaDance():null;
    try{await playSong('audio/jungle/'+a+'.mp3',[],true)}finally{document.removeEventListener('pointerdown',h,true);notes('tukku',0)}
+   if(sdStop)await sdStop();
    spotOff();Object.keys(chars).forEach(k=>{chars[k].classList.remove('dancing');chars[k]._base='happy';setP(k,'happy')});await sl(500);break}
   case 'byeall':{
-   if(PICN()){spotOn(ALL8,'dance');wave('santa',1600);await sl(2200);spotOff();
-    await walkTo('santa',122,99,5000);chars.santa.style.display='none';sfx('chime');await sl(600);break}
+   if(PICN()){spotOn(ALL8,'dance');if(chars.santa.style.display!=='none')wave('santa',1600);await sl(2200);spotOff();
+    if(chars.santa.style.display!=='none'){await walkTo('santa',122,99,5000);chars.santa.style.display='none'}sfx('chime');await sl(600);break}
    const ks=['pip','ziggy','jumbo','bunny','tukku','rusty','luna','santa'];
    for(const k of ks){chars[k]._base='wave';setP(k,'wave')}
    setP('aara','wave');chars.aara._base='wave';

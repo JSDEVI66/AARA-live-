@@ -37,7 +37,7 @@ async function run(name,opt){
  for(let i=0;i<2000;i++){
   await p.clock.runFor(step);t+=step;await p.waitForTimeout(8);
   const st=await p.evaluate(()=>({on:document.querySelector('#summary').classList.contains('on')||document.querySelector('#jg')===null&&document.querySelector('#stage').classList.contains('on')===false,cap:(document.querySelector('#cap')||{}).textContent||'',foods:[...document.querySelectorAll('.jfood')].map(e=>e.alt),
-   off:[...document.querySelectorAll('#jgbox .jc,#jgbox .jfood')].filter(e=>e.style.display!=='none').map(e=>{const r=e.getBoundingClientRect(),b=document.querySelector('#jgbox').getBoundingClientRect(),m=b.width*.04,L=parseFloat(e.style.left);return {k:e.dataset.k||e.alt,out:(L>-5&&L<105)&&(r.left<b.left-m||r.right>b.right+m||r.bottom>b.bottom+6||r.top<b.top-6)}}).filter(x=>x.out),
+   off:[...document.querySelectorAll('#jgbox .jc,#jgbox .jfood')].filter(e=>e.style.display!=='none'&&!e.classList.contains('leaving')).map(e=>{const r=e.getBoundingClientRect(),b=document.querySelector('#jgbox').getBoundingClientRect(),m=b.width*.04,L=parseFloat(e.style.left);return {k:e.dataset.k||e.alt,out:(L>-5&&L<105)&&(r.left<b.left-m||r.right>b.right+m||r.bottom>b.bottom+6||r.top<b.top-6)}}).filter(x=>x.out),
    body:document.body.innerText.slice(0,4000),node:(typeof _trkRun!=='undefined'&&_trkRun&&_trkRun.nid)||''}));
   if(/undefined|\{name\}|\{praise\}|NaN/.test(st.body+st.cap))bad(name,`bad text on screen: ${st.cap}`);
   if(st.node!=='bye')st.off.forEach(o=>{if(!offSeen.has(o.k)){offSeen.add(o.k);bad(name,`${o.k} off the picture at ${t/1000}s`)}});
