@@ -17,7 +17,7 @@ const INFO={
   <ul class="ticks"><li>Your child's voice is <b>never recorded, saved or sent</b> anywhere.</li>
   <li>Names, settings and reports stay <b>only on this device</b>.</li>
   <li>No ads, no accounts, and no AI chat: every word Aara says is pre-written.</li>
-  <li><b>Anonymous usage counts.</b> To learn which shows help, the app sends a random device code (not linked to you or your child), your child's age range, which show was started, finished or stopped, and where you came from (for example a link tag). The server also notes the country and region. <b>No names, no voice, no IP address kept, no exact location.</b> <button class="ghost" id="statsToggle" type="button"></button></li>
+  <li><b>Anonymous usage counts.</b> To learn which shows help, the app sends a random device code (not linked to you or your child), your child's age range, which show was started, finished or stopped, and where you came from (for example a link tag). The server also notes the country and region. <b>No names, no voice, no IP address kept, no exact location.</b> The free printables page also counts page visits and downloads, as plain totals with no device code. <button class="ghost" id="statsToggle" type="button"></button></li>
   <li>If you choose <b>"online help"</b> for the microphone, Chrome may send short spoken answers to Google to turn them into text. Aara keeps nothing. Choose "on this device only" or "taps only" to avoid this.</li>
   <li>Feedback you send contains only the line you type.</li>
   <li>We count visits with Cloudflare Web Analytics: no cookies and nothing that identifies you or your child.</li>
