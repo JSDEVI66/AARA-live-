@@ -167,7 +167,7 @@ async function playSong(src,cues,dance){
 async function balloonShow(){
  await say('aara',JE.tapHints.balloons);
  const cols=['#ff9a9a','#ffcc80','#fff29a','#a5dfa8','#8fe0ea','#9cc7f5','#d3a4e6','#f7a8c8'],N=48,list=[];
- const pr=$('#jgprompt');if(pr){pr.textContent='👆 Tap the balloons!';pr.style.top='70%';pr.classList.add('on')}
+ const pr=$('#jgprompt');if(pr){pr.textContent='👆 Tap the balloons!';pr.style.top='55%';pr.classList.add('on')}
  for(let i=0;i<N;i++){const b=document.createElement('div');b.className='jbal';const col=cols[i%cols.length];b.style.setProperty('--c',col);
   const x0=30+Math.random()*40,y0=60+Math.random()*7,x1=5+(i/(N-1))*90+(Math.random()-.5)*6,y1=6+Math.random()*32;
   b.style.left=x0+'%';b.style.top=y0+'%';b.style.opacity=0;box.appendChild(b);b._x1=x1;b._y1=y1;list.push(b);

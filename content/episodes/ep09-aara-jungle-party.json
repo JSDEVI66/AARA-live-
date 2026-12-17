@@ -280,6 +280,9 @@
    "sing"
   ],
   [
+   "balloons"
+  ],
+  [
    "node",
    "bye"
   ],
@@ -293,9 +296,6 @@
   ],
   [
    "byeall"
-  ],
-  [
-   "balloons"
   ]
  ],
  "foods": {
