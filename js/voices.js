@@ -17,6 +17,11 @@ function playClip(src){return new Promise(res=>{const a=new Audio(src);curAudio=
 function speakName(t,who){return new Promise(res=>{if(!('speechSynthesis' in window))return setTimeout(res,500);
  const v=who==='a'?voice:mvoice,u=new SpeechSynthesisUtterance(t);if(v)u.voice=v;u.lang=v?v.lang:'en-US';u.rate=1;u.pitch=1.05;
  let d=false;const f=()=>{if(!d){d=true;res()}};u.onend=f;u.onerror=f;setTimeout(f,1500+t.length*90);speechSynthesis.cancel();speechSynthesis.speak(u)})}
+/* the child's name in the show's own voice when we have recorded it (common names); otherwise the device voice */
+const capN=x=>x.charAt(0).toUpperCase()+x.slice(1).toLowerCase();
+async function playNameClips(k,C,name){const parts=String(name).split(/\s*(?:&|,|\band\b)\s*/i).map(x=>x.trim()).filter(Boolean).map(capN);
+ if(!parts.length||!parts.every(x=>C[fnv(x)])||(parts.length>1&&!C[fnv('and')]))return false;
+ for(let i=0;i<parts.length;i++){if(interrupted||quit)break;if(i)await playClip(`audio/${k}/${fnv('and')}.mp3`);await playClip(`audio/${k}/${fnv(parts[i])}.mp3`)}return true}
 const _say9=say;
 say=async function(who,text){
  let k=who==='g'?(($('#guest')||{dataset:{}}).dataset.k||''):who==='m'?skKey():who==='a'?`aara-${S.g==='boy'?'boy':'girl'}`:'';k=v2(k);const C=CLIPS[k];await clipsReady(k);
@@ -32,7 +37,7 @@ say=async function(who,text){
   $('#cap').innerHTML=`<span class="who">${(who==='g'?((SIDE[($('#guest')||{dataset:{}}).dataset.k]||{}).name||'Friend'):who==='m'?SK.name:'Aara')}:</span> ${esc(full)}`;
   const el=(who==='g'?$('#guest'):who==='m'?$('#mayil'):$('#aara'));el.classList.add('talk');if(who==='g')gPose('talk');
   for(const p of parts){if(interrupted||quit)break;
-   if(p.name){const fk=C[fnv('friend')];if(fk&&nm()==='friend')await playClip(`audio/${k}/${fnv('friend')}.mp3`);else await speakName(nm(),who)}else for(const c of p.clips){if(interrupted||quit)break;await playClip(`audio/${k}/${fnv(c)}.mp3`)}}
+   if(p.name){const fk=C[fnv('friend')];if(fk&&nm()==='friend')await playClip(`audio/${k}/${fnv('friend')}.mp3`);else if(!(await playNameClips(k,C,nm())))await speakName(nm(),who)}else for(const c of p.clips){if(interrupted||quit)break;await playClip(`audio/${k}/${fnv(c)}.mp3`)}}
   el.classList.remove('talk');if(who==='g')gPose('happy');
  }while(interrupted);
  await sleep(250);

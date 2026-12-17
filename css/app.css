@@ -367,3 +367,4 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 #stage.ep7s.b-shed #shedg,#stage.ep7s.b-wash #washg{opacity:1}
 
 .cbRow{display:flex;gap:12px;align-items:center}#cbImg{width:38%;max-width:180px;background:#fff;border-radius:10px;padding:4px}.cbTxt{display:flex;flex-direction:column;gap:8px;flex:1}.pcb.ghost{background:transparent;color:#fff;border:2px solid var(--gold)}
+@media(min-width:900px){#summary .col{display:block;column-count:2;column-gap:18px;max-width:1120px}#summary .col>*{break-inside:avoid;margin-top:0}#summary .col>h1{margin:.2em 0 .4em}#summary .col>p.small,#summary .col>.row{column-span:all}#summary #parentCard .pcRow{flex-wrap:nowrap;gap:12px}#summary #parentCard .pcQr img{width:130px;height:130px}#summary #parentCard .pcLinks{min-width:0}#cbImg{max-width:120px}}

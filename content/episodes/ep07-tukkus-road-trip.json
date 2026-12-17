@@ -68,23 +68,7 @@
    "steps": [
     [
      "m",
-     "Hello, {name}! I'm Tukku, a robot who can turn into a car. Watch!"
-    ],
-    [
-     "m",
-     "Tukku... transform!"
-    ],
-    [
-     "sfx",
-     "whoosh"
-    ],
-    [
-     "act",
-     "sputter"
-    ],
-    [
-     "m",
-     "Huh? Nothing happened. Uh oh."
+     "Hello, {name}! I'm Tukku, a robot who can turn into a car. But right now my gears are missing."
     ],
     [
      "act",
@@ -114,8 +98,8 @@
      "ask",
      {
       "prompt": [
-       "{name}, will you be Tukku's co-pilot? Say yes!",
-       "Will you be Tukku's co-pilot, {name}? Say yes!"
+       "{name}, can you help Tukku find his gears? Say yes!",
+       "Can you help Tukku find his gears, {name}? Say yes!"
       ],
       "right": [
        "yes",
@@ -142,12 +126,16 @@
       ],
       "onRight": [
        [
+        "act",
+        "boardoff"
+       ],
+       [
         "a",
-        "{praise} Co-pilot, go!"
+        "{praise} Let's go find them!"
        ],
        [
         "m",
-        "Co-pilot activated!"
+        "Thank you, co-pilot {name}!"
        ]
       ],
       "onWrong": [],
@@ -158,6 +146,10 @@
        ]
       ],
       "reveal": [
+       [
+        "act",
+        "boardoff"
+       ],
        [
         "a",
         "Let's help, just a little bit!"
@@ -218,6 +210,26 @@
      "I always get my directions mixed up. Once I kept turning one way all day and drove in a circle!"
     ],
     [
+     "a",
+     "Here's a trick for left and right! Hold up both hands. Stick out your thumb and your pointer finger."
+    ],
+    [
+     "act",
+     "lrhands"
+    ],
+    [
+     "a",
+     "Your left hand makes the letter L! So that one is left, and the other one is right."
+    ],
+    [
+     "a",
+     "Try it, {name}!"
+    ],
+    [
+     "act",
+     "lrhandsoff"
+    ],
+    [
      "ask",
      {
       "prompt": [
@@ -228,6 +240,10 @@
       "wrongw": [],
       "choices": [],
       "onRight": [
+       [
+        "act",
+        "boardoff"
+       ],
        [
         "a",
         "{Qa}! {praise} Point {qa} with me!"
@@ -268,6 +284,10 @@
        ]
       ],
       "reveal": [
+       [
+        "act",
+        "boardoff"
+       ],
        [
         "a",
         "It points {qa}! Hold up your hands. The left hand makes an L."
@@ -409,6 +429,10 @@
       "choices": [],
       "onRight": [
        [
+        "act",
+        "boardoff"
+       ],
+       [
         "a",
         "{Qa}! {praise} {qx} plus {qy} makes {qa}."
        ],
@@ -462,6 +486,10 @@
        ]
       ],
       "reveal": [
+       [
+        "act",
+        "boardoff"
+       ],
        [
         "a",
         "It's {qa}! {qx} plus {qten} makes ten, and {qleft} more makes {qa}."
@@ -544,6 +572,10 @@
       "choices": [],
       "onRight": [
        [
+        "act",
+        "boardoff"
+       ],
+       [
         "a",
         "{Qa}! {praise} {qx} plus {qy} makes {qa}."
        ],
@@ -597,6 +629,10 @@
        ]
       ],
       "reveal": [
+       [
+        "act",
+        "boardoff"
+       ],
        [
         "a",
         "It's {qa}! {qx} plus {qten} makes ten, and {qleft} more makes {qa}."
@@ -656,7 +692,15 @@
     ],
     [
      "m",
-     "There are my gears! But the mud is gooey, and I can only walk like a robot."
+     "There are my gears!"
+    ],
+    [
+     "act",
+     "carnear"
+    ],
+    [
+     "m",
+     "But the mud is gooey, and I can't go in it with my robot feet."
     ],
     [
      "choose",
@@ -830,6 +874,10 @@
       ],
       "onRight": [
        [
+        "act",
+        "boardoff"
+       ],
+       [
         "a",
         "{praise} Not metal! A crayon is made of wax, so the magnet cannot grab it."
        ],
@@ -853,6 +901,10 @@
        ]
       ],
       "reveal": [
+       [
+        "act",
+        "boardoff"
+       ],
        [
         "a",
         "A crayon is made of wax, not metal. No stick!"
@@ -906,6 +958,10 @@
       ],
       "onRight": [
        [
+        "act",
+        "boardoff"
+       ],
+       [
         "a",
         "{praise} Not metal! A teddy is soft and fluffy, so the magnet cannot grab it."
        ],
@@ -929,6 +985,10 @@
        ]
       ],
       "reveal": [
+       [
+        "act",
+        "boardoff"
+       ],
        [
         "a",
         "A teddy is soft and fluffy, not metal. No stick!"
@@ -983,6 +1043,10 @@
       ],
       "onRight": [
        [
+        "act",
+        "boardoff"
+       ],
+       [
         "a",
         "{praise} Clink! Gears are made of metal, so they stick!"
        ],
@@ -1006,6 +1070,10 @@
        ]
       ],
       "reveal": [
+       [
+        "act",
+        "boardoff"
+       ],
        [
         "a",
         "Clink! A gear is hard and shiny. Gears are metal, so they stick!"
@@ -1114,6 +1182,10 @@
       ],
       "onRight": [
        [
+        "act",
+        "boardoff"
+       ],
+       [
         "a",
         "{praise} Not metal! A leaf is a plant, so the magnet cannot grab it."
        ],
@@ -1137,6 +1209,10 @@
        ]
       ],
       "reveal": [
+       [
+        "act",
+        "boardoff"
+       ],
        [
         "a",
         "A leaf is a plant, not metal. No stick!"
@@ -1190,8 +1266,12 @@
       ],
       "onRight": [
        [
+        "act",
+        "boardoff"
+       ],
+       [
         "a",
-        "{praise} Not metal! A sock is soft and stretchy, so the magnet cannot grab it."
+        "{praise} Not metal! A sock is made of cotton, so the magnet cannot grab it."
        ],
        [
         "act",
@@ -1203,7 +1283,7 @@
       "onWrong": [
        [
         "a",
-        "Is a sock hard and shiny, or soft and stretchy?"
+        "Is a sock hard and shiny, or soft cotton?"
        ]
       ],
       "onSilence": [
@@ -1214,8 +1294,12 @@
       ],
       "reveal": [
        [
+        "act",
+        "boardoff"
+       ],
+       [
         "a",
-        "A sock is soft and stretchy, not metal. No stick!"
+        "A sock is made of cotton, not metal. No stick!"
        ],
        [
         "act",
@@ -1267,6 +1351,10 @@
       ],
       "onRight": [
        [
+        "act",
+        "boardoff"
+       ],
+       [
         "a",
         "{praise} Clink! Gears are made of metal, so they stick!"
        ],
@@ -1290,6 +1378,10 @@
        ]
       ],
       "reveal": [
+       [
+        "act",
+        "boardoff"
+       ],
        [
         "a",
         "Clink! A gear is hard and shiny. Gears are metal, so they stick!"
