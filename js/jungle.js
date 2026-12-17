@@ -350,8 +350,6 @@ async function runJungle(){
   case 'byeall':{
    const ks=['pip','ziggy','jumbo','bunny','tukku','rusty','luna','santa'];
    for(const k of ks){chars[k]._base='wave';setP(k,'wave')}
-   for(const k of ['luna','bunny','jumbo','ziggy']){await say(k,'Bye bye!')}
-   await say('santa','Merry Christmas! Bye bye!');
    setP('aara','wave');chars.aara._base='wave';
    await sl(500);$('#cap').innerHTML='';
    await Promise.all(['luna','bunny','pip','jumbo','ziggy','tukku','rusty'].map((k,i)=>sl(i*100).then(()=>hop(k,SEAT[k][0],95+(i%2)*3,1))));

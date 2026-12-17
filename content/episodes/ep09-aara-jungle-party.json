@@ -398,12 +398,22 @@
    "bye"
   ],
   [
+   "sayall",
+   [
+    "luna",
+    "bunny",
+    "pip",
+    "jumbo",
+    "ziggy",
+    "tukku",
+    "rusty"
+   ],
+   "Merry Christmas!"
+  ],
+  [
    "say",
    "aara",
-   [
-    "Bye bye, friends! See you soon!",
-    "Goodbye, friends! See you soon!"
-   ]
+   "Have fun, friends! See you soon!"
   ],
   [
    "byeall"
