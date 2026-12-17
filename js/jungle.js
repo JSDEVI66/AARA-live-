@@ -10,7 +10,7 @@ const CH={luna:{h:34},pip:{h:30},bunny:{h:31},ziggy:{h:34},jumbo:{h:42},tukku:{h
 const NAME={luna:'Luna',pip:'Pip',bunny:'Bunny',ziggy:'Ziggy',jumbo:'Jumbo',tukku:'Tukku',rusty:'Rusty',aara:'Aara',santa:'Santa'};
 /* where each friend stands at the gate / sits at the table (x centre %, feet y %) */
 const GATE={luna:[9,94],pip:[21,90],bunny:[33,96],ziggy:[45,90],jumbo:[57,96],tukku:[69,90],rusty:[81,96],aara:[92,96]};
-const SEATSC=.8,SEAT={luna:[12,57],bunny:[23,57],pip:[34,57],jumbo:[45,57],aara:[56,57],ziggy:[67,57],tukku:[78,57],rusty:[89,57],santa:[93,101]},BAGX=25;
+const SEATSC=.8,SEAT={luna:[12,57],bunny:[23,57],pip:[34,57],jumbo:[45,57],aara:[56,57],ziggy:[67,57],tukku:[78,57],rusty:[89,57],santa:[88,99]},BAGX=25;
 /* where a friend holds food (x %, y % of picture) */
 const HAND={pip:[38,60],ziggy:[50,59],jumbo:[63,60],bunny:[35,86],tukku:[50,88],rusty:[65,87],luna:[16,78],aara:[86,80]};
 const FOODW={pizza:10,veggies:13,icecream:10,fruit:11.5,juice:11,balloons:9};
@@ -100,7 +100,7 @@ function wave(k,ms=1200){const was=pose[k];setP(k,'wave');chars[k]._base='wave';
 function hop(k,x,y,sc,late){const c=chars[k];if(!late)c.style.zIndex=Math.round(y*10);const x0=c._x,y0=c._y,s0=+c.style.scale||1,s1=sc||s0;
  const a=c.animate([{left:x0+'%',top:(y0-CH[k].h)+'%',scale:s0},{left:(x0+x)/2+'%',top:(Math.min(y0,y)-CH[k].h-9)+'%',scale:(s0+s1)/2,offset:.5},{left:x+'%',top:(y-CH[k].h)+'%',scale:s1}],{duration:900,easing:'ease-in-out',fill:'forwards'});
  return a.finished.then(()=>{c.getAnimations().forEach(an=>an.cancel());place(k,x,y,s1)}).catch(()=>{})}
-function stars(k,n=14){const c=chars[k],r=c.getBoundingClientRect(),b=box.getBoundingClientRect();
+function stars(k,n=14){const c=chars[k],b=box.getBoundingClientRect();let r=c.getBoundingClientRect();if(PICN()&&SPOT[k]){const[cx,cy,w,h]=SPOT[k];r={left:b.left+(cx-w/2)/100*b.width,top:b.top+(cy-h/2)/100*b.height,width:w/100*b.width,height:h/100*b.height}}
  for(let i=0;i<n;i++){const s=document.createElement('i');s.className='jstar';s.textContent='★';
   s.style.left=((r.left-b.left+r.width*(.2+Math.random()*.6))/b.width*100)+'%';s.style.top=((r.top-b.top+r.height*.2)/b.height*100)+'%';box.appendChild(s);
   s.animate([{transform:'translate(0,0) scale(.4)',opacity:1},{transform:`translate(${(Math.random()-.5)*160}px,${60+Math.random()*80}px) scale(1.2) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:1400+Math.random()*700,delay:i*40,easing:'ease-out'}).onfinish=()=>s.remove()}
@@ -172,7 +172,8 @@ const LY1=[[0,'Aara Jungle, come and play!'],[4.3,'Pip, Bunny, Ziggy, Jumbo, hoo
 const LYR=LY1.concat(LY1.map(([t,x])=>[t+16,x]));
 const L2=['Aara Jungle, come and play!','Pip, Bunny, Ziggy, Jumbo, hooray!','Luna, Tukku, Rusty too,','Aara Jungle is here for you!'];
 const LYS=[[4.6,L2[0]],[15.7,L2[1]],[24.5,L2[2]],[39.8,L2[3]]];
-let lyList=null;const LYM=[];for(let t=8.3,i=0;t<66;t+=8,i++)LYM.push([t,i%2?'Clap and sing! 👏':'🎄 Merry Christmas! 🎄']);
+const MCA='Merry Christmas, Merry Christmas, happy Christmas day!',MCB="Merry Christmas, Merry Christmas, let's all clap and play!";
+let lyList=null;const LYM=[[8,'🎄 '+MCA],[12,'👏 '+MCA],[16,'🎄 '+MCB],[20,'👏 '+MCB],[32,'🎄 '+MCA],[36,'👏 '+MCA],[40,'🎄 '+MCB],[44,'👏 '+MCB],[48,"🎄 Let's all clap and play!"],[52,'🎄 Happy Christmas day!'],[56,'🎄 Merry Christmas everyone!'],[60,'👏 Merry Christmas everyone!']];
 function lyric(el,dance){const d=$('#jglyr');if(!d)return;let cur=null;for(const [t,x] of (dance?(lyList||LYS):LYR)){if(t<=el)cur=x;else break}
  if(cur!==d._cur){d._cur=cur;d.textContent=cur||'';d.classList.toggle('on',!!cur);if(cur)d.animate([{scale:'.9',opacity:.2},{scale:'1',opacity:1}],{duration:260})}}
 async function playSong(src,cues,dance){
@@ -249,7 +250,7 @@ async function xbite(idx,n=1){if(PICN()){sfx('pop');await sl(300);return}const e
  e.animate([{scale:1-(e._b-n)*.2},{scale:1-e._b*.2}],{duration:700,fill:'forwards',easing:'ease-in-out'});await sl(300)}
 async function xeat(){if(PICN()){sfx('pop');await sl(500);return}await Promise.all(xitems.map(e=>e.animate([{opacity:1},{opacity:0,scale:0}],{duration:900,fill:'forwards'}).finished.catch(()=>{})));
  xitems.forEach(e=>e.remove());xitems=[];await sl(500)}
-async function santaEnter(){const c=showC('santa',-14,101,.8);c.classList.add('idle');
+async function santaEnter(){const c=showC('santa',-14,99,.8);c.classList.add('idle');
  if(!c.querySelector('.jbag')){const bag=document.createElement('div');bag.className='jbag';bag.innerHTML=BAGSVG;c.insertBefore(bag,c.firstChild)}
  await walkTo('santa',SEAT.santa[0],SEAT.santa[1],2200);wave('santa',1400);await sl(900)}
 const BAGSVG='<svg viewBox="0 0 120 140"><path d="M22 40 Q-4 90 8 124 Q60 142 112 124 Q124 90 98 40Z" fill="#c62828" stroke="#8e1b1b" stroke-width="4"/><path d="M30 70 Q24 100 30 128" stroke="#e57373" stroke-width="5" fill="none" opacity=".5"/><rect x="26" y="24" width="68" height="14" rx="7" fill="#fff" stroke="#cfd8dc" stroke-width="3"/><path d="M26 40 Q60 52 94 40" stroke="#6d4c41" stroke-width="5" fill="none"/><rect x="34" y="6" width="22" height="22" rx="3" fill="#90caf9"/><rect x="43" y="6" width="4" height="22" fill="#fff"/><rect x="60" y="2" width="22" height="26" rx="3" fill="#ffd54f"/><rect x="69" y="2" width="4" height="26" fill="#e57373"/></svg>';
@@ -267,13 +268,13 @@ function bgmPlay(src,vol,loop){bgmStop();const a=new Audio(src);a.volume=vol;a.l
 let gifts=[];
 async function giftsShow(){const cols=[['#e57373','#fff'],['#81c784','#ffd54f'],['#90caf9','#fff'],['#ffd54f','#e57373'],['#ce93d8','#fff'],['#ffb74d','#fff'],['#e57373','#ffd54f'],['#81c784','#fff']];
  const bag=chars.santa.querySelector('.jbag'),order=['luna','bunny','pip','jumbo','aara','ziggy','tukku','rusty'],sa=chars.santa;gifts=[];
- for(let i=0;i<order.length;i++){await chk();const tx=12+i*9.5;
+ for(let i=0;i<order.length;i++){await chk();const sp=SPOT[order[i]],tx=sp[0],ty=Math.min(92,sp[1]+sp[3]*.42);
   const g=document.createElement('div');g.className='jgift';g.style.setProperty('--b',cols[i][0]);g.style.setProperty('--r',cols[i][1]);g.innerHTML='<div class="gb"></div><div class="gl"></div>';
   const br=bag.getBoundingClientRect(),bb=box.getBoundingClientRect(),bx=(br.left+br.width*.45-bb.left)/bb.width*100,by=(br.top+br.height*.1-bb.top)/bb.height*100;g.style.left=bx+'%';g.style.top=by+'%';g.style.opacity=0;box.appendChild(g);gifts.push(g);
   if(bag)bag.animate([{scale:'1 1'},{scale:'1.08 .9'},{scale:'.96 1.06'},{scale:'1 1'}],{duration:360,transformOrigin:'50% 100%'});
   sa.animate([{rotate:'0deg'},{rotate:'-3deg'},{rotate:'0deg'}],{duration:360});setP('santa',i%2?'talk':'wave');sa._base='wave';
   sfx('pop');
-  g.animate([{left:bx+'%',top:(by+3)+'%',scale:.3,opacity:0},{left:bx+'%',top:(by-6)+'%',scale:.8,opacity:1,offset:.25},{left:(bx+tx)/2+'%',top:'38%',scale:1,opacity:1,offset:.55},{left:tx+'%',top:'86%',scale:1,opacity:1}],{duration:850,easing:'ease-in-out',fill:'forwards'});
+  g.animate([{left:bx+'%',top:(by+3)+'%',scale:.3,opacity:0},{left:bx+'%',top:(by-6)+'%',scale:.8,opacity:1,offset:.25},{left:(bx+tx)/2+'%',top:'38%',scale:1,opacity:1,offset:.55},{left:tx+'%',top:ty+'%',scale:1,opacity:1}],{duration:850,easing:'ease-in-out',fill:'forwards'});
   await sl(520)}
  setP('santa','neutral');sa._base='neutral';
  sfx('chime');await sl(900)}
@@ -361,10 +362,7 @@ async function runJungle(){
    spotOff();Object.keys(chars).forEach(k=>{chars[k].classList.remove('dancing');chars[k]._base='happy';setP(k,'happy')});await sl(500);break}
   case 'byeall':{
    if(PICN()){spotOn(ALL8,'dance');wave('santa',1600);await sl(2200);spotOff();
-    const bg=box.querySelector('.jgbg');await bg.animate([{opacity:1},{opacity:0}],{duration:600,fill:'forwards'}).finished.catch(()=>{});
-    setScene('empty');showC('aara',20,97,1.15);setP('aara','wave');chars.aara._base='wave';chars.aara.classList.remove('idle');
-    bg.animate([{opacity:0},{opacity:1}],{duration:700,fill:'forwards'});
-    await walkTo('santa',122,101,5000);chars.santa.style.display='none';sfx('chime');await sl(600);break}
+    await walkTo('santa',122,99,5000);chars.santa.style.display='none';sfx('chime');await sl(600);break}
    const ks=['pip','ziggy','jumbo','bunny','tukku','rusty','luna','santa'];
    for(const k of ks){chars[k]._base='wave';setP(k,'wave')}
    setP('aara','wave');chars.aara._base='wave';
@@ -395,10 +393,10 @@ finish=async function(done){const jungle=EPD&&EPD.kind==='jungle';
  if(jungle){S.jgRuns=(S.jgRuns||0)+(done?1:0);
   Object.values(chars).forEach(c=>{clearInterval(c._t);clearInterval(c._n)});$$('.jhint').forEach(e=>e.classList.remove('jhint'))}
  let hiT=null,sparked=false;
- if(jungle&&chars.aara&&chars.aara.style.display!=='none'){let f=0;hiT=setInterval(()=>{const t=($('#cap')||{}).innerText||'';const on=t.trim().length>0;f++;
-   chars.aara.classList.toggle('speaking',on);setP('aara',on?(f%2?'talk':'happy'):'wave');
+ if(jungle&&(PICN()||chars.aara&&chars.aara.style.display!=='none')){let f=0;hiT=setInterval(()=>{const t=($('#cap')||{}).innerText||'';const on=t.trim().length>0;f++;
+   if(PICN()){if(on)spotOn(['aara']);else spotOff(['aara'])}else{chars.aara.classList.toggle('speaking',on);setP('aara',on?(f%2?'talk':'happy'):'wave')}
    if(/halo/i.test(t)&&!sparked){sparked=true;sfx('chime');stars('aara',24);setTimeout(()=>stars('aara',16),500)}},260)}
- const r=await _finJ.apply(this,arguments);clearInterval(hiT);
+ const r=await _finJ.apply(this,arguments);clearInterval(hiT);spotOff(['aara']);
  try{$('#summary').classList.toggle('sumJ',!!jungle)}catch(e){}
  if(jungle){const old=$('#sumBody').innerHTML;$('#stage').classList.remove('jg');if(jg){jg.remove();jg=null}
   const mins=Math.max(1,Math.round((Date.now()-t0)/60000));
