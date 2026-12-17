@@ -6,14 +6,14 @@ const PIPMAY={blue:'Blue, just like my neck.',green:'Green, just like my wing.'}
 const COLS={blue:{hex:'#1e63d6',w:['blue','blu','bloo','neela','neelam','nila'],like:'Like the sky',hint:"It's the color of the sky on a sunny day.",may:'Blue, like the sky!'},
  red:{hex:'#e53935',w:['red','laal','lal','sivappu','sigappu'],like:'Like a ripe tomato',hint:"It's the color of a ripe tomato.",may:'Red, like a juicy tomato.'},
  yellow:{hex:'#ffd600',w:['yellow','peela','manjal'],like:'Like a banana',hint:"It's the color of a banana.",may:'Yellow, like a sunny banana.'},
- orange:{hex:'#fb8c00',w:['orange','oranges','santra','narangi'],like:'Like a juicy orange',hint:"It's the color of a juicy orange fruit.",may:'Orange, like a yummy orange!'},
+ orange:{hex:'#fb8c00',w:['orange','oranges','santra','narangi'],like:'Like a juicy orange',hint:"It's the color of a pumpkin.",may:'Orange, like a yummy orange!'},
  purple:{hex:'#8e24aa',w:['purple','violet','baingani','jamun'],like:'Like grapes',hint:"It's the color of grapes.",may:'Purple, like sweet grapes!'},
  pink:{hex:'#ff8fc7',w:['pink','gulabi','rose'],like:'Like a lotus flower',hint:"It's the color of a lotus flower.",may:'Pink, like a pretty lotus!'},
  green:{hex:'#43a047',w:['green','hara','pachai','pacha'],like:'Like a leaf',hint:"It's the color of the leaves on the tree.",may:'Green, like a leaf!'}};
-const SHAPES={circle:{w:['circle','circles','round','gol','vattam','ring'],clue:'It has no corners at all. It goes round and round.',hint:"It's round, like a ball.",svg:'<circle cx="50" cy="50" r="38" fill="#ff7043"/>'},
+const SHAPES={circle:{w:['circle','circles','round','gol','vattam','ring'],clue:'It has no corners at all, and it can roll like a wheel.',hint:'It rolls, like a ball.',svg:'<circle cx="50" cy="50" r="38" fill="#ff7043"/>'},
  square:{w:['square','squares','box'],clue:'It has four sides, all the same, and four corners.',hint:'It has four corners, like a window.',svg:'<rect x="14" y="14" width="72" height="72" fill="#7e57c2"/>'},
  triangle:{w:['triangle','triangles'],clue:'It has three sides and three pointy corners.',hint:'It has three corners, like a slice of pizza.',svg:'<path d="M50 10 L90 88 H10Z" fill="#26a69a"/>'},
- star:{w:['star','stars','nakshatra'],clue:'It has five points, like the stars at night.',hint:"It's pointy, like the stars at night.",svg:'<path d="M50 6 L61 38 L95 38 L67 58 L78 92 L50 71 L22 92 L33 58 L5 38 L39 38Z" fill="#ffca28"/>'}};
+ star:{w:['star','stars','nakshatra'],clue:'It has five pointy tips sticking out.',hint:'Count its pointy tips. There are five!',svg:'<path d="M50 6 L61 38 L95 38 L67 58 L78 92 L50 71 L22 92 L33 58 L5 38 L39 38Z" fill="#ffca28"/>'}};
 const LETS={P:{say:['p','pee','pea'],pic:'pizza',w:['puppy','panda','pillow'],may:'P! P for panda, and P for pillow!',act:'Press your lips together and puff, like blowing out a candle!',big:'Puff!',small:'Puff like a candle'},
  M:{say:['m','em','emm','aim'],pic:'mango',w:['moon','milk','mouse'],may:'M! Like the moon in the sky!',act:'Press your lips together and hum, like when food is yummy!',big:'Hum!',small:'Lips together and hum'},
  B:{say:['b','be','bee','bea'],pic:'ball',w:['banana','boat','bubble'],may:'B! Like a big bouncy ball!',act:'Press your lips together and pop them, like a bubble!',big:'Pop!',small:'Pop your lips like a bubble'},
@@ -27,7 +27,7 @@ const cap=t=>t[0].toUpperCase()+t.slice(1);
 /* More shapes for older kids, and side counts for the "how many sides?" game */
 Object.assign(SHAPES,{
  heart:{w:['heart','hearts'],clue:'It has two round bumps on top and a point at the bottom.',hint:"It's the shape that means love.",svg:'<path d="M50 88 L14 50 Q2 30 18 18 Q36 8 50 28 Q64 8 82 18 Q98 30 86 50Z" fill="#ec407a"/>'},
- oval:{w:['oval','ovals','egg'],clue:'It is round, but long and stretched out.',hint:"It's shaped like an egg.",svg:'<ellipse cx="50" cy="50" rx="28" ry="42" fill="#29b6f6"/>'},
+ oval:{w:['oval','ovals','egg'],clue:'It is round, but long and stretched out.',hint:'Like a ball that got stretched long.',svg:'<ellipse cx="50" cy="50" rx="28" ry="42" fill="#29b6f6"/>'},
  rectangle:{w:['rectangle','rectangles'],clue:'It has four sides: two long ones and two short ones.',hint:"It's long, like a door.",svg:'<rect x="8" y="28" width="84" height="44" fill="#8d6e63"/>',sides:4},
  diamond:{w:['diamond','diamonds'],clue:'It has four points: one on top, one at the bottom, and one on each side.',hint:'It looks like a kite in the sky.',svg:'<path d="M50 6 L84 50 L50 94 L16 50Z" fill="#ab47bc"/>'},
  pentagon:{w:['pentagon','pentagons'],clue:'It has five sides and five corners.',hint:'Count the sides. There are five!',svg:'<path d="M50 10 L90 40 L75 88 L25 88 L10 40Z" fill="#66bb6a"/>',sides:5},
@@ -61,16 +61,16 @@ function makeRun(){
  const idPool=lets.filter(x=>x!==let_),idLet=idPool.length?pick(idPool):let_; // letter quiz (letterid) uses a different letter from the letter-sound game, so no letter shows twice
  LA[EPD.id]={n,col,shape,let_,pname,mix:mix[2],side:sideShape};S.lastRun=LA;save();
  const nOpts=optsOf(n,[n-2,n-1,n+1,n+2,n+3].filter(x=>x>0&&x<=12),K);
- const cOpts=optsOf(col,cols,K),sOpts=optsOf(shape,shapes,K),idOpts=optsOf(idLet,lets,K),lOpts=optsOf(LT.pic,lets.map(x=>LETS[x].pic),K),pOpts=optsOf(pname,pics,K);
+ const cOpts=optsOf(col,cols,K),sOpts=optsOf(shape,shapes,K),idOpts=optsOf(idLet,lets,K),lOpts=optsOf(LT.pic,lets.map(x=>LETS[x].pic),K),LW=LT.w.filter(x=>x!==LT.pic&&!lOpts.some(o=>o===x)),pOpts=optsOf(pname,pics,K);
  const aOpts=optsOf(aftA+1,[aftA-1,aftA,aftA+2,aftA+3].filter(x=>x>0),K),addOpts=optsOf(sum,[sum-2,sum-1,sum+1,sum+2].filter(x=>x>0),K);
  const mixOpts=optsOf(mix[2],['green','orange','purple','pink','red','blue','yellow'].filter(x=>x!==mix[0]&&x!==mix[1]),K),sideOpts=optsOf(sideN,[3,4,5,6,7],K),fOpts=optsOf(fLet,lets,K);
- const guessPool=Object.keys(COLS).filter(x=>!cOpts.includes(x)&&!(CLASH[x]&&CLASH[x]===col)),Sk=SK;
+ const guessPool=cOpts.filter(x=>x!==col&&!(CLASH[x]&&CLASH[x]===col)),Sk=SK; // Pip's wrong guess is always one of the shown choices
  V={n,col,shape,let_,idLet,lOpts,pname,fw,addA,addB,mix,sideShape,aft:aftA};
  V.tok={Friend:Sk.name,kind:Sk.kind,item:Sk.item,items:Sk.items,Item:cap(Sk.item),Items:cap(Sk.items),he:Sk.he,He:cap(Sk.he),his:Sk.his,His:cap(Sk.his),him:Sk.him,goal:NUMW[GOAL],Goal:cap(NUMW[GOAL]),
   n:String(n),num:NUMW[n],Num:cap(NUMW[n]),numcount:cap(NUMW.slice(1,n+1).join(', ')),
   col,Col:cap(col),colLike:COLS[col].like,colHint:COLS[col].hint,colMayil:(Sk.name==='Pip'&&PIPMAY[col])||COLS[col].may,colGuess:guessPool.length?pick(guessPool):pick(Object.keys(COLS),col),colOpts:optsTxt(cOpts),
   shape,Shape:cap(shape),aShape:an(shape),AShape:cap(an(shape)),shapeClue:SHAPES[shape].clue,shapeHint:SHAPES[shape].hint,shapeOpts:optsTxt(sOpts,an),
-  Let:let_,IdLet:idLet,letIdOpts:optsTxt(idOpts),letMayil:Sk.name[0]===let_?`${let_}! My name starts with ${let_}! ${let_} for ${Sk.name}!`:LT.may,letAct:LT.act,letBig:LT.big,letSmall:LT.small,lw1:cap(LT.w[0]),lw2:LT.w[1],lw3:LT.w[2],pic:LT.pic,Pic:cap(LT.pic),letOpts:cap(optsTxt(lOpts)),
+  Let:let_,IdLet:idLet,letIdOpts:optsTxt(idOpts),letMayil:Sk.name[0]===let_?`${let_}! My name starts with ${let_}! ${let_} for ${Sk.name}!`:LT.may,letAct:LT.act,letBig:LT.big,letSmall:LT.small,lw1:cap(LW[0]),lw2:LW[1],lw3:LW[2]||LT.pic,pic:LT.pic,Pic:cap(LT.pic),letOpts:cap(optsTxt(lOpts)),
   pname,Pname:cap(pname),pHint:PICH[pname]||'',picOpts:cap(optsTxt(pOpts)),
   aftA:NUMW[aftA],AftA:cap(NUMW[aftA]),aftB:NUMW[aftA+1],AftB:cap(NUMW[aftA+1]),aftOpts:optsTxt(aOpts,x=>NUMW[x]),aftCount:cap(NUMW.slice(Math.max(1,aftA-2),aftA+2).join(', ')),
   addA:NUMW[addA],addB:NUMW[addB],addS:NUMW[sum],n_sum:String(sum),AddS:cap(NUMW[sum]),addOpts:optsTxt(addOpts,x=>NUMW[x]),addCount:cap(NUMW.slice(addA,sum+1).join(', ')),

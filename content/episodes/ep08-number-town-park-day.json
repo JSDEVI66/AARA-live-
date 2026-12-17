@@ -25,36 +25,22 @@
    "scene": "tree",
    "steps": [
     [
-     "a",
-     [
-      "Hi, {name}! I'm Aara. Today we're visiting a very special place... Number Town!",
-      "Hello, {name}! It's Aara! Guess where we're going? Number Town!"
-     ]
+     "intro"
     ],
     [
      "a",
-     "In Number Town, the numbers are people! They live in little houses, and they go to the park, just like you."
-    ],
-    [
-     "theme"
+     "Hi, {name}! Look who came to play with us today!"
     ],
     [
      "enter"
     ],
     [
-     "sfx",
-     "pop"
-    ],
-    [
-     "a",
-     "And look who is here! It's my best friend, Pip the peacock."
-    ],
-    [
      "m",
-     [
-      "Hi, hi! It's me, Pip! I'm the gold star keeper of Number Town. Every time we help, you get a gold star from me!",
-      "Pip here! I'm the gold star keeper. Help the numbers, and I'll give you gold stars!"
-     ]
+     "Hi, {name}! I'm Pip, the gold star keeper. Here is your first gold star!"
+    ],
+    [
+     "get",
+     1
     ]
    ],
    "show": [
@@ -66,48 +52,6 @@
    ]
   },
   {
-   "id": "meetkids",
-   "skill": null,
-   "scene": "tree",
-   "steps": [
-    [
-     "a",
-     "Meet the kids of Number Town! Let's say hello to each one."
-    ],
-    [
-     "n",
-     1,
-     "Hi! I'm One! I'm two years old, and I'm the littlest."
-    ],
-    [
-     "n",
-     2,
-     "Hello! I'm Two! I'm three years old. Do you like my blue cap? It's my favorite!"
-    ],
-    [
-     "n",
-     3,
-     "Hi there! I'm Three. I'm five years old, and I look after my little brother and sister."
-    ],
-    [
-     "m",
-     "Say hi to the number kids! Wave hello!"
-    ],
-    [
-     "move",
-     "Hello!",
-     "Wave to the number kids",
-     3,
-     "Wave hello! Hi One! Hi Two! Hi Three!"
-    ]
-   ],
-   "show": [
-    1,
-    2,
-    3
-   ]
-  },
-  {
    "id": "countkids",
    "kind": "q7",
    "gen": "fixed",
@@ -115,15 +59,15 @@
    "scene": "tree",
    "steps": [
     [
-     "m",
-     "Oh, a quick question! Count the number kids with me."
+     "a",
+     "The Number Town kids want to say hello!"
     ],
     [
      "ask",
      {
       "prompt": [
-       "{name}, how many kids are there?",
-       "How many number kids, {name}? Count them!"
+       "{name}, how many kids do you see right here?",
+       "How many number kids do you see, {name}? Count them!"
       ],
       "right": [],
       "wrongw": [],
@@ -135,7 +79,7 @@
        ],
        [
         "m",
-        "Three kids! Here's a gold star!"
+        "Three kids! Gold star!"
        ],
        [
         "get",
@@ -179,6 +123,110 @@
     4,
     5
    ]
+  },
+  {
+   "id": "meetkids",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "a",
+     "Let's say hello to each one."
+    ],
+    [
+     "n",
+     1,
+     "Hi! I'm One, the littlest!"
+    ],
+    [
+     "n",
+     2,
+     "Hello! I'm Two. Do you like my blue cap? It's my favorite!"
+    ],
+    [
+     "n",
+     3,
+     "Hi there! I'm Three, the big sis. I take care of my little bro and sis!"
+    ],
+    [
+     "move",
+     "Hello!",
+     "Wave to the number kids",
+     3,
+     "Wave hello to the kids!"
+    ]
+   ],
+   "show": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "littlest",
+   "kind": "q7",
+   "gen": "fixed",
+   "skill": "Little and big",
+   "scene": "tree",
+   "steps": [
+    [
+     "ask",
+     {
+      "prompt": [
+       "{name}, which kid is the littlest? Tap that number!",
+       "Which one is the littlest, {name}?"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "a",
+        "One! {praise} One is the littlest!"
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Look again. One said, I'm the littlest."
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Is it {qopts}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "a",
+        "It's One! One is the littlest."
+       ],
+       [
+        "get",
+        1
+       ]
+      ],
+      "tries": 2
+     }
+    ]
+   ],
+   "show": [
+    1,
+    2,
+    3
+   ],
+   "ans": 1,
+   "pool": [
+    2,
+    3,
+    5
+   ],
+   "pics": 1
   },
   {
    "id": "parents",
@@ -233,12 +281,12 @@
     ],
     [
      "a",
-     "And this is Uncle Five, with his round glasses. He tells the funniest jokes in town."
+     "And this is Uncle Five, with his round glasses. He loves to laugh."
     ],
     [
      "n",
      5,
-     "Hello, hello! Want to hear a joke? What did zero say to eight? Nice belt! Ha ha!"
+     "Hello, hello! I love the park. Let's have so much fun!"
     ],
     [
      "n",
@@ -283,7 +331,7 @@
    "steps": [
     [
      "a",
-     "Three kids and two uncles are going to the park."
+     "The kids and the uncles are going to the park!"
     ],
     [
      "m",
@@ -293,8 +341,8 @@
      "ask",
      {
       "prompt": [
-       "{name}, three kids and two uncles. How many going to the park?",
-       "Three plus two, {name}. How many?"
+       "{name}, look at the kids and the uncles. How many friends are going to the park?",
+       "Count the kids and the uncles, {name}. How many friends?"
       ],
       "right": [],
       "wrongw": [],
@@ -302,7 +350,7 @@
       "onRight": [
        [
         "a",
-        "Five! {praise} Three and two make five!"
+        "Five! {praise} Three kids and two uncles make five!"
        ],
        [
         "m",
@@ -373,7 +421,7 @@
     ],
     [
      "a",
-     "We walk on the sidewalk, and we stop at the road. We look left, then right, and we cross only when it is safe."
+     "We walk on the sidewalk, and we stop at the road. We look left, then right, then left again. We cross only when it is safe."
     ],
     [
      "m",
@@ -560,7 +608,7 @@
     ],
     [
      "a",
-     "Three and Two zoom down the slide! Uncle Five catches them at the bottom."
+     "Down the slide they go, super fast! Uncle Five catches them at the bottom."
     ],
     [
      "m",
@@ -685,18 +733,18 @@
    "steps": [
     [
      "sfx",
-     "siren"
+     "ding"
     ],
     [
      "a",
-     "Listen! Do you hear a siren? Someone is coming to help Two. The driver's number looks like a snowman, with two round circles. He wears a white hat with a red cross."
+     "Someone is coming to help Two in the little helper van. The driver's number has two round circles, one on top of the other."
     ],
     [
      "ask",
      {
       "prompt": [
-       "Who is coming to help Two, {name}? Find the number that looks like a snowman!",
-       "Which number looks like a snowman, {name}? Find the driver!"
+       "Which number is it, {name}? Tap the number with two round circles.",
+       "Find the driver, {name}. Tap the number with two round circles."
       ],
       "right": [],
       "wrongw": [],
@@ -704,7 +752,7 @@
       "onRight": [
        [
         "a",
-        "Eight! {praise} Eight is the ambulance driver, and he is coming fast!"
+        "Eight! {praise} Eight drives the helper van slowly and carefully."
        ],
        [
         "get",
@@ -714,7 +762,7 @@
       "onWrong": [
        [
         "a",
-        "Look again. The driver's number has two circles, one on top of the other, and a white hat."
+        "Look again. The driver's number has two round circles, one on top of the other."
        ]
       ],
       "onSilence": [
@@ -726,7 +774,7 @@
       "reveal": [
        [
         "a",
-        "It's Eight! Two circles like a snowman, and a white hat with a red cross."
+        "It's Eight! Two round circles, one on top of the other."
        ],
        [
         "get",
@@ -756,31 +804,33 @@
     ],
     [
      "a",
-     "Here comes Eight, never late! Eight drives the ambulance, carefully, to the park. Siren on!"
+     "Here comes Eight, never late! Eight drives the helper van, carefully, to the park."
     ],
     [
      "a",
-     "An ambulance is a special vehicle that helps people in emergencies. When we hear its siren, we move aside so it can go fast."
+     "A helper van is a special car that helps people when they get a little hurt."
     ],
     [
      "sfx",
-     "siren"
+     "ding"
     ],
     [
      "move",
      "Drive!",
      "Hands on the wheel and steer like Eight",
      6,
-     "Drive like Eight! Hands on the wheel... turn, turn... siren on!"
+     [
+      "Drive like Eight! Hands on the wheel... turn, turn!"
+     ]
     ],
     [
      "n",
      8,
-     "Hello, Two! I'm Eight, the ambulance driver. Hop in. I'll drive carefully."
+     "Hello, Two! I'm Eight, the helper van driver. Hop in. I'll drive carefully."
     ],
     [
      "a",
-     "Eight helps Two into the ambulance, very gently. Two holds Three's hand. He feels brave."
+     "Eight helps Two into the helper van, very gently. Two holds Three's hand. He feels brave."
     ]
    ],
    "showact": "drive"
@@ -803,7 +853,12 @@
     [
      "n",
      9,
-     "Hello, Two. Let me look at your knee. It's a small scrape, so I'll clean it gently. Then Nurse Ten will cover it with a bandage."
+     "Hello, Two. Let me look at your knee. It's a small scrape. I'll clean it with a wipe and a soft cloth."
+    ],
+    [
+     "n",
+     9,
+     "Take a big breath with Two. In, and out."
     ],
     [
      "a",
@@ -933,7 +988,7 @@
    "id": "icepops",
    "kind": "q7",
    "gen": "fixed",
-   "skill": "Adding: 3 + 2 ice pops",
+   "skill": "Counting 2 ice pops",
    "scene": "gate",
    "steps": [
     [
@@ -950,15 +1005,15 @@
      "Delivery for Number Town! Ice pops, nice and cold!"
     ],
     [
-     "m",
-     "One ice pop for each friend who went to the park. Three kids and two uncles!"
+     "a",
+     "Eleven gives an ice pop to One, and one to Two."
     ],
     [
      "ask",
      {
       "prompt": [
-       "{name}, how many ice pops do we need?",
-       "How many ice pops for everyone, {name}?"
+       "{name}, how many ice pops now?",
+       "Count the ice pops, {name}. How many now?"
       ],
       "right": [],
       "wrongw": [],
@@ -966,7 +1021,7 @@
       "onRight": [
        [
         "a",
-        "Five! {praise} Five ice pops for five friends!"
+        "Two! {praise} Two ice pops!"
        ],
        [
         "get",
@@ -976,7 +1031,7 @@
       "onWrong": [
        [
         "a",
-        "Three kids... then the uncles, four, five. How many?"
+        "One ice pop for One, one for Two. Count them!"
        ]
       ],
       "onSilence": [
@@ -988,7 +1043,7 @@
       "reveal": [
        [
         "a",
-        "Five ice pops! Three kids and two uncles make five."
+        "Two ice pops! One for One, one for Two."
        ],
        [
         "get",
@@ -1002,11 +1057,11 @@
    "show": [
     11
    ],
-   "ans": 5,
+   "ans": 2,
    "pool": [
+    1,
     3,
-    4,
-    6
+    4
    ]
   },
   {
@@ -1161,11 +1216,18 @@
      "popsoff"
     ],
     [
-     "a",
-     "Sing-along time! Everybody sing the Number Town song with me!"
-    ],
-    [
-     "theme"
+     "sing",
+     {
+      "audio": "audio/song/number-town-sing-along.mp3",
+      "intro": "Sing-along time! Everybody sing the Number Town song with me!",
+      "singer": "Number Town",
+      "lines": [
+       "Number Town, Number Town!",
+       "Count with me all around!",
+       "One, two, three, jump up and down!",
+       "It's fun in Number Town!"
+      ]
+     }
     ],
     [
      "m",
@@ -1255,6 +1317,10 @@
     [
      "a",
      "And a big shout-out to the parents, for choosing Aara Live for your kids! Please subscribe and like, so you can find our new stories."
+    ],
+    [
+     "a",
+     "Parents, try this at home: count the steps to your front door together, or count the spoons at dinner."
     ],
     [
      "move",

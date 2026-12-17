@@ -12,4 +12,13 @@ async function playTheme(cap){
  try{await playClip(THEME_SRC)}finally{m.style.display='none';$('#stage').classList.remove('dancing','nttheme')}
  return true}
 const _runStepsT=runSteps;
-runSteps=async function(steps,node){for(const s of steps){if(s[0]==='theme'){await gate();await playTheme(s[1])}else await _runStepsT([s],node)}};
+const INTRO_SRC='audio/music/numtown-intro.mp3';
+/* opening hook: the 4-second "Number Town, Number Town" sting while the number kids pop up one by one */
+async function playIntro(){
+ const sw=document.getElementById('swingkids');if(sw)sw.remove();const es=document.getElementById('emptyswings');if(es)es.style.display='none';
+ const els=[1,2,3,4,5].map(n=>ntEl(n)).filter(Boolean);els.forEach(e=>e.style.visibility='hidden');
+ $('#cap').innerHTML='<span class="who">Number Town:</span> \u266a Number Town, Number Town! \u266a';
+ const done=playClip(INTRO_SRC).catch(()=>{});
+ for(const e of els){e.style.visibility='';e.classList.add('speaking');setTimeout(()=>e.classList.remove('speaking'),700);sfx('pop');await sleep(750)}
+ await done}
+runSteps=async function(steps,node){for(const s of steps){if(s[0]==='theme'){await gate();await playTheme(s[1])}else if(s[0]==='intro'){await gate();await playIntro()}else await _runStepsT([s],node)}};

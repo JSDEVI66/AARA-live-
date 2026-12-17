@@ -2,6 +2,28 @@
 
 Newest first. Every change gets a line here.
 
+## Dec 17 (Number Town redo, preview)
+- Number Town opens with the 4-second "Number Town, Number Town" song while the number kids pop up, then Aara and Pip (first gold star). The kids are counted first, then they say hello (no ages: One is the littlest, Three is the big sis). New question: which kid is the littlest.
+- Uncle Five's zero joke replaced by a friendly line. Safe walking now says look left, right, and left again. The helper van replaces the ambulance and siren. The 8 clue is said once with no name, and Eight's name comes after the tap. Doctor Nine has a wipe and a big breath. The ice pop question is now two ice pops. Parents get a try-at-home tip at the end.
+- Fixes: theme song re-cut so it ends cleanly (no cut-off), 1 second of silence trimmed from one Aara clip, empty swings no longer show at the start, slide line no longer names the kids before asking.
+- Sing-along is now sung call-and-response (lead sings a line, children sing it back, 33 s, made with Gemini like Pip's), replacing the old theme there. The opening still uses the short 4-second intro.
+- 57 new voice lines in the locked voices.
+
+## Dec 17 (app bundle, with the Pip redo)
+- Wording: episodes are now "games" on cards, menu, captions, reports, stats page, press page. (Spoken lines still say "show" until re-voiced.)
+- End card: stronger follow ask ("Loved it? Follow Aara so you never miss a new game"), free colouring sheets button, "Play again with new surprises" button. Everything fits on one screen on TV, laptop and phone, no scrolling.
+- Clues that gave the answer away fixed in every game: the circle, star and oval clues no longer say "round", "stars" or "egg", and the orange hint no longer says "orange". New clue and hint lines use the device voice until they are re-voiced.
+- Stats: time to first answer (seconds of watching until the first answer) and how many games ended with no answer, per game, on the stats page.
+
+## Dec 17 (Pip fixes, preview)
+- Pip: Bunny removed from this game. Pip finds the feather in a drawn carrot patch and Aara hops with him.
+- Pip: soft daytime sky (no night, no stars). "Getting dark" line changed to "hiding in the shade".
+- Pip: feathers fly off at the sneeze and Pip shows without his tail (new tail-less pictures); tail comes back when all ten are counted.
+- Pip: first wave now comes right after Aara's greeting (about 0:15 instead of 0:53). Shorter opening lines.
+- Pip: Pip's wrong color guess is always one of the shown choices. High five card moved up so it no longer covers the subtitle.
+- All games: soft sounds in every movement break (hop = boing, flap, wave twinkle, march drum, wind...). Freeze Dance: music while wiggling and spinning, silent on Freeze.
+- New short voice clips in the locked Aara and Pip voices (no voice changed).
+
 ## Planned (not built yet)
 - Answer time: kids get too little time to count feathers and do additions. Set a fair wait per task type and age band (longer for counting past 10 and for adding, shorter for colour taps), then tune with the stats scene data. On hold: episodes are being reworked first.
 
