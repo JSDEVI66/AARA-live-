@@ -29,3 +29,7 @@ Sound: the test plays every audio file for its real length (read with ffprobe), 
 - `verdict.txt`: one line per game, YES/NO + top findings.
 - New free checks: dark/empty pictures, silent stretch over 4 s, cut-off clips, loud/quiet clips, answered question still on screen.
 - Video mode stubs requestFullscreen (otherwise headless recording crops to 800x600).
+
+## Reliable recording (Dec 18)
+Recording is real time (~10 min per route) so a restart used to lose everything. Now each route is saved as its own mp4 plus `job-<name>.json` the moment it ends; re-running the same command skips finished routes.
+Run it detached so it survives the shell: `setsid nohup env QA_VIDEO=1 node tester/qa.js out ep0N > out/rec.log 2>&1 &` and watch `out/rec.log` for "Route done". `QA_PAR=4` runs 4 routes at once (4 cores).

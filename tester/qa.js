@@ -249,8 +249,14 @@ function verdict(all){ // one line per show: YES or NO plus the biggest problems
    const jobs=[];combos.forEach((pk,i)=>jobs.push({runs:[Object.assign({},RUNS[0],{tag:'r'+i,label:'Route '+pk.join('')+' (all right)',pick:pk})].concat(i===0?[Object.assign({},RUNS[3],{tag:'d'})]:[]),name:i===0?'route'+pk.join('')+'-then-replay':'route'+pk.join('')}));
    if(!process.env.QA_QUICK||true)jobs.push({runs:[RUNS[1]],name:'wrong-answers-route'});
    if(process.env.QA_ONE)jobs.splice(1,jobs.length);else if(process.env.QA_QUICK)jobs.splice(2,jobs.length);
-   const res=[];for(let i=0;i<jobs.length;i+=2)res.push(...await Promise.all(jobs.slice(i,i+2).map(j=>runEp(browser,f,j.runs,{video:true,name:j.name}).then(x=>({x,name:j.name})))));
-   r=Object.assign({},res[0].x,{runs:res.flatMap(o=>o.x.runs),errors:[...new Set(res.flatMap(o=>o.x.errors))]});r.videos=res.map(o=>mux(o.x,o.name)).filter(Boolean)}
+   // Resumable: each route is muxed to its mp4 and cached the moment it finishes. A restart only loses the routes still running; re-run the same command and finished routes are skipped.
+   const doJob=async j=>{const cf=path.join(OUT,f.slice(0,4),'job-'+j.name+'.json');
+    if(fs.existsSync(cf)){try{const c=JSON.parse(fs.readFileSync(cf,'utf8'));if(c.mp4&&fs.existsSync(path.join(OUT,c.mp4))){process.stderr.write('Skipping finished route '+j.name+'\n');return{x:c.x,name:j.name,mp4:c.mp4}}}catch(e){}}
+    const x=await runEp(browser,f,j.runs,{video:true,name:j.name});const mp4=mux(x,j.name);
+    if(mp4){const y=Object.assign({},x);delete y.videoPath;fs.writeFileSync(cf,JSON.stringify({x:y,mp4}));process.stderr.write('Route done '+j.name+' -> '+mp4+'\n')}else process.stderr.write('Route '+j.name+' produced no video\n');
+    return{x,name:j.name,mp4}};
+   const PAR=+process.env.QA_PAR||2,res=[];for(let i=0;i<jobs.length;i+=PAR)res.push(...await Promise.all(jobs.slice(i,i+PAR).map(doJob)));
+   r=Object.assign({},res[0].x,{runs:res.flatMap(o=>o.x.runs),errors:[...new Set(res.flatMap(o=>o.x.errors))]});r.videos=res.map(o=>o.mp4).filter(Boolean)}
   else r=await runEp(browser,f,which);
   all.push(r)}
  report(all);const v=verdict(all);fs.writeFileSync(path.join(OUT,'verdict.txt'),v+'\n'+all.flatMap(e=>(e.videos||[]).map(x=>'video: '+x)).join('\n')+'\n');console.log(v);
