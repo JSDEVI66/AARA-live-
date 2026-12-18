@@ -143,16 +143,6 @@
   ],
   [
    "say",
-   "ziggy",
-   "Hi, Pip peacock!"
-  ],
-  [
-   "say",
-   "pip",
-   "Hi, Ziggy!"
-  ],
-  [
-   "say",
    "luna",
    "Hi, Rusty puppy!"
   ],
@@ -160,14 +150,6 @@
    "say",
    "rusty",
    "Woof! Hi, Luna!"
-  ],
-  [
-   "say",
-   "aara",
-   "Wave hello!"
-  ],
-  [
-   "waveall"
   ],
   [
    "say",
@@ -245,11 +227,6 @@
    "Let's eat, everybody!"
   ],
   [
-   "say",
-   "aara",
-   "Take your time, friends. No hurry!"
-  ],
-  [
    "xdine",
    [
     [
@@ -288,20 +265,6 @@
      6
     ]
    ]
-  ],
-  [
-   "xbite",
-   3,
-   1
-  ],
-  [
-   "xbite",
-   6,
-   1
-  ],
-  [
-   "pause",
-   600
   ],
   [
    "xeat"
