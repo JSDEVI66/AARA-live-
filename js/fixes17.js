@@ -6,6 +6,7 @@
 'use strict';
 const FILLERS=Array.from({length:10},(_,i)=>'audio/filler/f'+String(i+1).padStart(2,'0')+'.mp3'); // shared soft music bits (Gemini), rotate across all games
 let _msStop=null,_fillerN=0;
+const MOVEMUS={boing:'audio/moves/jump.mp3',flap:'audio/moves/fly.mp3',whoosh:'audio/moves/fly.mp3'}; // Gemini bits for jumping (boing), spinning (groove), flapping and gliding (flap, whoosh)
 function msCtx(){actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx}
 function msKind(label){const b=String(label||'').toLowerCase();
  if(/^(wave|hello|hello!|salute|thank you)/.test(b))return'twinkle';
@@ -30,8 +31,9 @@ function moveSound(label,secs){
   const nb=A.createBuffer(1,A.sampleRate*1.5,A.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
   const noise=(t,d,v,f1,f2,q=1)=>{const s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();s.buffer=nb;f.type='bandpass';f.Q.value=q;f.frequency.setValueAtTime(f1,T+t);f.frequency.exponentialRampToValueAtTime(f2,T+t+d);g.gain.setValueAtTime(.0001,T+t);g.gain.exponentialRampToValueAtTime(v,T+t+d*.4);g.gain.exponentialRampToValueAtTime(.0001,T+t+d);s.connect(f).connect(g).connect(out);s.start(T+t);s.stop(T+t+d+.05)};
   const pent=[523,587,659,784,880,1047];
-  if(FILLERS.length&&(kind==='bell'||kind==='marimba'||kind==='twinkle')){const a=new Audio(FILLERS[_fillerN++%FILLERS.length]);fa=a;a.volume=.35;a.play().catch(()=>{});const _s=stop;_msStop=()=>{try{a.pause()}catch(e){}_s()}}
-  if(kind==='twinkle'){for(let t=0,i=0;t<secs;t+=.5,i++){tone(pent[(i*2)%6]*1.5,t,.28,.1,'triangle');tone(pent[(i*2+3)%6]*2,t+.12,.2,.05)}}
+  if(MOVEMUS[kind]){const a=new Audio(MOVEMUS[kind]);fa=a;a.volume=.4;a.play().catch(()=>{});const _s=stop;_msStop=()=>{try{a.pause()}catch(e){}_s()}}
+  else if(FILLERS.length&&(kind==='bell'||kind==='marimba'||kind==='twinkle')){const a=new Audio(FILLERS[_fillerN++%FILLERS.length]);fa=a;a.volume=.35;a.play().catch(()=>{});const _s=stop;_msStop=()=>{try{a.pause()}catch(e){}_s()}}
+  if(MOVEMUS[kind]){}else if(kind==='twinkle'){for(let t=0,i=0;t<secs;t+=.5,i++){tone(pent[(i*2)%6]*1.5,t,.28,.1,'triangle');tone(pent[(i*2+3)%6]*2,t+.12,.2,.05)}}
   else if(kind==='boing'){for(let t=0;t<secs;t+=.7){tone(200,t,.2,.28,'sine',520);tone(520,t+.2,.14,.16,'sine',330);noise(t,.08,.07,300,150)}}
   else if(kind==='flap'){for(let t=0;t<secs;t+=.45){noise(t,.2,.22,700,1900,.9)}}
   else if(kind==='whoosh'){noise(0,Math.min(secs,2.4),.22,300,2200,1.1);for(let t=.3,i=0;t<secs;t+=.6,i++)tone(pent[i%6]*2,t,.25,.04)}
