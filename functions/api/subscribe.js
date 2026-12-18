@@ -1,17 +1,26 @@
-// Optional parent email signup for new-game news (Cloudflare Pages Function).
-// Forwards ONLY the email address to a MailerLite embedded form (MailerLite sends the confirmation email and
-// adds the unsubscribe link). Nothing is stored here. Needs plain variables ML_ACCOUNT and ML_FORM (see STATS-SETUP.md);
-// without them GET says {on:false} and the app hides the signup box.
-const j = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
-export async function onRequestGet({ env }) { return j({ on: !!(env.ML_ACCOUNT && env.ML_FORM) }); }
+// Optional parent email signup for new-game news. WRITE-ONLY: nothing in the app or on the public web can read the list.
+// GET -> {on:true|false} (does the app show the signup box). POST {email, consent, website} -> adds the email.
+// Stored: email + date + consent flag only. The owner reads or exports the list through /api/emails with the secret STATS_TOKEN.
+import { sha, hmac, ready, json } from './_mail.js';
+export async function onRequestGet({ env }) { return json({ on: ready(env) }); }
 export async function onRequestPost({ request, env }) {
-  if (!(env.ML_ACCOUNT && env.ML_FORM)) return j({ ok: false }, 503);
-  let b; try { b = await request.json(); } catch (e) { return j({ ok: false }, 400); }
-  const email = String((b && b.email) || '').trim().slice(0, 200);
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return j({ ok: false }, 400);
-  const fd = new FormData(); fd.append('fields[email]', email); fd.append('ml-submit', '1'); fd.append('anticsrf', 'true');
-  try {
-    const r = await fetch(`https://assets.mailerlite.com/jsonp/${encodeURIComponent(env.ML_ACCOUNT)}/forms/${encodeURIComponent(env.ML_FORM)}/subscribe`, { method: 'POST', body: fd });
-    return j({ ok: r.ok }, r.ok ? 200 : 502);
-  } catch (e) { return j({ ok: false }, 502); }
+  if (!ready(env)) return json({ ok: false }, 503);
+  const origin = request.headers.get('origin');
+  if (origin && origin !== new URL(request.url).origin) return json({ ok: false }, 403);   // only our own pages
+  const raw = await request.text();
+  if (raw.length > 1000) return json({ ok: false }, 413);
+  let b; try { b = JSON.parse(raw); } catch (e) { return json({ ok: false }, 400); }
+  if (b.website) return json({ ok: true });                                                // honeypot: bots fill the hidden field
+  const email = String(b.email || '').trim().toLowerCase();
+  if (email.length > 120 || !/^[^@\s<>"',;]+@[^@\s<>"',;]+\.[^@\s<>"',;]{2,}$/.test(email) || b.consent !== true) return json({ ok: false }, 400);
+  const today = new Date().toISOString().slice(0, 10), hour = new Date().toISOString().slice(0, 13);
+  // rate limits (counters expire by themselves; the IP is only used to make a one-way code that lasts an hour)
+  const ip = request.headers.get('cf-connecting-ip') || '';
+  const rk = 'rl:' + (await hmac(env.STATS_TOKEN, 'ip:' + ip + hour)).slice(0, 16), dk = 'rl:day:' + today;
+  const [rn, dn] = await Promise.all([env.STATS.get(rk), env.STATS.get(dk)]);
+  if ((+rn || 0) >= 5 || (+dn || 0) >= 300) return json({ ok: false }, 429);
+  await Promise.all([env.STATS.put(rk, String((+rn || 0) + 1), { expirationTtl: 3600 }), env.STATS.put(dk, String((+dn || 0) + 1), { expirationTtl: 90000 })]);
+  const key = 'm:' + (await sha(email));
+  if (!(await env.STATS.get(key))) await env.STATS.put(key, JSON.stringify({ e: email, d: today, c: 1 }));
+  return json({ ok: true });                                                               // same answer whether or not it was already there
 }
