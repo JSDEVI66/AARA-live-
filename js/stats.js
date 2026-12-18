@@ -22,7 +22,7 @@ const _listenS=listen;
 listen=function(q,ms){const p=_listenS.apply(this,arguments);try{p.then(r=>{if(_trkRun&&_trkRun.fa==null&&r&&(r.kind==='right'||r.kind==='wrong'))_trkRun.fa=_trkRun.act|0})}catch(e){}return p};
 const prog=()=>_trkRun?Object.assign({nid:_trkRun.nid||'',i:Math.max(0,_trkRun.i|0),n:_trkRun.n|0,sec:_trkRun.act|0},_trkRun.fa==null?{}:{fa:_trkRun.fa}):{};
 const _playT=play;
-play=function(){_trkRun={t0:Date.now(),sent:0,act:0};track('start');return _playT.apply(this,arguments)};
+play=function(){_trkRun={t0:Date.now(),sent:0,act:0};track('start');if(S.setupAt&&!S.fgDone){S.fgDone=1;save();track('first',{sec:Math.max(0,Math.min(604800,Math.round((Date.now()-S.setupAt)/1000)))})}return _playT.apply(this,arguments)};
 const _finishT=finish;
 /* finish = got to the end; stop = a parent or child pressed End / Start again; err = the show hit an error and ended itself; left = page closed or refreshed mid-show */
 finish=async function(done){const run=_trkRun,hf0=((S.hi5||{})[EPD.id])||0,p=prog(),ended=quit;

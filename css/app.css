@@ -456,3 +456,5 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 @media(max-height:560px){#sumBody{display:none}#summary .box:last-of-type{display:none}}
 @media(max-height:560px){#summary h1{display:none}}
 #summary .box+.box{margin-top:8px}
+
+.bigplay{font-size:clamp(1.3rem,4vh,2rem);padding:.7em 1.6em;border-radius:28px;box-shadow:0 6px 0 #c98a00}#mailIn{flex:1 1 220px;min-width:0;font:inherit;background:#fff;color:#1b1450;padding:10px 12px;border-radius:12px;border:2px solid #e0c36a}

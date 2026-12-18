@@ -26,7 +26,7 @@ $('#wGo').onclick=()=>{paintSetup();show('setup')};
 $('#s1Next').onclick=()=>{if(S.g)show('kid')};
 $('#s2Next').onclick=()=>{readNames('#kid');if(!S.lv){S.lv='4-5';save()}show('consent')};
 $('#s3Next').onclick=()=>{if(!S.consent){S.consent='tap'}save();$('#watchStep').hidden=false;$('#s4Done').hidden=false;$('#watchBack').onclick=()=>show('consent');show('watch')};
-$('#s4Done').onclick=()=>{S.setupDone=1;save();goHome()};
+$('#s4Done').onclick=()=>{const first=!S.setupDone;S.setupDone=1;if(first&&!S.setupAt)S.setupAt=Date.now();save();if(first){try{track('setup')}catch(e){}show('ready')}else goHome()};
 const tvHelp=(back,w)=>{$('#watchStep').hidden=true;$('#watchBack').onclick=back;$('#s4Done').hidden=true;
  if(w)$$('.how details').forEach(d=>d.open=d.id==='w-'+w);show('watch')};
 
