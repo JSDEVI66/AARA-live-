@@ -7,6 +7,27 @@ Newest first. Every change gets a line here.
 
 - New voices for the other episodes (Aara + remaining friends). Episode 1 done; the rest wait for clips.
 
+## Dec 17 (Christmas Dinner v10, Gemini review)
+- Aara Jungle: subtitles at the bottom now sit on a dark pill (like the song lyrics); the Episode badge no longer overlaps the Taps-only tag. No more tap-the-presents: presents stay beside each friend to take home. Santa just steps side to side while dancing.
+
+## Dec 17 (Christmas Dinner v4, Aara Jungle)
+- New long rectangular table scene (art/jungle/scene3.webp): all friends sit in one row behind it, legs hidden. Food laid out on the table top.
+- Fix round: Aara wears a Santa hat, food sits fully on the table top, friends eat one after another (about 30 s, calm lines like "the turkey is so juicy"), Santa carries the bag on his shoulder and the gifts come out of it.
+- Round 2: Santa hats removed, food moved to the middle of the table, friends eat in a random order, slow walk-off at bye.
+- New big-tummy Santa art. Santa carries a big red bag and pulls the gift boxes out one by one onto the table.
+
+## Dec 17 (new series: Aara Jungle)
+- **Christmas Dinner (v3, her notes)**: the show is now Aara Jungle: Christmas Dinner. Santa (new art, 3 poses, deep Ho ho ho voice) comes in after the dance and gives every friend a present; tap the presents once and balloons float up by themselves, everybody says Merry Christmas, balloons pop together. Whoever talks raises a hand, glows, and there is a pause so children can see them. All the Christmas food (turkey, veggies, fruit, cookies, pudding, hot cocoa) appears on the table at once and everybody sits and eats calmly. Santa hats, lights, snow and a tree. Only 2 taps (Hi, presents). Removed: Ziggy wiggle, Tap Jumbo, pass-it-on taps, eating sounds. Sing-along is now the Gemini call-and-response take (Jumbo sings a line, children echo), song words on screen.
+- Jungle Party round 3 (her notes; Gemini video check added: High five card moved up, friends open their mouths when they bite): song words show on screen while the song plays; big "Tap the screen to say Hi!" style prompts on every tap; far fewer taps (hellos, sit and most passing happen by themselves; taps are Hi, go, first pass, Jumbo, balloons); every friend gets food and drink, passes it around the table and eats together; Ziggy's wiggle replaced by a silly pizza hat that slides off while he spins; 48 soft-color balloons float up from the table and pop on tap; last page fits one screen with Try today at home on top.
+- New show for ages 2-3: **Aara Jungle Party** (Episode 9). Tap-only party with all seven friends, about 4 minutes, no questions. Luna is the host at the park gate.
+- Theme song (first 32 s of the final take) plays while the friends walk in on their names; Aara walks in on "Aara Jungle is here for you".
+- Hellos, a bench to sit on, then four foods are passed around by tapping (pizza, veggies, ice cream, fruit and juice). Food is drawn, then eaten and gone. Replays shuffle the food order and Aara's lines.
+- Ziggy's wiggle, Jumbo's giggle (tap Jumbo to make him laugh again), clap-clap-clap, Tukku's music and a dance to the 16 s song, then goodbyes with balloons left floating.
+- New voices (locked Qwen3-TTS): Aara, Luna, Pip, Bunny, Ziggy, Jumbo, Tukku, Rusty. 49 clips in `audio/jungle/`. End-of-show high-five uses Aara's new voice.
+- Script v2 after a Gemini review: Pip greets Ziggy (not Jumbo), shorter replies, two extra "Wave hello!" taps, "please" and "thank you" in veggies and fruit, Rusty asks for the carrot, juice cups tilt for a sip, "Tap Jumbo!" cue, taps sprinkle stars during the song, last food says "One more treat! Pass it on!", "Tap the balloons!" ending, nudge after 5 s and auto-continue after 12 s. 12 new voice clips. The dance now uses the 32 s sing-along from Gemini (the clear sung second half of her favourite take, `audio/jungle/sing.mp3`) instead of the 16 s clip.
+- Smooth mouth movement in Jungle: the mouth opens and closes with each voice clip's loudness (`tools/mouth_env.py` makes `audio/jungle/mouth.json`; the player follows the clip's own clock). Recipe in project files aara-qa/lip-sync-recipe.md for all new games.
+- New player `js/jungle.js` (episode files with `"kind":"jungle"`), robot check `tester/jungle-qa.js`. sw v79.
+
 ## Dec 16 (menu order)
 - Printables page: child name now prints top-left in a calligraphy font (Dancing Script, self-hosted, OFL) on every character page.
 - Home menu: Share with a friend, Follow Aara and a new Free printables link now sit at the top; How to watch and For parents next; Add to Home Screen, For teachers, About and Privacy moved to the bottom. sw v78.
@@ -69,6 +90,13 @@ Newest first. Every change gets a line here.
 - Number Town clinic: Two's red scrape now shows at the clinic before the star band-aid covers it.
 - Number Town walk: a road with a zebra crossing and sidewalk is now drawn when Aara talks about stopping at the road, and it goes away at the park.
 - Printables name box: shows "up to 12 letters" and a live 0/12 counter so names fit when printed (PR 26).
+
+- Dec 17 (Christmas Dinner): goodbye is now one chorus, all friends say "Merry Christmas!" together, then Aara says "Have fun, friends! See you soon!".
+- Dec 17 (Christmas Dinner v5): dinner, dance and Santa now use the ChatGPT picnic picture (friends sit on a checked blanket with food, some eating). The talking friend glows and bounces, all eight bounce for the dances. At goodbye the picture fades to the empty table and Aara stays for the high five. Sw v86.
+- Dec 17 (Christmas Dinner v6): "Sit on the blanket" line, hot cocoa is "hot", presents land beside each friend, Merry Christmas song lyrics (from the song's own subtitles) shown to sing along, hi five stays on the picnic picture.
+- Dec 17 (Christmas Dinner v7): after dinner the picnic picture fades to an "after eating" one (empty hands, empty plates). Song lyrics re-timed to the real singing. Sw v87.
+- Dec 17 (Christmas Dinner v8): after-eating picture has leftovers and empty cups; Santa dances and sings along to the Merry Christmas song, then waves and walks away. Robot: no problems on all 5 paths.
+- Dec 17 (Christmas Dinner v9): first sing-along lyrics re-timed to the real singing (Luna, Tukku, Rusty line no longer shows early); Santa dances in the middle gap away from the friends and leaves downward after the song.
 
 ## Dec 17 (printables stats)
 - Printables page now counts visits, downloads and prints per sheet (anonymous totals, no device code, no name; respects the stats-off setting). New /api/pstat; /stats.html has a Printables section. Privacy text updated. sw v79.
