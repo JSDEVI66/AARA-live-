@@ -96,10 +96,10 @@ async function santaDance(){const c=chars.santa,y=99;sdOn=true;notes('santa',1);
  const bo=c.animate([{translate:'-50% 0'},{translate:'-50% -9%'},{translate:'-50% 0'}],{duration:540,iterations:Infinity,easing:'ease-out'});
  const wo=c.animate([{rotate:'-7deg'},{rotate:'7deg'},{rotate:'-7deg'}],{duration:1080,iterations:Infinity,easing:'ease-in-out'});
  const pt=setInterval(()=>{if(sdOn)setP('santa',f++%2?'wave':'talk')},380);
- (async()=>{const path=[70,52,34,52,70,88];let i=0;while(sdOn){const x=path[i++%path.length],x0=c._x;
+ (async()=>{const path=[64,56,48,56,64,56];let i=0;while(sdOn){const x=path[i++%path.length],x0=c._x;
    const a=c.animate([{left:x0+'%'},{left:x+'%'}],{duration:2400,fill:'forwards',easing:'ease-in-out'});await a.finished.catch(()=>{});if(!sdOn)break;a.cancel();place('santa',x,y,c.style.scale||1)}})();
  return async()=>{sdOn=false;clearInterval(pt);notes('santa',0);bo.cancel();wo.cancel();c.getAnimations().forEach(a=>a.cancel());setP('santa','wave');
-  c.classList.add('leaving');await walkTo('santa',122,99,3600);c.style.display='none'}}
+  c.classList.add('leaving');await walkTo('santa',c._x,132,2800);c.style.display='none'}}
 let sdOn=false;
 async function enter(k){const c=showC(k,50,58,.25);c.style.opacity=0;sfx('pop');const [x,y]=GATE[k];c._x=50;c._y=58;
  anim(c,[{opacity:0},{opacity:1}],{duration:300});
@@ -181,7 +181,7 @@ let pending=[];
 const LY1=[[0,'Aara Jungle, come and play!'],[4.3,'Pip, Bunny, Ziggy, Jumbo, hooray!'],[8.2,'Luna, Tukku, Rusty too,'],[12.2,'Aara Jungle is here for you!']];
 const LYR=LY1.concat(LY1.map(([t,x])=>[t+16,x]));
 const L2=['Aara Jungle, come and play!','Pip, Bunny, Ziggy, Jumbo, hooray!','Luna, Tukku, Rusty too,','Aara Jungle is here for you!'];
-const LYS=[[4.6,L2[0]],[15.7,L2[1]],[24.5,L2[2]],[39.8,L2[3]]];
+const LYS=[[3.9,L2[0]],[8,L2[0]],[12,L2[0]],[15.8,L2[1]],[20,L2[1]],[24,L2[1]],[28.2,L2[1]],[32.2,L2[2]],[36,L2[2]],[40.4,L2[3]],[44.2,L2[3]],[51.7,L2[3]],[56,L2[3]],[60.5,'']];
 const MCA='Merry Christmas, Merry Christmas, happy Christmas day!',MCB="Merry Christmas, Merry Christmas, let's all clap and play!";
 let lyList=null;const LYM=[[8.1,'🎄 '+MCA],[12,'👏 '+MCA],[16.4,'🎄 '+MCB],[20.4,'👏 '+MCB],[32.1,'🎄 '+MCA],[36,'👏 '+MCA],[40.5,'🎄 '+MCB],[44.4,'👏 '+MCB],[48.4,"🎄 Let's all clap and play!"],[52.5,'🎄 Happy Christmas day!'],[54.3,'🎄 Merry Christmas everyone!'],[56.5,'👏 Merry Christmas everyone!'],[59,'']];
 function lyric(el,dance){const d=$('#jglyr');if(!d)return;let cur=null;for(const [t,x] of (dance?(lyList||LYS):LYR)){if(t<=el)cur=x;else break}

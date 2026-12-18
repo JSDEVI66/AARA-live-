@@ -93,3 +93,4 @@ Newest first. Every change gets a line here.
 - Dec 17 (Christmas Dinner v6): "Sit on the blanket" line, hot cocoa is "hot", presents land beside each friend, Merry Christmas song lyrics (from the song's own subtitles) shown to sing along, hi five stays on the picnic picture.
 - Dec 17 (Christmas Dinner v7): after dinner the picnic picture fades to an "after eating" one (empty hands, empty plates). Song lyrics re-timed to the real singing. Sw v87.
 - Dec 17 (Christmas Dinner v8): after-eating picture has leftovers and empty cups; Santa dances and sings along to the Merry Christmas song, then waves and walks away. Robot: no problems on all 5 paths.
+- Dec 17 (Christmas Dinner v9): first sing-along lyrics re-timed to the real singing (Luna, Tukku, Rusty line no longer shows early); Santa dances in the middle gap away from the friends and leaves downward after the song.
