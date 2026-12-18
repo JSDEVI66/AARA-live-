@@ -7,6 +7,9 @@ Newest first. Every change gets a line here.
 
 - New voices for the other episodes (Aara + remaining friends). Episode 1 done; the rest wait for clips.
 
+## Dec 18 (Christmas Dinner v11, shorter)
+- Aara Jungle: Christmas Dinner is about 17 seconds shorter. Fewer greeting pairs (Pip/Ziggy and the second wave are gone, Rusty still says hi), and no extra bites or "take your time" line while eating.
+
 ## Dec 17 (Christmas Dinner v10, Gemini review)
 - Aara Jungle: subtitles at the bottom now sit on a dark pill (like the song lyrics); the Episode badge no longer overlaps the Taps-only tag. No more tap-the-presents: presents stay beside each friend to take home. Santa just steps side to side while dancing.
 
