@@ -18,8 +18,7 @@ const INFO={
   <li>Names, settings and reports stay <b>only on this device</b>.</li>
   <li>No ads, no accounts, and no AI chat: every word Aara says is pre-written.</li>
   <li><b>Anonymous usage counts.</b> To learn which games help, the app sends a random device code (not linked to you or your child), your child's age range, which game was started, finished or stopped, and where you came from (for example a link tag). The server also notes the country and region. <b>No names, no voice, no IP address kept, no exact location.</b> Once, it also notes how many minutes passed between finishing setup and starting the first game (just a number). <button class="ghost" id="statsToggle" type="button"></button></li>
-  <li><b>Optional parent email.</b> If you type your email on the last setup screen, it is sent to MailerLite, our email service, only to send you a note about new games. They email you to confirm first, and every note has an unsubscribe link. The app does not keep it, and we never share it. You can skip it. <button 
-  <li>If you choose <b>"online help"</b> for the microphone, Chrome may send short spoken answers to Google to turn them into text. Aara keeps nothing. Choose "on this device only" or "taps only" to avoid this.</li>
+  <li><b>Optional parent email.</b> If you type your email on the last setup screen (and tap "I'm the parent, sign me up"), we keep your email, the date and your OK in our own private list, only to tell you when a new game comes out. We never share or sell it, and nothing public can read the list. Every note has an unsubscribe link that deletes your email. To stop spam, a one-way code made from your connection is kept for one hour and then disappears.</li>
   <li>Feedback you send contains only the line you type.</li>
   <li>We count visits with Cloudflare Web Analytics: no cookies and nothing that identifies you or your child.</li>
   <li>Like most websites, the page loads its font from Google Fonts.</li>

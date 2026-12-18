@@ -3,8 +3,9 @@ export async function onRequestGet({ request, env }) {
   const j = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
   const t = new URL(request.url).searchParams.get('t');
   if (!env.STATS || !env.STATS_TOKEN || t !== env.STATS_TOKEN) return j({ error: 'no' }, 403);
-  const out = { setup: 0, firstGame: 0, fgSec: 0, fgFast: 0, mailTaps: 0, stopAt: {}, devices: 0, returning: 0, src: {}, country: {}, region: {}, age: {}, ep: {}, teachers: [] };
+  const out = { emails: 0, setup: 0, firstGame: 0, fgSec: 0, fgFast: 0, mailTaps: 0, stopAt: {}, devices: 0, returning: 0, src: {}, country: {}, region: {}, age: {}, ep: {}, teachers: [] };
   const bump = (o, k) => { k = k || '?'; o[k] = (o[k] || 0) + 1; };
+  { let c; for (let p = 0; p < 20; p++) { const l = await env.STATS.list({ prefix: 'm:', cursor: c, limit: 1000 }); out.emails += l.keys.length; if (l.list_complete) break; c = l.cursor; } }
   for (const prefix of ['d:', 't:']) {
     let cursor;
     for (let page = 0; page < 20; page++) {
