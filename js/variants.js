@@ -54,18 +54,18 @@ function makeRun(){
  for(let i=0;i<=20;i++)PIC['d'+i]=tileTxt(String(i));
  Object.keys(LETS).forEach(x=>PIC['L'+x]=tileTxt(x));
  const nums=LV.nums||[3,4,5,6],cols=LV.cols||Object.keys(COLS),shapes=LV.shapes||['circle','square','triangle','star'],lets=LV.lets||Object.keys(LETS),pics=LV.pics||['ball','sun','fish','tree','boat','pizza'];
- const mix=pick(MIX,MIX.find(m=>m[2]===L.mix));const n=pick(nums,L.n),col=pick(cols.filter(c=>c!==mix[2]).length?cols.filter(c=>c!==mix[2]):cols,L.col),shape=pick(shapes,L.shape),let_=pick(lets,L.let_),LT=LETS[let_],pname=pick(pics,L.pname);
+ const mix=pick(MIX,MIX.find(m=>m[2]===L.mix));const n=pick(nums,L.n),col=pick(cols.filter(c=>c!==mix[2]).length?cols.filter(c=>c!==mix[2]):cols,L.col),msrc=pick(['purple','orange','red','pink','yellow','blue','green'].filter(c=>c!==mix[2]),L.msrc),shape=pick(shapes,L.shape),let_=pick(lets,L.let_),LT=LETS[let_],pname=pick(pics,L.pname);
  const aftA=rnd(LV.afterMin||2,LV.afterMax||8),AM=LV.addMax||9,addA=LV.oneMore?rnd(2,3):rnd(2,Math.min(5,AM-1)),addB=LV.oneMore?1:rnd(1,Math.max(1,Math.min(4,AM-addA))),sum=addA+addB;
  const sideShape=pick(['triangle','square','pentagon','hexagon'],L.side),sideN=SHAPES[sideShape].sides;
  const fLet=pick(lets,let_),fw=LETS[fLet].pic;
  const idPool=lets.filter(x=>x!==let_),idLet=idPool.length?pick(idPool):let_; // letter quiz (letterid) uses a different letter from the letter-sound game, so no letter shows twice
- LA[EPD.id]={n,col,shape,let_,pname,mix:mix[2],side:sideShape};S.lastRun=LA;save();
+ LA[EPD.id]={n,col,shape,let_,pname,mix:mix[2],msrc,side:sideShape};S.lastRun=LA;save();
  const nOpts=optsOf(n,[n-2,n-1,n+1,n+2,n+3].filter(x=>x>0&&x<=12),K);
  const cOpts=optsOf(col,cols,K),sOpts=optsOf(shape,shapes,K),idOpts=optsOf(idLet,lets,K),lOpts=optsOf(LT.pic,lets.map(x=>LETS[x].pic),K),LW=LT.w.filter(x=>x!==LT.pic&&!lOpts.some(o=>o===x)),pOpts=optsOf(pname,pics,K);
  const aOpts=optsOf(aftA+1,[aftA-1,aftA,aftA+2,aftA+3].filter(x=>x>0),K),addOpts=optsOf(sum,[sum-2,sum-1,sum+1,sum+2].filter(x=>x>0),K);
  const mixOpts=optsOf(mix[2],['green','orange','purple','pink','red','blue','yellow'].filter(x=>x!==mix[0]&&x!==mix[1]),K),sideOpts=optsOf(sideN,[3,4,5,6,7],K),fOpts=optsOf(fLet,lets,K);
  const guessPool=cOpts.filter(x=>x!==col&&!(CLASH[x]&&CLASH[x]===col)),Sk=SK; // Pip's wrong guess is always one of the shown choices
- V={n,col,shape,let_,idLet,lOpts,pname,fw,addA,addB,mix,sideShape,aft:aftA};
+ V={n,col,shape,let_,idLet,lOpts,pname,fw,addA,addB,mix,msrc,sideShape,aft:aftA};
  V.tok={Friend:Sk.name,kind:Sk.kind,item:Sk.item,items:Sk.items,Item:cap(Sk.item),Items:cap(Sk.items),he:Sk.he,He:cap(Sk.he),his:Sk.his,His:cap(Sk.his),him:Sk.him,goal:NUMW[GOAL],Goal:cap(NUMW[GOAL]),
   n:String(n),num:NUMW[n],Num:cap(NUMW[n]),numcount:cap(NUMW.slice(1,n+1).join(', ')),
   col,Col:cap(col),colLike:COLS[col].like,colHint:COLS[col].hint,colMayil:(Sk.name==='Pip'&&PIPMAY[col])||COLS[col].may,colGuess:guessPool.length?pick(guessPool):pick(Object.keys(COLS),col),colOpts:optsTxt(cOpts),
@@ -74,7 +74,7 @@ function makeRun(){
   pname,Pname:cap(pname),pHint:PICH[pname]||'',picOpts:cap(optsTxt(pOpts)),
   aftA:NUMW[aftA],AftA:cap(NUMW[aftA]),aftB:NUMW[aftA+1],AftB:cap(NUMW[aftA+1]),aftOpts:optsTxt(aOpts,x=>NUMW[x]),aftCount:cap(NUMW.slice(Math.max(1,aftA-2),aftA+2).join(', ')),
   addA:NUMW[addA],addB:NUMW[addB],addS:NUMW[sum],n_sum:String(sum),AddS:cap(NUMW[sum]),addOpts:optsTxt(addOpts,x=>NUMW[x]),addCount:cap(NUMW.slice(addA,sum+1).join(', ')),
-  mixA:mix[0],mixB:mix[1],mixC:mix[2],MixC:cap(mix[2]),mixOpts:optsTxt(mixOpts),mixLike:COLS[mix[2]].like,
+  mixA:mix[0],mixB:mix[1],mixC:mix[2],MixC:cap(mix[2]),mixSrc:msrc,mixOpts:optsTxt(mixOpts),mixLike:COLS[mix[2]].like,
   sideShape,SideShape:cap(sideShape),aSide:an(sideShape),sideN:NUMW[sideN],SideN:cap(NUMW[sideN]),sideOpts:optsTxt(sideOpts,x=>NUMW[x]),sideCount:cap(NUMW.slice(1,sideN+1).join(', ')),
   fw,Fw:cap(fw),fLet,fOpts:optsTxt(fOpts)};
  const run=JSON.parse(JSON.stringify(EPD.nodes).replace(/\{(\w+)\}/g,(m,k)=>k in V.tok?String(V.tok[k]).replace(/"/g,''):m));
@@ -109,7 +109,7 @@ function boardFor(node){
  if(b==='fw')return bigSVG(PIC['p'+V.fw]);
  if(b==='sides')return bigSVG(PIC['s'+V.sideShape]);
  if(b==='add')return `<div style="display:flex;align-items:center;justify-content:center;gap:1.5%;height:55%;width:100%">${rowOf(V.addA,feathers)}${sign('+')}${rowOf(V.addB,feathers+V.addA)}</div>`;
- if(b==='mix')return `<div style="display:flex;align-items:center;justify-content:center;gap:4%;height:60%;width:100%">${blob(V.mix[0])}${sign('+')}${blob(V.mix[1])}${sign('=')}${sign('?')}</div>`;
+ if(b==='mix')return `<div style="display:flex;align-items:center;justify-content:center;gap:4%;height:60%;width:100%"><img src="art/friends/feather-${V.msrc}.webp" alt="" style="height:100%;margin-right:3%">${blob(V.mix[0])}${sign('+')}${blob(V.mix[1])}${sign('=')}${sign('?')}</div>`;
  if(b==='lock')return `<div style="height:90%;aspect-ratio:1">${svgw('<rect x="10" y="30" width="80" height="64" rx="10" fill="#c98a2b"/><path d="M30 30 V18 Q50 0 70 18 V30" stroke="#8a5a1a" stroke-width="8" fill="none"/><g transform="translate(30 42) scale(.4)">'+SHAPES[V.shape].svg+'</g>').replace('<svg','<svg style="height:100%"')}</div>`;
  return b?(BOARD[b]||''):'';
 }

@@ -598,7 +598,7 @@
    "steps": [
     [
      "m",
-     "Oh! This feather lost its color. It's all white!"
+     "Oh! This feather is {mixSrc}, but I want it {mixC}!"
     ],
     [
      "a",
