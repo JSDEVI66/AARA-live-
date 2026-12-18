@@ -26,7 +26,7 @@ $('#wGo').onclick=()=>{paintSetup();show('setup')};
 $('#s1Next').onclick=()=>{if(S.g)show('kid')};
 $('#s2Next').onclick=()=>{readNames('#kid');if(!S.lv){S.lv='4-5';save()}show('consent')};
 $('#s3Next').onclick=()=>{if(!S.consent){S.consent='tap'}save();$('#watchStep').hidden=false;$('#s4Done').hidden=false;$('#watchBack').onclick=()=>show('consent');show('watch')};
-$('#s4Done').onclick=()=>{S.setupDone=1;save();goHome()};
+$('#s4Done').onclick=()=>{const first=!S.setupDone;S.setupDone=1;if(first&&!S.setupAt)S.setupAt=Date.now();save();if(first){try{track('setup')}catch(e){}show('ready')}else goHome()};
 const tvHelp=(back,w)=>{$('#watchStep').hidden=true;$('#watchBack').onclick=back;$('#s4Done').hidden=true;
  if(w)$$('.how details').forEach(d=>d.open=d.id==='w-'+w);show('watch')};
 
@@ -195,7 +195,7 @@ const TAGS={'ep02':['Counting','Colors','Shapes'],'ep01':['Counting','Shapes','C
 const epTags=e=>TAGS[(e.file.match(/^(ep\d+)/)||[])[1]]||[];
 let TAGF='';
 const epNo=e=>{const m=/ep0*(\d+)/.exec(e.file);return m?+m[1]:0};
-const epCard=(e,big)=>`<button data-e="${EPS.indexOf(e)}"><span class="ek">${epArt(e)}</span><span class="epn">Episode ${epNo(e)}</span>${e.nu?'<span class="newb">✨ New this week</span>':''}<b>${esc(e.title)}</b><span class="who">${esc(epWho(e))}</span><span class="small">Ages ${e.lv.replace('-','–')}${e.lv===(S.lv||'4-5')?' · your child\'s age':''}</span>${big?`<span class="small">${esc(e.about)}</span>`:''}${big?`<span class="tags">${epTags(e).map(t=>`<i>${esc(t)}</i>`).join('')}</span>`:''}${big?`<span class="go">${SEL?'▶ Play':'▶ Play today\'s show'}</span>`:''}</button>`;
+const epCard=(e,big)=>`<button data-e="${EPS.indexOf(e)}"><span class="ek">${epArt(e)}</span><span class="epn">Game ${epNo(e)}</span>${e.nu?'<span class="newb">✨ New this week</span>':''}<b>${esc(e.title)}</b><span class="who">${esc(epWho(e))}</span><span class="small">Ages ${e.lv.replace('-','–')}${e.lv===(S.lv||'4-5')?' · your child\'s age':''}</span>${big?`<span class="small">${esc(e.about)}</span>`:''}${big?`<span class="tags">${epTags(e).map(t=>`<i>${esc(t)}</i>`).join('')}</span>`:''}${big?`<span class="go">${SEL?'▶ Play':'▶ Play today\'s game'}</span>`:''}</button>`;
 function paintEps(){const f=featEp();
  $('#epFeat').innerHTML=epCard(f,1);
  const all=[...new Set(EPS.flatMap(epTags))].sort();
