@@ -25,6 +25,16 @@
      ]
     ],
     [
+     "m",
+     [
+      "Ah... ah... AH-CHOO!"
+     ]
+    ],
+    [
+     "sfx",
+     "sneeze"
+    ],
+    [
      "act",
      "sneeze"
     ],
@@ -210,8 +220,8 @@
      {
       "key": "hunt",
       "prompt": [
-       "Where should we look first, {name}? In the big tree, or in the flower bushes?",
-       "Where are the feathers hiding? Up in the big tree, or down in the flower bushes?"
+       "Where should we look first, {name}? In the big tree, or in the flower bushes? Choose one!",
+       "Where are the feathers hiding? Up in the big tree, or down in the flower bushes? Choose one!"
       ],
       "opts": [
        {
@@ -844,8 +854,8 @@
      {
       "key": "cross",
       "prompt": [
-       "How should we cross the pond, {name}? Fly on a feather glider, or hop on the lily pads?",
-       "Feather glider or lily pads, {name}? Which one?"
+       "How should we cross the pond, {name}? Fly on a feather glider, or hop on the lily pads? Choose one!",
+       "Feather glider or lily pads, {name}? Which one? Choose one!"
       ],
       "opts": [
        {
@@ -910,6 +920,10 @@
    "scene": "pond",
    "board": "Lt",
    "steps": [
+    [
+     "a",
+     "Shh, listen! A feather is hiding next to a picture. Let's find it by listening to the first sound!"
+    ],
     [
      "m",
      "{letMayil}"

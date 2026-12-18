@@ -64,3 +64,12 @@ async function actPatch(){
  g.animate([{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'translateY(0)'}],{duration:600,easing:'ease-out'});sfx('pop');await sleep(700)}
 async function actPatchOff(){const g=document.getElementById('patchg');if(!g)return;g.animate([{opacity:1},{opacity:0}],{duration:600,fill:'forwards'}).onfinish=()=>g.remove()}
 Object.assign(STAGE_ACTS,{sneeze:actSneeze,tailon:actTailOn,patch:actPatch,patchoff:actPatchOff});
+/* ---- big sneeze sound (Aa-choo!): a quick rising "ahh" then a loud puff ---- */
+(()=>{const _sfx=sfx;sfx=function(name){
+ if(name!=='sneeze')return _sfx.apply(this,arguments);
+ try{const A=actx=actx||new (window.AudioContext||window.webkitAudioContext)(),t=A.currentTime+.02,out=A.createGain();out.gain.value=.6;out.connect(A.destination);
+  const o=A.createOscillator(),g=A.createGain();o.type='triangle';o.frequency.setValueAtTime(380,t);o.frequency.exponentialRampToValueAtTime(900,t+.35);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.12);g.gain.exponentialRampToValueAtTime(.0001,t+.4);o.connect(g).connect(out);o.start(t);o.stop(t+.45);
+  const nb=A.createBuffer(1,A.sampleRate*1.2,A.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+  const s=A.createBufferSource(),f=A.createBiquadFilter(),gn=A.createGain();s.buffer=nb;f.type='bandpass';f.Q.value=.8;f.frequency.setValueAtTime(2600,t+.42);f.frequency.exponentialRampToValueAtTime(500,t+1.0);
+  gn.gain.setValueAtTime(.0001,t+.4);gn.gain.exponentialRampToValueAtTime(.9,t+.46);gn.gain.exponentialRampToValueAtTime(.0001,t+1.1);s.connect(f).connect(gn).connect(out);s.start(t+.4);s.stop(t+1.2)}catch(e){}
+}})();
