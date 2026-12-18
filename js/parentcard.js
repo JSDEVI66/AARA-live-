@@ -3,3 +3,6 @@
 const TIP0=$('#tipText')?$('#tipText').textContent:'';
 const _finishPC=finish;
 finish=async function(){const r=await _finishPC.apply(this,arguments);try{const t=$('#tipText');if(t)t.textContent=(EPD&&EPD.tip)||TIP0}catch(e){}return r};
+
+/* Play again: same game, a little harder and shuffled (replay logic lives in ladder.js) */
+(function(){const b=$('#againBtn');if(b)b.onclick=()=>{try{unlockAudio()}catch(e){}play()}})();

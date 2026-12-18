@@ -17,9 +17,12 @@ let _trkRun=0;
 const _boardForS=boardFor;
 boardFor=function(node){const r=_boardForS.apply(this,arguments);try{if(_trkRun&&node&&node.id){_trkRun.nid=String(node.id).replace(/[^a-z0-9_]/gi,'').slice(0,24);_trkRun.i=RUNLIST.indexOf(node);_trkRun.n=RUNLIST.length}}catch(e){}return r};
 setInterval(()=>{try{if(_trkRun&&$('#stage').classList.contains('on')&&!paused&&!document.hidden)_trkRun.act=(_trkRun.act||0)+1}catch(e){}},1000);
-const prog=()=>_trkRun?{nid:_trkRun.nid||'',i:Math.max(0,_trkRun.i|0),n:_trkRun.n|0,sec:_trkRun.act|0}:{};
+/* time to first answer: watch seconds until the child first answers a question (tap or voice) */
+const _listenS=listen;
+listen=function(q,ms){const p=_listenS.apply(this,arguments);try{p.then(r=>{if(_trkRun&&_trkRun.fa==null&&r&&(r.kind==='right'||r.kind==='wrong'))_trkRun.fa=_trkRun.act|0})}catch(e){}return p};
+const prog=()=>_trkRun?Object.assign({nid:_trkRun.nid||'',i:Math.max(0,_trkRun.i|0),n:_trkRun.n|0,sec:_trkRun.act|0},_trkRun.fa==null?{}:{fa:_trkRun.fa}):{};
 const _playT=play;
-play=function(){_trkRun={t0:Date.now(),sent:0,act:0};track('start');return _playT.apply(this,arguments)};
+play=function(){_trkRun={t0:Date.now(),sent:0,act:0};track('start');if(S.setupAt&&!S.fgDone){S.fgDone=1;save();track('first',{sec:Math.max(0,Math.min(604800,Math.round((Date.now()-S.setupAt)/1000)))})}return _playT.apply(this,arguments)};
 const _finishT=finish;
 /* finish = got to the end; stop = a parent or child pressed End / Start again; err = the show hit an error and ended itself; left = page closed or refreshed mid-show */
 finish=async function(done){const run=_trkRun,hf0=((S.hi5||{})[EPD.id])||0,p=prog(),ended=quit;

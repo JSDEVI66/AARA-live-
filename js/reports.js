@@ -23,12 +23,12 @@ function openReports(){
  const H=S.hist||[],wk=Date.now()-7*864e5,W=H.filter(h=>h.d>=wk);
  $('#repTitle').textContent=S.name.trim()?`Reports for ${S.name.trim()}`:'Reports';
  const two=/&/.test(S.name);
- if(!H.length){$('#repBody').innerHTML=`<div class="box">No shows played yet. After your child plays a show, you'll see here what they practiced and how it went.</div>`;show('reports');return}
+ if(!H.length){$('#repBody').innerHTML=`<div class="box">No games played yet. After your child plays a game, you'll see here what they practiced and how it went.</div>`;show('reports');return}
  const G=RGROUPS.map(([n,re,tip])=>{const q=H.flatMap(h=>h.q).filter(([s])=>re.test(s));const v=q.length?q.reduce((a,[,r])=>a+(RSCORE[r]||0),0)/q.length:0;return {n,tip,c:q.length,v}}).filter(g=>g.c);
  const weak=G.filter(g=>g.c>=2).sort((a,b)=>a.v-b.v)[0]||G[0];
  const sum=(A,k)=>A.reduce((a,h)=>a+h[k],0);
  $('#repBody').innerHTML=
-  `<div class="rgrid"><div class="box"><div class="n">${W.length}</div>shows this week</div><div class="box"><div class="n">${sum(W,'m')}</div>minutes this week</div><div class="box"><div class="n">${H.length}</div>shows in all</div><div class="box"><div class="n">${sum(H,'m')}</div>minutes in all</div></div>`+
+  `<div class="rgrid"><div class="box"><div class="n">${W.length}</div>games this week</div><div class="box"><div class="n">${sum(W,'m')}</div>minutes this week</div><div class="box"><div class="n">${H.length}</div>games in all</div><div class="box"><div class="n">${sum(H,'m')}</div>minutes in all</div></div>`+
   `<h2>Skills practiced</h2>`+G.map(g=>`<div class="skill"><b>${esc(g.n)}</b><span class="st">${stars(g.v)}</span><span class="small">${sWord(g.v)} · practiced ${g.c} time${g.c>1?'s':''}</span></div>`).join('')+
   `<p class="small">Stars show how often the first answer was right. More practice, more stars. It is not a test.</p>`+
   (weak?`<div class="box tip"><b>Try next at home</b><br>${esc(weak.tip)}</div>`:'')+

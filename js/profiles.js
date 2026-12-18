@@ -13,7 +13,7 @@ function pfRemove(id){if(id===S.cur){const o=Object.keys(S.P).find(x=>x!==id&&((
 const pfAge=l=>l?'Ages '+l.replace('-','–'):'';
 function showWho(){
  const L=pfList(),stars=p=>(p.hist||[]).filter(h=>h.done).length;
- $('#whoList').innerHTML=L.map(p=>`<div class="wtile"><button data-k="${p.id}" class="wbtn"><img src="art/aara/${p.g==='boy'?'boy':'girl'}-happy.webp" alt=""><b>${esc((p.name||'').trim()||'Friend')}</b><span class="small">${esc(pfAge(p.lv))}</span><span class="small">⭐ ${stars(p)} ${stars(p)===1?'show':'shows'} finished</span></button>${L.length>1?`<button class="ghost wx" data-x="${p.id}" aria-label="Remove ${esc(p.name||'profile')} (parents)">Remove</button>`:''}</div>`).join('')+
+ $('#whoList').innerHTML=L.map(p=>`<div class="wtile"><button data-k="${p.id}" class="wbtn"><img src="art/aara/${p.g==='boy'?'boy':'girl'}-happy.webp" alt=""><b>${esc((p.name||'').trim()||'Friend')}</b><span class="small">${esc(pfAge(p.lv))}</span><span class="small">⭐ ${stars(p)} ${stars(p)===1?'game':'games'} finished</span></button>${L.length>1?`<button class="ghost wx" data-x="${p.id}" aria-label="Remove ${esc(p.name||'profile')} (parents)">Remove</button>`:''}</div>`).join('')+
   `<div class="wtile"><button class="wbtn wadd" id="whoAdd"><i>＋</i><b>Add a child</b></button></div>`;
  show('who')}
 document.addEventListener('click',e=>{
