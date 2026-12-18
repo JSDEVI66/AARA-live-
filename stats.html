@@ -19,6 +19,15 @@ async function where(sa){const o=await order(),keys=Object.keys(sa).sort();if(!k
   const ids=info.ids.filter(i=>sc[i]).concat(Object.keys(sc).filter(i=>!info.ids.includes(i)));
   h+=T(info.t,[['Step','Scene','Ended early','Closed/refreshed','Error'],...ids.map(i=>[info.ids.indexOf(i)+1||'?',i,sc[i].stop||0,sc[i].left||0,sc[i].err||0])])}
  return h}
+const PN={'01':'1 Number Town friends','02':'2 Count and colour','03':'3 Pip','04':'4 Aara girl','05':'5 Aara boy','06':'6 Bunny','07':'7 Ziggy','08':'8 Jumbo','09':'9 Luna','10':'10 Rusty','11':'11 Tukku','12':'12 Aara together','all':'All 12 pages (one PDF)'};
+function printT(p){if(!p.v&&!Object.keys(p.dl||{}).length)return '<h2>Printables</h2><p class="small">No printables visits yet.</p>';
+ const dl=p.dl||{},pr=p.pr||{},sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
+ const days=Object.entries(p.day||{}).sort().reverse().slice(0,14);
+ return '<h2>Printables</h2><div class="card"><b>'+(p.v||0)+'</b> page visits · <b>'+sum(dl)+'</b> downloads · <b>'+sum(pr)+'</b> prints</div>'+
+  T('Per sheet',[['Sheet','Downloaded','Printed'],...Object.keys(PN).map(k=>[PN[k],dl[k]||0,pr[k]||0])])+
+  T('Printables: where visitors came from',sorted(p.src||{}))+
+  T('Printables: last 14 days',[['Day','Visits','Downloads','Prints'],...days.map(([k,v])=>[k,v[0],v[1],v[2]])])+
+  '<p class="small">Anonymous totals only. A visit counts once per browser session.</p>'}
 const $=i=>document.getElementById(i);
 async function load(tok,remember){$('out').textContent='Loading…';
  try{const r=await fetch('/api/stats?t='+encodeURIComponent(tok),{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();
@@ -28,6 +37,7 @@ async function load(tok,remember){$('out').textContent='Loading…';
    T('Episodes',[['Episode','Started','Finished','Ended early (End pressed)','Closed or refreshed','Show error','High-fives','Avg min, finished','Avg min, quit early','Devices that replayed'],...Object.entries(d.ep).sort().map(([k,v])=>[k,v.start,v.finish,v.stop,v.left||0,v.err||0,v.hf,avg(v.finSec,v.finN),avg(v.stopSec+0,v.stopN),v.repeatDevices])])+
    '<p class="small">Quit early = End, closed or refreshed or error. Minutes count only time actually watching (pauses and hidden tab excluded). Data with scene info starts from the Dec 14 update; older stops have no scene.</p>'+
    await where(d.stopAt||{})+
+   printT(d.print||{})+
    T('Teachers interested ('+d.teachers.length+')',d.teachers.map(t=>[t.d,t.n,t.e,t.p,t.g,t.m]))}
  catch(e){localStorage.removeItem(K);$('login').hidden=false;$('bar').hidden=true;$('out').textContent='Could not load. Check the token and that STATS-SETUP.md is done.'}}
 $('go').onclick=()=>load($('t').value,true);
