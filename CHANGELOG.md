@@ -7,6 +7,9 @@ Newest first. Every change gets a line here.
 
 - New voices for the other episodes (Aara + remaining friends). Episode 1 done; the rest wait for clips.
 
+## Dec 17 (Christmas Dinner v10, Gemini review)
+- Aara Jungle: subtitles at the bottom now sit on a dark pill (like the song lyrics); the Episode badge no longer overlaps the Taps-only tag. No more tap-the-presents: presents stay beside each friend to take home. Santa just steps side to side while dancing.
+
 ## Dec 17 (Christmas Dinner v4, Aara Jungle)
 - New long rectangular table scene (art/jungle/scene3.webp): all friends sit in one row behind it, legs hidden. Food laid out on the table top.
 - Fix round: Aara wears a Santa hat, food sits fully on the table top, friends eat one after another (about 30 s, calm lines like "the turkey is so juicy"), Santa carries the bag on his shoulder and the gifts come out of it.

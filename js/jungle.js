@@ -96,8 +96,8 @@ async function santaDance(){const c=chars.santa,y=99;sdOn=true;notes('santa',1);
  const bo=c.animate([{translate:'-50% 0'},{translate:'-50% -9%'},{translate:'-50% 0'}],{duration:540,iterations:Infinity,easing:'ease-out'});
  const wo=c.animate([{rotate:'-7deg'},{rotate:'7deg'},{rotate:'-7deg'}],{duration:1080,iterations:Infinity,easing:'ease-in-out'});
  const pt=setInterval(()=>{if(sdOn)setP('santa',f++%2?'wave':'talk')},380);
- (async()=>{const path=[64,56,48,56,64,56];let i=0;while(sdOn){const x=path[i++%path.length],x0=c._x;
-   const a=c.animate([{left:x0+'%'},{left:x+'%'}],{duration:2400,fill:'forwards',easing:'ease-in-out'});await a.finished.catch(()=>{});if(!sdOn)break;a.cancel();place('santa',x,y,c.style.scale||1)}})();
+ (async()=>{const path=[58,52];let i=0;while(sdOn){const x=path[i%path.length],x0=c._x,du=i++===0?2200:750;
+   const a=c.animate([{left:x0+'%'},{left:x+'%'}],{duration:du,fill:'forwards',easing:'ease-in-out'});await a.finished.catch(()=>{});if(!sdOn)break;a.cancel();place('santa',x,y,c.style.scale||1)}})();
  return async()=>{sdOn=false;clearInterval(pt);notes('santa',0);bo.cancel();wo.cancel();c.getAnimations().forEach(a=>a.cancel());setP('santa','wave');
   c.classList.add('leaving');await walkTo('santa',c._x,132,2800);c.style.display='none'}}
 let sdOn=false;

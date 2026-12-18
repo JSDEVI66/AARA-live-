@@ -438,3 +438,8 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 
 .jspot{position:absolute;translate:-50% -50%;z-index:660;pointer-events:none;background-image:url(../art/jungle/scene5.webp);background-repeat:no-repeat;clip-path:ellipse(50% 50%)}
 .jglow{position:absolute;translate:-50% -50%;z-index:665;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(255,240,120,0) 55%,rgba(255,240,120,.8) 78%,rgba(255,240,120,0) 100%)}
+/* jungle: readable subtitle pill + badge clear of the Taps-only tag */
+#stage.jg #cap{background:#2b1b5acc;border-radius:22px;padding:.25em .9em;width:auto;max-width:90%;min-height:0;text-shadow:none;bottom:2.5%}
+#stage.jg #cap:empty{display:none}
+#stage.jg #cap .who{color:#ffe27a}
+.jgbadge{left:14%!important}
