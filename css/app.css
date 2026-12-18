@@ -471,3 +471,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 @media(max-width:700px){#sumBody>.box:not(.rate){flex-basis:100%}}
 @media(max-height:820px),(max-width:700px){#sumBody>.box:not(.rate){display:none!important}}
 @media(max-height:1100px){#sumBody p.small{display:none}}
+/* "All set!" screen: stays on one screen on short phones even with the email box */
+#ready .col{gap:6px}
+@media(max-height:560px){#ready h1{font-size:1.3rem;margin:.1em 0}#ready>.col>p{display:none}#ready .bigplay{font-size:1.2rem;padding:.4em 1.2em}#mailBox{padding:6px 10px}#mailBox>p.small:first-of-type{display:none}#mailBox .row{margin:2px 0}#mailMsg{margin:2px 0}#ready .row{margin-top:2px}}
