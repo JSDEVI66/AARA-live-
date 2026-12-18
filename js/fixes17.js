@@ -6,7 +6,7 @@
 'use strict';
 const FILLERS=Array.from({length:10},(_,i)=>'audio/filler/f'+String(i+1).padStart(2,'0')+'.mp3'); // shared soft music bits (Gemini), rotate across all games
 let _msStop=null,_fillerN=0;
-const MOVEMUS={boing:'audio/moves/jump.mp3',flap:'audio/moves/fly.mp3',whoosh:'audio/moves/fly.mp3'}; // Gemini bits for jumping (boing), spinning (groove), flapping and gliding (flap, whoosh)
+const MOVEMUS={boing:'audio/moves/jump.mp3',flap:'audio/moves/fly.mp3',whoosh:'audio/moves/fly.mp3',groove:'audio/filler/f04.mp3'}; // Gemini bits for jumping (boing), spinning (groove), flapping and gliding (flap, whoosh)
 function msCtx(){actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx}
 function msKind(label){const b=String(label||'').toLowerCase();
  if(/^(wave|hello|hello!|salute|thank you)/.test(b))return'twinkle';
