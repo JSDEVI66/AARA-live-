@@ -267,7 +267,7 @@
     ],
     [
      "a",
-     "Next door live the uncles. They are retired, so they have lots of time to play! This is Uncle Four, with his flat cap and mustache."
+     "Next door live the uncles. They are retired, so they have lots of time to play! This is Uncle Four, with his brown hat and mustache."
     ],
     [
      "n",
@@ -794,7 +794,7 @@
    "pics": 1
   },
   {
-   "id": "ambulance",
+   "id": "medvan",
    "skill": null,
    "scene": "tree",
    "steps": [
@@ -804,51 +804,38 @@
     ],
     [
      "a",
-     "Here comes Eight, never late! Eight drives the helper van, carefully, to the park."
+     "Here comes Eight, never late! Eight brings the medical van to the park."
     ],
     [
      "a",
-     "A helper van is a special car that helps people when they get a little hurt."
+     "A medical van is a special car that brings helpers who can look after people when they get a little hurt."
     ],
     [
      "sfx",
      "ding"
     ],
     [
-     "move",
-     "Drive!",
-     "Hands on the wheel and steer like Eight",
-     6,
-     [
-      "Drive like Eight! Hands on the wheel... turn, turn!"
-     ]
-    ],
-    [
      "n",
      8,
-     "Hello, Two! I'm Eight, the helper van driver. Hop in. I'll drive carefully."
-    ],
-    [
-     "a",
-     "Eight helps Two into the helper van, very gently. Two holds Three's hand. He feels brave."
+     "Hello, Two! I'm Eight, the medical van driver. Don't worry. Nine and Ten are here to help you."
     ]
    ],
-   "showact": "drive"
+   "show": [
+    8,
+    9,
+    10
+   ]
   },
   {
    "id": "doctor",
    "kind": "q7",
    "gen": "fixed",
    "skill": "What comes after 9",
-   "scene": "pond",
+   "scene": "tree",
    "steps": [
     [
-     "act",
-     "repaint"
-    ],
-    [
      "a",
-     "At the hospital, Doctor Nine takes a careful look."
+     "Doctor Nine and Nurse Ten step out of the medical van, right here in the park."
     ],
     [
      "n",
@@ -862,7 +849,7 @@
     ],
     [
      "a",
-     "And here comes the nurse. The nurse is the number right after nine!"
+     "Nurse Ten is helping too. Her number comes right after nine!"
     ],
     [
      "ask",
@@ -877,11 +864,7 @@
       "onRight": [
        [
         "a",
-        "Ten! {praise} Here comes Nurse Ten!"
-       ],
-       [
-        "act",
-        "nursein"
+        "Ten! {praise} Nurse Ten!"
        ],
        [
         "n",
@@ -895,7 +878,7 @@
        [
         "n",
         10,
-        "Don't be afraid of the hospital. It's a good place where people help you get better soon."
+        "Don't be afraid of the hospital. It's where I work, and it's a good place where people help you get better soon."
        ],
        [
         "n",
@@ -925,10 +908,6 @@
         "It's ten! Seven, eight, nine, ten."
        ],
        [
-        "act",
-        "nursein"
-       ],
-       [
         "n",
         10,
         "Here is a bandage with stars on it. Hold still, Two. There!"
@@ -940,7 +919,7 @@
        [
         "n",
         10,
-        "Don't be afraid of the hospital. It's a good place where people help you get better soon."
+        "Don't be afraid of the hospital. It's where I work, and it's a good place where people help you get better soon."
        ],
        [
         "get",
@@ -953,6 +932,7 @@
    ],
    "show": [
     9,
+    10,
     2
    ],
    "ans": 10,
@@ -965,11 +945,11 @@
   {
    "id": "brave",
    "skill": null,
-   "scene": "pond",
+   "scene": "tree",
    "steps": [
     [
      "a",
-     "Two is all better now, and he runs back to join his friends."
+     "Two was scared, but he asked for help. That is brave!"
     ],
     [
      "m",
@@ -981,6 +961,15 @@
      "Show your strong brave arms",
      4,
      "Make strong arms like Two! Brave, brave, brave!"
+    ],
+    [
+     "a",
+     "Two sits on the bench to rest his knee."
+    ],
+    [
+     "n",
+     5,
+     "Who wants ice pops? Let me call Eleven!"
     ]
    ]
   },
@@ -989,7 +978,7 @@
    "kind": "q7",
    "gen": "fixed",
    "skill": "Counting 2 ice pops",
-   "scene": "gate",
+   "scene": "tree",
    "steps": [
     [
      "sfx",
@@ -1003,10 +992,6 @@
      "n",
      11,
      "Delivery for Number Town! Ice pops, nice and cold!"
-    ],
-    [
-     "a",
-     "Eleven gives an ice pop to One, and one to Two."
     ],
     [
      "ask",
@@ -1067,7 +1052,7 @@
   {
    "id": "popsout",
    "skill": null,
-   "scene": "gate",
+   "scene": "tree",
    "steps": [
     [
      "act",
@@ -1094,7 +1079,7 @@
     ],
     [
      "a",
-     "Eleven hands out the ice pops, one for each friend."
+     "Everyone sits under the big tree and eats ice pops. Two sits on the bench."
     ],
     [
      "m",
@@ -1114,7 +1099,7 @@
    "kind": "q7",
    "gen": "fixed",
    "skill": "Counting the helpers",
-   "scene": "pond",
+   "scene": "tree",
    "steps": [
     [
      "a",
@@ -1209,7 +1194,7 @@
   {
    "id": "singalong",
    "skill": null,
-   "scene": "pond",
+   "scene": "tree",
    "steps": [
     [
      "act",
@@ -1252,18 +1237,15 @@
   {
    "id": "dance",
    "skill": null,
-   "scene": "pond",
+   "scene": "tree",
    "steps": [
     [
      "a",
-     [
-      "Everyone in Number Town is home safe. Time for a Number Town dance party!",
-      "Two's knee is all better. Dance party!"
-     ]
+     "Time for a Number Town dance party! Two stays on the bench and claps along."
     ],
     [
      "m",
-     "Dance with us, {name}! One, Two, Three, and the uncles too!"
+     "Dance with us, {name}! One, Three, and the uncles too!"
     ],
     [
      "dance",
@@ -1281,7 +1263,6 @@
    ],
    "show": [
     1,
-    2,
     3,
     4,
     5
@@ -1289,23 +1270,83 @@
    "showh": 55
   },
   {
-   "id": "bye",
+   "id": "pickup",
    "skill": null,
-   "scene": "pond",
+   "scene": "tree",
+   "show": [
+    7,
+    13,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
    "steps": [
     [
      "a",
-     "What a day in Number Town, {name}! The park, the swings, a little bump, and lots of helpers."
+     "Look! Mom Seven and Dad Thirteen came to the park to pick up the kids!"
     ],
     [
      "n",
      7,
-     "We're home from work! Did you have fun at the park?"
+     "Hello, everyone! Did you have fun at the park?"
+    ],
+    [
+     "n",
+     13,
+     "Two, what is that star on your knee?"
+    ],
+    [
+     "n",
+     7,
+     "Oh dear! Did you get hurt?"
+    ],
+    [
+     "n",
+     4,
+     "Two tripped and scraped his knee. But Eight brought the medical van."
+    ],
+    [
+     "n",
+     5,
+     "Doctor Nine cleaned it, and Nurse Ten put on a star bandage. Two was very brave!"
     ],
     [
      "n",
      2,
-     "I was brave! I got a star bandage!"
+     "It doesn't hurt anymore!"
+    ],
+    [
+     "n",
+     7,
+     "Thank you, uncles, and thank you, helpers! We are so proud of you, Two."
+    ],
+    [
+     "n",
+     7,
+     "Remember, Two, we can have fun at the park, but we play with care. No running too fast."
+    ],
+    [
+     "n",
+     2,
+     "OK, Mom! I'll be careful."
+    ],
+    [
+     "n",
+     13,
+     "Come on, kids. Time to go home. Wave goodbye!"
+    ]
+   ]
+  },
+  {
+   "id": "bye",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "a",
+     "What a day in Number Town, {name}! The park, the swings, a little bump, and lots of helpers."
     ],
     [
      "n",
@@ -1333,11 +1374,9 @@
     ]
    ],
    "show": [
-    7,
     1,
     2,
-    3,
-    13
+    3
    ]
   }
  ]
