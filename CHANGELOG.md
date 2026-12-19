@@ -2,6 +2,9 @@
 
 Newest first. Every change gets a line here.
 
+## Dec 19 (email signup fix)
+- The hidden anti-spam box was called "website", which Chrome can autofill, so a real signup could be silently dropped. Renamed it so it is never autofilled.
+
 ## Dec 19 (stats page)
 - Stats page now lists each parent email with its date (owner only), not just the count.
 
