@@ -1111,13 +1111,25 @@
     [
      "m",
      [
-      "Aara... don't move. It's ON YOUR HEAD! Stuck right in your hair, next to your halo!",
-      "Aara! Look in the water! Your reflection... there's a feather on your head!"
+      "Aara... don't move. It's ON YOUR HEAD! Stuck right in your hair, next to your halo! Pat your head, Aara!",
+      "Aara! Look in the water! Your reflection... there's a feather on your head! Pat your head, Aara!"
      ]
     ],
     [
+     "act",
+     "pathead"
+    ],
+    [
      "a",
-     "What? It was on my head the whole time? Ha ha ha! Silly me!"
+     "What? It was on my head the whole time? Ha ha ha! Silly me! Here you go, Pip!"
+    ],
+    [
+     "act",
+     "headtopip"
+    ],
+    [
+     "m",
+     "Thank you, Aara! Now I have all eleven!"
     ],
     [
      "sfx",
@@ -1129,10 +1141,6 @@
      "Pat your head and look for a feather",
      3,
      "Pat your head! Do YOU have a feather up there? Check! Ha ha!"
-    ],
-    [
-     "act",
-     "nohead"
     ]
    ]
   },

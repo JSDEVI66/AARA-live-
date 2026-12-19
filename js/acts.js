@@ -65,6 +65,22 @@ function actHeadFeather(){const a=$('#aara');let h=a.querySelector('#hfeather');
  h.animate([{opacity:0,transform:'translateY(-30px)'},{opacity:1,transform:'translateY(0)'}],{duration:500,easing:'ease-out'});
  h.animate([{transform:'rotate(0deg)'},{transform:'rotate(4deg)'},{transform:'rotate(-3deg)'},{transform:'rotate(0deg)'}],{duration:1400,delay:500,iterations:3});
  h.style.transformBox='fill-box';h.style.transformOrigin='50% 100%'}
+
+async function actPatHead(){const a=$('#aara');if(!a)return;
+ const h=a.querySelector('#hfeather');
+ for(let i=0;i<3;i++){if(typeof setPose==='function')setPose('wave');
+  a.animate([{transform:'translateY(0)'},{transform:'translateY(2.5%)'},{transform:'translateY(0)'}],{duration:420,easing:'ease-in-out'});
+  if(h)h.animate([{transform:'rotate(0deg)'},{transform:'rotate(9deg)'},{transform:'rotate(-6deg)'},{transform:'rotate(0deg)'}],{duration:420});
+  sfx('pop');await sleep(480);if(typeof setPose==='function')setPose('think');await sleep(160)}
+ if(typeof setPose==='function')setPose('happy')}
+async function actHeadToPip(){const a=$('#aara'),h=a&&a.querySelector('#hfeather');if(!h)return;
+ const hb=h.getBoundingClientRect(),m=$('#mayil').getBoundingClientRect(),sc=$('#scene').getBoundingClientRect(),k=1600/sc.width;
+ const x0=(hb.left+hb.width/2-sc.left)*k,y0=(hb.top+hb.height/2-sc.top)*k,x1=(m.left+m.width*.5-sc.left)*k,y1=(m.top+m.height*.3-sc.top)*k;
+ h.remove();
+ const fg=sceneG('hfly',`<g class="hf" transform="translate(0 0)"><g transform="scale(1.8)">${FEATHER_SVG(58)}</g></g>`);
+ const g=fg.firstChild;
+ await new Promise(r=>{g.animate([{transform:`translate(${x0}px,${y0}px) rotate(30deg)`},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-90}px) rotate(-20deg)`,offset:.5},{transform:`translate(${x1}px,${y1}px) rotate(10deg)`}],{duration:1300,easing:'ease-in-out',fill:'forwards'}).onfinish=r});
+ sfx('pop');fg.remove();if(typeof setFPose==='function')setFPose('cheer')}
 function actNoHead(){const h=$('#aara #hfeather');if(!h)return;
  h.animate([{opacity:1,transform:'translate(0,0) rotate(0deg)'},{opacity:0,transform:'translate(40px,-60px) rotate(90deg)'}],{duration:600,fill:'forwards'}).onfinish=()=>h.remove()}
 
@@ -95,7 +111,7 @@ function actRoadOff(){const g=document.getElementById('roadg');if(g)g.remove()}
 async function actPopsOn(){NTPOP=1;ntRepaint();sfx('pop')}
 async function actPopsOff(){NTPOP=0;ntRepaint()}
 async function actClapN(n){await clapN(n||3)}
-const STAGE_ACTS={sqwink:actSqWink,swingson:actSwingsOn,swingsoff:actSwingsOff,scrape:actScrape,bandaid:actBandaid,roadon:async()=>actRoadOn(),roadoff:async()=>actRoadOff(),repaint:actRepaint,nursein:actNurseIn,popson:actPopsOn,popsoff:actPopsOff,clapn:actClapN,statue:actStatue,spinon:actSpinOn,spinoff:actSpinOff,bump:actBump,squirrel:actSquirrel,sqbow:actSqBow,sqout:actSqOut,headfeather:actHeadFeather,nohead:actNoHead};
+const STAGE_ACTS={pathead:actPatHead,headtopip:actHeadToPip,sqwink:actSqWink,swingson:actSwingsOn,swingsoff:actSwingsOff,scrape:actScrape,bandaid:actBandaid,roadon:async()=>actRoadOn(),roadoff:async()=>actRoadOff(),repaint:actRepaint,nursein:actNurseIn,popson:actPopsOn,popsoff:actPopsOff,clapn:actClapN,statue:actStatue,spinon:actSpinOn,spinoff:actSpinOff,bump:actBump,squirrel:actSquirrel,sqbow:actSqBow,sqout:actSqOut,headfeather:actHeadFeather,nohead:actNoHead};
 const _runStepsA=runSteps;
 runSteps=async function(steps,node){
  for(const s of steps){
