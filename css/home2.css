@@ -124,8 +124,8 @@ body:has(#home.h2.on),body:has(#series.on){background:linear-gradient(165deg,#2f
 @media(max-width:600px){#series .eps.serlist{grid-template-columns:1fr}}
 
 #home.h2 #today{flex-basis:100%;order:5;margin:0;font:500 14px Fredoka,Quicksand,sans-serif;opacity:.9}
-#home.h2 .t1 .open,#home.h2 .t3 .open{font-size:15px;padding:8px 14px;max-width:100%;white-space:normal;line-height:1.15}
-@media(min-width:980px){#home.h2 .t1 .open,#home.h2 .t3 .open{font-size:15.5px}}
+#home.h2 .t1 .open,#home.h2 .t2 .open,#home.h2 .t3 .open{font-size:15px;padding:8px 14px;max-width:100%;white-space:normal;line-height:1.15}
+@media(min-width:980px){#home.h2 .t1 .open,#home.h2 .t2 .open,#home.h2 .t3 .open{font-size:15.5px}}
 @media(max-width:600px){#home.h2 .tbtns{gap:8px;flex-wrap:nowrap}#home.h2 .tbtns button{font-size:14.5px;padding:8px 6px;white-space:nowrap;min-width:0}}
 
 /* no heading text inside the Jungle story (Synthia, Dec 19) */
@@ -133,3 +133,5 @@ body:has(#home.h2.on),body:has(#series.on){background:linear-gradient(165deg,#2f
 
 /* The Paused card must sit above the story board (Number Town numbers covered the Keep playing / End game buttons) */
 #pausecard,#lidcard{z-index:1500}
+
+#home.h2 .tile .open .nw{white-space:nowrap}
