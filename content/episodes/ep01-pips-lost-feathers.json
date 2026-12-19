@@ -157,70 +157,6 @@
    ]
   },
   {
-   "id": "letterid",
-   "kind": "letterid",
-   "skill": "Letter name: {IdLet}",
-   "scene": "tree",
-   "board": "Lid",
-   "steps": [
-    [
-     "a",
-     [
-      "Look, a sign on the tree with a big letter!",
-      "Oh, look! A big letter, carved on the tree!"
-     ]
-    ],
-    [
-     "m",
-     [
-      "I know this one... it's... let me think, I forgot! {name}, can you help?",
-      "Oh, oh, I know it! Wait... no, I don't! {name}, do you know?"
-     ]
-    ],
-    [
-     "ask",
-     {
-      "prompt": [
-       "{name}, what letter is this?",
-       "Which letter is it, {name}?"
-      ],
-      "right": [],
-      "wrongw": [],
-      "choices": [],
-      "onRight": [
-       [
-        "a",
-        "{praise} It's the letter {IdLet}!"
-       ],
-       [
-        "m",
-        "{IdLet}! Of course! You're so clever, {name}!"
-       ]
-      ],
-      "onWrong": [
-       [
-        "a",
-        "Look again carefully. Is it {letIdOpts}?"
-       ]
-      ],
-      "onSilence": [
-       [
-        "a",
-        "Is it {letIdOpts}? Say it, or tap it."
-       ]
-      ],
-      "reveal": [
-       [
-        "a",
-        "It's the letter {IdLet}! Say it with me. {IdLet}!"
-       ]
-      ],
-      "tries": 2
-     }
-    ]
-   ]
-  },
-  {
    "id": "pickhunt",
    "skill": null,
    "scene": "tree",
@@ -321,10 +257,7 @@
       "onRight": [
        [
         "a",
-        "{Num}! {praise} Let's clap {num} times."
-       ],
-       [
-        "clap"
+        "{Num}! {praise}"
        ],
        [
         "m",
@@ -405,10 +338,7 @@
       "onRight": [
        [
         "a",
-        "{Num}! {praise} Let's clap {num} times."
-       ],
-       [
-        "clap"
+        "{Num}! {praise}"
        ],
        [
         "m",
@@ -512,21 +442,6 @@
     [
      "act",
      "patchoff"
-    ],
-    [
-     "a",
-     "Let's hop for Pip, {name}! Hop, hop, hop!"
-    ],
-    [
-     "move",
-     "Hop!",
-     "Hop like a bunny",
-     5,
-     ""
-    ],
-    [
-     "m",
-     "Good hopping!"
     ]
    ]
   },
@@ -662,75 +577,6 @@
        [
         "a",
         "{mixA} and {mixB} make {mixC}! {mixLike}."
-       ],
-       [
-        "get",
-        1
-       ]
-      ],
-      "tries": 2
-     }
-    ]
-   ]
-  },
-  {
-   "id": "after",
-   "kind": "after",
-   "skill": "Number after {aftA}",
-   "scene": "tree",
-   "board": "after",
-   "steps": [
-    [
-     "sfx",
-     "pop"
-    ],
-    [
-     "m",
-     [
-      "Look! These feathers have numbers on them! This one says {aftA}. What number comes next?",
-      "Numbers on my feathers! First comes {aftA}... then what?"
-     ]
-    ],
-    [
-     "ask",
-     {
-      "prompt": [
-       "{name}, what number comes after {aftA}?",
-       "Which number comes right after {aftA}, {name}?"
-      ],
-      "right": [],
-      "wrongw": [],
-      "choices": [],
-      "onRight": [
-       [
-        "a",
-        "{AftB}! {praise} {AftA}, {aftB}!"
-       ],
-       [
-        "m",
-        "{AftB}! The next feather! Thank you!"
-       ],
-       [
-        "get",
-        1
-       ]
-      ],
-      "onWrong": [
-       [
-        "a",
-        "Count with me. {aftCount}... What comes after {aftA}?"
-       ]
-      ],
-      "onSilence": [
-       [
-        "a",
-        "Is it {aftOpts}? Say it, or tap it."
-       ]
-      ],
-      "reveal": [
-       [
-        "a",
-        "It's {aftB}! {AftA}, {aftB}. The next feather!"
        ],
        [
         "get",
@@ -932,80 +778,6 @@
    ]
   },
   {
-   "id": "letter",
-   "kind": "letter",
-   "skill": "Letter sound: {Let}",
-   "scene": "pond",
-   "board": "Lt",
-   "steps": [
-    [
-     "a",
-     "Shh, listen! A feather is hiding next to a picture. Let's find it by listening to the first sound!"
-    ],
-    [
-     "m",
-     "{letMayil}"
-    ],
-    [
-     "a",
-     "Yes! {Let} is the sound at the start of {lw1}, {lw2} and {lw3}. {letAct}"
-    ],
-    [
-     "move",
-     "{letBig}",
-     "{letSmall}",
-     4,
-     ""
-    ],
-    [
-     "ask",
-     {
-      "prompt": "Now, which one starts like {lw1} and {lw2}? {letOpts}?",
-      "right": [],
-      "wrongw": [],
-      "choices": [],
-      "onRight": [
-       [
-        "a",
-        "{Pic}! {praise} {Pic} starts with {Let}, just like {lw1}!"
-       ],
-       [
-        "m",
-        "And look, a feather was hiding next to the {pic}!"
-       ],
-       [
-        "get",
-        1
-       ]
-      ],
-      "onWrong": [
-       [
-        "a",
-        "Listen carefully. {lw1}, {lw2}... which one starts the same way? {letOpts}?"
-       ]
-      ],
-      "onSilence": [
-       [
-        "a",
-        "{letOpts}? Which one starts like {lw1}?"
-       ]
-      ],
-      "reveal": [
-       [
-        "a",
-        "{Pic}! {Pic} starts with {Let}, like {lw1} and {lw2}. And a feather was hiding next to it!"
-       ],
-       [
-        "get",
-        1
-       ]
-      ],
-      "tries": 2
-     }
-    ]
-   ]
-  },
-  {
    "id": "freeze",
    "skill": null,
    "scene": "pond",
@@ -1072,7 +844,8 @@
     ],
     [
      "count",
-     10
+     10,
+     ""
     ],
     [
      "act",
@@ -1138,13 +911,6 @@
     [
      "sfx",
      "pop"
-    ],
-    [
-     "move",
-     "Ha ha!",
-     "Pat your head and look for a feather",
-     3,
-     "Pat your head! Do YOU have a feather up there? Check! Ha ha!"
     ]
    ]
   },
@@ -1221,7 +987,7 @@
     ],
     [
      "a",
-     "Parents, try this at home: find three things that start with today's letter sound!"
+     "Parents, try this at home: count your fingers and toes together, up to twenty!"
     ]
    ]
   }
