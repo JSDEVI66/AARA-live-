@@ -388,3 +388,13 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 @media(max-width:700px){#sumBody>.box:not(.rate){flex-basis:100%}}
 @media(max-height:820px),(max-width:700px){#sumBody>.box:not(.rate){display:none!important}}
 @media(max-height:1100px){#sumBody p.small{display:none}}
+
+/* Pip jumps with Aara on hop/jump moves, same beat */
+#stage.mjump #aara,#stage.mjump #mayil{animation:mjump .55s ease-in-out infinite alternate!important}
+@keyframes mjump{from{transform:translateY(0)}to{transform:translateY(-9%)}}
+/* dance party: Aara and Pip jump together on the same beat */
+#stage.dancing #aara,#stage.dancing #aara:has(image.pose){animation:dJump var(--bt,.5s) ease-in-out infinite alternate!important}
+#stage.dancing #mayil{animation:dJump var(--bt,.5s) ease-in-out infinite alternate!important}
+@keyframes dJump{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-6%) rotate(4deg)}}
+
+#aara{transition:left 1.6s cubic-bezier(.3,1.4,.5,1)}#aara.out{left:-45%}

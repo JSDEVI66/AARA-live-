@@ -59,10 +59,10 @@ function fly(){const el=$('#board .fl svg');if(!el){getF(1);return}
  setTimeout(()=>{c.parentNode&&c.parentNode.removeChild(c);getF(1)},800)}
 async function moveBreak(big,small,secs,line){
  if(line)await say('a',line);
- const m=$('#move');m.style.display='block';$('#aara').classList.add('moving');
+ const m=$('#move');m.style.display='block';$('#aara').classList.add('moving');const _jk=/hop|jump|bounce|gallop|skip/i.test(String(big)+' '+String(small));if(_jk)$('#stage').classList.add('mjump');
  const _stopSnd=(typeof moveSound==='function'&&!/^dance/i.test(String(big)))?moveSound(big,secs):()=>{};
  try{for(let s=secs;s>0;s--){await gate();m.innerHTML=`${esc(big)}<small>${esc(small)} · ${s}</small>`;glow(Math.min(1,baseGlow()+.1+(secs-s)/secs*.4));await sleep(1000)}}finally{_stopSnd()}
- m.style.display='none';$('#aara').classList.remove('moving');burst();await sleep(400);
+ m.style.display='none';$('#aara').classList.remove('moving');$('#stage').classList.remove('mjump');burst();await sleep(400);
 }
 async function choose(c,node){
  const q={right:c.opts[0].words,wrongw:c.opts[1].words,choices:c.opts.map((o,i)=>({pic:o.pic,lab:o.lab,ok:i===0}))};
@@ -118,6 +118,8 @@ async function runSteps(steps,node){
   else if(k==='get')getF(+s[1]);
   else if(k==='sfx')sfx(s[1]);
   else if(k==='choose')await choose(s[1],node);
+  else if(k==='aout'){const a=$('#aara');a.style.transition='none';a.classList.add('out');void a.offsetWidth;a.style.transition=''}
+  else if(k==='ain'){$('#aara').classList.remove('out');await sleep(1700)}
   else if(k==='enter'){$('#mayil').classList.remove('out');await sleep(1700)}
   else if(k==='count'||k==='count2'){const to=s[1],by=k==='count2'?2:1,have=Math.min(feathers,to),where=node.where||'over there',act=s[2]||'Jump';
    if(have>0&&have<to)await say('a',`${SK.name} has ${NUMW[have]} ${have===1?SK.item:SK.items}, and ${NUMW[to-have]} more ${where}. Let's count them all together${by===2?', by twos':''}, up to ${NUMW[to]}! ${act} every time!`);

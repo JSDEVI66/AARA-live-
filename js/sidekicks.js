@@ -80,7 +80,9 @@ const SIDE={
   svg:`<ellipse cx="112" cy="264" rx="46" ry="6" fill="#0005"/><g id="tail"></g><ellipse cx="112" cy="190" rx="44" ry="50" fill="#90a4ae"/><g id="mhead"><circle cx="112" cy="96" r="40" fill="#90a4ae"/><g class="eyes"><circle cx="98" cy="92" r="7" fill="#222"/><circle cx="126" cy="92" r="7" fill="#222"/></g></g>`}
 };
 let SK=SIDE.pip,GOAL=10;
-const itemSVG=(c,i=0)=>svgw(ITEM[SK.item](c||SK.col(i)),'0 0 40 120');
+const FEATHER_IMGS=['green','purple','orange','red','blue','pink','yellow'];
+const featherImg=hx=>{let n='green';try{n=Object.keys(COLS).find(k=>COLS[k].hex===hx)||'green'}catch(e){}if(!FEATHER_IMGS.includes(n))n='green';return `<svg viewBox="0 0 40 120" aria-hidden="true"><image href="art/friends/feather-${n}.webp" x="0" y="0" width="40" height="120" preserveAspectRatio="xMidYMid meet"/></svg>`};
+const itemSVG=(c,i=0)=>SK.item==='feather'?featherImg(c||SK.col(i)):svgw(ITEM[SK.item](c||SK.col(i)),'0 0 40 120');
 const itemOf=i=>ITEM[SK.item](SK.col(i));
 function sideSVG(k){return `<svg viewBox="0 0 220 272" aria-hidden="true">${SIDE[k].svg.replace(/ id="\w+"/g,"")}</svg>`}
 function useSide(k){SK=SIDE[k]||SIDE.pip;const m=$('#mayil');if(m)m.innerHTML=SK.svg}

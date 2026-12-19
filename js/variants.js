@@ -54,7 +54,7 @@ function makeRun(){
  for(let i=0;i<=20;i++)PIC['d'+i]=tileTxt(String(i));
  Object.keys(LETS).forEach(x=>PIC['L'+x]=tileTxt(x));
  const nums=LV.nums||[3,4,5,6],cols=LV.cols||Object.keys(COLS),shapes=LV.shapes||['circle','square','triangle','star'],lets=LV.lets||Object.keys(LETS),pics=LV.pics||['ball','sun','fish','tree','boat','pizza'];
- const mix=(self.__fmix&&MIX.find(m=>m[2]===self.__fmix))||pick(MIX,MIX.find(m=>m[2]===L.mix));const n=pick(nums,L.n),col=pick(cols.filter(c=>c!==mix[2]).length?cols.filter(c=>c!==mix[2]):cols,L.col),msrc=self.__fsrc||pick(['purple','orange','red','pink','yellow','blue','green'].filter(c=>c!==mix[2]),L.msrc),shape=pick(shapes,L.shape),let_=pick(lets,L.let_),LT=LETS[let_],pname=pick(pics,L.pname);
+ const mix=(self.__fmix&&MIX.find(m=>m[2]===self.__fmix))||pick(MIX,MIX.find(m=>m[2]===L.mix));const n=pick(nums,L.n),col=self.__fsrc||pick(cols.filter(c=>c!==mix[2]).length?cols.filter(c=>c!==mix[2]):cols,L.col),msrc=col,shape=pick(shapes,L.shape),let_=pick(lets,L.let_),LT=LETS[let_],pname=pick(pics,L.pname);
  const aftA=rnd(LV.afterMin||2,LV.afterMax||8),AM=LV.addMax||9,addA=LV.oneMore?rnd(2,3):rnd(2,Math.min(5,AM-1)),addB=LV.oneMore?1:rnd(1,Math.max(1,Math.min(4,AM-addA))),sum=addA+addB;
  const sideShape=pick(['triangle','square','pentagon','hexagon'],L.side),sideN=SHAPES[sideShape].sides;
  const fLet=pick(lets,let_),fw=LETS[fLet].pic;

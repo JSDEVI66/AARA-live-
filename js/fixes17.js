@@ -75,3 +75,13 @@ Object.assign(STAGE_ACTS,{sneeze:actSneeze,tailon:actTailOn,patch:actPatch,patch
   const s=A.createBufferSource(),f=A.createBiquadFilter(),gn=A.createGain();s.buffer=nb;f.type='bandpass';f.Q.value=.8;f.frequency.setValueAtTime(2600,t+.42);f.frequency.exponentialRampToValueAtTime(500,t+1.0);
   gn.gain.setValueAtTime(.0001,t+.4);gn.gain.exponentialRampToValueAtTime(.9,t+.46);gn.gain.exponentialRampToValueAtTime(.0001,t+1.1);s.connect(f).connect(gn).connect(out);s.start(t+.4);s.stop(t+1.2)}catch(e){}
 }})();
+
+// Cards show the same pictures as the game scene: real tree, real bush, real feather (not cartoon art)
+(function(){try{
+ const im=(f,x,y,w,h)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><image href="${f}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"/></svg>`;
+ if(typeof PIC!=='undefined'){
+  PIC.ptree=im('art/scene/tree.webp',6,0,88,100);
+  PIC.pbush=im('art/scene/bush-pink.webp',2,8,96,86);
+  PIC.pglider=im('art/friends/feather-green.webp',22,0,56,100);
+ }
+}catch(e){}})();
