@@ -2,6 +2,12 @@
 
 Newest first. Every change gets a line here.
 
+## Dec 19 (app batch 2)
+- Games list now newest first.
+- "All set!" screen: no Play button before the email box, a push for the parent email (date wording removed), a small "skip for now" link, and after signup "You will get updates" plus a Let's play button.
+- Parents menu: "Start fresh on this device". Parents settings: email box. Adding another child asks for the email once (until one is saved).
+- Clearer microphone wording with plain explanations in brackets.
+
 ## Dec 19 (email signup, stricter)
 - The app now says thank you only when the server confirms the email was saved; otherwise it shows a clear error. Removed the hidden anti-spam box from the page.
 
