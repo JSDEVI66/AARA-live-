@@ -2,6 +2,9 @@
 
 Newest first. Every change gets a line here.
 
+## Dec 19 (stats page)
+- Stats page now lists each parent email with its date (owner only), not just the count.
+
 ## Dec 18 (parent email, our own private list)
 - Parent email signup now stores emails in our own private list instead of an outside email service. Write-only, only the owner can download it (stats page, CSV with unsubscribe links). Stores email + date + consent only. Anti-spam: hidden trap field, rate limits, same-site only. Unsubscribe page deletes the email. Privacy page updated. The "All set!" screen now fits one screen on short phones even with the email box.
 
