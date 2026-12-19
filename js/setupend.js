@@ -5,7 +5,7 @@
 'use strict';
 (function(){
  let ON=false;const DONE='aara.mailDone';
- const go=()=>{goHome();const b=$('#epFeat button');if(b)b.click()};
+ const go=()=>{goHome();if(window.startEp)startEp(featEp())};
  $('#readyPlay').onclick=go;
  $('#readySkip').onclick=()=>goHome();
  window.mailAsk=()=>{if(!ON)return false;try{if(localStorage.getItem(DONE))return false}catch(e){}

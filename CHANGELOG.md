@@ -2,6 +2,14 @@
 
 Newest first. Every change gets a line here.
 
+## Dec 19 (new home page)
+- Home page redone: three big cards (Aara Games ages 4-7, Number Town Missions ages 3-5, Aara Jungle Stories ages 2-5). The whole card is tappable and opens a page with all the games, missions or stories (the skill filter stays on the Games page).
+- What's new panel with a golden NEW bow and a 15-second sneak-peek clip of the Christmas party (tap the picture), plus a "Play the story" button.
+- "Continue where you left off" button for children who have played before.
+- Aara's smiling face (girl or boy, to match the setting) beside "Hi Mia!". Gentle animations: twinkling stars, blinking animals, swaying number kids (off when the device asks for reduced motion).
+- Sidebar tidied into four soft panels; "For parents" folds up.
+- New Fredoka font, hosted in the app. Cards are labelled Game N, Mission 1 and Story 1.
+
 ## Dec 19 (game card picture)
 - Christmas Dinner card now shows the Christmas Party picture from the video instead of Luna.
 
