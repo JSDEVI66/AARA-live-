@@ -127,3 +127,6 @@ body:has(#home.h2.on),body:has(#series.on){background:linear-gradient(165deg,#2f
 #home.h2 .t1 .open,#home.h2 .t3 .open{font-size:15px;padding:8px 14px;max-width:100%;white-space:normal;line-height:1.15}
 @media(min-width:980px){#home.h2 .t1 .open,#home.h2 .t3 .open{font-size:15.5px}}
 @media(max-width:600px){#home.h2 .tbtns{gap:8px;flex-wrap:nowrap}#home.h2 .tbtns button{font-size:14.5px;padding:8px 6px;white-space:nowrap;min-width:0}}
+
+/* no heading text inside the Jungle story (Synthia, Dec 19) */
+.jgbadge{display:none!important}

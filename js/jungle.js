@@ -322,7 +322,7 @@ async function dance(){if(PICN()){spotOn(ALL8,'dance');return}const ks=Object.ke
 async function runJungle(){
  const my=++run;JQ=()=>{if(my===run){run++;finish(false)}};preload();build();
  $('#cap').innerHTML='';$('#stage').classList.add('jg');
- JE=EPD;const badge=box.querySelector('.jgbadge');badge.textContent='Aara Jungle · Episode 9';
+ JE=EPD;const badge=box.querySelector('.jgbadge');badge.textContent='';
  const runs=S.jgRuns=(S.jgRuns||0);let foods=JE.foodOrder.slice();
  if(runs>0)foods=foods.sort(()=>Math.random()-.5);
  const stepsList=JE.steps,tot=stepsList.filter(s=>s[0]==='node').length;let ni=0;
