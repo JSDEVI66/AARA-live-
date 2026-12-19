@@ -3,6 +3,7 @@
 Newest first. Every change gets a line here.
 
 ## Dec 19 (new home page)
+- Fix: in the Jungle story, Pause then End game now ends the story straight away (before, the story kept going until the current step was done).
 - Home page redone: three big cards (Aara Games ages 4-7, Number Town Missions ages 3-5, Aara Jungle Stories ages 2-5). The whole card is tappable and opens a page with all the games, missions or stories (the skill filter stays on the Games page).
 - What's new panel with a golden NEW bow and a 15-second sneak-peek clip of the Christmas party (tap the picture), plus a "Play the story" button.
 - "Continue where you left off" button for children who have played before.

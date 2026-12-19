@@ -16,7 +16,7 @@ const HAND={pip:[38,60],ziggy:[50,59],jumbo:[63,60],bunny:[35,86],tukku:[50,88],
 const FOODW={pizza:10,veggies:13,icecream:10,fruit:11.5,juice:11,balloons:9};
 const FOODIMG={pizza:[519,405],veggies:[543,342],icecream:[435,433],fruit:[493,407],juice:[572,361],balloons:[400,494]};
 const POSES=['neutral','talk','blink','wave','explain','cheer','dance','happy','think'];
-let jg=null,box=null,chars={},items={},pose={},run=0,speaking=null,JE=null;
+let jg=null,box=null,chars={},items={},pose={},run=0,speaking=null,JE=null;let JQ=null;
 const sl=ms=>new Promise(r=>setTimeout(r,ms));
 const chk=async()=>{await gate();if(quit)throw 'quit'};
 const img=(k,p)=>k==='aara'?`art/aara/${S.g==='boy'?'boy':'girl'}-${p}.webp`:k==='santa'?`art/friends/santa-${['talk','neutral','wave'].includes(p)?p:(['cheer','happy','dance'].includes(p)?'wave':'neutral')}.webp`:`art/friends/${k}-${p}.webp`;
@@ -320,7 +320,7 @@ async function xballoons(){
  await sl(45*N+700)}
 async function dance(){if(PICN()){spotOn(ALL8,'dance');return}const ks=Object.keys(chars).filter(k=>chars[k].style.display!=='none');ks.forEach(k=>{chars[k]._base='dance';setP(k,'dance');chars[k].classList.add('dancing')})}
 async function runJungle(){
- const my=++run;preload();build();
+ const my=++run;JQ=()=>{if(my===run){run++;finish(false)}};preload();build();
  $('#cap').innerHTML='';$('#stage').classList.add('jg');
  JE=EPD;const badge=box.querySelector('.jgbadge');badge.textContent='Aara Jungle · Episode 9';
  const runs=S.jgRuns=(S.jgRuns||0);let foods=JE.foodOrder.slice();
@@ -392,8 +392,10 @@ async function runJungle(){
  try{
   for(const s of stepsList){if(my!==run)return;await doStep(s)}
   setProg(1);finish(true)
- }catch(e){if(e!=='quit')console.error(e);finish(false)}
+ }catch(e){if(my!==run)return;if(e!=='quit')console.error(e);finish(false)}
 }
+/* End game from the pause card ends the Jungle story at once (it used to wait for the current step to finish) */
+$('#quitBtn').addEventListener('click',()=>{const q=JQ;JQ=null;if(q)q()});
 /* hook into the app */
 const _playJ=play;
 play=function(){if(EPD&&EPD.kind==='jungle'){
