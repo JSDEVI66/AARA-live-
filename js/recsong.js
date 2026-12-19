@@ -3,6 +3,8 @@
  if(!(o&&o.audio&&o.lines&&o.lines.length))return _sing(o);
  const k=Object.keys(SIDE).find(x=>SIDE[x]===SK)||'pip';
  await say('a',o.intro||`Sing-along time! ${SK.name} sings a line, then you sing it back. Ready?`);
+ for(let rep=0;rep<(o.repeat||1);rep++){
+ if(rep>0)await say('a',o.again||"Let's sing it one more time!");
  const m=$('#move'),a=new Audio(o.audio);a.volume=1;
  const done=new Promise(r=>{a.onended=r;a.onerror=r});
  await gate();
@@ -13,5 +15,6 @@
   m.innerHTML=`Your turn!<small>♪ ${esc(o.lines[i])} ♪</small>`;$('#aara').classList.add('moving');await sleep(half);$('#aara').classList.remove('moving');
  }
  m.style.display='none';await Promise.race([done,sleep(2500)]);
+ }
  burst();sfx('chime');await say('a',"{praise} What a beautiful singer you are!");
 }})();

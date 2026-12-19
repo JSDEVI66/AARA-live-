@@ -1226,7 +1226,9 @@
        "Count with me all around!",
        "One, two, three, jump up and down!",
        "It's fun in Number Town!"
-      ]
+      ],
+      "repeat": 2,
+      "again": "Let's sing it one more time!"
      }
     ],
     [
