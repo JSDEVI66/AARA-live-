@@ -3,6 +3,7 @@
 Newest first. Every change gets a line here.
 
 ## Dec 19 (new home page)
+- End screen button now says "Play again for new learning" (games); the story says just "Play again".
 - Fix: in Number Town, after Pause the "Keep playing" and "End game" buttons did nothing, because the number board sat on top of them. The Paused card now sits on top in every game.
 - Removed the small "Aara Jungle · Episode 9" heading from inside the Christmas story. The sneak-peek clip never had it.
 - Fix: in the Jungle story, Pause then End game now ends the story straight away (before, the story kept going until the current step was done).

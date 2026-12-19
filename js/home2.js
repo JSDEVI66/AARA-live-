@@ -66,4 +66,7 @@
  const mh=$('#mhParents'),grp=$('#grpParents');
  const fold=()=>{const f=grp.classList.toggle('fold');mh.setAttribute('aria-expanded',!f)};
  mh.onclick=fold;mh.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fold()}};
+
+ /* end-screen button: stories stay the same, games bring new learning */
+ if(typeof finish==='function'){const _f=finish;finish=function(){const b=$('#againBtn');if(b)b.textContent=(EPD&&EPD.kind==='jungle')?'▶ Play again':'▶ Play again for new learning';return _f.apply(this,arguments)}}
 })();
