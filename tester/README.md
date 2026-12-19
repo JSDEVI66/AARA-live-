@@ -29,3 +29,8 @@ Sound: the test plays every audio file for its real length (read with ffprobe), 
 - `verdict.txt`: one line per game, YES/NO + top findings.
 - New free checks: dark/empty pictures, silent stretch over 4 s, cut-off clips, loud/quiet clips, answered question still on screen.
 - Video mode stubs requestFullscreen (otherwise headless recording crops to 800x600).
+
+## Click-everything pass (clicks.js)
+`node tester/clicks.js [repoRoot]` (env `ONLY=ep03` for one game). Run it on every app PR. It clicks the home tiles, series pages and filters, the What's new preview,
+the Parents fold, every menu item, Who's watching and Settings, then starts every game from its series page and does Pause -> Keep playing and Pause -> End game
+with real clicks (so a button hidden under another layer fails). Exit code 1 on any FAIL. Added Dec 19 after the Pause/End bug (#pausecard had no z-index, #board sat on top).
