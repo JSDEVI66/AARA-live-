@@ -10,7 +10,7 @@ export async function onRequestPost({ request, env }) {
   const raw = await request.text();
   if (raw.length > 1000) return json({ ok: false }, 413);
   let b; try { b = JSON.parse(raw); } catch (e) { return json({ ok: false }, 400); }
-  if (b.website) return json({ ok: true });                                                // honeypot: bots fill the hidden field
+  if (b.website) return json({ ok: true, saved: false });                                  // honeypot: bots fill the hidden field
   const email = String(b.email || '').trim().toLowerCase();
   if (email.length > 120 || !/^[^@\s<>"',;]+@[^@\s<>"',;]+\.[^@\s<>"',;]{2,}$/.test(email) || b.consent !== true) return json({ ok: false }, 400);
   const today = new Date().toISOString().slice(0, 10), hour = new Date().toISOString().slice(0, 13);
@@ -21,6 +21,6 @@ export async function onRequestPost({ request, env }) {
   if ((+rn || 0) >= 5 || (+dn || 0) >= 300) return json({ ok: false }, 429);
   await Promise.all([env.STATS.put(rk, String((+rn || 0) + 1), { expirationTtl: 3600 }), env.STATS.put(dk, String((+dn || 0) + 1), { expirationTtl: 90000 })]);
   const key = 'm:' + (await sha(email));
-  if (!(await env.STATS.get(key))) await env.STATS.put(key, JSON.stringify({ e: email, d: today, c: 1 }));
-  return json({ ok: true });                                                               // same answer whether or not it was already there
+  if (!(await env.STATS.get(key))) { await env.STATS.put(key, JSON.stringify({ e: email, d: today, c: 1 })); if (!(await env.STATS.get(key))) return json({ ok: false }, 500); }
+  return json({ ok: true, saved: true });                                                  // same answer whether or not it was already there
 }

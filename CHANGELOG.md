@@ -2,6 +2,9 @@
 
 Newest first. Every change gets a line here.
 
+## Dec 19 (email signup, stricter)
+- The app now says thank you only when the server confirms the email was saved; otherwise it shows a clear error. Removed the hidden anti-spam box from the page.
+
 ## Dec 19 (email signup fix)
 - The hidden anti-spam box was called "website", which Chrome can autofill, so a real signup could be silently dropped. Renamed it so it is never autofilled.
 
