@@ -826,7 +826,6 @@
    ],
    "show": [
     9,
-    10,
     2
    ]
   },
@@ -839,7 +838,7 @@
    "steps": [
     [
      "a",
-     "Doctor Nine and Nurse Ten step out of the medical van, right here in the park."
+     "Doctor Nine steps out of the medical van, right here in the park."
     ],
     [
      "n",
@@ -853,7 +852,7 @@
     ],
     [
      "a",
-     "Nurse Ten is helping too. Her number comes right after nine!"
+     "And here comes the nurse. The nurse is the number right after nine!"
     ],
     [
      "ask",
@@ -869,6 +868,10 @@
        [
         "a",
         "Ten! {praise} Nurse Ten!"
+       ],
+       [
+        "act",
+        "nursein"
        ],
        [
         "n",
@@ -912,6 +915,10 @@
         "It's ten! Seven, eight, nine, ten."
        ],
        [
+        "act",
+        "nursein"
+       ],
+       [
         "n",
         10,
         "Here is a bandage with stars on it. Hold still, Two. There!"
@@ -936,7 +943,6 @@
    ],
    "show": [
     9,
-    10,
     2
    ],
    "ans": 10,
@@ -1268,7 +1274,7 @@
     ],
     [
      "a",
-     "Time for a Number Town dance party! Two stays on the bench and claps along."
+     "Time for a Number Town dance party! Two rests on the bench and cheers us on."
     ],
     [
      "m",
