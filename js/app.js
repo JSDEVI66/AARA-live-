@@ -26,7 +26,7 @@ $('#wGo').onclick=()=>{paintSetup();show('setup')};
 $('#s1Next').onclick=()=>{if(S.g)show('kid')};
 $('#s2Next').onclick=()=>{readNames('#kid');if(!S.lv){S.lv='4-5';save()}show('consent')};
 $('#s3Next').onclick=()=>{if(!S.consent){S.consent='tap'}save();$('#watchStep').hidden=false;$('#s4Done').hidden=false;$('#watchBack').onclick=()=>show('consent');show('watch')};
-$('#s4Done').onclick=()=>{const first=!S.setupDone;S.setupDone=1;if(first&&!S.setupAt)S.setupAt=Date.now();save();if(first){try{track('setup')}catch(e){}show('ready')}else goHome()};
+$('#s4Done').onclick=()=>{const first=!S.setupDone;S.setupDone=1;if(first&&!S.setupAt)S.setupAt=Date.now();save();if(first){try{track('setup')}catch(e){}show('ready')}else if(window.mailAsk&&mailAsk())show('ready');else goHome()};
 const tvHelp=(back,w)=>{$('#watchStep').hidden=true;$('#watchBack').onclick=back;$('#s4Done').hidden=true;
  if(w)$$('.how details').forEach(d=>d.open=d.id==='w-'+w);show('watch')};
 
@@ -186,7 +186,7 @@ const WAIT=()=>(EPD.level&&EPD.level.wait)||9000;
 function curEp(){return EPS.find(x=>x.file===S.ep)||EPS.find(x=>x.lv===S.lv)||EPS[1]}
 const isNT=e=>/number-town/.test(e.file);
 const epKey=e=>isNT(e)?'numtown':e.sk;
-const epArt=e=>isNT(e)&&typeof numChar==='function'?`<span class="ntrow">${[1,2,3].map(n=>numChar(n)).join('')}</span>`:sideSVG(e.sk);
+const epArt=e=>/ep09/.test(e.file)?'<img class="epimg" src="art/games/ep09-thumb.webp" alt="Aara Jungle Christmas Party" loading="lazy">':isNT(e)&&typeof numChar==='function'?`<span class="ntrow">${[1,2,3].map(n=>numChar(n)).join('')}</span>`:sideSVG(e.sk);
 const epWho=e=>isNT(e)?'with Pip and the Number Town folks':/jungle/.test(e.file)?'with all the Jungle friends':'with '+WHO[e.sk];
 let SEL=null;
 function featEp(){if(SEL)return SEL;const f=S.fav&&EPS.find(e=>epKey(e)===S.fav);return f||EPS.find(x=>x.lv===(S.lv||'4-5'))||EPS[1]}
@@ -201,7 +201,7 @@ function paintEps(){const f=featEp();
  const all=[...new Set(EPS.flatMap(epTags))].sort();
  $('#tagf').innerHTML=['All',...all].map(t=>`<button data-t="${t==='All'?'':t}" class="${(t==='All'?'':t)===TAGF?'on':''}">${t}</button>`).join('');
  const rest=EPS.filter(e=>e!==f&&(!TAGF||epTags(e).includes(TAGF))),fav=rest.filter(e=>S.fav&&epKey(e)===S.fav);
- $('#eps').innerHTML=[...fav,...rest.filter(e=>!fav.includes(e))].map(e=>epCard(e)).join('');
+ $('#eps').innerHTML=[...rest].sort((a,b)=>epNo(b)-epNo(a)).map(e=>epCard(e)).join('');
  loadEp(curEp())}
 function unlockAudio(){if(S.consent==='cloud'&&typeof dictReady!=='undefined'&&dictReady){dict=dictReady;startDict()}try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}window.speechSynthesis&&speechSynthesis.speak(new SpeechSynthesisUtterance(''))}
 $('#home').addEventListener('click',async e=>{const tf=e.target.closest('#tagf button');if(tf){TAGF=tf.dataset.t;paintEps();return}
