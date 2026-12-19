@@ -62,17 +62,6 @@
       "Hi there, {name}! I'm Aara. See my halo? It glows when you play!",
       "Hello, {name}! I'm Aara! See my halo? It shines bright when you play with me!"
      ]
-    ],
-    [
-     "move",
-     "Wave!",
-     "Wave hello",
-     5,
-     "Let's say hello! Wave your hands high, high, high!"
-    ],
-    [
-     "a",
-     "{praise} My halo is glowing already!"
     ]
    ]
   },
@@ -613,13 +602,6 @@
       "It worked! More feathers flew in... and they landed by the garden gate!",
       "Wohoo! The feathers are flying... all the way to the garden gate!"
      ]
-    ],
-    [
-     "m",
-     [
-      "I flapped so hard, I'm dizzy! Which way is up? Ha ha!",
-      "Phew! I flapped so fast, my wings are tired!"
-     ]
     ]
    ]
   },
@@ -652,13 +634,6 @@
        [
         "a",
         "{praise} A {shape}! You and Pip make a great team."
-       ],
-       [
-        "move",
-        "{Shape}!",
-        "Draw a big {shape} in the air",
-        4,
-        "Draw a big {shape} in the air with your finger!"
        ],
        [
         "a",
@@ -785,13 +760,6 @@
     [
      "m",
      "Before the last feathers, let's play my favorite game. Freeze dance! Move, and when Aara says freeze, be a statue!"
-    ],
-    [
-     "move",
-     "Wiggle!",
-     "Wiggle and wobble",
-     4,
-     "Wiggle, wiggle, wiggle!"
     ],
     [
      "a",
