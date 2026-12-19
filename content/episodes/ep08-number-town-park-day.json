@@ -74,6 +74,13 @@
      "n",
      3,
      "Hi there! I'm Three, the big sis. I take care of my little bro and sis!"
+    ],
+    [
+     "move",
+     "Hello!",
+     "Wave to the number kids",
+     3,
+     "Wave hello to the kids!"
     ]
    ],
    "show": [
@@ -89,7 +96,7 @@
    "steps": [
     [
      "a",
-     "It's summer vacation, so there's no school! But Mom Seven and Dad Thirteen, the kids' mom and dad, have to go to work at the office today."
+     "It's summer vacation, so there's no school! But Mom Seven and Dad Thirteen have to go to work at the office today."
     ],
     [
      "n",
@@ -181,6 +188,15 @@
     [
      "a",
      "We walk on the sidewalk, and we stop at the road. Cars drive on the right side of the road."
+    ],
+    [
+     "move",
+     "Look!",
+     "Turn your head: look left, then right, then left again",
+     6,
+     [
+      "Let's practice! Look left... then right... then left again!"
+     ]
     ],
     [
      "act",
