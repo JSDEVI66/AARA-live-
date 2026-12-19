@@ -50,3 +50,6 @@ boardFor=function(node){if(node.showact==='drive')return ambo();if(node.show&&!n
 const _useSide8=useSide;
 useSide=function(k){_useSide8(k);const C=EPD&&EPD.collect;if(C)SK=Object.assign(Object.create(SK),C,{col:C.rainbow?(i=>RAINBOW[i%RAINBOW.length]):SK.col})};
 PIC.pswing=svgw('<path d="M14 90 L30 12 H70 L86 90" stroke="#6d4c41" stroke-width="6" fill="none"/><path d="M42 12 V66 M58 12 V66" stroke="#555" stroke-width="3"/><rect x="36" y="64" width="28" height="8" rx="3" fill="#e53935"/>');
+
+/* load the Number Town pictures up front so the first scene never shows an empty background */
+['park','park-road','van-eight','sit123','2sit','1','2','3','4','5','7','13','6','8','9','10','11','1d','3d','4d','5d'].forEach(f=>{const i=new Image();i.src='art/nt/'+f+'.webp'});

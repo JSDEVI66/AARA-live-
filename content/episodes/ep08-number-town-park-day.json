@@ -827,7 +827,8 @@
    "show": [
     9,
     2
-   ]
+   ],
+   "showh": 62
   },
   {
    "id": "doctor",
@@ -950,7 +951,8 @@
     8,
     11,
     12
-   ]
+   ],
+   "showh": 62
   },
   {
    "id": "brave",
@@ -1247,9 +1249,6 @@
     ]
    ],
    "show": [
-    1,
-    2,
-    3,
     4,
     5,
     8,
@@ -1378,7 +1377,8 @@
      13,
      "Come on, kids. Time to go home. Wave goodbye!"
     ]
-   ]
+   ],
+   "showh": 62
   },
   {
    "id": "bye",

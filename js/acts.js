@@ -89,15 +89,15 @@ function actRoadOff(){const g=document.getElementById('roadg');if(g)g.remove();c
 /* ---- Number Town park: medical van, bench with ice pops, Two seated, dance poses (new 3D art) ---- */
 const NTI=(n,x,y,w,h,extra='')=>`<image href="art/nt/${n}.webp" x="${x}" y="${y}" width="${w}" height="${h}" ${extra}/>`;
 const BENCH=`<g id="ntbench"><ellipse cx="640" cy="842" rx="300" ry="20" fill="#0003"/><rect x="380" y="690" width="520" height="16" rx="6" fill="#8d5a2b"/><rect x="380" y="716" width="520" height="14" rx="5" fill="#a56a33"/><rect x="380" y="742" width="520" height="14" rx="5" fill="#8d5a2b"/><rect x="396" y="756" width="14" height="86" fill="#2e5d34"/><rect x="870" y="756" width="14" height="86" fill="#2e5d34"/><rect x="370" y="706" width="14" height="140" fill="#2e5d34"/><rect x="896" y="706" width="14" height="140" fill="#2e5d34"/></g>`;
-async function actVanIn(){const g=inScene('tree','vang',`<g id="vanbody">${NTI('van-eight',380,470,560,309)}</g>`);if(g){const v=g.querySelector('#vanbody');v.animate([{transform:'translateX(-900px)'},{transform:'translateX(0)'}],{duration:1600,easing:'ease-out',fill:'both'})}sfx('pop')}
+async function actVanIn(){const g=inScene('tree','vang',`<g id="vanbody">${NTI('van-eight',330,520,560,309)}</g>`);if(g){const v=g.querySelector('#vanbody');v.animate([{transform:'translateX(-900px)'},{transform:'translateX(0)'}],{duration:1600,easing:'ease-out',fill:'both'})}sfx('pop')}
 async function actVanOff(){const g=document.getElementById('vang');if(g)g.remove()}
 function benchOn(inner){const g=inScene('tree','benchg','<g transform="translate(0 -135)">'+BENCH+inner+'</g>');return g}
-async function actTwoSit(){benchOn(NTI('2sit',590,505,150,270));sfx('pop')}
+async function actTwoSit(){benchOn(NTI('2sit',590,548,150,270));sfx('pop')}
 async function actPops2(){const pop=(x,c1,c2)=>`<g transform="translate(${x} 560) rotate(12)"><rect x="-26" y="-70" width="52" height="96" rx="24" fill="${c1}"/><rect x="-26" y="-20" width="52" height="46" rx="8" fill="${c2}"/><rect x="-5" y="26" width="10" height="54" rx="4" fill="#d9a066"/></g>`;
  inScene('tree','pops2g',pop(700,'#29b6f6','#b3e5fc')+pop(850,'#ff5c8a','#ffb3c9'));sfx('pop')}
 async function actPopsOn(){const p=document.getElementById('pops2g');if(p)p.remove();benchOn(NTI('sit123',410,545,470,296));sfx('pop')}
 async function actPopsOff(){const g=document.getElementById('benchg');if(g)g.remove()}
-async function actTwoBench(){benchOn(NTI('2sit',590,505,150,270))}
+async function actTwoBench(){benchOn(NTI('2sit',590,548,150,270))}
 let NTBRAVE=0;{const _sp=setPose;setPose=function(p){if(NTBRAVE&&/^(talk|neutral|blink)$/.test(p))p='brave';return _sp(p)}}
 async function actBravePose(){NTBRAVE=1;setPose('brave')}
 async function actBraveOff(){NTBRAVE=0;setPose('neutral')}
