@@ -186,7 +186,7 @@ const WAIT=()=>(EPD.level&&EPD.level.wait)||9000;
 function curEp(){return EPS.find(x=>x.file===S.ep)||EPS.find(x=>x.lv===S.lv)||EPS[1]}
 const isNT=e=>/number-town/.test(e.file);
 const epKey=e=>isNT(e)?'numtown':e.sk;
-const epArt=e=>isNT(e)&&typeof numChar==='function'?`<span class="ntrow">${[1,2,3].map(n=>numChar(n)).join('')}</span>`:sideSVG(e.sk);
+const epArt=e=>/ep09/.test(e.file)?'<img class="epimg" src="art/games/ep09-thumb.webp" alt="Aara Jungle Christmas Party" loading="lazy">':isNT(e)&&typeof numChar==='function'?`<span class="ntrow">${[1,2,3].map(n=>numChar(n)).join('')}</span>`:sideSVG(e.sk);
 const epWho=e=>isNT(e)?'with Pip and the Number Town folks':/jungle/.test(e.file)?'with all the Jungle friends':'with '+WHO[e.sk];
 let SEL=null;
 function featEp(){if(SEL)return SEL;const f=S.fav&&EPS.find(e=>epKey(e)===S.fav);return f||EPS.find(x=>x.lv===(S.lv||'4-5'))||EPS[1]}

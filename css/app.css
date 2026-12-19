@@ -476,3 +476,5 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 @media(max-height:560px){#ready h1{font-size:1.3rem;margin:.1em 0}#ready>.col>p{display:none}#ready .bigplay{font-size:1.2rem;padding:.4em 1.2em}#mailBox{padding:6px 10px}#mailBox>p.small:first-of-type{display:none}#mailBox .row{margin:2px 0}#mailMsg{margin:2px 0}#ready .row{margin-top:2px}}
 #readySkip.quiet{background:none;border:0;box-shadow:none;color:#9a97c4;font-size:.85rem;text-decoration:underline;min-height:0;padding:.4em .8em}
 #setMailBox{margin:.6em 0}#setMailIn{flex:1 1 220px;min-width:0;font:inherit;background:#fff;color:#1b1450;padding:10px 12px;border-radius:12px;border:2px solid #e0c36a}
+.epimg{display:block;width:120px;height:68px;object-fit:cover;border-radius:10px}.ek:has(.epimg){flex:0 0 120px}.eps.feat .epimg{width:300px;height:169px}.eps.feat .ek:has(.epimg){flex:0 0 auto}
+@media(min-width:900px){#eps.thumbs .epimg{width:64px;height:48px;border-radius:8px}#eps.thumbs .ek:has(.epimg){flex:none}}

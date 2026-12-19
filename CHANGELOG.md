@@ -2,6 +2,9 @@
 
 Newest first. Every change gets a line here.
 
+## Dec 19 (game card picture)
+- Christmas Dinner card now shows the Christmas Party picture from the video instead of Luna.
+
 ## Dec 19 (app batch 2)
 - Games list now newest first.
 - "All set!" screen: no Play button before the email box, a push for the parent email (date wording removed), a small "skip for now" link, and after signup "You will get updates" plus a Let's play button.
