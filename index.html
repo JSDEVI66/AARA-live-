@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Baloo+2:wght@800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/home2.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -97,15 +98,19 @@
  <div class="row" style="justify-content:center"><button class="ghost quiet" id="readySkip">skip for now</button></div>
 </div></section>
 <!-- HOME -->
-<section id="home" class="scr"><nav class="hmenu" id="hmenu" aria-label="Menu"><button class="ghost mclose" id="menuClose" aria-label="Close menu">✕</button><div class="brand"><img src="art/aara/girl-happy.webp" alt="" class="bimg"><div><span class="bname"><span class="aa">Aara</span> <em>Live</em><i class="spark">✨</i></span><span class="btag">Story · Songs · Games</span></div></div><p class="mh">Share and follow</p><button data-i="share"><i class="ic" style="--c:#ff6fa3">💌</i><span>Share with a friend</span></button><button data-i="follow"><i class="ic" style="--c:#ec407a">💌</i><span>Follow Aara</span></button><button data-i="printables"><i class="ic" style="--c:#ffb627">🖨️</i><span>Free printables</span></button><p class="mh">How to watch</p><button data-w="tv"><i class="ic" style="--c:#7c6cff">📺</i><span>TV</span></button><button data-w="wall"><i class="ic" style="--c:#ff8a5c">🎥</i><span>Projector on a wall</span></button><button data-w="laptop"><i class="ic" style="--c:#36c2b4">💻</i><span>Laptop</span></button><button data-w="phone"><i class="ic" style="--c:#ff6fa3">📱</i><span>Mobile phone</span></button><p class="mh">For parents <span class="lock">🔒</span></p><button data-lock="reports"><i class="ic" style="--c:#ffb627">📊</i><span>Reports</span></button><button data-lock="settings"><i class="ic" style="--c:#8fa3ff">⚙️</i><span>Settings</span></button><button data-i="addkid"><i class="ic" style="--c:#ff9f7a">➕</i><span>Add a child</span></button><button data-lock="feedback" id="fbItem" hidden><i class="ic" style="--c:#5cc8ff">💬</i><span>Send us feedback</span></button><p class="mh">About and privacy</p><button data-i="install"><i class="ic" style="--c:#36c2b4">📲</i><span>Add to Home Screen</span></button><button data-i="teachers"><i class="ic" style="--c:#29b6f6">🍎</i><span>For teachers</span></button><button data-i="about"><i class="ic" style="--c:#ffb627">💛</i><span>About Aara</span></button><button data-i="privacy"><i class="ic" style="--c:#7c6cff">🛡️</i><span>Privacy</span></button></nav><div class="col">
- <div class="topbar"><div class="hero" id="homeHero"></div><div class="tbtns"><button class="ghost" id="switchKid" aria-label="Who's watching? Switch or add a child">👋 Who's watching?</button><button class="ghost" id="menuBtn" aria-label="Menu">☰ Menu</button><button class="ghost" id="gear" aria-label="Settings for parents">⚙ Settings</button></div></div>
- <h1 id="hello">Hi friend!</h1>
- <p class="small intro">Tap a game to start. About 7 minutes each. Numbers, colors, shapes and letters change every time.</p>
- <div class="homeMain"><div class="center"><div class="eps feat" id="epFeat"></div></div>
- <aside class="side"><h2>More games</h2><div class="tagf" id="tagf" aria-label="Filter by skill"></div><div class="eps thumbs" id="eps"></div></aside></div>
-  <div class="box" id="lastSum" hidden></div>
+<section id="home" class="scr h2"><nav class="hmenu" id="hmenu" aria-label="Menu"><button class="ghost mclose" id="menuClose" aria-label="Close menu">✕</button><div class="brand"><span class="bname"><span class="aa">Aara</span> <em>Live</em><i class="spark">✨</i></span><span class="btag">Story · Songs · Games</span></div><section class="grp g1"><p class="mh">Share and follow</p><button data-i="share"><i class="ic">💌</i><span>Share with a friend</span></button><button data-i="follow"><i class="ic">🐒</i><span>Follow Aara</span></button><button data-i="printables"><i class="ic">🖍️</i><span>Free printables</span></button></section><section class="grp g2"><p class="mh">How to watch</p><button data-w="tv"><i class="ic">📺</i><span>TV</span></button><button data-w="wall"><i class="ic">🦄</i><span>Projector on a wall</span></button><button data-w="laptop"><i class="ic">💻</i><span>Laptop</span></button><button data-w="phone"><i class="ic">📱</i><span>Mobile phone</span></button></section><section class="grp g3" id="grpParents"><p class="mh" id="mhParents" role="button" tabindex="0" aria-expanded="true">For parents <span class="lock">🔒</span><span class="chev">▾</span></p><button data-lock="reports"><i class="ic">📊</i><span>Reports</span></button><button data-lock="settings"><i class="ic">⚙️</i><span>Settings</span></button><button data-i="addkid"><i class="ic">➕</i><span>Add a child</span></button><button data-lock="feedback" id="fbItem" hidden><i class="ic">💬</i><span>Send us feedback</span></button></section><section class="grp g4"><p class="mh">About and privacy</p><button data-i="install"><i class="ic">🏠</i><span>Add to Home Screen</span></button><button data-i="teachers"><i class="ic">🎓</i><span>For teachers</span></button><button data-i="about"><i class="ic">🌟</i><span>About Aara</span></button><button data-i="privacy"><i class="ic">🔒</i><span>Privacy</span></button></section></nav><div class="col">
+ <div class="topbar"><div class="hi"><img class="hface" id="homeFace" src="art/home/girl-face.webp" alt=""><h1 id="hello">Hi friend!</h1><button class="cont" id="contBtn" hidden>▶ Continue where you left off<small id="contSub"></small></button></div><div class="tbtns"><button class="ghost" id="switchKid" aria-label="Who's watching? Switch or add a child">👋 Who's watching?</button><button class="ghost" id="menuBtn" aria-label="Menu">☰ Menu</button><button class="ghost" id="gear" aria-label="Settings for parents">⚙ Settings</button></div></div>
+ <div class="tiles" id="tiles">
+  <div class="tile t1" role="button" tabindex="0" data-ser="games" aria-label="Aara Games: see all the games"><span class="st a">✦</span><span class="st b">✦</span><span class="st c">✦</span><img class="ttl" src="art/home/title-games.webp" alt="Aara Games"><div class="mini"><img src="art/friends/tukku-happy.webp" alt=""><img src="art/friends/rusty-happy.webp" alt=""><img src="art/friends/luna-happy.webp" alt=""></div><div class="cnt" id="cntGames"></div><div class="sub"></div><span class="open">Learn math, spelling, colors, shapes <span class="nw">(ages 4–7)</span> ▶</span></div>
+  <div class="tile t3" role="button" tabindex="0" data-ser="missions" aria-label="Number Town Missions: see all the missions"><span class="st a">✦</span><span class="st b">✦</span><span class="st c">✦</span><img class="ttl" src="art/home/title-town.webp" alt="Number Town Missions"><div class="mini"><img class="nkimg" src="art/home/nums123.webp" alt="The number kids"></div><div class="cnt" id="cntMissions"></div><div class="sub">hospital, road safety, post office, bank…</div><span class="open">Explore Number Town <span class="nw">(ages 3–5)</span> ▶</span></div>
+  <div class="tile t2" role="button" tabindex="0" data-ser="stories" aria-label="Aara Jungle Stories: see all the stories"><span class="st a">✦</span><span class="st b">✦</span><span class="st c">✦</span><img class="ttl" src="art/home/title-jungle.webp" alt="Aara Jungle Stories"><div class="mini"><img class="t" src="art/home/jungle-scene.webp" alt=""></div><div class="cnt" id="cntStories"></div><div class="sub"></div><span class="open">Grandma's bedtime stories <span class="nw">(ages 2–5)</span> ▶</span></div>
+ </div>
+ <div class="wnbig wn2" id="wn"><span class="ribbon"><img src="art/home/newbow.webp" alt="New"></span><div class="prev" id="wnPrev" role="button" tabindex="0" aria-label="Play a short preview"><img src="art/games/ep09-thumb.webp" alt=""><video id="wnVid" playsinline preload="none" hidden></video><span class="pl">▶</span><span class="dur">preview 15 s</span></div><div class="wtx"><h2>✨ What's new</h2><div class="wt">Jungle Story 1: Christmas Party</div><div class="wd">Eat, sing and dance at the Christmas party with all the Jungle friends and Santa. Tap the picture for a short preview.</div><div class="wrow"><button class="open" id="wnPlay">▶ Play the story</button><span class="soon2">Coming soon: Mission 2 · Story 2</span></div></div></div>
+ <div class="box" id="lastSum" hidden></div>
  <button id="play" hidden>Play game</button>
 </div></section>
+<!-- SERIES PAGE (all games / missions / stories) -->
+<section id="series" class="scr"><div class="col"><div class="serTop"><button class="ghost" id="serBack">◀ Back</button></div><img id="serBanner" class="serBanner" src="" alt=""><p class="small" id="serSub"></p><div class="tagf" id="tagf" aria-label="Filter by skill"></div><div class="eps serlist" id="eps"></div></div></section>
 <!-- INFO PAGES (about, privacy, install, feedback) -->
 <section id="info" class="scr"><div class="col"><div id="infoBody"></div><div class="row"><button id="infoBack" class="big">Back to games</button></div></div></section>
 <!-- WHO'S WATCHING -->
@@ -185,7 +190,7 @@
   <div class="pcQr"><img src="art/qr-links.svg" alt="QR code: all Aara links"><span class="small">Scan for all our links<br>aaralive.pages.dev/press</span></div></div></div>
  <div class="box"><b>Try today at home</b><br><span id="tipText">Count 5 spoons at dinner. Find 3 blue things. Draw circles in the sand or on paper. Hunt for things that start with today's letter.</span></div>
  <p class="small">No voice was recorded or saved. Only this summary is kept, on this phone.</p>
- <div class="row"><button id="againBtn">▶ Play again with new surprises</button><button id="homeBtn" class="ghost">Back to home</button></div>
+ <div class="row"><button id="againBtn">▶ Play again for new learning</button><button id="homeBtn" class="ghost">Back to home</button></div>
 </div></section>
 
 <script src="js/core.js"></script>
@@ -227,5 +232,6 @@
 <script src="js/replay.js"></script>
 <script src="js/resume.js"></script>
 <script src="js/jungle.js"></script>
+<script src="js/home2.js"></script>
 </body>
 </html>

@@ -47,7 +47,7 @@ $('#infoBack').onclick=()=>goHome();
 (function(){const m=$('#hmenu');
  /* friend faces as menu bullets */
  const FACE={addkid:'bunny',tv:'pip',wall:'luna',laptop:'ziggy',phone:'bunny',reports:'jumbo',settings:'tukku',feedback:'rusty',share:'pip',install:'bunny',about:'luna',privacy:'jumbo',follow:'ziggy',teachers:'rusty',printables:'pip'};
- $$('#hmenu button[data-w],#hmenu button[data-lock],#hmenu button[data-i]').forEach(b=>{const k=b.dataset.w||b.dataset.lock||b.dataset.i,f=FACE[k],ic=b.querySelector('.ic');if(f&&ic)ic.innerHTML=`<img src="art/friends/${f}-happy.webp" alt="">`});if(FEEDBACK_URL)$('#fbItem').hidden=false;
+ if(FEEDBACK_URL)$('#fbItem').hidden=false;
  const close=()=>m.classList.remove('open');
  $('#menuBtn').onclick=()=>m.classList.add('open');$('#menuClose').onclick=close;
  m.onclick=e=>{const b=e.target.closest('button');if(!b||b.id==='menuClose')return;close();

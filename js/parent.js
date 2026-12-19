@@ -32,5 +32,5 @@ $('#sleepPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.sl
  const d0=new Date();d0.setHours(0,0,0,0);const H=(S.hist||[]).filter(h=>h.d>=d0.getTime()),m=H.reduce((a,h)=>a+h.m,0);
  let t=$('#today');if(!t){t=document.createElement('p');t.id='today';t.className='small';$('#hello').after(t)}
  t.textContent=H.length?`Today: ${H.length} game${H.length>1?'s':''}, about ${m} min with Aara.${S.sleep?` Sleep timer: ${S.sleep} min.`:''}`:(S.sleep?`Sleep timer: ${S.sleep} min.`:'');
- if(!$('#soon')){$('.side').insertAdjacentHTML('beforeend',`<div id="soon" class="soon"><span class="rib">Coming soon ✨</span><span class="sk">${typeof numChar==='function'?numChar(6):''}<i class="env">✉️</i></span><span class="st"><b>Postmaster Six's Mystery Letter</b><span class="small">A letter with no name... who sent it? A Number Town mystery!</span></span></div>`)}}}
+ if(!$('#soon')&&$('.side')){$('.side').insertAdjacentHTML('beforeend',`<div id="soon" class="soon"><span class="rib">Coming soon ✨</span><span class="sk">${typeof numChar==='function'?numChar(6):''}<i class="env">✉️</i></span><span class="st"><b>Postmaster Six's Mystery Letter</b><span class="small">A letter with no name... who sent it? A Number Town mystery!</span></span></div>`)}}}
 paintParent();

@@ -2,6 +2,18 @@
 
 Newest first. Every change gets a line here.
 
+## Dec 19 (new home page)
+- End screen button now says "Play again for new learning" (games); the story says just "Play again".
+- Fix: in Number Town, after Pause the "Keep playing" and "End game" buttons did nothing, because the number board sat on top of them. The Paused card now sits on top in every game.
+- Removed the small "Aara Jungle · Episode 9" heading from inside the Christmas story. The sneak-peek clip never had it.
+- Fix: in the Jungle story, Pause then End game now ends the story straight away (before, the story kept going until the current step was done).
+- Home page redone: three big cards (Aara Games ages 4-7, Number Town Missions ages 3-5, Aara Jungle Stories ages 2-5). The whole card is tappable and opens a page with all the games, missions or stories (the skill filter stays on the Games page).
+- What's new panel with a golden NEW bow and a 15-second sneak-peek clip of the Christmas party (tap the picture), plus a "Play the story" button.
+- "Continue where you left off" button for children who have played before.
+- Aara's smiling face (girl or boy, to match the setting) beside "Hi Mia!". Gentle animations: twinkling stars, blinking animals, swaying number kids (off when the device asks for reduced motion).
+- Sidebar tidied into four soft panels; "For parents" folds up.
+- New Fredoka font, hosted in the app. Cards are labelled Game N, Mission 1 and Story 1.
+
 ## Dec 19 (game card picture)
 - Christmas Dinner card now shows the Christmas Party picture from the video instead of Luna.
 
