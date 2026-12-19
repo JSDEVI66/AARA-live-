@@ -4,7 +4,7 @@
  "ages": "3-4",
  "sidekick": "pip",
  "minutes": 10,
- "theme": "town",
+ "theme": "ntpark",
  "collect": {
   "item": "star",
   "items": "gold stars",
@@ -799,6 +799,10 @@
    "scene": "tree",
    "steps": [
     [
+     "act",
+     "vanin"
+    ],
+    [
      "sfx",
      "pop"
     ],
@@ -821,9 +825,9 @@
     ]
    ],
    "show": [
-    8,
     9,
-    10
+    10,
+    2
    ]
   },
   {
@@ -948,6 +952,10 @@
    "scene": "tree",
    "steps": [
     [
+     "act",
+     "bravepose"
+    ],
+    [
      "a",
      "Two was scared, but he asked for help. That is brave!"
     ],
@@ -961,6 +969,18 @@
      "Show your strong brave arms",
      4,
      "Make strong arms like Two! Brave, brave, brave!"
+    ],
+    [
+     "act",
+     "braveoff"
+    ],
+    [
+     "act",
+     "vanoff"
+    ],
+    [
+     "act",
+     "twosit"
     ],
     [
      "a",
@@ -980,6 +1000,10 @@
    "skill": "Counting 2 ice pops",
    "scene": "tree",
    "steps": [
+    [
+     "act",
+     "pops2"
+    ],
     [
      "sfx",
      "ding"
@@ -1087,12 +1111,11 @@
     ]
    ],
    "show": [
-    1,
-    2,
-    3,
     4,
-    5
-   ]
+    5,
+    11
+   ],
+   "showh": 58
   },
   {
    "id": "lineup",
@@ -1197,10 +1220,6 @@
    "scene": "tree",
    "steps": [
     [
-     "act",
-     "popsoff"
-    ],
-    [
      "sing",
      {
       "audio": "audio/song/number-town-sing-along.mp3",
@@ -1239,6 +1258,14 @@
    "skill": null,
    "scene": "tree",
    "steps": [
+    [
+     "act",
+     "dancepose"
+    ],
+    [
+     "act",
+     "twobench"
+    ],
     [
      "a",
      "Time for a Number Town dance party! Two stays on the bench and claps along."
@@ -1283,6 +1310,14 @@
     5
    ],
    "steps": [
+    [
+     "act",
+     "danceoff"
+    ],
+    [
+     "act",
+     "popsoff"
+    ],
     [
      "a",
      "Look! Mom Seven and Dad Thirteen came to the park to pick up the kids!"

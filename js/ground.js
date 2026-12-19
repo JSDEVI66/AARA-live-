@@ -8,6 +8,7 @@ const GROUNDS={
  jungle:{c:'#6d5443',s:'#4a3628',top:'#7cb342',tuft:'#2e7d32'},
  party:{blanket:1},
  sky:{cloud:1},
+ ntpark:{c:'#79b34a',s:'#5f9a38',top:'#8fcf5b',tuft:'#6fae3a',slab:0},
  town:{c:'#b0b4b8',s:'#7d8287',top:'#cfd3d6',tuft:'#7cb342',slab:1},
  road:{c:'#9ea4a8',s:'#6b7277',top:'#c4c9cc',tuft:'#9e9d24',slab:1}
 };
@@ -33,3 +34,5 @@ function placePads(){const st=$('#stage');if(!st||!st.offsetParent&&getComputedS
 setInterval(placePads,120);window.addEventListener('resize',placePads);
 const _applyTheme9=applyTheme;
 applyTheme=function(t){_applyTheme9(t);setGround(t)};
+/* theme name on the page so a world can restyle things (Number Town park: bright star tray above Pip) */
+{const _a=applyTheme;applyTheme=function(t){_a(t);document.body.dataset.theme=t||''}}

@@ -72,6 +72,8 @@ runSteps=async function(steps,node){
 };
 /* ---------- worlds ---------- */
 Object.assign(THEMES,{
+ ntpark:{sky:['#4f9ae8','#8ac8f5','#d8efff'],hills:['#6fae3a','#5a9a2e'],sun:'#fff59d',dots:'#ffffff',bugs:0,
+  tree:`<image href="art/nt/park.webp" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/><g id="emptyswings"></g>`,gate:'',pond:''},
  town:{sky:['#2f80ed','#7fc8f8','#e0f4ff'],hills:['#7cb342','#558b2f'],sun:'#fff59d',dots:'#e53935',bugs:1,
   tree:`<path d="M300 712 V300" stroke="#6d4c41" stroke-width="36"/><g fill="#388e3c">${R(5,i=>`<circle cx="${230+i*36}" cy="${260+(i%2)*50}" r="${70-(i%3)*8}"/>`)}</g>
    <g transform="translate(360 300)"><ellipse rx="22" ry="16" fill="#ff9800"/><circle cx="-16" cy="-14" r="13" fill="#ff9800"/><path d="M-26 -24 l4 -12 l6 9 M-12 -26 l6 -10 l2 11" fill="#ff9800"/><circle cx="-20" cy="-15" r="2.5" fill="#222"/><circle cx="-11" cy="-15" r="2.5" fill="#222"/></g>

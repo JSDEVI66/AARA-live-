@@ -73,23 +73,38 @@ async function clapN(n){const els=['#aara','#mayil'].map(q=>$(q)).filter(Boolean
   await sleep(700)}}
 
 /* Number Town park: One and Three on the swings (Uncle Four pushing), Two's scrape, the star band-aid, ice pops, clapping */
-function actSwingsOn(){const e=document.getElementById('emptyswings');if(e)e.style.display='none';
- const kid=(n,x)=>`<g class="swk" style="transform-origin:${x}px 420px;transform-box:view-box"><path d="M${x-24} 420 L${x-24} 598 M${x+24} 420 L${x+24} 598" stroke="#555" stroke-width="4"/><rect x="${x-34}" y="598" width="68" height="12" rx="5" fill="#e53935" stroke="#b71c1c"/><svg x="${x-62}" y="425" width="124" height="176" viewBox="0 0 100 142">${numChar(n).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`;
- const g=inScene('tree','swingkids',kid(1,780)+kid(3,930)+`<svg x="1010" y="530" width="120" height="170" viewBox="0 0 100 142">${numChar(4).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`);
- if(g){g.querySelectorAll('.swk').forEach((k,i)=>k.animate([{transform:'rotate(-12deg)'},{transform:'rotate(12deg)'}],{duration:1500,iterations:Infinity,direction:'alternate',easing:'ease-in-out',delay:i*400}))}sfx('pop')}
+function actSwingsOn(){const e=document.getElementById('emptyswings');
+ const kid=(n,x)=>`<g class="swk" style="transform-origin:${x}px 262px;transform-box:view-box"><clipPath id="swc${n}"><rect x="${x-60}" y="250" width="120" height="${122}"/></clipPath><g clip-path="url(#swc${n})"><svg x="${x-48}" y="262" width="96" height="136" viewBox="0 0 100 142">${numChar(n).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g></g>`;
+ const g=inScene('tree','swingkids',kid(1,1104)+kid(3,1171)+`<svg x="1210" y="300" width="120" height="170" viewBox="0 0 100 142">${numChar(4).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`);
+ if(g){g.querySelectorAll('.swk').forEach((k,i)=>k.animate([{transform:'rotate(-9deg)'},{transform:'rotate(9deg)'}],{duration:1500,iterations:Infinity,direction:'alternate',easing:'ease-in-out',delay:i*400}))}sfx('pop')}
 function actSwingsOff(){const g=document.getElementById('swingkids');if(g)g.remove();const e=document.getElementById('emptyswings');if(e)e.style.display=''}
 function ntRepaint(){document.querySelectorAll('#board .ntc').forEach(el=>{const n=+el.dataset.n;el.innerHTML=numChar(n).replace('<svg','<svg style="height:100%;overflow:visible"')})}
 async function actScrape(){NTHURT=1;ntRepaint();sfx('bonk')}
 async function actBandaid(){NTHURT=2;ntRepaint();sfx('pop')}
 async function actNurseIn(){const r=document.querySelector('#board .ntc');if(!r||document.querySelector('#board .ntc[data-n="10"]'))return;const c=r.cloneNode(true);c.dataset.n=10;c.innerHTML=numChar(10).replace('<svg','<svg style="height:100%;overflow:visible"');r.parentNode.appendChild(c);sfx('pop')}
 async function actRepaint(){ntRepaint()}
-function actRoadOn(){let z='';for(let i=0;i<7;i++)z+=`<rect x="${590+i*16}" y="568" width="9" height="54" fill="#fff"/>`;
- inScene('tree','roadg',`<rect x="-400" y="536" width="2000" height="26" fill="#e9dcc3"/><rect x="-400" y="562" width="2000" height="62" fill="#6b6f78"/><rect x="-400" y="624" width="2000" height="8" fill="#e9dcc3"/>`+[-300,-180,-60,60,180,300,420,860,980,1100,1220,1340].map(x=>`<rect x="${x-24}" y="591" width="48" height="6" rx="3" fill="#ffe26a"/>`).join('')+z+`<rect x="574" y="562" width="6" height="62" fill="#fff"/><rect x="706" y="562" width="6" height="62" fill="#fff"/>`);sfx('pop')}
+function actRoadOn(){inScene('tree','roadg','<image href="art/nt/park-road.webp" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>');sfx('pop')}
 function actRoadOff(){const g=document.getElementById('roadg');if(g)g.remove();const e=document.getElementById('emptyswings');if(e)e.style.display=''}
-async function actPopsOn(){NTPOP=1;ntRepaint();sfx('pop')}
-async function actPopsOff(){NTPOP=0;ntRepaint()}
+
+/* ---- Number Town park: medical van, bench with ice pops, Two seated, dance poses (new 3D art) ---- */
+const NTI=(n,x,y,w,h,extra='')=>`<image href="art/nt/${n}.webp" x="${x}" y="${y}" width="${w}" height="${h}" ${extra}/>`;
+const BENCH=`<g id="ntbench"><ellipse cx="640" cy="842" rx="300" ry="20" fill="#0003"/><rect x="380" y="690" width="520" height="16" rx="6" fill="#8d5a2b"/><rect x="380" y="716" width="520" height="14" rx="5" fill="#a56a33"/><rect x="380" y="742" width="520" height="14" rx="5" fill="#8d5a2b"/><rect x="396" y="756" width="14" height="86" fill="#2e5d34"/><rect x="870" y="756" width="14" height="86" fill="#2e5d34"/><rect x="370" y="706" width="14" height="140" fill="#2e5d34"/><rect x="896" y="706" width="14" height="140" fill="#2e5d34"/></g>`;
+async function actVanIn(){const g=inScene('tree','vang',`<g id="vanbody">${NTI('van-eight',380,470,560,309)}</g>`);if(g){const v=g.querySelector('#vanbody');v.animate([{transform:'translateX(-900px)'},{transform:'translateX(0)'}],{duration:1600,easing:'ease-out',fill:'both'})}sfx('pop')}
+async function actVanOff(){const g=document.getElementById('vang');if(g)g.remove()}
+function benchOn(inner){const g=inScene('tree','benchg','<g transform="translate(0 -135)">'+BENCH+inner+'</g>');return g}
+async function actTwoSit(){benchOn(NTI('2sit',590,505,150,270));sfx('pop')}
+async function actPops2(){const pop=(x,c1,c2)=>`<g transform="translate(${x} 560) rotate(12)"><rect x="-26" y="-70" width="52" height="96" rx="24" fill="${c1}"/><rect x="-26" y="-20" width="52" height="46" rx="8" fill="${c2}"/><rect x="-5" y="26" width="10" height="54" rx="4" fill="#d9a066"/></g>`;
+ inScene('tree','pops2g',pop(700,'#29b6f6','#b3e5fc')+pop(850,'#ff5c8a','#ffb3c9'));sfx('pop')}
+async function actPopsOn(){const p=document.getElementById('pops2g');if(p)p.remove();benchOn(NTI('sit123',410,545,470,296));sfx('pop')}
+async function actPopsOff(){const g=document.getElementById('benchg');if(g)g.remove()}
+async function actTwoBench(){benchOn(NTI('2sit',590,505,150,270))}
+let NTBRAVE=0;{const _sp=setPose;setPose=function(p){if(NTBRAVE&&/^(talk|neutral|blink)$/.test(p))p='brave';return _sp(p)}}
+async function actBravePose(){NTBRAVE=1;setPose('brave')}
+async function actBraveOff(){NTBRAVE=0;setPose('neutral')}
+async function actDancePose(){NTDANCE=1;ntRepaint()}
+async function actDanceOff(){NTDANCE=0;ntRepaint()}
 async function actClapN(n){await clapN(n||3)}
-const STAGE_ACTS={swingson:actSwingsOn,swingsoff:actSwingsOff,scrape:actScrape,bandaid:actBandaid,roadon:async()=>actRoadOn(),roadoff:async()=>actRoadOff(),repaint:actRepaint,nursein:actNurseIn,popson:actPopsOn,popsoff:actPopsOff,clapn:actClapN,statue:actStatue,spinon:actSpinOn,spinoff:actSpinOff,bump:actBump,squirrel:actSquirrel,sqbow:actSqBow,sqout:actSqOut,headfeather:actHeadFeather,nohead:actNoHead};
+const STAGE_ACTS={swingson:actSwingsOn,swingsoff:actSwingsOff,scrape:actScrape,bandaid:actBandaid,roadon:async()=>actRoadOn(),roadoff:async()=>actRoadOff(),repaint:actRepaint,nursein:actNurseIn,popson:actPopsOn,popsoff:actPopsOff,vanin:actVanIn,vanoff:actVanOff,twosit:actTwoSit,pops2:actPops2,twobench:actTwoBench,dancepose:actDancePose,bravepose:actBravePose,braveoff:actBraveOff,danceoff:actDanceOff,clapn:actClapN,statue:actStatue,spinon:actSpinOn,spinoff:actSpinOff,bump:actBump,squirrel:actSquirrel,sqbow:actSqBow,sqout:actSqOut,headfeather:actHeadFeather,nohead:actNoHead};
 const _runStepsA=runSteps;
 runSteps=async function(steps,node){
  for(const s of steps){
