@@ -39,18 +39,24 @@ const SQUIRREL=`<g class="sqb">
  <path d="M12 -44 Q22 -46 26 -38 M0 -44 Q-8 -40 -2 -34" stroke="#5a2a0c" stroke-width="5" stroke-linecap="round" fill="none"/>
 </g>`;
 async function actSquirrel(){
- const g=sceneG('squirrel',`<g class="sqb"><image class="sqw" href="art/friends/squirrel-feather.webp" x="868" y="150" width="170" height="250" preserveAspectRatio="xMidYMax meet"/><image class="sqo" href="art/friends/squirrel.webp" x="868" y="150" width="170" height="250" preserveAspectRatio="xMidYMax meet" style="display:none"/></g>`);
+ const g=sceneG('squirrel',`<g class="sqb"><image class="sqw" href="art/friends/squirrel-feather.webp" x="868" y="150" width="170" height="250" preserveAspectRatio="xMidYMax meet"/><image class="sqo" href="art/friends/squirrel.webp" x="868" y="150" width="170" height="250" preserveAspectRatio="xMidYMax meet" style="display:none"/><image class="sqk" href="art/friends/squirrel-wink.webp" x="835" y="150" width="240" height="250" preserveAspectRatio="xMidYMax meet" style="display:none"/></g>`);
  const b=g.querySelector('.sqb');b.style.transformBox='fill-box';b.style.transformOrigin='50% 100%';
  b.animate([{transform:'translateY(40px) scale(.2)',opacity:0},{transform:'translateY(-8px) scale(1.06)',opacity:1,offset:.7},{transform:'translateY(0) scale(1)',opacity:1}],{duration:700,easing:'ease-out'});
  sfx('pop');await sleep(700)}
+async function actSqWink(){
+ const g=$('#squirrel');if(!g)return;const b=g.querySelector('.sqb');
+ g.querySelector('.sqw').style.display='none';g.querySelector('.sqk').style.display='';
+ b.animate([{transform:'rotate(0deg)'},{transform:'rotate(-5deg)',offset:.3},{transform:'rotate(3deg)',offset:.6},{transform:'rotate(0deg)'}],{duration:1200,easing:'ease-in-out'});
+ sfx('pop');await sleep(1200)}
 async function actSqBow(){
- const g=$('#squirrel');if(!g)return;const b=g.querySelector('.sqb'),f=g.querySelector('.sqw');
+ const g=$('#squirrel');if(!g)return;const b=g.querySelector('.sqb'),k=g.querySelector('.sqk'),wk=k&&k.style.display!=='none',f=wk?k:g.querySelector('.sqw');
+ const X0=wk?988:975,Y0=wk?310:172;
  b.animate([{transform:'rotate(0deg)'},{transform:'rotate(28deg)',offset:.4},{transform:'rotate(28deg)',offset:.6},{transform:'rotate(0deg)'}],{duration:1600,easing:'ease-in-out'});
  await sleep(700);
- if(f){const fg=sceneG('sqfall',`<g transform="translate(975 172)"><g transform="scale(1.8)">${FEATHER_SVG(58)}</g></g>`);f.style.display='none';const o=g.querySelector('.sqo');if(o)o.style.display='';
+ if(f){const fg=sceneG('sqfall',`<g transform="translate(${X0} ${Y0})"><g transform="scale(1.8)">${FEATHER_SVG(58)}</g></g>`);f.style.display='none';const o=g.querySelector('.sqo');if(o)o.style.display='';
   const m=$('#mayil').getBoundingClientRect(),sc=$('#scene').getBoundingClientRect(),k=1600/sc.width;
-  const tx=(m.left+m.width*.5-sc.left)*k-975,ty=Math.min(860,(m.top+m.height*.5-sc.top)*k)-172;
-  fg.firstChild.animate([{transform:'translate(975px,172px) rotate(0deg)'},{transform:`translate(${975+tx*.3}px,${172+ty*.3}px) rotate(70deg)`,offset:.3},{transform:`translate(${975+tx*.6}px,${172+ty*.6}px) rotate(-40deg)`,offset:.65},{transform:`translate(${975+tx}px,${172+ty}px) rotate(20deg)`,opacity:.2}],{duration:1900,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>fg.remove();
+  const tx=(m.left+m.width*.5-sc.left)*k-X0,ty=Math.min(860,(m.top+m.height*.5-sc.top)*k)-Y0;
+  fg.firstChild.animate([{transform:`translate(${X0}px,${Y0}px) rotate(0deg)`},{transform:`translate(${X0+tx*.3}px,${Y0+ty*.3}px) rotate(70deg)`,offset:.3},{transform:`translate(${X0+tx*.6}px,${Y0+ty*.6}px) rotate(-40deg)`,offset:.65},{transform:`translate(${X0+tx}px,${Y0+ty}px) rotate(20deg)`,opacity:.2}],{duration:1900,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>fg.remove();
   fg.firstChild.removeAttribute('transform')}}
 async function actSqOut(){const g=$('#squirrel');if(!g)return;const b=g.querySelector('.sqb');
  b.animate([{transform:'translateY(0) scale(1)',opacity:1},{transform:'translateY(-30px) scale(1)',opacity:1,offset:.3},{transform:'translateY(30px) scale(.2)',opacity:0}],{duration:700,fill:'forwards'}).onfinish=()=>g.remove()}
@@ -89,7 +95,7 @@ function actRoadOff(){const g=document.getElementById('roadg');if(g)g.remove()}
 async function actPopsOn(){NTPOP=1;ntRepaint();sfx('pop')}
 async function actPopsOff(){NTPOP=0;ntRepaint()}
 async function actClapN(n){await clapN(n||3)}
-const STAGE_ACTS={swingson:actSwingsOn,swingsoff:actSwingsOff,scrape:actScrape,bandaid:actBandaid,roadon:async()=>actRoadOn(),roadoff:async()=>actRoadOff(),repaint:actRepaint,nursein:actNurseIn,popson:actPopsOn,popsoff:actPopsOff,clapn:actClapN,statue:actStatue,spinon:actSpinOn,spinoff:actSpinOff,bump:actBump,squirrel:actSquirrel,sqbow:actSqBow,sqout:actSqOut,headfeather:actHeadFeather,nohead:actNoHead};
+const STAGE_ACTS={sqwink:actSqWink,swingson:actSwingsOn,swingsoff:actSwingsOff,scrape:actScrape,bandaid:actBandaid,roadon:async()=>actRoadOn(),roadoff:async()=>actRoadOff(),repaint:actRepaint,nursein:actNurseIn,popson:actPopsOn,popsoff:actPopsOff,clapn:actClapN,statue:actStatue,spinon:actSpinOn,spinoff:actSpinOff,bump:actBump,squirrel:actSquirrel,sqbow:actSqBow,sqout:actSqOut,headfeather:actHeadFeather,nohead:actNoHead};
 const _runStepsA=runSteps;
 runSteps=async function(steps,node){
  for(const s of steps){
