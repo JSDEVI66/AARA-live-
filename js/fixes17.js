@@ -83,5 +83,6 @@ Object.assign(STAGE_ACTS,{sneeze:actSneeze,tailon:actTailOn,patch:actPatch,patch
   PIC.ptree=im('art/scene/tree.webp',6,0,88,100);
   PIC.pbush=im('art/scene/bush-pink.webp',2,8,96,86);
   PIC.pglider=im('art/friends/feather-green.webp',22,0,56,100);
+  PIC.pbanana=im('art/friends/banana.webp',2,14,96,72);
  }
 }catch(e){}})();

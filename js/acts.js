@@ -39,7 +39,7 @@ const SQUIRREL=`<g class="sqb">
  <path d="M12 -44 Q22 -46 26 -38 M0 -44 Q-8 -40 -2 -34" stroke="#5a2a0c" stroke-width="5" stroke-linecap="round" fill="none"/>
 </g>`;
 async function actSquirrel(){
- const g=sceneG('squirrel',`<g class="sqb"><image class="sqw" href="art/friends/squirrel-feather.webp" x="868" y="150" width="170" height="250" preserveAspectRatio="xMidYMax meet"/><image class="sqo" href="art/friends/squirrel.webp" x="868" y="150" width="170" height="250" preserveAspectRatio="xMidYMax meet" style="display:none"/><image class="sqk" href="art/friends/squirrel-wink.webp" x="835" y="150" width="240" height="250" preserveAspectRatio="xMidYMax meet" style="display:none"/></g>`);
+ const g=sceneG('squirrel',`<g class="sqb"><image class="sqw" href="art/friends/squirrel-feather.webp" x="715" y="165" width="170" height="250" preserveAspectRatio="xMidYMax meet"/><image class="sqo" href="art/friends/squirrel.webp" x="715" y="165" width="170" height="250" preserveAspectRatio="xMidYMax meet" style="display:none"/><image class="sqk" href="art/friends/squirrel-wink.webp" x="680" y="165" width="240" height="250" preserveAspectRatio="xMidYMax meet" style="display:none"/></g>`);
  const b=g.querySelector('.sqb');b.style.transformBox='fill-box';b.style.transformOrigin='50% 100%';
  b.animate([{transform:'translateY(40px) scale(.2)',opacity:0},{transform:'translateY(-8px) scale(1.06)',opacity:1,offset:.7},{transform:'translateY(0) scale(1)',opacity:1}],{duration:700,easing:'ease-out'});
  sfx('pop');await sleep(700)}
@@ -50,7 +50,7 @@ async function actSqWink(){
  sfx('pop');await sleep(1200)}
 async function actSqBow(){
  const g=$('#squirrel');if(!g)return;const b=g.querySelector('.sqb'),k=g.querySelector('.sqk'),wk=k&&k.style.display!=='none',f=wk?k:g.querySelector('.sqw');
- const X0=wk?988:975,Y0=wk?310:172;
+ const X0=wk?823:822,Y0=wk?325:187;
  b.animate([{transform:'rotate(0deg)'},{transform:'rotate(28deg)',offset:.4},{transform:'rotate(28deg)',offset:.6},{transform:'rotate(0deg)'}],{duration:1600,easing:'ease-in-out'});
  await sleep(700);
  if(f){const fg=sceneG('sqfall',`<g transform="translate(${X0} ${Y0})"><g transform="scale(1.8)">${FEATHER_SVG(58)}</g></g>`);f.style.display='none';const o=g.querySelector('.sqo');if(o)o.style.display='';
