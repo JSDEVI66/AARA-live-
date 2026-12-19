@@ -84,7 +84,7 @@ async function actBandaid(){NTHURT=2;ntRepaint();sfx('pop')}
 async function actNurseIn(){const r=document.querySelector('#board .ntc');if(!r||document.querySelector('#board .ntc[data-n="10"]'))return;const c=r.cloneNode(true);c.dataset.n=10;c.innerHTML=numChar(10).replace('<svg','<svg style="height:100%;overflow:visible"');r.parentNode.appendChild(c);sfx('pop')}
 async function actRepaint(){ntRepaint()}
 function actRoadOn(){inScene('tree','roadg','<image href="art/nt/park-road.webp" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>');sfx('pop')}
-function actRoadOff(){const g=document.getElementById('roadg');if(g)g.remove();const e=document.getElementById('emptyswings');if(e)e.style.display=''}
+function actRoadOff(){['roadg','carsg','signalg'].forEach(i=>{const g=document.getElementById(i);if(g)g.remove()});const e=document.getElementById('emptyswings');if(e)e.style.display=''}
 
 /* ---- Number Town park: medical van, bench with ice pops, Two seated, dance poses (new 3D art) ---- */
 const NTI=(n,x,y,w,h,extra='')=>`<image href="art/nt/${n}.webp" x="${x}" y="${y}" width="${w}" height="${h}" ${extra}/>`;
@@ -92,6 +92,15 @@ const BENCH=`<g id="ntbench"><ellipse cx="640" cy="842" rx="300" ry="20" fill="#
 async function actVanIn(){const g=inScene('tree','vang',`<g id="vanbody">${NTI('van-eight',330,520,560,309)}</g>`);if(g){const v=g.querySelector('#vanbody');v.animate([{transform:'translateX(-900px)'},{transform:'translateX(0)'}],{duration:1600,easing:'ease-out',fill:'both'})}sfx('pop')}
 async function actVanOff(){const g=document.getElementById('vang');if(g)g.remove()}
 function benchOn(inner){const g=inScene('tree','benchg','<g transform="translate(0 -135)">'+BENCH+inner+'</g>');return g}
+
+/* ---- Number Town road safety (US/Canada): cars drive on the RIGHT. Near lane = traffic coming from the LEFT, so we look left first, then right, then left again ---- */
+const CAR=(c,flip)=>`<g transform="${flip?'translate(170 0) scale(-1 1)':''}"><ellipse cx="80" cy="76" rx="70" ry="7" fill="#0003"/><rect x="4" y="30" width="152" height="42" rx="16" fill="${c}"/><path d="M34 32 Q48 6 80 6 H112 Q132 6 144 32Z" fill="${c}"/><path d="M44 30 Q54 12 80 12 H92 V30Z M98 12 H110 Q124 12 132 30 H98Z" fill="#cfeaff"/><circle cx="42" cy="72" r="14" fill="#333"/><circle cx="42" cy="72" r="6" fill="#bbb"/><circle cx="122" cy="72" r="14" fill="#333"/><circle cx="122" cy="72" r="6" fill="#bbb"/><rect x="146" y="44" width="10" height="8" rx="3" fill="#fff59d"/></g>`;
+function driveCar(id,color,y,dir,ms){const h=document.getElementById('carsg')||inScene('tree','carsg','');
+ if(!h)return Promise.resolve();const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('id',id);g.innerHTML=`<g transform="translate(0 ${y})">${CAR(color,dir<0)}</g>`;h.appendChild(g);
+ const a=g.animate([{transform:`translateX(${dir>0?-260:1700}px)`},{transform:`translateX(${dir>0?1700:-260}px)`}],{duration:ms,easing:'linear',fill:'both'});return a.finished.then(()=>g.remove()).catch(()=>{})}
+async function actCarPass(){sfx('honk');await driveCar('car1','#e53935',615,1,2600)}
+async function actCarPass2(){driveCar('car2','#1e88e5',535,-1,2400);await driveCar('car3','#fdd835',615,1,2600)}
+async function actSignalGo(){inScene('tree','signalg',`<g transform="translate(790 470)"><rect x="-4" y="50" width="10" height="150" fill="#555"/><rect x="-38" y="-34" width="78" height="90" rx="14" fill="#37474f"/><circle cx="1" cy="10" r="26" fill="#43a047"/><g fill="#fff"><circle cx="1" cy="-2" r="5"/><path d="M-3 4 h8 l3 14 l-5 0 l1 12 h-5 l-1 -12 l-4 0Z"/></g></g>`);sfx('ding')}
 async function actTwoSit(){benchOn(NTI('2sit',590,548,150,270));sfx('pop')}
 async function actPops2(){const pop=(x,c1,c2)=>`<g transform="translate(${x} 560) rotate(12)"><rect x="-26" y="-70" width="52" height="96" rx="24" fill="${c1}"/><rect x="-26" y="-20" width="52" height="46" rx="8" fill="${c2}"/><rect x="-5" y="26" width="10" height="54" rx="4" fill="#d9a066"/></g>`;
  inScene('tree','pops2g',pop(700,'#29b6f6','#b3e5fc')+pop(850,'#ff5c8a','#ffb3c9'));sfx('pop')}
@@ -104,7 +113,7 @@ async function actBraveOff(){NTBRAVE=0;setPose('neutral')}
 async function actDancePose(){NTDANCE=1;ntRepaint()}
 async function actDanceOff(){NTDANCE=0;ntRepaint()}
 async function actClapN(n){await clapN(n||3)}
-const STAGE_ACTS={swingson:actSwingsOn,swingsoff:actSwingsOff,scrape:actScrape,bandaid:actBandaid,roadon:async()=>actRoadOn(),roadoff:async()=>actRoadOff(),repaint:actRepaint,nursein:actNurseIn,popson:actPopsOn,popsoff:actPopsOff,vanin:actVanIn,vanoff:actVanOff,twosit:actTwoSit,pops2:actPops2,twobench:actTwoBench,dancepose:actDancePose,bravepose:actBravePose,braveoff:actBraveOff,danceoff:actDanceOff,clapn:actClapN,statue:actStatue,spinon:actSpinOn,spinoff:actSpinOff,bump:actBump,squirrel:actSquirrel,sqbow:actSqBow,sqout:actSqOut,headfeather:actHeadFeather,nohead:actNoHead};
+const STAGE_ACTS={swingson:actSwingsOn,swingsoff:actSwingsOff,scrape:actScrape,bandaid:actBandaid,roadon:async()=>actRoadOn(),roadoff:async()=>actRoadOff(),repaint:actRepaint,nursein:actNurseIn,popson:actPopsOn,popsoff:actPopsOff,vanin:actVanIn,carpass:actCarPass,carpass2:actCarPass2,signalgo:actSignalGo,vanoff:actVanOff,twosit:actTwoSit,pops2:actPops2,twobench:actTwoBench,dancepose:actDancePose,bravepose:actBravePose,braveoff:actBraveOff,danceoff:actDanceOff,clapn:actClapN,statue:actStatue,spinon:actSpinOn,spinoff:actSpinOff,bump:actBump,squirrel:actSquirrel,sqbow:actSqBow,sqout:actSqOut,headfeather:actHeadFeather,nohead:actNoHead};
 const _runStepsA=runSteps;
 runSteps=async function(steps,node){
  for(const s of steps){

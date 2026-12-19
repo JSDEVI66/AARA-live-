@@ -53,3 +53,5 @@ PIC.pswing=svgw('<path d="M14 90 L30 12 H70 L86 90" stroke="#6d4c41" stroke-widt
 
 /* load the Number Town pictures up front so the first scene never shows an empty background */
 ['park','park-road','van-eight','sit123','2sit','1','2','3','4','5','7','13','6','8','9','10','11','1d','3d','4d','5d'].forEach(f=>{const i=new Image();i.src='art/nt/'+f+'.webp'});
+
+Object.assign(PIC,{pwait:svgw('<circle cx="50" cy="50" r="44" fill="#e53935"/><text x="50" y="68" text-anchor="middle" font-size="56">✋</text>'),pgo:svgw('<circle cx="50" cy="50" r="44" fill="#43a047"/><text x="50" y="68" text-anchor="middle" font-size="52">🚶</text>'),phelp:svgw('<circle cx="50" cy="50" r="44" fill="#ffd257"/><text x="50" y="68" text-anchor="middle" font-size="52">🙋</text>'),phide:svgw('<circle cx="50" cy="50" r="44" fill="#b0bec5"/><text x="50" y="68" text-anchor="middle" font-size="52">🙈</text>')});
