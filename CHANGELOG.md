@@ -3,6 +3,7 @@
 Newest first. Every change gets a line here.
 
 ## Dec 19 (new home page)
+- Fix: in Number Town, after Pause the "Keep playing" and "End game" buttons did nothing, because the number board sat on top of them. The Paused card now sits on top in every game.
 - Removed the small "Aara Jungle · Episode 9" heading from inside the Christmas story. The sneak-peek clip never had it.
 - Fix: in the Jungle story, Pause then End game now ends the story straight away (before, the story kept going until the current step was done).
 - Home page redone: three big cards (Aara Games ages 4-7, Number Town Missions ages 3-5, Aara Jungle Stories ages 2-5). The whole card is tappable and opens a page with all the games, missions or stories (the skill filter stays on the Games page).
