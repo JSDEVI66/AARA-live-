@@ -2,6 +2,12 @@
 
 Newest first. Every change gets a line here.
 
+## Dec 20 (new game: Ziggy and the One Donut)
+- New Aara Jungle game "Ziggy and the One Donut" (ages 2-3, taps only, about 6 min, 12 taps): Peck and Pop share one donut, Ziggy cuts it, rushes, eats the extra bits, says sorry and buys two fresh donuts. Teaches cutting in half fairly, calm kind words and saying sorry.
+- New characters Peck (older brother chick) and Pop (little brother chick), new self-serve Donut Shop scene, new props. New voices for Peck and Pop (open source, locked), Ziggy and Aara lines.
+- New robot tester tester/donut-qa.js (sound on every line, no silence, taps, no-tap, pause, replay and phone routes).
+- YouTube watch cut: same story with tap lines turned into watch lines, QR end card (add ?yt=1 to the address; for videos only).
+
 ## Dec 19 (game card picture)
 - Christmas Dinner card now shows the Christmas Party picture from the video instead of Luna.
 

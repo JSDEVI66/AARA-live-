@@ -1,0 +1,35 @@
+{
+ "id": "ep10",
+ "kind": "donut",
+ "title": "Aara Jungle: Ziggy and the One Donut",
+ "ages": "2-3",
+ "sidekick": "ziggy",
+ "minutes": 6,
+ "theme": "jungle",
+ "level": {
+  "goal": 0,
+  "choices": 1,
+  "wait": 9000
+ },
+ "foodOrder": [],
+ "foods": {},
+ "hints": [
+  "Tap the screen!"
+ ],
+ "tapHints": {},
+ "cues": {
+  "normal": [],
+  "last": []
+ },
+ "steps": [
+  [
+   "node",
+   "hook"
+  ],
+  [
+   "node",
+   "story"
+  ]
+ ],
+ "tip": "Cut a snack in half together: find the middle and cut straight across, then stack the halves to check they are the same size. If you both want the big piece, stop, take a breath and use kind words. If you make a mistake, say sorry and make it right. Little ones never cut alone, ask a Parent to help cut."
+}

@@ -478,3 +478,44 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 #setMailBox{margin:.6em 0}#setMailIn{flex:1 1 220px;min-width:0;font:inherit;background:#fff;color:#1b1450;padding:10px 12px;border-radius:12px;border:2px solid #e0c36a}
 .epimg{display:block;width:120px;height:68px;object-fit:cover;border-radius:10px}.ek:has(.epimg){flex:0 0 120px}.eps.feat .epimg{width:300px;height:169px}.eps.feat .ek:has(.epimg){flex:0 0 auto}
 @media(min-width:900px){#eps.thumbs .epimg{width:64px;height:48px;border-radius:8px}#eps.thumbs .ek:has(.epimg){flex:none}}
+
+/* ===== Aara Jungle: Ziggy and the One Donut (js/donut.js) ===== */
+#jgbox>img.jgtable.dtab{display:block;z-index:650;clip-path:inset(39.5% 2.2% 49.5% 48%)}
+.dprop{height:auto}
+.dcrumb{position:absolute;z-index:1100;width:.55vw;height:.55vw;min-width:4px;min-height:4px;border-radius:50%;background:#e9b872;pointer-events:none;translate:-50% -50%}
+.dcrumb.dstay{background:#d9a35a}
+.dicon{position:absolute;z-index:1300;translate:-50% 0;pointer-events:none;filter:drop-shadow(0 3px 3px #0004);line-height:1;white-space:nowrap;background:#fff8d6cc;border-radius:16px;padding:.1em .3em}
+.jdn{position:absolute;z-index:1010;translate:-50% -50%;aspect-ratio:318/302;pointer-events:none;filter:drop-shadow(0 4px 4px #0004)}
+.jdn img{position:absolute;inset:0;width:100%;height:100%;transition:none}
+.dcard{position:absolute;z-index:1350;background:#fffdf3;border:4px solid #f2b705;border-radius:18px;padding:.5em;text-align:center;font-weight:800;color:#4a3300;font-size:clamp(14px,2.4vw,30px);cursor:pointer;box-shadow:0 6px 14px #0005;display:flex;flex-direction:column;align-items:center}
+.dcard svg,.dcard img{width:100%;height:auto;display:block}
+.dcard.dglow{box-shadow:0 0 0 6px #fff176,0 0 30px 10px #ffd54f}
+.dshake{animation:dsh .5s}
+@keyframes dsh{25%{translate:-6px 0}75%{translate:6px 0}}
+.dwin{position:absolute;left:8.7%;top:27%;width:21.8%;height:20%;z-index:250;background:radial-gradient(#ffb74d66,#ff8f0022);border-radius:10px;pointer-events:none;overflow:hidden}
+.dtray{position:absolute;left:8%;right:8%;bottom:6%;height:16%;background:#b0b7bd;border-radius:4px;box-shadow:0 2px 0 #7a8288}
+.dtray:before{content:"";position:absolute;left:14%;top:-120%;width:20%;height:140%;border-radius:50%;background:#f1c27d;box-shadow:210% 0 0 #f1c27d,420% 0 0 #f1c27d}
+.dtray.fresh:before{display:none}.dtray.fresh{animation:dtin 1.2s ease-out}
+@keyframes dtin{from{translate:-110% 0}to{translate:0 0}}
+.dfresh{animation:dtin 1.2s ease-out}
+.dsign{position:absolute;left:5%;top:60%;z-index:1100;pointer-events:none;background:#fffdf3cc;border:2px solid #f2b705;border-radius:10px;padding:.1em .5em;font-size:clamp(10px,1.4vw,18px);color:#4a3300;display:none}
+.dline{position:absolute;z-index:1100;translate:-50% 0;width:.5%;height:13%;background:repeating-linear-gradient(#d32f2f 0 6px,transparent 6px 11px);border-radius:3px;pointer-events:auto}
+.drew{position:absolute;inset:0;z-index:1500;background:linear-gradient(90deg,#fff,#cfe9ff);display:flex;align-items:center;justify-content:center;font-size:clamp(60px,18vw,220px);opacity:0;pointer-events:none}
+.drew span{animation:drs .9s linear infinite}@keyframes drs{to{rotate:-360deg}}
+.dtitle{position:absolute;left:50%;top:20%;translate:-50% 0;z-index:1450;background:#fff8d6;border:4px solid #f2b705;border-radius:24px;padding:.4em 1em;text-align:center;color:#4a3300;font-weight:800;font-size:clamp(16px,3.4vw,44px);pointer-events:none;box-shadow:0 8px 18px #0005;display:flex;flex-direction:column}
+.dtitle small{font-size:.55em;opacity:.8}
+.dbtn{position:absolute;z-index:1300;translate:-50% -50%;width:5.2%;aspect-ratio:1;border-radius:50%;background:#ffffff55;border:3px solid #fff;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.dbtn img{height:150%;width:auto;margin-top:15%}.dbtn.used{opacity:.45}
+.dparents{position:absolute;left:50%;top:14%;translate:-50% 0;z-index:1400;background:#fff8d6;border:4px solid #f2b705;border-radius:22px;padding:.5em 1.2em;text-align:center;color:#4a3300;font-weight:800;font-size:clamp(14px,2.6vw,34px);display:flex;flex-direction:column;gap:.2em;pointer-events:none;box-shadow:0 8px 18px #0005}
+.dhalves{display:flex;gap:.6em;justify-content:center}.dhalves i{width:1.6em;height:.8em;border-radius:1.6em 1.6em 0 0;background:#e0a255;animation:dhw .8s ease-in-out infinite alternate}.dhalves i+i{animation-delay:.4s}@keyframes dhw{to{translate:0 -.25em}}
+.dbubs{position:absolute;left:0;right:0;top:3%;z-index:1300;display:flex;justify-content:center;gap:1.2%;pointer-events:none;min-height:14%}
+.dbub{width:10%;aspect-ratio:1;border-radius:50%;background:#fffbe6 center 8%/150% auto no-repeat;border:4px solid #f2b705;position:relative;box-shadow:0 4px 10px #0004}
+.dbub small{position:absolute;left:0;right:0;bottom:-1.3em;text-align:center;font-weight:800;color:#fff;text-shadow:0 1px 3px #000;font-size:clamp(10px,1.5vw,18px)}
+.dspin{animation:dsp 2.4s linear infinite}@keyframes dsp{to{rotate:360deg}}
+.dheart{animation:dhb .9s ease-in-out infinite}@keyframes dhb{50%{scale:1.2}}
+.jc.dancing{animation:jgd .5s ease-in-out infinite}
+
+.dend{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:1500;background:#fffdf3;border:5px solid #f2b705;border-radius:26px;padding:.6em 1.4em;text-align:center;color:#4a3300;font-weight:800;font-size:clamp(16px,3vw,40px);display:flex;flex-direction:column;align-items:center;gap:.3em;box-shadow:0 10px 24px #0006}
+.dend img{width:7.5em;height:7.5em;border-radius:12px}.dend small{font-size:.5em;opacity:.85}
+#stage.dyt #hud,#stage.dyt .tapstag{display:none!important}
+#stage.dyt #micmode,#stage.dyt #pauseBtn{display:none!important}

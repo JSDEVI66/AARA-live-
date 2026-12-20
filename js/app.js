@@ -176,6 +176,7 @@ const EPS=[
  {lv:'3-4',file:'ep02-bunnys-lost-carrots.json',title:"Bunny's Lost Carrots",sk:'bunny',about:'Counting to 5, colors, circles and squares, big and small, lots of hopping.'},
  {lv:'4-5',file:'ep01-pips-lost-feathers.json',title:"Pip's Lost Feathers",sk:'pip',about:'Counting to 10, what comes next, shapes, mixing colors, letter sounds.'},
  {lv:'2-3',nu:1,file:'ep09-aara-jungle-party.json',title:'Aara Jungle: Christmas Dinner',sk:'luna',about:'A Christmas dinner with all the friends and Santa! Say hi, share the food, get presents from Santa and dance. Just tap, no questions.'},
+ {lv:'2-3',nu:2,file:'ep10-aara-jungle-ziggy-donut.json',title:'Aara Jungle: Ziggy and the One Donut',sk:'ziggy',about:'Peck and Pop have one donut. Help Ziggy cut it fair, stay calm with kind words, say sorry and get two fresh donuts at the shop! Just tap, no questions.'},
  {lv:'3-4',nu:1,file:'ep08-number-town-park-day.json',title:'Number Town: Park Day',sk:'pip',about:'The numbers are people! Meet the number kids, go to the park, help a friend with a scrape, and sing the Number Town song.'},
  {lv:'5-6',file:'ep03-ziggys-banana-hunt.json',title:"Ziggy's Banana Hunt",sk:'ziggy',about:'Counting to 20, adding and taking away, patterns, rhymes. Jokes!'},
  {lv:'5-6',file:'ep05-lunas-lost-stars.json',title:"Luna's Lost Stars",sk:'luna',about:'Counting to 20, adding, patterns, rhymes, letter sounds. Magic!'},
@@ -186,7 +187,7 @@ const WAIT=()=>(EPD.level&&EPD.level.wait)||9000;
 function curEp(){return EPS.find(x=>x.file===S.ep)||EPS.find(x=>x.lv===S.lv)||EPS[1]}
 const isNT=e=>/number-town/.test(e.file);
 const epKey=e=>isNT(e)?'numtown':e.sk;
-const epArt=e=>/ep09/.test(e.file)?'<img class="epimg" src="art/games/ep09-thumb.webp" alt="Aara Jungle Christmas Party" loading="lazy">':isNT(e)&&typeof numChar==='function'?`<span class="ntrow">${[1,2,3].map(n=>numChar(n)).join('')}</span>`:sideSVG(e.sk);
+const epArt=e=>/ep10/.test(e.file)?'<img class="epimg" src="art/games/ep10-thumb.webp" alt="Aara Jungle Ziggy and the One Donut" loading="lazy">':/ep09/.test(e.file)?'<img class="epimg" src="art/games/ep09-thumb.webp" alt="Aara Jungle Christmas Party" loading="lazy">':isNT(e)&&typeof numChar==='function'?`<span class="ntrow">${[1,2,3].map(n=>numChar(n)).join('')}</span>`:sideSVG(e.sk);
 const epWho=e=>isNT(e)?'with Pip and the Number Town folks':/jungle/.test(e.file)?'with all the Jungle friends':'with '+WHO[e.sk];
 let SEL=null;
 function featEp(){if(SEL)return SEL;const f=S.fav&&EPS.find(e=>epKey(e)===S.fav);return f||EPS.find(x=>x.lv===(S.lv||'4-5'))||EPS[1]}
