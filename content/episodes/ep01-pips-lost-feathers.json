@@ -11,6 +11,10 @@
    "scene": "tree",
    "steps": [
     [
+     "sfx",
+     "whoosh"
+    ],
+    [
      "aout"
     ],
     [
@@ -60,11 +64,7 @@
     ],
     [
      "act",
-     "title"
-    ],
-    [
-     "a",
-     "Let's find all ten feathers for the rainbow dance, {name}!"
+     "halo"
     ]
    ]
   },
@@ -76,8 +76,7 @@
     [
      "m",
      [
-      "And now my tail looks like a little broom! And my bottom is cold! So cold!",
-      "Look at me! No feathers! I look like a chicken in pajamas!"
+      "And now my tail looks like a little broom! And my bottom is cold! So cold!"
      ]
     ],
     [
@@ -122,6 +121,14 @@
       ],
       "onRight": [
        [
+        "act",
+        "title"
+       ],
+       [
+        "a",
+        "Let's find all ten feathers for the rainbow dance, {name}!"
+       ],
+       [
         "a",
         "{praise} Let's go on a feather hunt!"
        ],
@@ -138,6 +145,10 @@
        ]
       ],
       "reveal": [
+       [
+        "act",
+        "title"
+       ],
        [
         "a",
         "Let me think. Pip looks so sad. Let's help him, just a little bit!"
@@ -399,6 +410,10 @@
     [
      "act",
      "sqwink"
+    ],
+    [
+     "act",
+     "sqzoom"
     ],
     [
      "m",
@@ -857,22 +872,14 @@
    "scene": "pond",
    "steps": [
     [
-     "m",
-     "Wait, Aara... my shiny bonus feather is still missing! That makes eleven!"
-    ],
-    [
-     "a",
-     "Oh no! Where could it be?"
-    ],
-    [
      "act",
      "headfeather"
     ],
     [
      "m",
      [
-      "Aara... don't move. It's ON YOUR HEAD! Stuck right in your hair, next to your halo! Pat your head, Aara!",
-      "Aara! Look in the water! Your reflection... there's a feather on your head! Pat your head, Aara!"
+      "Wait, Aara! What's that shiny thing in your hair?",
+      "Aara, look! There is something sparkly in your hair!"
      ]
     ],
     [
@@ -881,7 +888,7 @@
     ],
     [
      "a",
-     "What? It was on my head the whole time? Ha ha ha! Silly me! Here you go, Pip!"
+     "Oh! A feather! One more feather! Here, Pip, take it as a gift!"
     ],
     [
      "act",
@@ -889,7 +896,7 @@
     ],
     [
      "m",
-     "Thank you, Aara! Now I have all eleven!"
+     "A bonus feather! Thank you, Aara! Now I have eleven!"
     ],
     [
      "sfx",
@@ -953,8 +960,8 @@
     [
      "a",
      [
-      "We found all ten feathers, {name}! Pip can dance again, because you helped.",
-      "You did it, {name}! Ten feathers, one happy peacock!"
+      "We found all ten feathers and a bonus one, {name}! Pip can dance again, because you helped.",
+      "You did it, {name}! Ten feathers and a bonus, one happy peacock!"
      ]
     ],
     [

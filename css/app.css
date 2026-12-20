@@ -406,3 +406,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 
 /* Dec 20: small title banner shown ~2.5 s after the hook */
 #titleBanner{position:absolute;left:50%;top:7%;transform:translateX(-50%);z-index:6;padding:.3em 1.1em;border-radius:999px;background:rgba(255,200,40,.92);color:#2b1a5a;font:800 clamp(18px,3vw,34px)/1.2 Quicksand,system-ui,sans-serif;box-shadow:0 3px 12px #0004;pointer-events:none;white-space:nowrap}
+/* Dec 20 (Pip v19): turn frames replace the flat card spin */
+#stage #aara.tframes.spin,#stage #mayil.tframes.spin{animation:none!important}
+.tframes image.pose,.tframes image.fpose{display:none!important}
