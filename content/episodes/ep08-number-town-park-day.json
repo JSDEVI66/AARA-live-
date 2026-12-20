@@ -20,6 +20,83 @@
  },
  "nodes": [
   {
+   "id": "hook",
+   "skill": null,
+   "scene": "tree",
+   "show": [],
+   "steps": [
+    [
+     "act",
+     "roadon"
+    ],
+    [
+     "act",
+     "carstart"
+    ],
+    [
+     "a",
+     "Oh! A red car is coming! Let's keep our friends safe."
+    ],
+    [
+     "choose",
+     {
+      "key": "hook",
+      "watch": "Watch! The car is coming, so Aara says STOP!",
+      "prompt": [
+       "Is it safe to cross, {name}? Tap STOP!",
+       "Tap STOP, {name}! A car is coming!"
+      ],
+      "opts": [
+       {
+        "id": "stop",
+        "pic": "pwait",
+        "lab": "STOP",
+        "words": [
+         "stop",
+         "wait",
+         "no"
+        ],
+        "then": [
+         [
+          "a",
+          "Great job! One gold star! Let's get ten!"
+         ],
+         [
+          "get",
+          1
+         ]
+        ]
+       },
+       {
+        "id": "go",
+        "pic": "pgo",
+        "lab": "Go",
+        "words": [
+         "go",
+         "cross",
+         "yes"
+        ],
+        "then": [
+         [
+          "a",
+          "Oh, we stop when a car is coming! Good thinking! One gold star! Let's get ten!"
+         ],
+         [
+          "get",
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     "act",
+     "roadoff"
+    ]
+   ]
+  },
+  {
    "id": "hello",
    "skill": null,
    "scene": "tree",
@@ -36,11 +113,7 @@
     ],
     [
      "m",
-     "Hi, {name}! I'm Pip, the gold star keeper. Here is your first gold star!"
-    ],
-    [
-     "get",
-     1
+     "Hi, {name}! I'm Pip, the gold star keeper. Let's collect lots more stars!"
     ]
    ],
    "show": [
@@ -69,6 +142,58 @@
      "n",
      2,
      "Hello! I'm Two. Do you like my blue cap? It's my favorite!"
+    ],
+    [
+     "choose",
+     {
+      "key": "cap",
+      "watch": "Watch! Two's blue cap!",
+      "prompt": [
+       "{name}, which one is Two's? Tap the blue cap!",
+       "Tap Two's blue cap, {name}!"
+      ],
+      "opts": [
+       {
+        "id": "cap",
+        "pic": "pcap",
+        "lab": "Blue cap",
+        "words": [
+         "cap",
+         "blue cap",
+         "hat"
+        ],
+        "then": [
+         [
+          "a",
+          "Yes! Two's blue cap!"
+         ],
+         [
+          "get",
+          1
+         ]
+        ]
+       },
+       {
+        "id": "bow",
+        "pic": "pbow",
+        "lab": "Pink bow",
+        "words": [
+         "bow",
+         "pink"
+        ],
+        "then": [
+         [
+          "a",
+          "That's One's pink bow. Two has the blue cap!"
+         ],
+         [
+          "get",
+          1
+         ]
+        ]
+       }
+      ]
+     }
     ],
     [
      "n",
@@ -148,6 +273,57 @@
      "n",
      5,
      "Hello, hello! I love the park. Let's have so much fun!"
+    ],
+    [
+     "choose",
+     {
+      "key": "glasses",
+      "watch": "Watch! Uncle Five's round glasses!",
+      "prompt": [
+       "{name}, tap Uncle Five's round glasses!",
+       "Which are Uncle Five's? Tap the round glasses, {name}!"
+      ],
+      "opts": [
+       {
+        "id": "glasses",
+        "pic": "pglasses",
+        "lab": "Round glasses",
+        "words": [
+         "glasses",
+         "round glasses"
+        ],
+        "then": [
+         [
+          "a",
+          "Yes! Uncle Five's round glasses!"
+         ],
+         [
+          "get",
+          1
+         ]
+        ]
+       },
+       {
+        "id": "hat",
+        "pic": "phat",
+        "lab": "Brown hat",
+        "words": [
+         "hat",
+         "brown hat"
+        ],
+        "then": [
+         [
+          "a",
+          "That's Uncle Four's brown hat. Uncle Five has round glasses!"
+         ],
+         [
+          "get",
+          1
+         ]
+        ]
+       }
+      ]
+     }
     ],
     [
      "n",
@@ -257,7 +433,8 @@
          ]
         ]
        }
-      ]
+      ],
+      "watch": "Watch! A car is coming, so we wait."
      }
     ],
     [
@@ -309,10 +486,6 @@
     [
      "a",
      "On the swings, we hold on tight. And we wait until the swing stops before we get off."
-    ],
-    [
-     "get",
-     1
     ]
    ],
    "show": []
@@ -396,12 +569,13 @@
          ]
         ]
        }
-      ]
+      ],
+      "watch": "Watch! Two asks for help."
      }
     ],
     [
      "m",
-     "Ring, ring! The medical team is on the way!"
+     "Ring, ring! Wait till you see who is in the van!"
     ]
    ],
    "show": [
@@ -484,7 +658,8 @@
          ]
         ]
        }
-      ]
+      ],
+      "watch": "Watch! The doctor checks the hurt first."
      }
     ]
    ],
@@ -524,12 +699,114 @@
     [
      "n",
      10,
-     "I'll clean it with a soft wipe. Hold still, Two."
+     "I'll clean it with a soft wipe, Two."
+    ],
+    [
+     "choose",
+     {
+      "key": "wipe",
+      "watch": "Watch! Nurse Ten cleans it with a soft wipe.",
+      "prompt": [
+       "{name}, what cleans the scrape? Tap the soft wipe!",
+       "Tap the soft wipe, {name}!"
+      ],
+      "opts": [
+       {
+        "id": "wipe",
+        "pic": "pwipe",
+        "lab": "Soft wipe",
+        "words": [
+         "wipe",
+         "soft wipe"
+        ],
+        "then": [
+         [
+          "a",
+          "Yes! A soft wipe cleans the scrape."
+         ],
+         [
+          "get",
+          1
+         ]
+        ]
+       },
+       {
+        "id": "balloon",
+        "pic": "pballoon",
+        "lab": "Balloon",
+        "words": [
+         "balloon"
+        ],
+        "then": [
+         [
+          "a",
+          "A balloon can't clean a scrape. Nurse Ten uses a soft wipe!"
+         ],
+         [
+          "get",
+          1
+         ]
+        ]
+       }
+      ]
+     }
     ],
     [
      "n",
      10,
-     "Here is a bandage with stars on it. There!"
+     "Now for the bandage with stars on it."
+    ],
+    [
+     "choose",
+     {
+      "key": "band",
+      "watch": "Watch! Nurse Ten puts on the star bandage.",
+      "prompt": [
+       "{name}, tap the star bandage!",
+       "Which one helps Two? Tap the star bandage, {name}!"
+      ],
+      "opts": [
+       {
+        "id": "band",
+        "pic": "pband",
+        "lab": "Star bandage",
+        "words": [
+         "bandage",
+         "band aid",
+         "star"
+        ],
+        "then": [
+         [
+          "a",
+          "Yes! The star bandage! There!"
+         ],
+         [
+          "get",
+          1
+         ]
+        ]
+       },
+       {
+        "id": "pop",
+        "pic": "ppop",
+        "lab": "Ice pop",
+        "words": [
+         "ice pop",
+         "pop"
+        ],
+        "then": [
+         [
+          "a",
+          "Ice pops are for later! Nurse Ten puts on the star bandage."
+         ],
+         [
+          "get",
+          1
+         ]
+        ]
+       }
+      ]
+     }
     ],
     [
      "act",
@@ -549,10 +826,6 @@
      "n",
      2,
      "Thank you, Nurse Ten and Doctor Nine! It doesn't hurt anymore!"
-    ],
-    [
-     "get",
-     1
     ]
    ],
    "show": [
@@ -589,10 +862,6 @@
     [
      "a",
      "Two sits on the bench to rest his knee."
-    ],
-    [
-     "get",
-     1
     ],
     [
      "n",
@@ -659,10 +928,6 @@
     [
      "m",
      "Yum! Cold and sweet! Gold star!"
-    ],
-    [
-     "get",
-     1
     ]
    ],
    "show": [
@@ -858,11 +1123,11 @@
     ],
     [
      "a",
-     "And a big shout-out to the parents, for choosing Aara Live for your kids! Please subscribe and like, so you can find our new stories."
+     "Big shout-out to the parents, for choosing Aara Live! Please subscribe and like!"
     ],
     [
      "a",
-     "Parents, try this at home: practice looking left, right, left again, every time you cross the street together."
+     "Parents, try this at home: look left, right, left again, every time you cross the street!"
     ],
     [
      "move",

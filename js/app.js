@@ -75,7 +75,8 @@ async function choose(c,node){
 function sfx(name){try{
  actx=actx||new (window.AudioContext||window.webkitAudioContext)();const A=actx,t=A.currentTime+.02,out=A.createGain();out.gain.value=.5;out.connect(A.destination);
  const tone=(f,st,d,v,type='sine',f2)=>{const o=A.createOscillator(),g=A.createGain();o.type=type;o.frequency.setValueAtTime(f,t+st);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+st+d);g.gain.setValueAtTime(.0001,t+st);g.gain.exponentialRampToValueAtTime(v,t+st+.01);g.gain.exponentialRampToValueAtTime(.0001,t+st+d);o.connect(g).connect(out);o.start(t+st);o.stop(t+st+d+.05)};
- if(name==='ding'){tone(988,0,.25,.5);tone(1319,.1,.45,.45)}
+ if(name==='beep'){tone(660,0,.13,.35,'triangle');tone(660,.22,.13,.35,'triangle')}
+ else if(name==='ding'){tone(988,0,.25,.5);tone(1319,.1,.45,.45)}
  else if(name==='chime'){[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.4,.3,'triangle'))}
  else if(name==='siren'){for(let i=0;i<4;i++)tone(i%2?740:988,i*.32,.3,.25,'triangle')}
  else if(name==='pop'){tone(400,0,.12,.6,'sine',1200)}

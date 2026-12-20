@@ -54,4 +54,17 @@ PIC.pswing=svgw('<path d="M14 90 L30 12 H70 L86 90" stroke="#6d4c41" stroke-widt
 /* load the Number Town pictures up front so the first scene never shows an empty background */
 ['park','park-road','van-eight','sit123','2sit','1','2','3','4','5','7','13','6','8','9','10','11','1d','3d','4d','5d'].forEach(f=>{const i=new Image();i.src='art/nt/'+f+'.webp'});
 
-Object.assign(PIC,{pwait:svgw('<circle cx="50" cy="50" r="44" fill="#e53935"/><text x="50" y="68" text-anchor="middle" font-size="56">✋</text>'),pgo:svgw('<circle cx="50" cy="50" r="44" fill="#43a047"/><text x="50" y="68" text-anchor="middle" font-size="52">🚶</text>'),phelp:svgw('<circle cx="50" cy="50" r="44" fill="#ffd257"/><text x="50" y="68" text-anchor="middle" font-size="52">🙋</text>'),phide:svgw('<circle cx="50" cy="50" r="44" fill="#b0bec5"/><text x="50" y="68" text-anchor="middle" font-size="52">🙈</text>')});
+Object.assign(PIC,{
+ pwait:svgw('<polygon points="30,4 70,4 96,30 96,70 70,96 30,96 4,70 4,30" fill="#e53935" stroke="#fff" stroke-width="4"/><path d="M38 70 V38 q0-5 5-5 t5 5 V28 q0-5 5-5 t5 5 V30 q0-5 5-5 t5 5 V52 q0 18-14 22 q-12 2-18-8 l-6-10 q-2-5 3-6 q4-1 6 4Z" fill="#fff"/>'),
+ pgo:svgw('<circle cx="50" cy="50" r="46" fill="#43a047" stroke="#fff" stroke-width="4"/><g fill="#fff"><circle cx="52" cy="24" r="7"/><path d="M44 34 h14 l8 22 l-6 2 l-6-14 l-2 14 l10 20 l-7 4 l-9-18 l-6 16 l-7-3 l8-24 l2-16Z"/></g>'),
+ phelp:svgw('<circle cx="50" cy="50" r="46" fill="#ffd257" stroke="#fff" stroke-width="4"/><g fill="#7a4a21"><circle cx="46" cy="30" r="8"/><path d="M36 42 h20 l2 34 h-24Z"/><path d="M58 44 l10-22 l6 3 l-8 26Z"/></g>'),
+ phide:svgw('<circle cx="50" cy="50" r="46" fill="#b0bec5" stroke="#fff" stroke-width="4"/><circle cx="50" cy="48" r="22" fill="#ffcc80"/><rect x="28" y="40" width="44" height="14" rx="7" fill="#8d6e63"/>'),
+ pcap:svgw('<path d="M14 62 Q14 22 52 22 Q84 22 86 62Z" fill="#1e63d6"/><rect x="62" y="56" width="34" height="10" rx="5" fill="#1a4fb0"/><circle cx="50" cy="20" r="5" fill="#1a4fb0"/>'),
+ pbow:svgw('<path d="M50 50 L12 28 Q4 50 12 72Z M50 50 L88 28 Q96 50 88 72Z" fill="#ff4f81"/><circle cx="50" cy="50" r="9" fill="#d81b60"/>'),
+ pglasses:svgw('<circle cx="30" cy="52" r="20" fill="none" stroke="#222" stroke-width="5"/><circle cx="70" cy="52" r="20" fill="none" stroke="#222" stroke-width="5"/><path d="M50 52 h0" stroke="#222" stroke-width="5"/>'),
+ phat:svgw('<ellipse cx="50" cy="66" rx="44" ry="9" fill="#5d4037"/><path d="M26 66 Q26 24 50 24 Q74 24 74 66Z" fill="#795548"/><rect x="26" y="52" width="48" height="8" fill="#ffb74d"/>'),
+ pwipe:svgw('<rect x="14" y="26" width="72" height="48" rx="8" fill="#fff" stroke="#90caf9" stroke-width="4"/><path d="M34 40 q8 -8 16 0 t16 0" stroke="#42a5f5" stroke-width="4" fill="none"/><circle cx="40" cy="60" r="4" fill="#90caf9"/><circle cx="62" cy="58" r="4" fill="#90caf9"/>'),
+ pband:svgw('<g transform="rotate(-25 50 50)"><rect x="6" y="34" width="88" height="32" rx="16" fill="#ffd9a8" stroke="#d9a066" stroke-width="3"/><rect x="36" y="34" width="28" height="32" fill="#f6c58a"/><path d="M50 40 l3 7 l8 1 l-6 5 l2 8 l-7-4 l-7 4 l2-8 l-6-5 l8-1Z" fill="#ffd54f" stroke="#e0a800" stroke-width="1.5"/></g>'),
+ pballoon:svgw('<ellipse cx="50" cy="40" rx="26" ry="32" fill="#e53935"/><path d="M50 72 q-6 12 4 24" stroke="#555" stroke-width="3" fill="none"/>'),
+ ppop:svgw('<rect x="32" y="8" width="36" height="62" rx="16" fill="#29b6f6"/><rect x="32" y="40" width="36" height="30" rx="6" fill="#b3e5fc"/><rect x="45" y="70" width="10" height="26" rx="4" fill="#d9a066"/>')
+});
