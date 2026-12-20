@@ -6,6 +6,7 @@ PIC.hi5=svgw('<path d="M34 92 Q16 66 18 44 Q18 36 25 38 L28 54 L28 22 Q30 14 37 
 const _finish11=finish;
 finish=async function(done){
  if(!done||finish.busy)return _finish11(done);finish.busy=1;
+ if(window.NTWATCH){try{await say('a',"Give the screen a big high five at home! Bye-bye!");burst();sfx('ding');await sleep(1200)}catch(e){}finish.busy=0;return _finish11(done)}
  try{
   await say('a',["Did you like today's show? Give me a big high five! Tap the hand, or shout high five!","If you had fun, give the screen a big high five! Tap the hand, or say high five!"]);
   $('#choices').classList.add('hi5');

@@ -18,19 +18,19 @@ const NT={
 /* legs start inside the bottom of each digit's own shape (measured per digit), so feet are planted under the body */
 const NTLEG={1:[54,64,118],2:[40,67,117],3:[41,57,119],4:[61,71,118],5:[42,59,119],6:[47,61,119],7:[42,52,118],8:[44,62,119],9:[40,54,119],10:[34,66,108],11:[43,70,107],12:[40,64,108],13:[38,63,108]};
 /* story props drawn on the number: Two's red scrape (NTHURT=1) then the star band-aid on the same spot (NTHURT=2); an ice pop in each friend's hand (NTPOP) */
-let NTHURT=0,NTPOP=0,NTDANCE=0;
+let NTHURT=0,NTPOP=0,NTDANCE=0,NTX={};
 const POPCOL={1:['#ff5c8a','#ffb3c9'],2:['#29b6f6','#b3e5fc'],3:['#ffca28','#fff3b0'],4:['#66bb6a','#c8e6c9'],5:['#ab47bc','#e1bee7']};
 function ntExtras(n){let x='';
  if(n==2&&NTHURT===1)x+='<g><circle cx="36" cy="108" r="7" fill="#e53935" stroke="#b71c1c" stroke-width="1.5"/><circle cx="34" cy="106" r="2" fill="#ff8a80"/></g>';
  if(n==2&&NTHURT===2)x+='<g transform="rotate(-25 36 108)"><rect x="21" y="101" width="30" height="14" rx="5" fill="#ffd9a8" stroke="#d9a066" stroke-width="1.5"/><rect x="31" y="101" width="10" height="14" fill="#f6c58a"/><path d="M36 103.5 l1.8 3.6 4 .5 -2.9 2.8 .7 4 -3.6 -1.9 -3.6 1.9 .7 -4 -2.9 -2.8 4 -.5z" fill="#ffca28" stroke="#e0a800" stroke-width=".6"/></g>';
  if(NTPOP&&POPCOL[n]){const c=POPCOL[n];x+=`<path d="M62 86 Q74 88 77 73" stroke="#3b2a4a" stroke-width="4" fill="none" stroke-linecap="round"/><g transform="translate(79 56) rotate(14) scale(1.5)"><rect x="-6" y="-22" width="12" height="30" rx="6" fill="${c[0]}" stroke="#3b2a4a" stroke-width="2"/><rect x="-3" y="-18" width="3" height="14" rx="1.5" fill="${c[1]}"/><rect x="-2.5" y="8" width="5" height="8" rx="2" fill="#e0b97a" stroke="#3b2a4a" stroke-width="1.5"/></g><circle cx="77" cy="72" r="5" fill="#ffd9a8" stroke="#3b2a4a" stroke-width="1.5"/>`}
  return x}
-const NTMETA={'1d':{w:302,h:630},'3d':{w:411,h:627},'4d':{w:453,h:694},'5d':{w:415,h:628},"1": {"w": 406, "h": 818}, "2": {"w": 523, "h": 873}, "3": {"w": 506, "h": 780}, "4": {"w": 410, "h": 678}, "5": {"w": 397, "h": 642}, "7": {"w": 404, "h": 682}, "13": {"w": 485, "h": 611}, "6": {"w": 852, "h": 1218}, "8": {"w": 678, "h": 1117}, "9": {"w": 621, "h": 1149}, "10": {"w": 743, "h": 1101}, "11": {"w": 804, "h": 1096}},NTH={"1": 0.7, "2": 0.78, "3": 0.86, "4": 1, "5": 0.96, "7": 1, "13": 0.9, "6": 1, "8": 0.98, "9": 1, "10": 0.98, "11": 0.98},NTPOSE={1:'b',2:'b',3:'b',4:'tb',5:'tb',7:'tb',13:'tb',6:'tb',8:'tb',9:'tb',10:'tb',11:'tb'};
-function numChar(n){const DPX=NTDANCE&&[1,3,4,5].includes(n),m=NTMETA[DPX?n+'d':n];if(!m)return svgw('','0 0 100 142');
- let h=142*NTH[n],w=h*m.w/m.h;if(w>100){w=100;h=w*m.h/m.w}const x=(100-w)/2,y=142-h-3,P=NTPOSE[n]||'',src=s=>`art/nt/${n}${s}.webp`,DP=NTDANCE&&[1,3,4,5].includes(n);
- let g=`<ellipse cx="50" cy="139" rx="${w*.4}" ry="3" fill="#0002"/><image class="ntbase" href="${src(DP?'d':'')}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
- if(!DP&&P.includes('t'))g+=`<image class="ntmo" href="${src('t')}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
- if(!DP&&P.includes('b'))g+=`<image class="ntbl" href="${src('b')}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+const NTMETA=Object.assign({},{"2L": {"w": 394, "h": 873}, "2R": {"w": 397, "h": 873}, "1L": {"w": 324, "h": 818}, "1R": {"w": 298, "h": 818}, "1w": {"w": 433, "h": 818}, "1v": {"w": 496, "h": 818}, "3L": {"w": 380, "h": 780}, "3R": {"w": 384, "h": 780}, "3w": {"w": 520, "h": 780}, "3v": {"w": 549, "h": 780}, "4L": {"w": 339, "h": 678}, "4R": {"w": 312, "h": 678}, "4w": {"w": 474, "h": 678}, "4v": {"w": 496, "h": 678}, "5L": {"w": 301, "h": 642}, "5R": {"w": 294, "h": 642}, "5w": {"w": 469, "h": 642}, "2h": {"w": 439, "h": 560}},{'1d':{w:302,h:630},'3d':{w:411,h:627},'4d':{w:453,h:694},'5d':{w:415,h:628},"1": {"w": 406, "h": 818}, "2": {"w": 523, "h": 873}, "3": {"w": 506, "h": 780}, "4": {"w": 410, "h": 678}, "5": {"w": 397, "h": 642}, "7": {"w": 404, "h": 682}, "13": {"w": 485, "h": 611}, "6": {"w": 852, "h": 1218}, "8": {"w": 678, "h": 1117}, "9": {"w": 621, "h": 1149}, "10": {"w": 743, "h": 1101}, "11": {"w": 804, "h": 1096}}),NTH={"1": 0.7, "2": 0.78, "3": 0.86, "4": 1, "5": 0.96, "7": 1, "13": 0.9, "6": 1, "8": 0.98, "9": 1, "10": 0.98, "11": 0.98},NTPOSE={1:'b',2:'b',3:'b',4:'tb',5:'tb',7:'tb',13:'tb',6:'tb',8:'tb',9:'tb',10:'tb',11:'tb'};
+function numChar(n){const XK=NTX[n]&&NTMETA[n+NTX[n]]?NTX[n]:'',DPX=!XK&&NTDANCE&&[1,3,4,5].includes(n),m=NTMETA[XK?n+XK:DPX?n+'d':n];if(!m)return svgw('','0 0 100 142');
+ let h=142*NTH[n]*(XK==='h'?.85:1),w=h*m.w/m.h;if(w>100){w=100;h=w*m.h/m.w}const x=(100-w)/2,y=142-h-3,P=NTPOSE[n]||'',src=s=>`art/nt/${n}${s}.webp`,DP=!XK&&NTDANCE&&[1,3,4,5].includes(n);
+ let g=`<ellipse cx="50" cy="139" rx="${w*.4}" ry="3" fill="#0002"/><image class="ntbase" href="${src(XK||(DP?'d':''))}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+ if(!DP&&!XK&&P.includes('t'))g+=`<image class="ntmo" href="${src('t')}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+ if(!DP&&!XK&&P.includes('b'))g+=`<image class="ntbl" href="${src('b')}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
  if(n==2&&NTHURT===1)g+=`<circle cx="${x+w*.4}" cy="${y+h*.86}" r="4.5" fill="#e53935" stroke="#b71c1c" stroke-width="1"/>`;
  if(n==2&&NTHURT===2)g+=`<path transform="translate(${x+w*.4} ${y+h*.86}) scale(.8)" d="M0 -7 l2 5 l5 .4 l-4 3.5 l1.3 5 l-4.3 -2.8 l-4.3 2.8 l1.3 -5 l-4 -3.5 l5 -.4Z" fill="#ffd54f" stroke="#e0a800" stroke-width="1"/>`;
  return svgw(g,'0 0 100 142')}
@@ -52,7 +52,7 @@ useSide=function(k){_useSide8(k);const C=EPD&&EPD.collect;if(C)SK=Object.assign(
 PIC.pswing=svgw('<path d="M14 90 L30 12 H70 L86 90" stroke="#6d4c41" stroke-width="6" fill="none"/><path d="M42 12 V66 M58 12 V66" stroke="#555" stroke-width="3"/><rect x="36" y="64" width="28" height="8" rx="3" fill="#e53935"/>');
 
 /* load the Number Town pictures up front so the first scene never shows an empty background */
-['park','park-road','van-eight','sit123','2sit','1','2','3','4','5','7','13','6','8','9','10','11','1d','3d','4d','5d'].forEach(f=>{const i=new Image();i.src='art/nt/'+f+'.webp'});
+['2L','2R','1L','1R','1w','1v','3L','3R','3w','3v','4L','4R','4w','4v','5L','5R','5w','pip-fly','van-in-a','van-in-b','2h','park','park-road','van-eight','sit123','2sit','1','2','3','4','5','7','13','6','8','9','10','11','1d','3d','4d','5d'].forEach(f=>{const i=new Image();i.src='art/nt/'+f+'.webp'});
 
 Object.assign(PIC,{
  pwait:svgw('<polygon points="30,4 70,4 96,30 96,70 70,96 30,96 4,70 4,30" fill="#e53935" stroke="#fff" stroke-width="4"/><path d="M38 70 V38 q0-5 5-5 t5 5 V28 q0-5 5-5 t5 5 V30 q0-5 5-5 t5 5 V52 q0 18-14 22 q-12 2-18-8 l-6-10 q-2-5 3-6 q4-1 6 4Z" fill="#fff"/>'),

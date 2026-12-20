@@ -47,8 +47,8 @@
       "key": "hook",
       "watch": "Watch! The car is coming, so Aara says STOP!",
       "prompt": [
-       "Is it safe to cross, {name}? Tap STOP!",
-       "Tap STOP, {name}! A car is coming!"
+       "What do we do, {name}? Tap STOP!",
+       "A car is coming! Tap STOP, {name}!"
       ],
       "opts": [
        {
@@ -63,7 +63,7 @@
         "then": [
          [
           "a",
-          "Great job! One gold star! Let's get ten!"
+          "Great job, {name}! One gold star!"
          ],
          [
           "get",
@@ -83,7 +83,7 @@
         "then": [
          [
           "a",
-          "Oh, we stop when a car is coming! Good thinking! One gold star! Let's get ten!"
+          "Oh, we stop when a car is coming! Good thinking! One gold star!"
          ],
          [
           "get",
@@ -117,7 +117,7 @@
     ],
     [
      "m",
-     "Hi, {name}! I'm Pip, the gold star keeper. Let's collect lots more stars!"
+     "Hi, {name}! I'm Pip, the gold star keeper. Let's collect lots of stars!"
     ]
    ],
    "show": [
@@ -202,7 +202,11 @@
     [
      "n",
      3,
-     "Hi there! I'm Three, the big sis. I take care of my little bro and sis!"
+     "Hi there! I'm Three. I like my pony tails!"
+    ],
+    [
+     "act",
+     "wavev"
     ],
     [
      "move",
@@ -210,6 +214,10 @@
      "Wave to the number kids",
      3,
      "Wave hello to the kids!"
+    ],
+    [
+     "act",
+     "xoff"
     ]
    ],
    "show": [
@@ -225,17 +233,22 @@
    "steps": [
     [
      "a",
-     "It's summer vacation, so there's no school! But Mom Seven and Dad Thirteen have to go to work at the office today."
+     "Mom Seven and Dad Thirteen have to go to work today."
     ],
     [
      "n",
      7,
-     "Oh dear! We have so much office work today. And the kids want to play!"
+     "Oh dear! We have so much work today. And the kids want to play!"
     ],
     [
      "n",
      13,
-     "Who can take them to the park? I know!  Let's ask the uncles next door!"
+     "Who can take them to the park? I know! Let's ask the uncles next door!"
+    ],
+    [
+     "n",
+     7,
+     "Uncle Four, Uncle Five! Could you take the kids to the park today, please?"
     ]
    ],
    "show": [
@@ -247,9 +260,13 @@
    ]
   },
   {
-   "id": "meetuncles",
+   "id": "meetfour",
    "skill": null,
    "scene": "tree",
+   "show": [
+    4
+   ],
+   "showh": 84,
    "steps": [
     [
      "sfx",
@@ -257,18 +274,24 @@
     ],
     [
      "a",
-     "Next door live the uncles. They are retired, so they have lots of time to play! This is Uncle Four, with his brown hat and mustache."
-    ],
-    [
-     "n",
-     7,
-     "Uncle Four, Uncle Five! Could you take the kids to the park today, please?"
+     "Next door live the uncles. This is Uncle Four, with his brown hat and mustache."
     ],
     [
      "n",
      4,
      "Of course! We would love to!"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "meetfive",
+   "skill": null,
+   "scene": "tree",
+   "show": [
+    5
+   ],
+   "showh": 84,
+   "steps": [
     [
      "a",
      "And this is Uncle Five, with his round glasses. He loves to laugh."
@@ -328,19 +351,25 @@
        }
       ]
      }
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "meetgo",
+   "skill": null,
+   "scene": "tree",
+   "show": [
+    13,
+    4,
+    5
+   ],
+   "showh": 72,
+   "steps": [
     [
      "n",
      13,
      "Thank you, uncles! Have fun, kids. Be good!"
     ]
-   ],
-   "show": [
-    4,
-    5,
-    1,
-    2,
-    3
    ]
   },
   {
@@ -357,6 +386,10 @@
      "roadon"
     ],
     [
+     "act",
+     "walkon"
+    ],
+    [
      "a",
      "Everyone holds hands. The uncles walk on the outside, and the little ones stay in the middle."
     ],
@@ -366,17 +399,52 @@
      "Hold hands, everybody. Safe walking!"
     ],
     [
-     "a",
-     "We walk on the sidewalk, and we stop at the road. Cars drive on the right side of the road."
+     "act",
+     "xoff"
     ],
     [
-     "move",
-     "Look!",
-     "Turn your head: look left, then right, then left again",
-     6,
-     [
-      "Let's practice! Look left... then right... then left again!"
-     ]
+     "a",
+     "We stop at the corner. Cars drive on the right side of the road. So before we cross, we look left, then right, then left again."
+    ],
+    [
+     "act",
+     "lookl"
+    ],
+    [
+     "a",
+     "Look left."
+    ],
+    [
+     "act",
+     "beat"
+    ],
+    [
+     "act",
+     "lookr"
+    ],
+    [
+     "a",
+     "Now look right."
+    ],
+    [
+     "act",
+     "beat"
+    ],
+    [
+     "act",
+     "lookl"
+    ],
+    [
+     "a",
+     "And look left again."
+    ],
+    [
+     "act",
+     "beat"
+    ],
+    [
+     "act",
+     "lookoff"
     ],
     [
      "act",
@@ -446,6 +514,18 @@
      "carpass2"
     ],
     [
+     "act",
+     "pipfly"
+    ],
+    [
+     "m",
+     "I flew up high and checked the whole road and the park. No cars! All clear!"
+    ],
+    [
+     "act",
+     "pipland"
+    ],
+    [
      "a",
      "The road is clear. We cross on the crosswalk, and we wait for the walk signal. Now it says go!"
     ],
@@ -454,8 +534,16 @@
      "signalgo"
     ],
     [
+     "act",
+     "walkon"
+    ],
+    [
      "m",
-     "I flew up high and checked. All clear! We're at the park! I see swings and a slide!"
+     "We're at the park! I see swings and a slide!"
+    ],
+    [
+     "act",
+     "xoff"
     ],
     [
      "act",
@@ -481,7 +569,7 @@
     ],
     [
      "a",
-     "One and Three are on the swings. Uncle Four is pushing."
+     "One and Three are on the swings, and the uncles watch."
     ],
     [
      "m",
@@ -513,7 +601,7 @@
     ],
     [
      "act",
-     "scrape"
+     "twohurt"
     ],
     [
      "n",
@@ -576,6 +664,10 @@
       ],
       "watch": "Watch! Two asks for help."
      }
+    ],
+    [
+     "act",
+     "phone"
     ],
     [
      "m",
@@ -668,7 +760,6 @@
     ]
    ],
    "show": [
-    9,
     2
    ],
    "showh": 62
@@ -678,6 +769,10 @@
    "skill": null,
    "scene": "tree",
    "steps": [
+    [
+     "act",
+     "kneelon"
+    ],
     [
      "a",
      "Doctor Nine steps out of the medical van, right here in the park."
@@ -814,17 +909,17 @@
     ],
     [
      "act",
-     "bandaid"
+     "kneelband"
     ],
     [
      "n",
      9,
-     "If a hurt is bigger, I tell a parent, and we go to the hospital together."
+     "If a hurt is bigger, we tell a parent, and the medical team helps right away."
     ],
     [
      "n",
      10,
-     "Don't be afraid of the hospital. It's where I work, and it's a good place where people help you get better soon."
+     "Don't be afraid of the medical team. We are here to help you get better soon."
     ],
     [
      "n",
@@ -832,10 +927,7 @@
      "Thank you, Nurse Ten and Doctor Nine! It doesn't hurt anymore!"
     ]
    ],
-   "show": [
-    9,
-    2
-   ],
+   "show": [],
    "showh": 62
   },
   {
@@ -912,22 +1004,12 @@
     ],
     [
      "n",
-     1,
-     "Thank you, Eleven!"
-    ],
-    [
-     "n",
-     3,
-     "Thank you, Eleven!"
-    ],
-    [
-     "n",
      4,
-     "It's polite to say thank you to people who help us, like our delivery helpers."
+     "It's polite to say thank you to people who help us."
     ],
     [
      "a",
-     "Everyone sits under the big tree and eats ice pops. Two sits on the bench."
+     "Everyone sits on the bench under the big tree and eats ice pops."
     ],
     [
      "m",
@@ -958,8 +1040,7 @@
        "One, two, three, jump up and down!",
        "It's fun in Number Town!"
       ],
-      "repeat": 2,
-      "again": "Let's sing it one more time!"
+      "repeat": 1
      }
     ],
     [
@@ -1077,7 +1158,7 @@
     [
      "n",
      5,
-     "Doctor Nine cleaned it, and Nurse Ten put on a star bandage. Two was very brave!"
+     "Doctor Nine and Nurse Ten were so sweet to fix his leg. Two was very brave!"
     ],
     [
      "n",

@@ -90,7 +90,7 @@ function actRoadOff(){['roadg','carsg','signalg'].forEach(i=>{const g=document.g
 const NTI=(n,x,y,w,h,extra='')=>`<image href="art/nt/${n}.webp" x="${x}" y="${y}" width="${w}" height="${h}" ${extra}/>`;
 const BENCH=`<g id="ntbench"><ellipse cx="640" cy="842" rx="300" ry="20" fill="#0003"/><rect x="380" y="690" width="520" height="16" rx="6" fill="#8d5a2b"/><rect x="380" y="716" width="520" height="14" rx="5" fill="#a56a33"/><rect x="380" y="742" width="520" height="14" rx="5" fill="#8d5a2b"/><rect x="396" y="756" width="14" height="86" fill="#2e5d34"/><rect x="870" y="756" width="14" height="86" fill="#2e5d34"/><rect x="370" y="706" width="14" height="140" fill="#2e5d34"/><rect x="896" y="706" width="14" height="140" fill="#2e5d34"/></g>`;
 async function actVanIn(){const g=inScene('tree','vang',`<g id="vanbody">${NTI('van-eight',330,520,560,309)}</g>`);if(g){const v=g.querySelector('#vanbody');v.animate([{transform:'translateX(-900px)'},{transform:'translateX(0)'}],{duration:1600,easing:'ease-out',fill:'both'})}sfx('pop')}
-async function actVanOff(){const g=document.getElementById('vang');if(g)g.remove()}
+async function actVanOff(){const g=document.getElementById('vang');if(g)g.remove();NTX={};ntBoardReset()}
 function benchOn(inner){const g=inScene('tree','benchg','<g transform="translate(0 -135)">'+BENCH+inner+'</g>');return g}
 
 /* ---- Number Town road safety (US/Canada): cars drive on the RIGHT. Near lane = traffic coming from the LEFT, so we look left first, then right, then left again ---- */
@@ -115,7 +115,34 @@ async function actBraveOff(){NTBRAVE=0;setPose('neutral')}
 async function actDancePose(){NTDANCE=1;ntRepaint()}
 async function actDanceOff(){NTDANCE=0;ntRepaint()}
 async function actClapN(n){await clapN(n||3)}
-const STAGE_ACTS={swingson:actSwingsOn,swingsoff:actSwingsOff,scrape:actScrape,bandaid:actBandaid,roadon:async()=>actRoadOn(),roadoff:async()=>actRoadOff(),repaint:actRepaint,nursein:actNurseIn,popson:actPopsOn,popsoff:actPopsOff,vanin:actVanIn,carpass:actCarPass,carstart:actCarStart,hold:actHold,carpass2:actCarPass2,signalgo:actSignalGo,vanoff:actVanOff,twosit:actTwoSit,pops2:actPops2,twobench:actTwoBench,dancepose:actDancePose,bravepose:actBravePose,braveoff:actBraveOff,danceoff:actDanceOff,clapn:actClapN,statue:actStatue,spinon:actSpinOn,spinoff:actSpinOff,bump:actBump,squirrel:actSquirrel,sqbow:actSqBow,sqout:actSqOut,headfeather:actHeadFeather,nohead:actNoHead};
+
+/* ---- Number Town v6: real turn poses, holding-hands walk, Pip flies up, trip, phone, kneeling doctor ---- */
+const NTLIST=[1,2,3,4,5,7,13];
+function ntSetX(x,list){NTX={};if(x)(list||NTLIST).forEach(n=>{if(NTMETA[n+x])NTX[n]=x});ntRepaint()}
+let NTLOOK='';{const _sp3=setPose;setPose=function(p){if(NTLOOK&&/^(talk|neutral|blink)$/.test(p))p=NTLOOK;return _sp3(p)}}
+async function actLookL(){NTLOOK='lookL';setPose('lookL');ntSetX('L')}
+async function actLookR(){NTLOOK='lookR';setPose('lookR');ntSetX('R')}
+async function actLookOff(){NTLOOK='';setPose('neutral');ntSetX('')}
+async function actBeat(){await sleep(window.NTWATCH?1400:1800)}
+async function actWalkOn(){ntSetX('w',[1,3,4,5]);const b=document.getElementById('board');if(b)b.animate([{translate:'-24% 0'},{translate:'0 0'}],{duration:3400,easing:'ease-out'});sfx('pop')}
+async function actXOff(){ntSetX('')}
+async function actWaveV(){ntSetX('v',[1,3,4])}
+async function actTwoHurt(){NTX[2]='h';ntRepaint();sfx('bonk')}
+async function actPhone(){inScene('tree','phoneg',`<g transform="translate(700 250)"><rect x="0" y="0" width="90" height="150" rx="16" fill="#263238" stroke="#fff" stroke-width="5"/><rect x="9" y="16" width="72" height="104" rx="6" fill="#4fc3f7"/><circle cx="45" cy="134" r="7" fill="#fff"/><g stroke="#ffd257" stroke-width="6" fill="none" stroke-linecap="round"><path d="M110 40 q22 18 0 36"/><path d="M128 28 q36 30 0 60"/><path d="M-20 40 q-22 18 0 36"/><path d="M-38 28 q-36 30 0 60"/></g></g>`);sfx('ding');await sleep(1800);const g=document.getElementById('phoneg');if(g)g.remove()}
+async function actPipFly(){const m=document.getElementById('mayil');if(!m)return;const r=m.getBoundingClientRect(),st=document.getElementById('stage').getBoundingClientRect();
+ const im=document.createElement('img');im.id='pipfly';im.src='art/nt/pip-fly.webp';im.style.cssText=`position:absolute;z-index:4;left:${r.left-st.left-r.width*.1}px;top:${r.top-st.top}px;width:${r.width*1.25}px;pointer-events:none`;document.getElementById('stage').appendChild(im);m.style.visibility='hidden';sfx('whoosh');
+ const sv=document.getElementById('tree'),svg=sv&&(sv.ownerSVGElement||sv);
+ im.animate([{transform:'translateY(0)'},{transform:`translateY(-${r.top-st.top-st.height*.06}px) scale(1.15)`}],{duration:1300,easing:'ease-out',fill:'forwards'});
+ if(svg)svg.animate([{transform:'scale(1)'},{transform:'scale(1.22) translateY(2%)'}],{duration:1500,delay:600,easing:'ease-in-out',fill:'forwards',direction:'normal'}).id='pz';
+ await sleep(2400)}
+async function actPipLand(){const im=document.getElementById('pipfly'),m=document.getElementById('mayil');const sv=document.getElementById('tree'),svg=sv&&(sv.ownerSVGElement||sv);
+ if(svg)svg.getAnimations().forEach(a=>a.cancel());
+ if(im){await im.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'}).finished;im.remove()}if(m)m.style.visibility=''}
+function ntBoardReset(){const b=document.getElementById('board');if(b){b.style.opacity='';b.style.translate='';b.style.visibility=''}const k=document.getElementById('kneelg');if(k)k.remove()}
+async function actKneelOn(){const b=document.getElementById('board');if(b){b.style.opacity='0'}const v=document.getElementById('vang');if(v)v.remove();inScene('tree','kneelg',NTI('van-in-a',290,470,660,360));sfx('pop')}
+async function actKneelBand(){const g=document.getElementById('kneelg');if(!g)return;g.innerHTML=NTI('van-in-b',290,470,660,360);sfx('pop')}
+async function actNurseIn2(){const b=document.getElementById('board');if(b){b.style.opacity='1'}sfx('pop')}
+const STAGE_ACTS={lookl:actLookL,lookr:actLookR,lookoff:actLookOff,beat:actBeat,walkon:actWalkOn,xoff:actXOff,wavev:actWaveV,twohurt:actTwoHurt,phone:actPhone,pipfly:actPipFly,pipland:actPipLand,kneelon:actKneelOn,kneelband:actKneelBand,swingson:actSwingsOn,swingsoff:actSwingsOff,scrape:actScrape,bandaid:async()=>{},roadon:async()=>actRoadOn(),roadoff:async()=>actRoadOff(),repaint:actRepaint,nursein:actNurseIn2,popson:actPopsOn,popsoff:actPopsOff,vanin:actVanIn,carpass:actCarPass,carstart:actCarStart,hold:actHold,carpass2:actCarPass2,signalgo:actSignalGo,vanoff:actVanOff,twosit:actTwoSit,pops2:actPops2,twobench:actTwoBench,dancepose:actDancePose,bravepose:actBravePose,braveoff:actBraveOff,danceoff:actDanceOff,clapn:actClapN,statue:actStatue,spinon:actSpinOn,spinoff:actSpinOff,bump:actBump,squirrel:actSquirrel,sqbow:actSqBow,sqout:actSqOut,headfeather:actHeadFeather,nohead:actNoHead};
 const _runStepsA=runSteps;
 runSteps=async function(steps,node){
  for(const s of steps){
@@ -126,6 +153,6 @@ runSteps=async function(steps,node){
 };
 /* clear leftovers when a show starts or ends */
 const _playA=play;
-play=async function(){if(typeof NTHURT!=='undefined'){NTHURT=0;NTPOP=0}document.querySelectorAll('.actg,#maxveh,#xspark').forEach(e=>e.remove());['aara','mayil'].forEach(i=>{const e=document.getElementById(i);if(e)e.classList.remove('statue','spin')});const mm=document.getElementById('mayil');if(mm)mm.style.translate='';['squirrel','sqfall'].forEach(id=>{const g=document.getElementById(id);if(g)g.remove()});const h=document.getElementById('hfeather');if(h)h.remove();
+play=async function(){if(typeof NTHURT!=='undefined'){NTHURT=0;NTPOP=0;NTX={};NTLOOK='';ntBoardReset();const pf=document.getElementById('pipfly');if(pf)pf.remove();const mm2=document.getElementById('mayil');if(mm2)mm2.style.visibility=''}document.querySelectorAll('.actg,#maxveh,#xspark').forEach(e=>e.remove());['aara','mayil'].forEach(i=>{const e=document.getElementById(i);if(e)e.classList.remove('statue','spin')});const mm=document.getElementById('mayil');if(mm)mm.style.translate='';['squirrel','sqfall'].forEach(id=>{const g=document.getElementById(id);if(g)g.remove()});const h=document.getElementById('hfeather');if(h)h.remove();
  const m=$('#mayil');if(m)m.getAnimations().forEach(a=>{if(a.effect&&a.effect.getKeyframes().some(k=>'translate' in k))a.cancel()});
  return _playA.apply(this,arguments)};

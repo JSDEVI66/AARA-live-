@@ -2,11 +2,12 @@
 (()=>{if(!/[?&]watch=1/.test(location.search))return;window.NTWATCH=1;
  const _choose=choose;
  choose=async function(c,node){
-  const o=c.opts[0];await say('a',c.watch||('Watch! '+(c.prompt[0]||'').replace(/\{name\},?\s*/,'')));
+  const o=c.opts[0];await sleep(/^(cap|glasses)$/.test(c.key)?3200:(c.key==='hook'?0:900));await say('a',c.watch||('Watch! '+(c.prompt[0]||'').replace(/\{name\},?\s*/,'')));
   await sleep(700);ROUTE[c.key]=o.id;burst();sfx('ding');await runSteps(o.then,node)};
  const _mb=moveBreak;
  moveBreak=async function(big,small,secs,line){
   if(line)await say('a',line);
   const m=$('#move');m.style.display='block';$('#aara').classList.add('moving');m.innerHTML=`${esc(big)}<small>${esc(small)}</small>`;
   await sleep(2500);m.style.display='none';$('#aara').classList.remove('moving');burst();await sleep(300)};
+
 })();
