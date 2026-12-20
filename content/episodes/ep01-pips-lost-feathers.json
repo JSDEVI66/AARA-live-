@@ -21,17 +21,6 @@
      "enter"
     ],
     [
-     "sfx",
-     "pop"
-    ],
-    [
-     "m",
-     [
-      "Hello, hello! I'm Pip, the peacock!",
-      "Ta-da! It's me, Pip! Aara's best friend!"
-     ]
-    ],
-    [
      "m",
      [
       "Ah... ah... AH-CHOO!"
@@ -62,6 +51,14 @@
       "Hi there, {name}! I'm Aara. See my halo? It glows when you play!",
       "Hello, {name}! I'm Aara! See my halo? It shines bright when you play with me!"
      ]
+    ],
+    [
+     "act",
+     "title"
+    ],
+    [
+     "a",
+     "Let's find all ten feathers for the rainbow dance, {name}!"
     ]
    ]
   },

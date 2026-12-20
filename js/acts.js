@@ -81,6 +81,9 @@ async function actHeadToPip(){const a=$('#aara'),h=a&&a.querySelector('#hfeather
  const g=fg.firstChild;
  await new Promise(r=>{g.animate([{transform:`translate(${x0}px,${y0}px) rotate(30deg)`},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-90}px) rotate(-20deg)`,offset:.5},{transform:`translate(${x1}px,${y1}px) rotate(10deg)`}],{duration:1300,easing:'ease-in-out',fill:'forwards'}).onfinish=r});
  sfx('pop');fg.remove();if(typeof setFPose==='function')setFPose('cheer')}
+async function actTitle(){const st=$('#stage');if(!st)return;let t=document.getElementById('titleBanner');if(t)t.remove();
+ t=document.createElement('div');t.id='titleBanner';t.textContent=(typeof EPD!=="undefined"&&EPD.title)||"Pip's Lost Feathers";st.appendChild(t);
+ t.animate([{opacity:0,transform:'translate(-50%,-14px)'},{opacity:1,transform:'translate(-50%,0)',offset:.2},{opacity:1,transform:'translate(-50%,0)',offset:.85},{opacity:0,transform:'translate(-50%,-8px)'}],{duration:2600,fill:'forwards'}).onfinish=()=>t.remove()}
 function actNoHead(){const h=$('#aara #hfeather');if(!h)return;
  h.animate([{opacity:1,transform:'translate(0,0) rotate(0deg)'},{opacity:0,transform:'translate(40px,-60px) rotate(90deg)'}],{duration:600,fill:'forwards'}).onfinish=()=>h.remove()}
 
@@ -111,7 +114,7 @@ function actRoadOff(){const g=document.getElementById('roadg');if(g)g.remove()}
 async function actPopsOn(){NTPOP=1;ntRepaint();sfx('pop')}
 async function actPopsOff(){NTPOP=0;ntRepaint()}
 async function actClapN(n){await clapN(n||3)}
-const STAGE_ACTS={notail:()=>{if(typeof pipTail==='function')pipTail(false)},pathead:actPatHead,headtopip:actHeadToPip,sqwink:actSqWink,swingson:actSwingsOn,swingsoff:actSwingsOff,scrape:actScrape,bandaid:actBandaid,roadon:async()=>actRoadOn(),roadoff:async()=>actRoadOff(),repaint:actRepaint,nursein:actNurseIn,popson:actPopsOn,popsoff:actPopsOff,clapn:actClapN,statue:actStatue,spinon:actSpinOn,spinoff:actSpinOff,bump:actBump,squirrel:actSquirrel,sqbow:actSqBow,sqout:actSqOut,headfeather:actHeadFeather,nohead:actNoHead};
+const STAGE_ACTS={title:actTitle,notail:()=>{if(typeof pipTail==='function')pipTail(false)},pathead:actPatHead,headtopip:actHeadToPip,sqwink:actSqWink,swingson:actSwingsOn,swingsoff:actSwingsOff,scrape:actScrape,bandaid:actBandaid,roadon:async()=>actRoadOn(),roadoff:async()=>actRoadOff(),repaint:actRepaint,nursein:actNurseIn,popson:actPopsOn,popsoff:actPopsOff,clapn:actClapN,statue:actStatue,spinon:actSpinOn,spinoff:actSpinOff,bump:actBump,squirrel:actSquirrel,sqbow:actSqBow,sqout:actSqOut,headfeather:actHeadFeather,nohead:actNoHead};
 const _runStepsA=runSteps;
 runSteps=async function(steps,node){
  for(const s of steps){

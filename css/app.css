@@ -403,3 +403,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 #cap:empty{display:none}
 /* Dec 19: steadier dance for Aara: one pose, pivot at her feet, same bounce as Pip */
 #stage.dancing #aara,#stage.dancing #aara:has(image.pose){transform-origin:50% 100%}
+
+/* Dec 20: small title banner shown ~2.5 s after the hook */
+#titleBanner{position:absolute;left:50%;top:7%;transform:translateX(-50%);z-index:6;padding:.3em 1.1em;border-radius:999px;background:rgba(255,200,40,.92);color:#2b1a5a;font:800 clamp(18px,3vw,34px)/1.2 Quicksand,system-ui,sans-serif;box-shadow:0 3px 12px #0004;pointer-events:none;white-space:nowrap}
