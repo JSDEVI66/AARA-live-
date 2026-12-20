@@ -436,7 +436,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 
 .jblanket{position:absolute;left:0;top:0;width:100%;height:100%;z-index:700;pointer-events:none;opacity:0;clip-path:polygon(20% 80%,89% 80%,98% 99.5%,12% 99.5%);background:repeating-conic-gradient(#ea9a96 0 25%,#fff2de 0 50%) 0 0/5% 9%;filter:drop-shadow(0 6px 5px #0004)}
 
-.jspot{position:absolute;translate:-50% -50%;z-index:660;pointer-events:none;background-image:url(../art/jungle/scene5.webp);background-repeat:no-repeat;clip-path:ellipse(50% 50%)}
+.jspot{position:absolute;translate:-50% -50%;z-index:660;pointer-events:none;transform-origin:50% 80%;background-image:url(../art/jungle/scene5.webp);background-repeat:no-repeat;-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 72%,transparent 100%)}
 .jglow{position:absolute;translate:-50% -50%;z-index:665;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(255,240,120,0) 55%,rgba(255,240,120,.8) 78%,rgba(255,240,120,0) 100%)}
 /* jungle: readable subtitle pill + badge clear of the Taps-only tag */
 #stage.jg #cap{background:#2b1b5acc;border-radius:22px;padding:.25em .9em;width:auto;max-width:90%;min-height:0;text-shadow:none;bottom:2.5%}
@@ -478,3 +478,5 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 #setMailBox{margin:.6em 0}#setMailIn{flex:1 1 220px;min-width:0;font:inherit;background:#fff;color:#1b1450;padding:10px 12px;border-radius:12px;border:2px solid #e0c36a}
 .epimg{display:block;width:120px;height:68px;object-fit:cover;border-radius:10px}.ek:has(.epimg){flex:0 0 120px}.eps.feat .epimg{width:300px;height:169px}.eps.feat .ek:has(.epimg){flex:0 0 auto}
 @media(min-width:900px){#eps.thumbs .epimg{width:64px;height:48px;border-radius:8px}#eps.thumbs .ek:has(.epimg){flex:none}}
+
+.jdim{position:absolute;inset:0;z-index:655;pointer-events:none;background:#12082a55}

@@ -6,7 +6,7 @@
 (function(){
 const BOX={}, CLIPJ={};
 /* content height (% of the picture) per friend. h = image height so the drawn friend has that height */
-const CH={luna:{h:34},pip:{h:30},bunny:{h:31},ziggy:{h:34},jumbo:{h:42},tukku:{h:36},rusty:{h:30},aara:{h:38},santa:{h:40}};
+const CH={luna:{h:34},pip:{h:30},bunny:{h:31},ziggy:{h:34},jumbo:{h:42},tukku:{h:36},rusty:{h:30},aara:{h:38},santa:{h:56}};
 const NAME={luna:'Luna',pip:'Pip',bunny:'Bunny',ziggy:'Ziggy',jumbo:'Jumbo',tukku:'Tukku',rusty:'Rusty',aara:'Aara',santa:'Santa'};
 /* where each friend stands at the gate / sits at the table (x centre %, feet y %) */
 const GATE={luna:[9,94],pip:[21,90],bunny:[33,96],ziggy:[45,90],jumbo:[57,96],tukku:[69,90],rusty:[81,96],aara:[92,96]};
@@ -223,12 +223,14 @@ const PICN=()=>box.classList.contains('picnic');
 const SPOT={luna:[21.8,42.5,15,36],bunny:[33.8,36,13,29],pip:[46.4,35,14,29],jumbo:[60.4,35,16,31],aara:[74.5,39.3,15,32],ziggy:[77.2,74.4,15,30],tukku:[32.9,78.6,15,32],rusty:[18.5,73.3,15,32]};
 const spotEls={};
 function spotOn(ks,mode){if(!PICN())return;ks.forEach((k,i)=>{const s=SPOT[k];if(!s||spotEls[k])return;const[cx,cy,w,h]=s;
-  const g=document.createElement('div');g.className='jglow';g.style.cssText=`left:${cx}%;top:${cy}%;width:${w*1.5}%;height:${h*1.4}%`;
+  /* the talker POPS UP enlarged (no glow ring), so nobody has to search for who is speaking */
   const d=document.createElement('div');d.className='jspot';d.style.cssText=`left:${cx}%;top:${cy}%;width:${w}%;height:${h}%;background-image:url(${box.querySelector('.jgbg').src});background-size:${10000/w}% ${10000/h}%;background-position:${(cx-w/2)/(100-w)*100}% ${(cy-h/2)/(100-h)*100}%`;
-  box.appendChild(g);box.appendChild(d);spotEls[k]=[g,d];
-  d.animate([{translate:'-50% -50%'},{translate:'-50% calc(-50% - 2.4%)'},{translate:'-50% -50%'}],{duration:mode==='dance'?520:760,delay:mode==='dance'?i*70:0,iterations:Infinity,easing:'ease-in-out'});
-  g.animate([{opacity:.35},{opacity:.85},{opacity:.35}],{duration:900,iterations:Infinity})})}
-function spotOff(ks){(ks||Object.keys(spotEls)).forEach(k=>{const e=spotEls[k];if(!e)return;e.forEach(x=>x.remove());delete spotEls[k]})}
+  if(!box.querySelector('.jdim')){const m=document.createElement('div');m.className='jdim';box.appendChild(m);m.animate([{opacity:0},{opacity:1}],{duration:260,fill:'forwards'})}
+  box.appendChild(d);spotEls[k]=[d];
+  const big=mode==='dance'?1.2:1.9;
+  d.animate([{translate:'-50% -50%',scale:1},{translate:'-50% calc(-50% - 3%)',scale:big,offset:.22},{translate:'-50% -50%',scale:big}],{duration:mode==='dance'?520:380,delay:mode==='dance'?i*70:0,fill:'forwards',easing:'cubic-bezier(.3,1.5,.5,1)'});
+  if(mode==='dance')d.animate([{rotate:'-4deg'},{rotate:'4deg'}],{duration:520,delay:i*70,iterations:Infinity,direction:'alternate',easing:'ease-in-out'})})}
+function spotOff(ks){(ks||Object.keys(spotEls)).forEach(k=>{const e=spotEls[k];if(!e)return;e.forEach(x=>x.remove());delete spotEls[k]});if(!Object.keys(spotEls).length)box&&box.querySelectorAll('.jdim').forEach(x=>x.remove())}
 const ALL8=['luna','bunny','pip','jumbo','aara','ziggy','tukku','rusty'];
 function setScene(n){box.querySelector('.jgbg').src=`art/jungle/${n==='gate'?'scene1':n==='party'?'scene5':'scene4'}.webp`;box.classList.toggle('party',n==='party');box.classList.toggle('picnic',n==='party');if(n==='party'){box.querySelector('.jsign').style.display='none';box.querySelector('.jwel').style.display='none';box.querySelector('.jgtable').style.display='none';return}box.querySelector('.jwel').style.display=n==='gate'?'block':'none';box.querySelector('.jsign').style.display='none';
  if(n==='party'){hats();const T=box.querySelector('.jtree');if(T)T.style.display='none';box.querySelector('.jgtable').src='art/jungle/scene4.webp';box.querySelector('.jgtable').style.display='block';
