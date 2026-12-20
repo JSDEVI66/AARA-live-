@@ -372,3 +372,4 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 /* Tukku: the answer buttons sit below the open repair shed or car wash, never over it */
 #stage.b-shed #choices,#stage.b-wash #choices{bottom:5.5%;gap:2vw}
 #stage.b-shed #choices button,#stage.b-wash #choices button{width:clamp(70px,10.5vw,140px);height:clamp(70px,10.5vw,140px);padding:5px}
+#stage.ep7s #shedg,#stage.ep7s #washg{display:none!important}
