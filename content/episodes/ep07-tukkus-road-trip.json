@@ -3,17 +3,17 @@
  "title": "Tukku and the Lost Gears",
  "ages": "6-7",
  "sidekick": "tukku",
- "minutes": 8,
+ "minutes": 7,
  "theme": "road",
  "level": {
   "goal": 20,
   "choices": 3,
-  "wait": 9000
+  "wait": 4500
  },
  "nodes": [
   {
    "id": "hello",
-   "skill": null,
+   "skill": "Joining in",
    "scene": "tree",
    "steps": [
     [
@@ -44,12 +44,12 @@
      "gearspop"
     ],
     [
-     "a",
-     "Oh no, Tukku! What happened?"
+     "act",
+     "mudspot"
     ],
     [
      "m",
-     "I bumped into the barrier, and my gears popped out! They rolled all the way down to the river!"
+     "Oh no! My gears! Without all twenty, I'm stuck!"
     ],
     [
      "act",
@@ -57,49 +57,14 @@
     ],
     [
      "a",
-     "Hi, {name}! It's Aara, and this is my friend Tukku."
-    ]
-   ]
-  },
-  {
-   "id": "problem",
-   "skill": "Joining in",
-   "scene": "tree",
-   "steps": [
-    [
-     "m",
-     "Hello, {name}! I'm Tukku, a robot who can turn into a car. But right now my gears are missing."
-    ],
-    [
-     "act",
-     "bodygears"
-    ],
-    [
-     "m",
-     "I have lots of gears inside my body. They make me work. Without them, I can't transform."
-    ],
-    [
-     "act",
-     "geardemo"
-    ],
-    [
-     "a",
-     "A gear is a metal wheel with little teeth. Gears turn each other, like tiny helpers inside a machine."
-    ],
-    [
-     "act",
-     "geardemooff"
-    ],
-    [
-     "a",
-     "Find all twenty gears and Tukku will show his BIG secret transformation at the end! And Parents can get a Tukku coloring page to print."
+     "Hi, {name}! It's Aara. Ten gears went into town. Ten rolled into the mud."
     ],
     [
      "ask",
      {
       "prompt": [
-       "{name}, can you help Tukku find his gears? Say yes!",
-       "Can you help Tukku find his gears, {name}? Say yes!"
+       "Can you help Tukku find his gears, {name}? Say yes!",
+       "{name}, can you help Tukku find his gears? Say yes!"
       ],
       "right": [
        "yes",
@@ -161,155 +126,17 @@
    ]
   },
   {
-   "id": "robotwalk",
-   "skill": null,
-   "scene": "tree",
-   "steps": [
-    [
-     "m",
-     "Until I can be a car, I walk like a robot. Walk with me!"
-    ],
-    [
-     "move",
-     "Robot walk!",
-     "Stiff arms and robot steps",
-     6,
-     [
-      "Stiff arms, stiff legs... robot walk!",
-      "Walk like a robot! Stiff steps! Turn your head, left and right!"
-     ]
-    ],
-    [
-     "act",
-     "tracks"
-    ],
-    [
-     "m",
-     "Excellent robot walking! And look, tiny round tracks in the dirt!"
-    ]
-   ]
-  },
-  {
-   "id": "lr",
-   "kind": "q7",
-   "gen": "lr",
-   "skill": "Left and right: {Qa}",
-   "scene": "tree",
-   "steps": [
-    [
-     "act",
-     "tracks",
-     1
-    ],
-    [
-     "a",
-     "The tiny tracks go past a sign at the crossroads!"
-    ],
-    [
-     "m",
-     "I always get my directions mixed up. Once I kept turning one way all day and drove in a circle!"
-    ],
-    [
-     "ask",
-     {
-      "prompt": [
-       "{name}, which way does the arrow point? Left or right?",
-       "Left or right, {name}? Which way is the arrow pointing?"
-      ],
-      "right": [],
-      "wrongw": [],
-      "choices": [],
-      "onRight": [
-       [
-        "act",
-        "boardoff"
-       ],
-       [
-        "a",
-        "{Qa}! {praise} Point {qa} with me!"
-       ],
-       [
-        "move",
-        "{Qa}!",
-        "Point {qa} and lean {qa}",
-        3,
-        "Everybody point {qa}! Lean {qa}... turning {qa}!"
-       ],
-       [
-        "m",
-        "The tracks turn {qa}, and there are two lost gears! Into the Gear Box!"
-       ],
-       [
-        "act",
-        "gearfind",
-        900,
-        640,
-        2
-       ],
-       [
-        "get",
-        2
-       ]
-      ],
-      "onWrong": [
-       [
-        "a",
-        "Here's a trick: hold up both hands. Your left hand makes an L with your thumb and finger!"
-       ]
-      ],
-      "onSilence": [
-       [
-        "a",
-        "Is it {qopts}? Say it, or tap it."
-       ]
-      ],
-      "reveal": [
-       [
-        "act",
-        "boardoff"
-       ],
-       [
-        "a",
-        "It points {qa}! Hold up your hands. The left hand makes an L."
-       ],
-       [
-        "m",
-        "The tracks turn {qa}, and there are two lost gears! Into the Gear Box!"
-       ],
-       [
-        "act",
-        "gearfind",
-        900,
-        640,
-        2
-       ],
-       [
-        "get",
-        2
-       ]
-      ],
-      "tries": 2
-     }
-    ]
-   ]
-  },
-  {
    "id": "pickhunt",
    "skill": null,
    "scene": "tree",
    "steps": [
     [
-     "act",
-     "tracks",
-     1
-    ],
-    [
      "choose",
      {
       "key": "hunt",
       "prompt": [
-       "Some gears are hiding in one of these places. Tap one, {name}! The repair shed, or the car wash?",
-       "The gears are in the repair shed, or in the car wash. Tap one to look, {name}!"
+       "Some red gears are hiding in one of these places. Tap one, {name}! The repair shed, or the car wash?",
+       "The red gears are in the repair shed, or in the car wash. Tap one to look, {name}!"
       ],
       "opts": [
        {
@@ -388,7 +215,7 @@
     ],
     [
      "a",
-     "Look! Some gears are inside the repair shed! Solve the problem to get them."
+     "Look! Some red gears are inside the repair shed! Solve the problem to get them."
     ],
     [
      "m",
@@ -415,31 +242,35 @@
        ],
        [
         "m",
-        "{Qa} gears! My lights are getting brighter!"
+        "Ten red gears! My lights are getting brighter!"
        ],
        [
         "act",
         "gearfind",
         760,
         640,
-        "{qn}"
+        10
        ],
        [
         "act",
         "gearget",
-        "{qn}"
+        10
        ],
        [
         "act",
         "bldoff"
        ],
        [
+        "act",
+        "bodygears"
+       ],
+       [
         "m",
-        "With these gears I have enough power for little transformations! But the big one needs all twenty."
+        "Thank you, {name}! Ten red gears are back inside me!"
        ],
        [
         "a",
-        "The rest of the gears rolled all the way down to the river. Let's go!"
+        "The ten blue gears rolled all the way down to the river. Let's go!"
        ]
       ],
       "onWrong": [
@@ -468,28 +299,32 @@
         "gearfind",
         760,
         640,
-        "{qn}"
+        10
        ],
        [
         "act",
         "gearget",
-        "{qn}"
+        10
        ],
        [
         "act",
         "bldoff"
        ],
        [
+        "act",
+        "bodygears"
+       ],
+       [
         "m",
-        "With these gears I have enough power for little transformations! But the big one needs all twenty."
+        "Thank you, {name}! Ten red gears are back inside me!"
        ],
        [
         "a",
-        "The rest of the gears rolled all the way down to the river. Let's go!"
+        "The ten blue gears rolled all the way down to the river. Let's go!"
        ]
       ],
       "tries": 2,
-      "wait": 22000
+      "wait": 4500
      }
     ]
    ],
@@ -514,7 +349,7 @@
     ],
     [
      "a",
-     "Look! Some gears are inside the car wash! Solve the problem to get them."
+     "Look! Some red gears are inside the car wash! Solve the problem to get them."
     ],
     [
      "m",
@@ -541,31 +376,35 @@
        ],
        [
         "m",
-        "{Qa} gears! My lights are getting brighter!"
+        "Ten red gears! My lights are getting brighter!"
        ],
        [
         "act",
         "gearfind",
         840,
         640,
-        "{qn}"
+        10
        ],
        [
         "act",
         "gearget",
-        "{qn}"
+        10
        ],
        [
         "act",
         "bldoff"
        ],
        [
+        "act",
+        "bodygears"
+       ],
+       [
         "m",
-        "With these gears I have enough power for little transformations! But the big one needs all twenty."
+        "Thank you, {name}! Ten red gears are back inside me!"
        ],
        [
         "a",
-        "The rest of the gears rolled all the way down to the river. Let's go!"
+        "The ten blue gears rolled all the way down to the river. Let's go!"
        ]
       ],
       "onWrong": [
@@ -594,28 +433,32 @@
         "gearfind",
         840,
         640,
-        "{qn}"
+        10
        ],
        [
         "act",
         "gearget",
-        "{qn}"
+        10
        ],
        [
         "act",
         "bldoff"
        ],
        [
+        "act",
+        "bodygears"
+       ],
+       [
         "m",
-        "With these gears I have enough power for little transformations! But the big one needs all twenty."
+        "Thank you, {name}! Ten red gears are back inside me!"
        ],
        [
         "a",
-        "The rest of the gears rolled all the way down to the river. Let's go!"
+        "The ten blue gears rolled all the way down to the river. Let's go!"
        ]
       ],
       "tries": 2,
-      "wait": 22000
+      "wait": 4500
      }
     ]
    ],
@@ -629,15 +472,11 @@
    "steps": [
     [
      "act",
-     "tracksoff"
-    ],
-    [
-     "act",
      "bankon"
     ],
     [
      "m",
-     "There are my gears!"
+     "My other gears, the blue ones, are in the mud! But the mud is gooey, and I can't go in it with my robot feet."
     ],
     [
      "act",
@@ -645,77 +484,27 @@
     ],
     [
      "m",
-     "But the mud is gooey, and I can't go in it with my robot feet."
+     "Tukku... TRANSFORM! Race car mode! I will get my blue gears!"
     ],
     [
-     "choose",
-     {
-      "key": "veh",
-      "prompt": [
-       "Tap one, {name}! Tukku can turn into a race car, or a tow truck with a magnet. Which one?",
-       "Race car, or tow truck with a magnet? Tap one, {name}!"
-      ],
-      "opts": [
-       {
-        "id": "a",
-        "pic": "prace",
-        "lab": "Race car",
-        "words": [
-         "race",
-         "racecar",
-         "race car",
-         "fast"
-        ],
-        "then": [
-         [
-          "m",
-          "Tukku... TRANSFORM! Race car mode! Zoom! I will get my gears!"
-         ],
-         [
-          "transform",
-          "race"
-         ],
-         [
-          "act",
-          "racedrive"
-         ],
-         [
-          "act",
-          "racescoop"
-         ],
-         [
-          "m",
-          "I got some gears! But my wheels are stuck in the mud! Oh no!"
-         ],
-         [
-          "act",
-          "wheelspin"
-         ],
-         [
-          "a",
-          "A race car is fast, but it can't pull things out of mud. Tukku needs a new idea!"
-         ]
-        ]
-       },
-       {
-        "id": "b",
-        "pic": "ptow",
-        "lab": "Tow truck",
-        "words": [
-         "tow",
-         "truck",
-         "magnet",
-         "help"
-        ],
-        "then": [
-         [
-          "a",
-          "A tow truck with a magnet! Great idea!"
-         ]
-        ]
-       }
-      ]
-     }
+     "transform",
+     "race"
+    ],
+    [
+     "act",
+     "racedrive"
+    ],
+    [
+     "act",
+     "wheelspin"
+    ],
+    [
+     "m",
+     "Oh no! My wheels are stuck in the mud!"
+    ],
+    [
+     "a",
+     "A race car is fast, but it can't pull things out of mud. The mud is soft and the gears are metal. Tukku needs a new idea! A tow truck with a magnet crane!"
     ]
    ]
   },
@@ -726,7 +515,7 @@
    "steps": [
     [
      "m",
-     "Tukku... TRANSFORM! Tow truck mode! Magnet on!"
+     "I can't move, but I can still transform! Tow truck mode! Magnet on!"
     ],
     [
      "transform",
@@ -1011,7 +800,11 @@
     ],
     [
      "a",
-     "Magnet pulls up all of Tukku's gears from the river bank!"
+     "The magnet holds on to metal, but not mud. And the truck holds the magnet, so the truck stays put!"
+    ],
+    [
+     "a",
+     "Now the magnet pulls the blue gears out of the mud!"
     ],
     [
      "act",
@@ -1023,7 +816,7 @@
     ],
     [
      "m",
-     "My gears! Thank you, {name}! And look, the mud stayed behind. Mud is not metal!"
+     "The mud stayed behind. Mud is not metal! But my blue gears are all muddy, {name}."
     ]
    ]
   },
@@ -1034,7 +827,7 @@
    "steps": [
     [
      "m",
-     "Tukku... TRANSFORM! Tow truck mode! Magnet on!"
+     "I can't move, but I can still transform! Tow truck mode! Magnet on!"
     ],
     [
      "transform",
@@ -1319,7 +1112,11 @@
     ],
     [
      "a",
-     "Magnet pulls up all of Tukku's gears from the river bank!"
+     "The magnet holds on to metal, but not mud. And the truck holds the magnet, so the truck stays put!"
+    ],
+    [
+     "a",
+     "Now the magnet pulls the blue gears out of the mud!"
     ],
     [
      "act",
@@ -1331,14 +1128,14 @@
     ],
     [
      "m",
-     "My gears! Thank you, {name}! And look, the mud stayed behind. Mud is not metal!"
+     "The mud stayed behind. Mud is not metal! But my blue gears are all muddy, {name}."
     ]
    ],
    "alt": 1
   },
   {
    "id": "power",
-   "skill": "Counting by tens to 100",
+   "skill": null,
    "scene": "tree",
    "steps": [
     [
@@ -1347,31 +1144,29 @@
     ],
     [
      "a",
-     "Twenty gears are home!"
+     "Dirty gears! Muddy gears can jam Tukku. Let's wash them!"
     ],
     [
-     "countby",
-     100,
+     "act",
+     "washgears"
+    ],
+    [
+     "act",
+     "gearget",
      10
     ],
     [
      "m",
-     "All twenty gears! Power at one hundred percent!"
-    ]
-   ]
-  },
-  {
-   "id": "bigx",
-   "skill": null,
-   "scene": "tree",
-   "steps": [
+     "Clean and shiny! Now I can use them!"
+    ],
     [
-     "a",
-     "We're ready, Tukku. Do you have enough gears to transform now?"
+     "act",
+     "bodygears",
+     "blue"
     ],
     [
      "m",
-     "Maybe! Count down with me, {name}! Three... two... one... Tukku... TRANSFORM!"
+     "Full power! Watch this, {name}!"
     ],
     [
      "transform",
@@ -1380,27 +1175,26 @@
     [
      "act",
      "sparkle"
+    ]
+   ]
+  },
+  {
+   "id": "tens",
+   "skill": "Counting by tens",
+   "scene": "tree",
+   "steps": [
+    [
+     "a",
+     "Ten red gears from town, ten blue gears from the mud. Count with me!"
+    ],
+    [
+     "countby",
+     20,
+     10
     ],
     [
      "m",
-     [
-      "Ta-da! A shiny, glamorous car! Hop in, {name}!",
-      "Look at me! The shiniest car in town!"
-     ]
-    ],
-    [
-     "act",
-     "badge"
-    ],
-    [
-     "move",
-     "Transform!",
-     "Spin around, then drive like a car",
-     6,
-     [
-      "Your turn! Spin around... and transform into a car! Hands on the wheel. Let's drive!",
-      "Spin around and transform! Now steer your car!"
-     ]
+     "Ten plus ten makes twenty! All twenty gears are home!"
     ]
    ]
   },
@@ -1439,8 +1233,16 @@
    "scene": "tree",
    "steps": [
     [
+     "m",
+     "You saved my gears, {name}! Co-pilot {name}!"
+    ],
+    [
+     "act",
+     "badge"
+    ],
+    [
      "a",
-     "All twenty gears found, Tukku can transform, and you did it, {name}! Co-pilot {name}!"
+     "See you next time, {name}!"
     ],
     [
      "act",
@@ -1448,7 +1250,7 @@
     ],
     [
      "a",
-     "Here's something to try at home! With a Parent, take a fridge magnet and test things around the house, like a spoon, a key, a crayon and a sock. See which ones stick!"
+     "Parents, there are free coloring sheets on the next screen! At home, try a fridge magnet. What sticks, and what doesn't?"
     ],
     [
      "act",
@@ -1459,35 +1261,11 @@
      "fridgeoff"
     ],
     [
-     "sfx",
-     "pop"
-    ],
-    [
-     "act",
-     "xmap"
-    ],
-    [
-     "m",
-     "Wait... my screen is showing something. A map... with a big X on it... and it says Treasure Road!"
-    ],
-    [
-     "a",
-     "A treasure map! We'll follow it next time, {name}!"
-    ],
-    [
-     "act",
-     "xmapoff"
-    ],
-    [
      "move",
      "High five!",
      "Give the screen a high five",
      3,
      "Robot high five! Bye-bye!"
-    ],
-    [
-     "a",
-     "You finished the whole story! Parents, there's a Tukku coloring page to print on the next screen."
     ]
    ]
   }

@@ -2,6 +2,9 @@
 
 Newest first. Every change gets a line here.
 
+## Dec 20 (Tukku v9, PR 25, not live)
+- Tukku story rebuilt: 10 red gears in town and 10 blue gears in the mud, new red and blue gear art, race car sticks in the mud by itself, no choice, the tow truck magnet lifts the muddy gears, the gears are washed at the car wash, then they go back into Tukku. 8 second answers with a hint, tens count to twenty, new voices.
+
 ## Planned (not built yet)
 - Answer time: kids get too little time to count feathers and do additions. Set a fair wait per task type and age band (longer for counting past 10 and for adding, shorter for colour taps), then tune with the stats scene data. On hold: episodes are being reworked first.
 

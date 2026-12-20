@@ -3,19 +3,19 @@
 'use strict';
 (function(){
 const gsvg=(r,c)=>GEARSVG(0,0,r,c);
-const COLS=['#ffb300','#90a4ae','#29b6f6'];
+const RED='#e53935',BLUE='#1e88e5',MUD='#8d6e63';
 const trayPt=()=>{const t=$('#tray'),r=t.getBoundingClientRect();return toScene(r.left+r.width/2,r.top+r.height*.4)};
 const fly=(el,x0,y0,x1,y1,ms,delay=0,lift=120)=>el.animate([{transform:`translate(${x0}px,${y0}px) scale(1)`,opacity:1},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-lift}px) scale(1.15)`,opacity:1,offset:.5},{transform:`translate(${x1}px,${y1}px) scale(.8)`,opacity:1}],{duration:ms,delay,easing:'ease-in-out',fill:'both'}).finished;
 const ep7=()=>typeof EPD!=='undefined'&&EPD&&EPD.id==='ep07';
-const clear=()=>{['popg','bopen','brr','bdg','gdemo','tks','glint','bankg','bankm','gfind','cpb','frg','xmp'].forEach(i=>{const e=document.getElementById(i);if(e)e.remove()})};
+const clear=()=>{['popg','bopen','brr','bdg','gdemo','tks','glint','bankg','bankm','gfind','cpb','frg','xmp','wsh','mudspot'].forEach(i=>{const e=document.getElementById(i);if(e)e.remove()})};
 
 /* opening: Tukku rolls in as a little car; his gears pop out when he turns into a robot */
 STAGE_ACTS.carin=async()=>{clear();tail(feathers);const m=$('#mayil');m.classList.add('veh');const o=m.querySelector('#tkveh');if(o)o.remove();
  m.insertAdjacentHTML('beforeend',`<g id="tkveh" class="car">${VEH.car}</g>`);const v=m.querySelector('#tkveh');v.style.transformBox='fill-box';spinWheels(v,true)};
 STAGE_ACTS.gearspop=async()=>{const m=$('#mayil'),v=m.querySelector('#tkveh');if(v)spinWheels(v,false);const r=m.getBoundingClientRect(),[cx,cy]=toScene(r.left+r.width*.5,r.top+r.height*.45);
- const g=inScene('tree','popg',Array.from({length:20},(_,i)=>`<g class="pg">${gsvg(15,COLS[i%3])}</g>`).join(''));if(!g)return;sfx('pop');
- g.querySelectorAll('.pg').forEach((e,i)=>{const x1=cx-420+(i%10)*60,x2=x1-(60+(i%5)*40);
-  e.animate([{transform:`translate(${cx}px,${cy}px)`,opacity:1},{transform:`translate(${cx-(i-10)*14}px,${cy-300-(i%4)*50}px)`,offset:.3},{transform:`translate(${x1}px,745px)`,offset:.6},{transform:`translate(${x1-40}px,710px)`,offset:.7},{transform:`translate(${x2}px,745px)`,offset:.82},{transform:`translate(${x2-260}px,745px)`,opacity:0}],{duration:2600,delay:i*70,easing:'ease-in',fill:'both'})});
+ const g=inScene('tree','popg',Array.from({length:20},(_,i)=>`<g class="pg">${gsvg(15,i<10?RED:BLUE)}</g>`).join(''));if(!g)return;sfx('pop');
+ g.querySelectorAll('.pg').forEach((e,i)=>{const red=i<10,j=i%10,x1=red?cx+260+j*50:cx-420+j*60,x2=red?x1+(60+(j%5)*40):x1-(60+(j%5)*40),ex=red?260:-260;
+  e.animate([{transform:`translate(${cx}px,${cy}px)`,opacity:1},{transform:`translate(${cx-(i-10)*14}px,${cy-300-(i%4)*50}px)`,offset:.3},{transform:`translate(${x1}px,745px)`,offset:.6},{transform:`translate(${x1-40}px,710px)`,offset:.7},{transform:`translate(${x2}px,745px)`,offset:.82},{transform:`translate(${x2+ex}px,745px)`,opacity:0}],{duration:2600,delay:i*70,easing:'ease-in',fill:'both'})});
  for(let i=0;i<5;i++)setTimeout(()=>sfx('clink'),500+i*380);await sleep(3600);g.remove()};
 STAGE_ACTS.geardemo=async()=>{const g=inScene('tree','gdemo',`<g transform="translate(800 330)"><g class="ga">${gsvg(70,'#ffb300')}</g><g transform="translate(118 0)"><g class="gb">${gsvg(50,'#29b6f6')}</g></g></g>`);if(!g)return;popIn(g,600);sfx('pop');
  const a=g.querySelector('.ga'),b=g.querySelector('.gb');[a,b].forEach(e=>e.style.transformOrigin='0px 0px');
@@ -25,31 +25,41 @@ STAGE_ACTS.tracks=async(q)=>{let h='';for(let i=0;i<22;i++){const x=i<10?330+i*3
  const g=inScene('tree','tks',h);if(g){g.animate([{opacity:0},{opacity:1}],{duration:700,fill:'both'});if(!q)sfx('pop')}};
 STAGE_ACTS.tracksoff=async()=>{['tks','glint'].forEach(i=>{const e=document.getElementById(i);if(e)e.remove()})};
 /* found gears fly into the Gear Box */
-STAGE_ACTS.gearfind=async(x,y,n)=>{n=Math.max(1,Math.min(14,+n||1));const g=inScene('tree','gfind',Array.from({length:n},(_,i)=>`<g class="gf">${gsvg(17,COLS[i%3])}</g>`).join(''));if(!g)return;sfx('pop');
+STAGE_ACTS.gearfind=async(x,y,n)=>{n=Math.max(1,Math.min(14,+n||1));const g=inScene('tree','gfind',Array.from({length:n},(_,i)=>`<g class="gf">${gsvg(17,RED)}</g>`).join(''));if(!g)return;sfx('pop');
  const els=[...g.querySelectorAll('.gf')];els.forEach((e,i)=>e.animate([{transform:`translate(${x}px,${y-80}px) scale(.2)`,opacity:0},{transform:`translate(${x+(i%6-2.5)*40}px,${y-(i>5?35:0)}px) scale(1.1)`,opacity:1,offset:.6},{transform:`translate(${x+(i%6-2.5)*40}px,${y-(i>5?35:0)}px) scale(1)`}],{duration:700,delay:i*40,easing:'ease-out',fill:'both'}));
  await sleep(900+n*40);const [tx,ty]=trayPt();await Promise.all(els.map((e,i)=>fly(e,x+(i%6-2.5)*40,y-(i>5?35:0),tx,ty,700,i*60,90)));sfx('clink');g.remove()};
-STAGE_ACTS.gearget=async(n)=>{getF(Math.min(+n||0,Math.max(0,17-feathers)))};
+STAGE_ACTS.gearget=async(n)=>{getF(Math.min(+n||0,Math.max(0,GOAL-feathers)))};
 STAGE_ACTS.rumble=async()=>{const st=$('#stage');sfx('bonk');st.animate([{transform:'translate(0,0)'},{transform:'translate(-6px,3px)'},{transform:'translate(6px,-3px)'},{transform:'translate(-5px,-2px)'},{transform:'translate(4px,3px)'},{transform:'none'}],{duration:900,iterations:2});
  const g=inScene('tree','glint',`<g transform="translate(1090 560)"><path d="M0 -34 L9 -9 L34 0 L9 9 L0 34 L-9 9 L-34 0 L-9 -9Z" fill="#fff8c4" stroke="#ffd54f" stroke-width="3"/></g>`);if(g)popIn(g,600);await sleep(1900)};
 /* river bank: mud, reeds, rocks, a name sign, and the gears still down there */
-const SLOTS=[[545,744],[600,758],[655,744],[710,758],[545,782],[600,788],[655,782],[710,788]];
-const STUCK=[1,3,5,7];
-STAGE_ACTS.bankon=async()=>{const n=Math.max(2,GOAL-feathers);let h=`<ellipse cx="628" cy="772" rx="150" ry="38" fill="#6d4c41"/><ellipse cx="628" cy="762" rx="130" ry="27" fill="#8d6e63"/>`;
+const SLOTS=[[545,744],[600,758],[655,744],[710,758],[545,782],[600,788],[655,782],[710,788],[765,752],[765,786]];
+const STUCK=[1,3,5,7,9];
+STAGE_ACTS.bankon=async()=>{{const e=document.getElementById('mudspot');if(e)e.remove()}const n=10;let h=`<ellipse cx="628" cy="772" rx="150" ry="38" fill="#6d4c41"/><ellipse cx="628" cy="762" rx="130" ry="27" fill="#8d6e63"/>`;
  h+=[455,790].map(x=>`<path d="M${x} 770 q-10-60 -22-84 M${x+14} 770 q4-70 -2-96 M${x+28} 770 q12-60 24-80" stroke="#558b2f" stroke-width="7" stroke-linecap="round" fill="none"/>`).join('')+``;
  h+=`<g transform="translate(440 690)"><rect x="-6" y="-66" width="12" height="70" fill="#5d4037"/><rect x="-78" y="-96" width="156" height="42" rx="8" fill="#fff8e1" stroke="#5d4037" stroke-width="4"/><text y="-66" text-anchor="middle" font-size="20" font-weight="800" fill="#37474f">RIVER BANK</text></g>`;
- const mud=h;h='';const order=[0,1,2,3,4,5,6,7].slice(0,Math.min(8,n));
- h+=order.map((s,k)=>`<g class="bk${STUCK.includes(s)?' st':''}" data-s="${s}" transform="translate(${SLOTS[s][0]} ${SLOTS[s][1]-(STUCK.includes(s)?-4:0)}) rotate(${(k*47)%90})" clip-path="none">${gsvg(28,COLS[k%3])}</g>`).join('');
+ const mud=h;h='';const order=[0,1,2,3,4,5,6,7,8,9].slice(0,n);
+ h+=order.map((s,k)=>`<g class="bk${STUCK.includes(s)?' st':''}" data-s="${s}" transform="translate(${SLOTS[s][0]} ${SLOTS[s][1]-(STUCK.includes(s)?-4:0)}) rotate(${(k*47)%90})" clip-path="none">${gsvg(26,MUD)}<g opacity=".55">${gsvg(26,BLUE)}</g></g>`).join('');
  const gm=inScene('pond','bankm',mud);if(gm)popIn(gm,500);const g=inScene('pond','bankg',h);if(g)popIn(g,500);sfx('pop')};
 STAGE_ACTS.bankoff=async()=>{['bankm','bankg'].forEach(i=>{const e=document.getElementById(i);if(e)e.remove()})};
 const bankEls=()=>[...document.querySelectorAll('#bankg .bk')];
 const toTray=async(els)=>{const [tx,ty]=trayPt();await Promise.all(els.map((e,i)=>{const s=SLOTS[+e.dataset.s];return fly(e,s[0],s[1],tx,ty,800,i*90,140)}));sfx('clink');els.forEach(e=>e.remove())};
 STAGE_ACTS.racescoop=async()=>{const loose=bankEls().filter(e=>!e.classList.contains('st'));await toTray(loose);getF(loose.length)};
 STAGE_ACTS.wheelspin=async()=>{const m=$('#mayil'),v=m.querySelector('#tkveh');spinWheels(v,true);sfx('bonk');m.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:260,iterations:6});await sleep(1700);spinWheels(v,false)};
-STAGE_ACTS.bankpull=async()=>{const d=MAGD,els=bankEls();if(!els.length){getF(GOAL);return}
+STAGE_ACTS.bankpull=async()=>{const d=MAGD,els=bankEls();if(!els.length){return}
  for(const grp of [els]){if(!grp.length)continue;
   const cx=grp.reduce((a,e)=>a+SLOTS[+e.dataset.s][0],0)/grp.length;if(d)await moveMag(cx,d.gy-70,900);sfx('whoosh');
   await Promise.all(grp.map((e,i)=>{const s=SLOTS[+e.dataset.s];return fly(e,s[0],s[1],d?d.mx:cx,d?d.my+50:s[1]-300,650,i*80,40)}));sfx('clink');grp.forEach(e=>e.remove())}
- if(d)await moveMag(trayPt()[0],d.gy-120,800);getF(GOAL);sfx('clink');const bg=$('#bankg');if(bg)bg.remove();await sleep(500)};
+ if(d)await moveMag(trayPt()[0],d.gy-120,800);sfx('clink');const bg=$('#bankg');if(bg)bg.remove();await sleep(500)};
+
+/* the muddy blue gears ride through the car wash and come out shiny */
+STAGE_ACTS.washgears=async()=>{const xs=Array.from({length:10},(_,i)=>472+i*56);
+ const g=inScene('tree','wsh',`<g transform="translate(700 380)"><rect x="-290" y="-120" width="580" height="230" rx="22" fill="#e1f5fe" stroke="#0288d1" stroke-width="6"/><rect x="-290" y="-120" width="580" height="40" rx="18" fill="#0288d1"/><text y="-90" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="Quicksand,sans-serif">CAR WASH</text>${[-230,-150,-70,10,90,170,240].map((x,i)=>`<g class="wb"><circle cx="${x}" cy="${-30+(i%3)*30}" r="${14+(i%2)*8}" fill="#fff" stroke="#81d4fa" stroke-width="3"/></g>`).join('')}<path d="M-250 -70v30M-170 -70v30M-90 -70v30M-10 -70v30M70 -70v30M150 -70v30M230 -70v30" stroke="#29b6f6" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 8"/></g><g id="wg">${xs.map((x,i)=>`<g transform="translate(${x} 440)"><g class="mg">${gsvg(20,MUD)}</g><g class="bg" opacity="0">${gsvg(20,BLUE)}</g></g>`).join('')}</g>`);if(!g)return;popIn(g,500);sfx('pop');
+ g.querySelectorAll('.wb').forEach((e,i)=>e.animate([{transform:'translateY(0)',opacity:.9},{transform:'translateY(-26px)',opacity:.3}],{duration:900,delay:i*120,iterations:Infinity,direction:'alternate'}));
+ await sleep(2200);sfx('whoosh');
+ g.querySelectorAll('.mg').forEach((e,i)=>e.animate([{opacity:1},{opacity:0}],{duration:900,delay:i*120,fill:'forwards'}));
+ g.querySelectorAll('.bg').forEach((e,i)=>e.animate([{opacity:0},{opacity:1}],{duration:900,delay:i*120,fill:'forwards'}));
+ await sleep(2300);sfx('ding');await sleep(700);
+ const [tx,ty]=trayPt();await Promise.all([...g.querySelectorAll('.bg')].map((e,i)=>fly(e.parentNode,xs[i],440,tx,ty,700,i*50,90)));sfx('clink');g.remove()};
 /* the big transformation, the co-pilot badge, the fridge, the treasure map */
 STAGE_ACTS.sparkle=async()=>{const m=$('#mayil');sparksAt(m,40);sfx('ding');await sleep(600);sparksAt(m,30)};
 STAGE_ACTS.badge=async()=>{const g=inScene('tree','cpb',`<g transform="translate(800 150)"><rect x="-150" y="-34" width="300" height="68" rx="34" fill="#ffd54f" stroke="#f57f17" stroke-width="5"/><text y="-2" text-anchor="middle" font-size="19" font-weight="800" fill="#5d4037">CO-PILOT</text><text y="24" text-anchor="middle" font-size="26" font-weight="800" fill="#bf360c">${esc(nm()).slice(0,14)}</text></g>`);if(g)popIn(g,600);sfx('pop')};
@@ -66,15 +76,16 @@ STAGE_ACTS.carbump=async()=>{const m=$('#mayil'),v=m.querySelector('#tkveh'),b=$
  const dx=Math.round(br.right-r.left-10);spinWheels(v,true);sfx('whoosh');await slideTo(m,'0px 0px',dx+'px 0px',1300);spinWheels(v,false);sfx('bonk');
  b.style.transformBox='fill-box';b.style.transformOrigin='100% 100%';b.animate([{transform:'rotate(0)'},{transform:'rotate(-24deg)'},{transform:'rotate(-14deg)'}],{duration:500,fill:'forwards'});
  $('#stage').animate([{transform:'translate(0,0)'},{transform:'translate(-8px,2px)'},{transform:'translate(8px,-2px)'},{transform:'translate(-4px,2px)'},{transform:'none'}],{duration:500});await sleep(700)};
+STAGE_ACTS.mudspot=async()=>{const g=inScene('tree','mudspot',`<ellipse cx="250" cy="778" rx="170" ry="34" fill="#6d4c41"/><ellipse cx="250" cy="770" rx="146" ry="24" fill="#8d6e63"/><ellipse cx="215" cy="768" rx="30" ry="6" fill="#a1887f"/>`);if(g)popIn(g,500)};
 STAGE_ACTS.tkhome=async()=>{const m=$('#mayil');const b=$('#brr');if(b){b.animate([{opacity:1},{opacity:0}],{duration:600,fill:'forwards'}).onfinish=()=>b.remove()}
  const from=m.style.translate||'0px 0px';m.animate([{translate:from},{translate:'0px 0px'}],{duration:1500,easing:'ease-in-out'});m.style.translate='0px 0px';await sleep(1600)};
-STAGE_ACTS.bodygears=async()=>{const m=$('#mayil'),r=m.getBoundingClientRect(),[cx,cy]=toScene(r.left+r.width*.5,r.top+r.height*.52);
- const g=inScene('tree','bdg',`<g transform="translate(${cx} ${cy})"><rect x="-58" y="-40" width="116" height="80" rx="16" fill="#263238" stroke="#fff" stroke-width="4"/><g transform="translate(-26 -4)"><g class="ba">${gsvg(20,'#ffb300')}</g></g><g transform="translate(14 -14)"><g class="bb">${gsvg(14,'#29b6f6')}</g></g><g transform="translate(24 16)"><g class="bc">${gsvg(11,'#90a4ae')}</g></g></g>`);if(!g)return;popIn(g,500);sfx('pop');
+STAGE_ACTS.bodygears=async(w)=>{const c1=w==='blue'?BLUE:RED;const m=$('#mayil'),r=m.getBoundingClientRect(),[cx,cy]=toScene(r.left+r.width*.5,r.top+r.height*.52);
+ const g=inScene('tree','bdg',`<g transform="translate(${cx} ${cy})"><rect x="-58" y="-40" width="116" height="80" rx="16" fill="#263238" stroke="#fff" stroke-width="4"/><g transform="translate(-26 -4)"><g class="ba">${gsvg(20,c1)}</g></g><g transform="translate(14 -14)"><g class="bb">${gsvg(14,c1)}</g></g><g transform="translate(24 16)"><g class="bc">${gsvg(11,c1)}</g></g></g>`);if(!g)return;popIn(g,500);sfx('pop');
  g.querySelectorAll('g.ba,g.bb,g.bc').forEach((e,i)=>{e.style.transformOrigin='0px 0px';e.animate([{transform:'rotate(0)'},{transform:`rotate(${i%2?-360:360}deg)`}],{duration:2600,iterations:Infinity})});setTimeout(()=>{const x=document.getElementById('bdg');if(x)x.remove()},3600)};
 /* buildings only when needed: the door opens to show the gears, then they go away */
 STAGE_ACTS.bldon=async(w)=>{const st=$('#stage');st.classList.add('b-'+w);sfx('pop');await sleep(700)};
 STAGE_ACTS.bldoff=async()=>{const st=$('#stage');st.classList.remove('b-shed','b-wash');const o=$('#bopen');if(o)o.remove()};
-STAGE_ACTS.bldopen=async(w)=>{const sh=w==='shed',x=sh?670:760,y=sh?540:575,wd=sh?220:160,ht=sh?152:117,gr=(cx,cy,r)=>`<g transform="translate(${cx} ${cy})">${gsvg(r,'#ffb300')}</g>`;
+STAGE_ACTS.bldopen=async(w)=>{const sh=w==='shed',x=sh?670:760,y=sh?540:575,wd=sh?220:160,ht=sh?152:117,gr=(cx,cy,r)=>`<g transform="translate(${cx} ${cy})">${gsvg(r,RED)}</g>`;
  const inner=sh?`<rect x="${x}" y="${y}" width="${wd}" height="${ht}" fill="#fff8e1"/><rect x="${x+10}" y="${y+ht-34}" width="${wd-20}" height="12" rx="4" fill="#8d6e63"/>${gr(x+50,y+ht-48,13)}${gr(x+110,y+ht-50,15)}${gr(x+170,y+ht-47,12)}<path d="M${x+20} ${y+28}h60" stroke="#90a4ae" stroke-width="5"/><circle cx="${x+30}" cy="${y+28}" r="5" fill="#e53935"/>`
   :`<rect x="${x}" y="${y}" width="${wd}" height="${ht}" fill="#e1f5fe"/><rect x="${x}" y="${y+ht-18}" width="${wd}" height="18" fill="#b3e5fc"/><g><rect x="${x+24}" y="${y+ht-58}" width="${wd-48}" height="30" rx="12" fill="#ef5350" stroke="#b71c1c" stroke-width="3"/><path d="M${x+46} ${y+ht-58} q10-22 34-22 h24 q16 0 22 22z" fill="#ffcdd2" stroke="#b71c1c" stroke-width="3"/><circle cx="${x+48}" cy="${y+ht-26}" r="10" fill="#37474f"/><circle cx="${x+wd-48}" cy="${y+ht-26}" r="10" fill="#37474f"/></g>${[0,1,2,3,4,5,6].map(i=>`<circle cx="${x+22+i*19}" cy="${y+ht-62-(i%3)*10}" r="${9+(i%2)*4}" fill="#fff" stroke="#81d4fa" stroke-width="2"/>`).join('')}<path d="M${x+30} ${y+8}v22M${x+60} ${y+8}v22M${x+100} ${y+8}v22M${x+130} ${y+8}v22" stroke="#29b6f6" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 7"/>${gr(x+16,y+ht-8,11)}${gr(x+wd-16,y+ht-8,11)}`;
  const g=inScene('tree','bopen',`${inner}<rect x="${x}" y="${y+ht-8}" width="${wd}" height="8" fill="#5d4037" opacity="0"/><g class="dr"><rect x="${x}" y="${y}" width="${wd}" height="${ht}" fill="${sh?'#cfd8dc':'#e3f2fd'}" stroke="#90a4ae" stroke-width="3"/>${sh?[0,1,2,3,4].map(i=>`<rect x="${x}" y="${y+8+i*28}" width="${wd}" height="5" fill="#90a4ae"/>`).join(''):'<circle cx="'+(x+wd/2)+'" cy="'+(y+ht/2)+'" r="9" fill="#4fc3f7"/>'}</g>`);if(!g)return;
