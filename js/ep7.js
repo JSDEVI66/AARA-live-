@@ -38,7 +38,7 @@ STAGE_ACTS.bankon=async()=>{{const e=document.getElementById('mudspot');if(e)e.r
  h+=[455,790].map(x=>`<path d="M${x} 770 q-10-60 -22-84 M${x+14} 770 q4-70 -2-96 M${x+28} 770 q12-60 24-80" stroke="#558b2f" stroke-width="7" stroke-linecap="round" fill="none"/>`).join('')+``;
  h+=`<g transform="translate(440 690)"><rect x="-6" y="-66" width="12" height="70" fill="#5d4037"/><rect x="-78" y="-96" width="156" height="42" rx="8" fill="#fff8e1" stroke="#5d4037" stroke-width="4"/><text y="-66" text-anchor="middle" font-size="20" font-weight="800" fill="#37474f">RIVER BANK</text></g>`;
  const mud=h;h='';const order=[0,1,2,3,4,5,6,7,8,9].slice(0,n);
- h+=order.map((s,k)=>`<g class="bk${STUCK.includes(s)?' st':''}" data-s="${s}" transform="translate(${SLOTS[s][0]} ${SLOTS[s][1]-(STUCK.includes(s)?-4:0)}) rotate(${(k*47)%90})" clip-path="none">${gsvg(26,MUD)}<g opacity=".55">${gsvg(26,BLUE)}</g></g>`).join('');
+ h+=order.map((s,k)=>`<g class="bk${STUCK.includes(s)?' st':''}" data-s="${s}" transform="translate(${SLOTS[s][0]} ${SLOTS[s][1]-(STUCK.includes(s)?-4:0)}) rotate(${(k*47)%90})" clip-path="none">${gsvg(32,MUD)}<g opacity=".5">${gsvg(32,BLUE)}</g></g>`).join('');
  const gm=inScene('pond','bankm',mud);if(gm)popIn(gm,500);const g=inScene('pond','bankg',h);if(g)popIn(g,500);sfx('pop')};
 STAGE_ACTS.bankoff=async()=>{['bankm','bankg'].forEach(i=>{const e=document.getElementById(i);if(e)e.remove()})};
 const bankEls=()=>[...document.querySelectorAll('#bankg .bk')];
