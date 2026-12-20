@@ -548,90 +548,6 @@
     [
      "act",
      "magitem",
-     "crayon"
-    ],
-    [
-     "ask",
-     {
-      "prompt": [
-       "Here's a crayon. Will it stick to the magnet, {name}? Say stick, or no stick."
-      ],
-      "right": [
-       "no",
-       "nope",
-       "not",
-       "doesn't",
-       "doesnt",
-       "no stick"
-      ],
-      "wrongw": [
-       "yes",
-       "yeah",
-       "yep",
-       "sticks"
-      ],
-      "choices": [
-       {
-        "pic": "pnostick",
-        "lab": "No stick",
-        "ok": true
-       },
-       {
-        "pic": "pstick",
-        "lab": "Sticks!",
-        "ok": false
-       }
-      ],
-      "onRight": [
-       [
-        "act",
-        "boardoff"
-       ],
-       [
-        "a",
-        "{praise} Not metal! A crayon is made of wax, so the magnet cannot grab it."
-       ],
-       [
-        "act",
-        "magtry",
-        "crayon",
-        "no"
-       ]
-      ],
-      "onWrong": [
-       [
-        "a",
-        "Is a crayon hard and shiny like a spoon?"
-       ]
-      ],
-      "onSilence": [
-       [
-        "a",
-        "Say stick, or no stick. Or tap it."
-       ]
-      ],
-      "reveal": [
-       [
-        "act",
-        "boardoff"
-       ],
-       [
-        "a",
-        "A crayon is made of wax, not metal. No stick!"
-       ],
-       [
-        "act",
-        "magtry",
-        "crayon",
-        "no"
-       ]
-      ],
-      "tries": 2
-     }
-    ],
-    [
-     "act",
-     "magitem",
      "teddy"
     ],
     [
@@ -856,90 +772,6 @@
     [
      "a",
      "Now you guess! Will each thing stick to the magnet?"
-    ],
-    [
-     "act",
-     "magitem",
-     "leaf"
-    ],
-    [
-     "ask",
-     {
-      "prompt": [
-       "Here's a leaf. Will it stick to the magnet, {name}? Say stick, or no stick."
-      ],
-      "right": [
-       "no",
-       "nope",
-       "not",
-       "doesn't",
-       "doesnt",
-       "no stick"
-      ],
-      "wrongw": [
-       "yes",
-       "yeah",
-       "yep",
-       "sticks"
-      ],
-      "choices": [
-       {
-        "pic": "pnostick",
-        "lab": "No stick",
-        "ok": true
-       },
-       {
-        "pic": "pstick",
-        "lab": "Sticks!",
-        "ok": false
-       }
-      ],
-      "onRight": [
-       [
-        "act",
-        "boardoff"
-       ],
-       [
-        "a",
-        "{praise} Not metal! A leaf is a plant, so the magnet cannot grab it."
-       ],
-       [
-        "act",
-        "magtry",
-        "leaf",
-        "no"
-       ]
-      ],
-      "onWrong": [
-       [
-        "a",
-        "Is a leaf hard and shiny like a spoon?"
-       ]
-      ],
-      "onSilence": [
-       [
-        "a",
-        "Say stick, or no stick. Or tap it."
-       ]
-      ],
-      "reveal": [
-       [
-        "act",
-        "boardoff"
-       ],
-       [
-        "a",
-        "A leaf is a plant, not metal. No stick!"
-       ],
-       [
-        "act",
-        "magtry",
-        "leaf",
-        "no"
-       ]
-      ],
-      "tries": 2
-     }
     ],
     [
      "act",
@@ -1195,6 +1027,230 @@
     [
      "m",
      "Ten plus ten makes twenty! All twenty gears are home!"
+    ]
+   ]
+  },
+  {
+   "id": "sp0",
+   "kind": "q7",
+   "gen": "gearspell",
+   "L": "G",
+   "skill": "Spelling: G-E-A-R",
+   "scene": "tree",
+   "steps": [
+    [
+     "a",
+     "Now let's spell GEAR! Gear. G, E, A, R."
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "Tap {qa}, {name}!"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "act",
+        "boardoff"
+       ],
+       [
+        "a",
+        "{praise} {qa}!"
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Not that one. Find {qa}, {name}!"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Which one is {qa}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "act",
+        "boardoff"
+       ],
+       [
+        "a",
+        "This one is {qa}!"
+       ]
+      ],
+      "tries": 2,
+      "wait": 6000
+     }
+    ]
+   ]
+  },
+  {
+   "id": "sp1",
+   "kind": "q7",
+   "gen": "gearspell",
+   "L": "E",
+   "skill": "Spelling: G-E-A-R",
+   "scene": "tree",
+   "steps": [
+    [
+     "ask",
+     {
+      "prompt": [
+       "Tap {qa}, {name}!"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "act",
+        "boardoff"
+       ],
+       [
+        "a",
+        "{praise} {qa}!"
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Not that one. Find {qa}, {name}!"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Which one is {qa}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "act",
+        "boardoff"
+       ],
+       [
+        "a",
+        "This one is {qa}!"
+       ]
+      ],
+      "tries": 2,
+      "wait": 6000
+     }
+    ]
+   ]
+  },
+  {
+   "id": "sp2",
+   "kind": "q7",
+   "gen": "gearspell",
+   "L": "A",
+   "skill": "Spelling: G-E-A-R",
+   "scene": "tree",
+   "steps": [
+    [
+     "ask",
+     {
+      "prompt": [
+       "Tap {qa}, {name}!"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "act",
+        "boardoff"
+       ],
+       [
+        "a",
+        "{praise} {qa}!"
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Not that one. Find {qa}, {name}!"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Which one is {qa}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "act",
+        "boardoff"
+       ],
+       [
+        "a",
+        "This one is {qa}!"
+       ]
+      ],
+      "tries": 2,
+      "wait": 6000
+     }
+    ]
+   ]
+  },
+  {
+   "id": "sp3",
+   "kind": "q7",
+   "gen": "gearspell",
+   "L": "R",
+   "skill": "Spelling: G-E-A-R",
+   "scene": "tree",
+   "steps": [
+    [
+     "ask",
+     {
+      "prompt": [
+       "Tap {qa}, {name}!"
+      ],
+      "right": [],
+      "wrongw": [],
+      "choices": [],
+      "onRight": [
+       [
+        "act",
+        "boardoff"
+       ],
+       [
+        "a",
+        "{praise} G, E, A, R. Gear!"
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Not that one. Find {qa}, {name}!"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Which one is {qa}? Say it, or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "act",
+        "boardoff"
+       ],
+       [
+        "a",
+        "This one is {qa}!"
+       ]
+      ],
+      "tries": 2,
+      "wait": 6000
+     }
     ]
    ]
   },

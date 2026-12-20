@@ -120,6 +120,13 @@ const _tail7=tail;tail=function(n){_tail7.apply(this,arguments);if(!ep7())return
 const _play7=play;play=function(){clear();try{stopDance()}catch(e){}const st=$('#stage');if(st){st.classList.toggle('ep7s',ep7());st.classList.remove('b-shed','b-wash')}const t=$('#tray');if(t)t.classList.remove('has','ep7');return _play7.apply(this,arguments)};
 /* the second set of magnet guesses (leaf and sock) plays on about every other run, and always on a repeat */
 const _mk7=makeRun;makeRun=function(){const run=_mk7();S.magN=(S.magN||0)+1;const useB=S.magN%2===0;try{if(typeof save==='function')save()}catch(e){}return run.filter(n=>!(n.alt&&!useB)&&!(useB&&n.id==='magnet'))};
+
+/* soft background music only while the child is thinking (silent waits); it stops before anyone speaks */
+const _lis7=listen;listen=function(q,ms){if(!ep7()||!(ms>=3000))return _lis7.apply(this,arguments);
+ let A=null;try{A=new Audio('audio/music/tukku-wait.mp3');A.loop=true;A.volume=.13;A.play().catch(()=>{A=null});window.__music&&window.__music('music/tukku-wait',1)}catch(e){A=null}
+ const p=_lis7.apply(this,arguments);
+ const stop=()=>{try{window.__musicstop&&window.__musicstop()}catch(e){}if(!A)return;const a=A;A=null;let v=a.volume;const t=setInterval(()=>{v-=.03;if(v<=0.01){clearInterval(t);try{a.pause()}catch(e){}}else{try{a.volume=v}catch(e){}}},40)};
+ p.then(stop,stop);return p};
 })();
 
 /* Aara really jumps when she says "Jump!" while counting by tens */

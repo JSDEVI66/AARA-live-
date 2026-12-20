@@ -14,7 +14,12 @@ const numChoices=(ans,pool,k)=>{const o=optsOf(ans,pool.filter(x=>x>0&&x!==ans),
 const signRow=a=>`<div style="display:flex;gap:3%;align-items:center;justify-content:center;height:55%;width:100%">${a.map(x=>sign(x)).join('')}</div>`;
 const READW=['sun','fish','ball','boat','tree'];
 /* ---------- the games ---------- */
-const GEN={
+const GSAY={G:['g','gee','jee'],E:['e','ee'],A:['a','ay','eh'],R:['r','are','ar'],B:['b','bee','be'],D:['d','dee'],M:['m','em'],S:['s','es','ess'],T:['t','tee'],N:['n','en'],L:['l','el'],F:['f','ef']};
+Object.keys(GSAY).forEach(x=>{if(!PIC['L'+x])PIC['L'+x]=tileTxt(x)});
+const GEN_GS=node=>{const L=node.L,k=Math.max(2,Math.min(4,HK())),pool=Object.keys(GSAY).filter(x=>!'GEAR'.includes(x)||x===L),o=optsOf(L,pool,k),idx='GEAR'.indexOf(L);
+ const row='GEAR'.split('').map((c,i)=>`<span style="margin:0 .08em;opacity:${i<idx?1:i===idx?1:.35}">${i<idx?c:'_'}</span>`).join('');
+ return {choices:o.map(x=>({pic:'L'+x,lab:x,ok:x===L})),right:GSAY[L],wrongw:o.filter(x=>x!==L).flatMap(x=>GSAY[x]),opts:optsTxt(o),tok:{qa:L},board:`<div style="font-size:min(15vw,26vh);font-weight:800;color:#fff;letter-spacing:.05em;text-shadow:0 6px 0 #0f8b8d;line-height:1">${row}</div>`}};
+const GEN={gearspell:GEN_GS,
  sub(){const a=HARD?rnd(12,19):rnd(9,14),b=HARD?rnd(4,9):rnd(3,6),ans=a-b,c=numChoices(ans,[ans-2,ans-1,ans+1,ans+2,a],HK());
   return {...c,right:numRight(ans),ans,tok:{qx:numW(a),qy:numW(b),qa:numW(ans),Qa:cap(numW(ans))},
    board:`<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1%;height:70%;width:100%">${Array.from({length:a},(_,i)=>`<span style="height:46%;opacity:${i>=a-b?.22:1}">${itemSVG(null,i).replace('<svg','<svg style="height:100%"')}</span>`).join('')}</div>`}},
