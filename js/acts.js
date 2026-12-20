@@ -99,6 +99,7 @@ function driveCar(id,color,y,dir,ms){const h=document.getElementById('carsg')||i
  if(!h)return Promise.resolve();const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('id',id);g.innerHTML=`<g transform="translate(0 ${y})">${CAR(color,dir<0)}</g>`;h.appendChild(g);
  const a=g.animate([{transform:`translateX(${dir>0?-260:1700}px)`},{transform:`translateX(${dir>0?1700:-260}px)`}],{duration:ms,easing:'linear',fill:'both'});return a.finished.then(()=>g.remove()).catch(()=>{})}
 async function actCarPass(){sfx('beep');await driveCar('car1','#e53935',615,1,2600)}
+async function actHold(){await sleep(900)}
 async function actCarStart(){sfx('beep');driveCar('car1','#e53935',615,1,3600)}
 async function actCarPass2(){driveCar('car2','#1e88e5',535,-1,2400);await driveCar('car3','#fdd835',615,1,2600)}
 async function actSignalGo(){inScene('tree','signalg',`<g transform="translate(790 470)"><rect x="-4" y="50" width="10" height="150" fill="#555"/><rect x="-38" y="-34" width="78" height="90" rx="14" fill="#37474f"/><circle cx="1" cy="10" r="26" fill="#43a047"/><g fill="#fff"><circle cx="1" cy="-2" r="5"/><path d="M-3 4 h8 l3 14 l-5 0 l1 12 h-5 l-1 -12 l-4 0Z"/></g></g>`);sfx('ding')}
@@ -114,7 +115,7 @@ async function actBraveOff(){NTBRAVE=0;setPose('neutral')}
 async function actDancePose(){NTDANCE=1;ntRepaint()}
 async function actDanceOff(){NTDANCE=0;ntRepaint()}
 async function actClapN(n){await clapN(n||3)}
-const STAGE_ACTS={swingson:actSwingsOn,swingsoff:actSwingsOff,scrape:actScrape,bandaid:actBandaid,roadon:async()=>actRoadOn(),roadoff:async()=>actRoadOff(),repaint:actRepaint,nursein:actNurseIn,popson:actPopsOn,popsoff:actPopsOff,vanin:actVanIn,carpass:actCarPass,carstart:actCarStart,carpass2:actCarPass2,signalgo:actSignalGo,vanoff:actVanOff,twosit:actTwoSit,pops2:actPops2,twobench:actTwoBench,dancepose:actDancePose,bravepose:actBravePose,braveoff:actBraveOff,danceoff:actDanceOff,clapn:actClapN,statue:actStatue,spinon:actSpinOn,spinoff:actSpinOff,bump:actBump,squirrel:actSquirrel,sqbow:actSqBow,sqout:actSqOut,headfeather:actHeadFeather,nohead:actNoHead};
+const STAGE_ACTS={swingson:actSwingsOn,swingsoff:actSwingsOff,scrape:actScrape,bandaid:actBandaid,roadon:async()=>actRoadOn(),roadoff:async()=>actRoadOff(),repaint:actRepaint,nursein:actNurseIn,popson:actPopsOn,popsoff:actPopsOff,vanin:actVanIn,carpass:actCarPass,carstart:actCarStart,hold:actHold,carpass2:actCarPass2,signalgo:actSignalGo,vanoff:actVanOff,twosit:actTwoSit,pops2:actPops2,twobench:actTwoBench,dancepose:actDancePose,bravepose:actBravePose,braveoff:actBraveOff,danceoff:actDanceOff,clapn:actClapN,statue:actStatue,spinon:actSpinOn,spinoff:actSpinOff,bump:actBump,squirrel:actSquirrel,sqbow:actSqBow,sqout:actSqOut,headfeather:actHeadFeather,nohead:actNoHead};
 const _runStepsA=runSteps;
 runSteps=async function(steps,node){
  for(const s of steps){
