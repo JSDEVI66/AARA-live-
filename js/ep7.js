@@ -13,7 +13,7 @@ const clear=()=>{['popg','bopen','brr','bdg','gdemo','tks','glint','bankg','bank
 STAGE_ACTS.carin=async()=>{clear();tail(feathers);const m=$('#mayil');m.classList.add('veh');const o=m.querySelector('#tkveh');if(o)o.remove();
  m.insertAdjacentHTML('beforeend',`<g id="tkveh" class="car">${VEH.car}</g>`);const v=m.querySelector('#tkveh');v.style.transformBox='fill-box';spinWheels(v,true)};
 STAGE_ACTS.gearspop=async()=>{const m=$('#mayil'),v=m.querySelector('#tkveh');if(v)spinWheels(v,false);const r=m.getBoundingClientRect(),[cx,cy]=toScene(r.left+r.width*.5,r.top+r.height*.45);
- const g=inScene('tree','popg',Array.from({length:20},(_,i)=>`<g class="pg">${gsvg(15,i<10?RED:BLUE)}</g>`).join(''));if(!g)return;sfx('pop');
+ const g=inScene('tree','popg',Array.from({length:20},(_,i)=>`<g class="pg">${gsvg(30,i<10?RED:BLUE)}</g>`).join(''));if(!g)return;sfx('pop');
  g.querySelectorAll('.pg').forEach((e,i)=>{const red=i<10,j=i%10,x1=red?cx+260+j*50:cx-420+j*60,x2=red?x1+(60+(j%5)*40):x1-(60+(j%5)*40),ex=red?260:-260;
   e.animate([{transform:`translate(${cx}px,${cy}px)`,opacity:1},{transform:`translate(${cx-(i-10)*14}px,${cy-300-(i%4)*50}px)`,offset:.3},{transform:`translate(${x1}px,745px)`,offset:.6},{transform:`translate(${x1-40}px,710px)`,offset:.7},{transform:`translate(${x2}px,745px)`,offset:.82},{transform:`translate(${x2+ex}px,745px)`,opacity:0}],{duration:2600,delay:i*70,easing:'ease-in',fill:'both'})});
  for(let i=0;i<5;i++)setTimeout(()=>sfx('clink'),500+i*380);await sleep(3600);g.remove()};
@@ -25,7 +25,7 @@ STAGE_ACTS.tracks=async(q)=>{let h='';for(let i=0;i<22;i++){const x=i<10?330+i*3
  const g=inScene('tree','tks',h);if(g){g.animate([{opacity:0},{opacity:1}],{duration:700,fill:'both'});if(!q)sfx('pop')}};
 STAGE_ACTS.tracksoff=async()=>{['tks','glint'].forEach(i=>{const e=document.getElementById(i);if(e)e.remove()})};
 /* found gears fly into the Gear Box */
-STAGE_ACTS.gearfind=async(x,y,n)=>{n=Math.max(1,Math.min(14,+n||1));const g=inScene('tree','gfind',Array.from({length:n},(_,i)=>`<g class="gf">${gsvg(17,RED)}</g>`).join(''));if(!g)return;sfx('pop');
+STAGE_ACTS.gearfind=async(x,y,n)=>{document.querySelectorAll('.bpile').forEach(e=>e.remove());n=Math.max(1,Math.min(14,+n||1));const g=inScene('tree','gfind',Array.from({length:n},(_,i)=>`<g class="gf">${gsvg(26,RED)}</g>`).join(''));if(!g)return;sfx('pop');
  const els=[...g.querySelectorAll('.gf')];els.forEach((e,i)=>e.animate([{transform:`translate(${x}px,${y-80}px) scale(.2)`,opacity:0},{transform:`translate(${x+(i%6-2.5)*40}px,${y-(i>5?35:0)}px) scale(1.1)`,opacity:1,offset:.6},{transform:`translate(${x+(i%6-2.5)*40}px,${y-(i>5?35:0)}px) scale(1)`}],{duration:700,delay:i*40,easing:'ease-out',fill:'both'}));
  await sleep(900+n*40);const [tx,ty]=trayPt();await Promise.all(els.map((e,i)=>fly(e,x+(i%6-2.5)*40,y-(i>5?35:0),tx,ty,700,i*60,90)));sfx('clink');g.remove()};
 STAGE_ACTS.gearget=async(n)=>{getF(Math.min(+n||0,Math.max(0,GOAL-feathers)))};
@@ -38,7 +38,7 @@ STAGE_ACTS.bankon=async()=>{{const e=document.getElementById('mudspot');if(e)e.r
  h+=[455,790].map(x=>`<path d="M${x} 770 q-10-60 -22-84 M${x+14} 770 q4-70 -2-96 M${x+28} 770 q12-60 24-80" stroke="#558b2f" stroke-width="7" stroke-linecap="round" fill="none"/>`).join('')+``;
  h+=`<g transform="translate(440 690)"><rect x="-6" y="-66" width="12" height="70" fill="#5d4037"/><rect x="-78" y="-96" width="156" height="42" rx="8" fill="#fff8e1" stroke="#5d4037" stroke-width="4"/><text y="-66" text-anchor="middle" font-size="20" font-weight="800" fill="#37474f">RIVER BANK</text></g>`;
  const mud=h;h='';const order=[0,1,2,3,4,5,6,7,8,9].slice(0,n);
- h+=order.map((s,k)=>`<g class="bk${STUCK.includes(s)?' st':''}" data-s="${s}" transform="translate(${SLOTS[s][0]} ${SLOTS[s][1]-(STUCK.includes(s)?-4:0)}) rotate(${(k*47)%90})" clip-path="none">${gsvg(32,MUD)}<g opacity=".5">${gsvg(32,BLUE)}</g></g>`).join('');
+ h+=order.map((s,k)=>`<g class="bk${STUCK.includes(s)?' st':''}" data-s="${s}" transform="translate(${SLOTS[s][0]} ${SLOTS[s][1]-(STUCK.includes(s)?-4:0)}) rotate(${(k*47)%90})" clip-path="none">${gsvg(40,MUD)}<g opacity=".5">${gsvg(40,BLUE)}</g></g>`).join('');
  const gm=inScene('pond','bankm',mud);if(gm)popIn(gm,500);const g=inScene('pond','bankg',h);if(g)popIn(g,500);sfx('pop')};
 STAGE_ACTS.bankoff=async()=>{['bankm','bankg'].forEach(i=>{const e=document.getElementById(i);if(e)e.remove()})};
 const bankEls=()=>[...document.querySelectorAll('#bankg .bk')];
@@ -53,7 +53,7 @@ STAGE_ACTS.bankpull=async()=>{const d=MAGD,els=bankEls();if(!els.length){return}
 
 /* the muddy blue gears ride through the car wash and come out shiny */
 STAGE_ACTS.washgears=async()=>{const xs=Array.from({length:10},(_,i)=>472+i*56);
- const g=inScene('tree','wsh',`<image href="art/tukku/wash.webp" x="470" y="130" width="460" height="${460*470/560}"/><g id="wg">${xs.map((x,i)=>`<g transform="translate(${x} 570)"><g class="mg">${gsvg(21,MUD)}</g><g class="bg" opacity="0">${gsvg(21,BLUE)}</g></g>`).join('')}</g>${[0,1,2,3,4,5,6,7].map(i=>`<g class="wb"><circle cx="${480+i*62}" cy="${548+(i%3)*14}" r="${8+(i%2)*5}" fill="#fff" stroke="#81d4fa" stroke-width="2"/></g>`).join('')}`);if(!g)return;popIn(g,500);sfx('pop');
+ const g=inScene('tree','wsh',`<image href="art/tukku/wash.webp" x="470" y="130" width="460" height="${460*470/560}"/><g id="wg">${xs.map((x,i)=>`<g transform="translate(${x} 570)"><g class="mg">${gsvg(26,MUD)}</g><g class="bg" opacity="0">${gsvg(26,BLUE)}</g></g>`).join('')}</g>${[0,1,2,3,4,5,6,7].map(i=>`<g class="wb"><circle cx="${480+i*62}" cy="${548+(i%3)*14}" r="${8+(i%2)*5}" fill="#fff" stroke="#81d4fa" stroke-width="2"/></g>`).join('')}`);if(!g)return;popIn(g,500);sfx('pop');
  g.querySelectorAll('.wb').forEach((e,i)=>e.animate([{transform:'translateY(0)',opacity:.9},{transform:'translateY(-22px)',opacity:.3}],{duration:900,delay:i*120,iterations:Infinity,direction:'alternate'}));
  await sleep(2200);sfx('whoosh');
  g.querySelectorAll('.mg').forEach((e,i)=>e.animate([{opacity:1},{opacity:0}],{duration:900,delay:i*120,fill:'forwards'}));
@@ -86,7 +86,7 @@ STAGE_ACTS.bodygears=async(w)=>{const c1=w==='blue'?BLUE:RED;const m=$('#mayil')
 STAGE_ACTS.bldon=async(w)=>{{const e=document.getElementById('mudspot');if(e)e.remove()}const st=$('#stage');st.classList.add('b-'+w);sfx('pop');await sleep(700)};
 STAGE_ACTS.bldoff=async()=>{const st=$('#stage');st.classList.remove('b-shed','b-wash');const o=$('#bopen');if(o)o.remove()};
 STAGE_ACTS.bldopen=async(w)=>{const sh=w==='shed',cx=sh?780:840,wd=sh?400:380,ht=wd*(sh?461/560:470/560),
- g=inScene('tree','bopen',`<image href="art/tukku/${sh?'shed':'wash'}.webp" x="${cx-wd/2}" y="${700-ht}" width="${wd}" height="${ht}"/>`);if(!g)return;popIn(g,600);sfx('pop');await sleep(500)};
+ g=inScene('tree','bopen',`<image href="art/tukku/${sh?'shed':'wash'}.webp" x="${cx-wd/2}" y="${700-ht}" width="${wd}" height="${ht}"/><g class="bpile">${Array.from({length:10},(_,i)=>`<g transform="translate(${cx-120+(i%5)*60} ${i<5?676:712})">${gsvg(27,RED)}</g>`).join('')}</g>`);if(!g)return;popIn(g,600);sfx('pop');await sleep(500)};
 /* left and right with thumb and pointer finger (an L shape), board-style picture */
 STAGE_ACTS.lrhands=async()=>{const bd=$('#board');if(bd)bd.style.visibility='hidden';const hand=(cx,flip)=>`<g transform="translate(${cx} 470) scale(${flip?-1:1} 1)"><rect x="-60" y="-10" width="120" height="110" rx="30" fill="#f4b183" stroke="#a1623b" stroke-width="5"/><rect x="-60" y="-150" width="38" height="150" rx="19" fill="#f4b183" stroke="#a1623b" stroke-width="5"/><rect x="40" y="10" width="95" height="36" rx="18" fill="#f4b183" stroke="#a1623b" stroke-width="5"/><path d="M-22 20h60M-22 50h60M-22 80h60" stroke="#a1623b" stroke-width="5" stroke-linecap="round" opacity=".5"/></g>`;
  const g=inScene('tree','lrh',`<rect x="300" y="150" width="800" height="470" rx="36" fill="#fff" opacity=".95" stroke="#1b1450" stroke-width="6"/>${hand(470,false)}${hand(900,true)}<text x="520" y="270" font-size="190" font-weight="800" fill="#1e88e5" font-family="Quicksand,sans-serif" text-anchor="middle">L</text><text x="470" y="590" font-size="52" font-weight="800" fill="#1b1450" font-family="Quicksand,sans-serif" text-anchor="middle">LEFT hand</text><text x="900" y="590" font-size="52" font-weight="800" fill="#1b1450" font-family="Quicksand,sans-serif" text-anchor="middle">RIGHT hand</text>`);if(g)popIn(g,400);sfx('pop');await sleep(500)};
@@ -127,4 +127,4 @@ const _lis7=listen;listen=function(q,ms){if(!ep7()||!(ms>=3000))return _lis7.app
 })();
 
 /* Aara really jumps when she says "Jump!" while counting by tens */
-const _sayJ7=say;say=async function(who,t){try{if(ep7()&&who==='a'&&/Jump!?\s*$/.test(String(t))){const a=$('#aara');if(a)a.animate([{translate:'0 0'},{translate:'0 -60px'},{translate:'0 0'}],{duration:420,iterations:3,easing:'ease-out'})}}catch(e){}return _sayJ7.apply(this,arguments)};
+const _sayJ7=say;say=async function(who,t){try{if(ep7()&&who==='a'&&/Jump!?\s*$/.test(String(t))){const a=$('#aara');if(a)a.animate([{translate:'0 0'},{translate:'0 -110px'},{translate:'0 0'}],{duration:380,iterations:3,easing:'ease-out'})}}catch(e){}return _sayJ7.apply(this,arguments)};

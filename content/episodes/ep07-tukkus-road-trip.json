@@ -200,7 +200,7 @@
   {
    "id": "add_tree",
    "kind": "q7",
-   "gen": "add2",
+   "gen": "add10",
    "skill": "Story problem: {qx} + {qy}",
    "scene": "tree",
    "steps": [
@@ -334,7 +334,7 @@
   {
    "id": "add_bush",
    "kind": "q7",
-   "gen": "add2",
+   "gen": "add10",
    "skill": "Story problem: {qx} + {qy}",
    "scene": "tree",
    "steps": [
@@ -1007,6 +1007,10 @@
     [
      "act",
      "sparkle"
+    ],
+    [
+     "transform",
+     "robot"
     ]
    ]
   },
@@ -1027,230 +1031,6 @@
     [
      "m",
      "Ten plus ten makes twenty! All twenty gears are home!"
-    ]
-   ]
-  },
-  {
-   "id": "sp0",
-   "kind": "q7",
-   "gen": "gearspell",
-   "L": "G",
-   "skill": "Spelling: G-E-A-R",
-   "scene": "tree",
-   "steps": [
-    [
-     "a",
-     "Now let's spell GEAR! Gear. G, E, A, R."
-    ],
-    [
-     "ask",
-     {
-      "prompt": [
-       "Tap {qa}, {name}!"
-      ],
-      "right": [],
-      "wrongw": [],
-      "choices": [],
-      "onRight": [
-       [
-        "act",
-        "boardoff"
-       ],
-       [
-        "a",
-        "{praise} {qa}!"
-       ]
-      ],
-      "onWrong": [
-       [
-        "a",
-        "Not that one. Find {qa}, {name}!"
-       ]
-      ],
-      "onSilence": [
-       [
-        "a",
-        "Which one is {qa}? Say it, or tap it."
-       ]
-      ],
-      "reveal": [
-       [
-        "act",
-        "boardoff"
-       ],
-       [
-        "a",
-        "This one is {qa}!"
-       ]
-      ],
-      "tries": 2,
-      "wait": 6000
-     }
-    ]
-   ]
-  },
-  {
-   "id": "sp1",
-   "kind": "q7",
-   "gen": "gearspell",
-   "L": "E",
-   "skill": "Spelling: G-E-A-R",
-   "scene": "tree",
-   "steps": [
-    [
-     "ask",
-     {
-      "prompt": [
-       "Tap {qa}, {name}!"
-      ],
-      "right": [],
-      "wrongw": [],
-      "choices": [],
-      "onRight": [
-       [
-        "act",
-        "boardoff"
-       ],
-       [
-        "a",
-        "{praise} {qa}!"
-       ]
-      ],
-      "onWrong": [
-       [
-        "a",
-        "Not that one. Find {qa}, {name}!"
-       ]
-      ],
-      "onSilence": [
-       [
-        "a",
-        "Which one is {qa}? Say it, or tap it."
-       ]
-      ],
-      "reveal": [
-       [
-        "act",
-        "boardoff"
-       ],
-       [
-        "a",
-        "This one is {qa}!"
-       ]
-      ],
-      "tries": 2,
-      "wait": 6000
-     }
-    ]
-   ]
-  },
-  {
-   "id": "sp2",
-   "kind": "q7",
-   "gen": "gearspell",
-   "L": "A",
-   "skill": "Spelling: G-E-A-R",
-   "scene": "tree",
-   "steps": [
-    [
-     "ask",
-     {
-      "prompt": [
-       "Tap {qa}, {name}!"
-      ],
-      "right": [],
-      "wrongw": [],
-      "choices": [],
-      "onRight": [
-       [
-        "act",
-        "boardoff"
-       ],
-       [
-        "a",
-        "{praise} {qa}!"
-       ]
-      ],
-      "onWrong": [
-       [
-        "a",
-        "Not that one. Find {qa}, {name}!"
-       ]
-      ],
-      "onSilence": [
-       [
-        "a",
-        "Which one is {qa}? Say it, or tap it."
-       ]
-      ],
-      "reveal": [
-       [
-        "act",
-        "boardoff"
-       ],
-       [
-        "a",
-        "This one is {qa}!"
-       ]
-      ],
-      "tries": 2,
-      "wait": 6000
-     }
-    ]
-   ]
-  },
-  {
-   "id": "sp3",
-   "kind": "q7",
-   "gen": "gearspell",
-   "L": "R",
-   "skill": "Spelling: G-E-A-R",
-   "scene": "tree",
-   "steps": [
-    [
-     "ask",
-     {
-      "prompt": [
-       "Tap {qa}, {name}!"
-      ],
-      "right": [],
-      "wrongw": [],
-      "choices": [],
-      "onRight": [
-       [
-        "act",
-        "boardoff"
-       ],
-       [
-        "a",
-        "{praise} G, E, A, R. Gear!"
-       ]
-      ],
-      "onWrong": [
-       [
-        "a",
-        "Not that one. Find {qa}, {name}!"
-       ]
-      ],
-      "onSilence": [
-       [
-        "a",
-        "Which one is {qa}? Say it, or tap it."
-       ]
-      ],
-      "reveal": [
-       [
-        "act",
-        "boardoff"
-       ],
-       [
-        "a",
-        "This one is {qa}!"
-       ]
-      ],
-      "tries": 2,
-      "wait": 6000
-     }
     ]
    ]
   },

@@ -373,3 +373,5 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 #stage.b-shed #choices,#stage.b-wash #choices{bottom:5.5%;gap:2vw}
 #stage.b-shed #choices button,#stage.b-wash #choices button{width:clamp(70px,10.5vw,140px);height:clamp(70px,10.5vw,140px);padding:5px}
 #stage.ep7s #shedg,#stage.ep7s #washg{display:none!important}
+
+#stage.ep7s.dancing #aara:has(image.pose){animation:aHop .5s ease-in-out infinite alternate!important}@keyframes aHop{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-7%) rotate(4deg)}}
