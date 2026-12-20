@@ -66,7 +66,7 @@ async function moveBreak(big,small,secs,line){
 }
 async function choose(c,node){
  const q={right:c.opts[0].words,wrongw:c.opts[1].words,choices:c.opts.map((o,i)=>({pic:o.pic,lab:o.lab,ok:i===0}))};
- await say('a',c.prompt);let r,tries=0;
+ await say('a',(self.__watch&&c.watch)||c.prompt);let r,tries=0;
  for(;;){r=await listen(q,WAIT());if(r.kind==='right'||r.kind==='wrong')break;
   if(++tries>=2){r={kind:Math.random()<.5?'right':'wrong'};await say('a',"Let me pick... this one!");break}
   await say('a',"Which one? Say it, or tap a picture!")}
@@ -131,7 +131,7 @@ async function runSteps(steps,node){
 }
 async function ask(q,node){
  const tries=q.tries||2;let wrongs=0,silences=0,result='helped';
- await say('a',q.prompt);
+ await say('a',(self.__watch&&q.watch)||q.prompt);
  for(;;){
   const r=await listen(q,WAIT());
   if(r.kind==='right'){burst();sfx('ding');result=wrongs+silences?'second':'first';if(r.tap)result+='-tap';await runSteps(q.onRight,node);break}

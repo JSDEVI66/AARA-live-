@@ -137,7 +137,8 @@
         "Let me think. Pip looks so sad. Let's help him, just a little bit!"
        ]
       ],
-      "tries": 1
+      "tries": 1,
+      "watch": "Pip looks so sad. Let's help him find his feathers!"
      }
     ]
    ]
@@ -199,7 +200,8 @@
          ]
         ]
        }
-      ]
+      ],
+      "watch": "Where should we look first? Up in the big tree, or down in the flower bushes? Let's see!"
      }
     ]
    ]
@@ -279,7 +281,10 @@
         "{n}"
        ]
       ],
-      "tries": 2
+      "tries": 2,
+      "watch": [
+       "How many feathers can we see? Let's count them together!"
+      ]
      }
     ]
    ]
@@ -360,7 +365,10 @@
         "{n}"
        ]
       ],
-      "tries": 2
+      "tries": 2,
+      "watch": [
+       "How many feathers can we see? Let's count them together!"
+      ]
      }
     ]
    ]
@@ -503,7 +511,8 @@
         1
        ]
       ],
-      "tries": 2
+      "tries": 2,
+      "watch": "What color is this feather? Let's look closely!"
      }
     ]
    ]
@@ -569,7 +578,8 @@
         1
        ]
       ],
-      "tries": 2
+      "tries": 2,
+      "watch": "What color do {mixA} and {mixB} make? Let's mix and see!"
      }
     ]
    ]
@@ -671,7 +681,8 @@
         1
        ]
       ],
-      "tries": 2
+      "tries": 2,
+      "watch": "What shape is the lock? Let's look at the clue!"
      }
     ]
    ]
@@ -737,7 +748,8 @@
          ]
         ]
        }
-      ]
+      ],
+      "watch": "How should we cross the pond? Feather glider, or lily pads? Let's see!"
      }
     ],
     [
