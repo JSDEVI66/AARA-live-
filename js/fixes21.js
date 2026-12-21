@@ -64,6 +64,10 @@ A.lilyoff=async function(){const l=A._l;if(!l)return;l.d.animate([{opacity:1},{o
  [l.a,l.m].forEach(e=>{e.getAnimations().forEach(x=>x.cancel());e.style.translate=''});A._l=null};
 /* ---------- start with a full tail (sneeze blows it away) ---------- */
 A.tailfull=async function(){if(typeof pipTail==='function')pipTail(true)};
+A.pause=async function(){await slp(2600)};
+A.pipflap=async function(){const el=$('#mayil');if(!el)return;const base=el.querySelector('image.fpose.on')||el.querySelector('image.fpose');if(!base)return;
+ const mk=n=>{const im=document.createElementNS(SV,'image');['x','y','width','height'].forEach(k=>im.setAttribute(k,base.getAttribute(k)));im.setAttribute('href',`art/friends/pip-dance${n}.webp`);im.setAttribute('class','tframe');im.style.display='none';base.parentNode.appendChild(im);return im};
+ const a=mk(2),b=mk(3);el.classList.add('tframes');let i=0;const t=setInterval(()=>{a.style.display=i%2?'none':'';b.style.display=i%2?'':'none';i++},260);sfx('whoosh');await slp(2400);clearInterval(t);a.remove();b.remove();el.classList.remove('tframes')};
 Object.assign(STAGE_ACTS,A);
 /* ---------- real dance poses, in order, while the dance runs ---------- */
 (function(){let iv=null,st=[];

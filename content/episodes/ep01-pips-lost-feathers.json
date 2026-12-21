@@ -19,7 +19,7 @@
     ],
     [
      "act",
-     "notail"
+     "tailfull"
     ],
     [
      "enter"
@@ -47,13 +47,21 @@
     [
      "m",
      [
-      "Oh no! A big wind! Aara, help! It blew away all my tail feathers!",
-      "A big sneeze! Oh no! I sneezed so hard, all my tail feathers flew away!",
-      "I was dancing so fast, I spun round and round, and oops! My feathers flew everywhere!"
+      "Oh no! My sneeze blew away all my feathers!"
      ]
     ],
     [
      "ain"
+    ],
+    [
+     "a",
+     [
+      "Bless you, Pip! Can you say bless you, {name}?"
+     ]
+    ],
+    [
+     "act",
+     "pause"
     ],
     [
      "a",
@@ -565,6 +573,10 @@
       "choices": [],
       "onRight": [
        [
+        "act",
+        "paintfeather"
+       ],
+       [
         "a",
         "{MixC}! {praise} {mixA} and {mixB} make {mixC}!"
        ],
@@ -591,6 +603,10 @@
       ],
       "reveal": [
        [
+        "act",
+        "paintfeather"
+       ],
+       [
         "a",
         "{mixA} and {mixB} make {mixC}! {mixLike}."
        ],
@@ -615,20 +631,23 @@
      "whoosh"
     ],
     [
+     "act",
+     "pipflap"
+    ],
+    [
      "move",
      "Flap!",
      "Flap your arms like wings",
      8,
      [
-      "The wind is back! Quick, flap your arms like wings, just like Pip!",
-      "Here comes the wind again! Flap, flap, flap your arms like wings, super fast!"
+      "Quick! Flap your arms like wings, just like Pip, to reach the garden gate!",
+      "Quick! Flap your arms like wings, just like Pip, and we can reach the garden gate!"
      ]
     ],
     [
      "m",
      [
-      "It worked! More feathers flew in... and they landed by the garden gate!",
-      "Wohoo! The feathers are flying... all the way to the garden gate!"
+      "It worked! I see the garden gate! My last feathers must be on the other side!"
      ]
     ]
    ]
@@ -668,8 +687,8 @@
         "Now, all together. Three, two, one... open!"
        ],
        [
-        "sfx",
-        "pop"
+        "act",
+        "gateopen"
        ],
        [
         "get",
@@ -694,8 +713,8 @@
         "It's a {shape}! {shapeHint} Three, two, one... open!"
        ],
        [
-        "sfx",
-        "pop"
+        "act",
+        "gateopen"
        ],
        [
         "get",
@@ -715,15 +734,23 @@
    "steps": [
     [
      "a",
-     "Behind the gate is a pond, and more feathers are on the other side!"
+     [
+      "Behind the gate is a pond! The last feathers are floating on it!"
+     ]
+    ],
+    [
+     "m",
+     [
+      "I can't fly that far with a short tail!"
+     ]
     ],
     [
      "choose",
      {
       "key": "cross",
       "prompt": [
-       "How should we cross the pond, {name}? Fly on a feather glider, or hop on the lily pads? Choose one!",
-       "Feather glider or lily pads, {name}? Which one? Choose one!"
+       "How should we cross the pond? Fly on a feather glider, or hop on the lily pads? Choose one!",
+       "Feather glider or lily pads? Which one? Choose one!"
       ],
       "opts": [
        {
@@ -739,11 +766,19 @@
         ],
         "then": [
          [
+          "act",
+          "glideon"
+         ],
+         [
           "move",
           "Glide!",
           "Arms out wide like wings",
           6,
-          "A feather glider! Arms out wide... we're flying! Wohoo!"
+          "A feather glider! Hold tight! Arms out wide... we're flying! Wohoo!"
+         ],
+         [
+          "act",
+          "glideoff"
          ]
         ]
        },
@@ -761,11 +796,19 @@
         ],
         "then": [
          [
+          "act",
+          "lilyon"
+         ],
+         [
           "move",
           "Hop!",
           "Hop from pad to pad",
           6,
-          "Lily pads! Hop like a frog, from pad to pad! Hop, hop, hop!"
+          "Lily pads! Hold my hand, Pip. Hop slow and careful. Hop, hop, hop!"
+         ],
+         [
+          "act",
+          "lilyoff"
          ]
         ]
        }
@@ -931,8 +974,7 @@
     [
      "m",
      [
-      "Now I can dance again! Will you dance with me, {name}?",
-      "My tail is back! Time for a dance party! Are you ready, {name}?"
+      "Now I can do my rainbow dance again! Will you dance with me, {name}?"
      ]
     ],
     [
@@ -977,6 +1019,30 @@
     ],
     [
      "a",
+     [
+      "We looked in the tree, the patch, and the bush."
+     ]
+    ],
+    [
+     "a",
+     [
+      "We mixed paint and opened the gate."
+     ]
+    ],
+    [
+     "a",
+     [
+      "We crossed the pond, and Pip's tail is back!"
+     ]
+    ],
+    [
+     "a",
+     [
+      "High five!"
+     ]
+    ],
+    [
+     "a",
      "Parents, try this at home: count your fingers and toes together, up to twenty!"
     ]
    ]
@@ -988,9 +1054,7 @@
   "wait": 9000,
   "nums": [
    4,
-   5,
-   6,
-   7
+   5
   ],
   "shapes": [
    "circle",
@@ -1000,16 +1064,25 @@
   ],
   "addMax": 5,
   "afterMin": 5,
-  "afterMax": 9
+  "afterMax": 9,
+  "cols": [
+   "red",
+   "blue",
+   "yellow",
+   "green"
+  ],
+  "mixes": [
+   "green",
+   "orange"
+  ],
+  "plainSrc": true
  },
  "theme": "meadow",
  "replay": {
   "level": {
    "nums": [
-    6,
-    7,
-    8,
-    9
+    4,
+    5
    ],
    "afterMin": 5,
    "afterMax": 9,
@@ -1023,7 +1096,18 @@
     "heart",
     "oval",
     "diamond"
-   ]
+   ],
+   "cols": [
+    "red",
+    "blue",
+    "yellow",
+    "green"
+   ],
+   "mixes": [
+    "green",
+    "orange"
+   ],
+   "plainSrc": true
   },
   "mix": [
    [
