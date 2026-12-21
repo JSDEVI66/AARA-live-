@@ -151,7 +151,7 @@
      "choose",
      {
       "key": "cap",
-      "watch": "Watch! Two's blue cap!",
+      "watch": "Watch! Which one does Two love best?",
       "prompt": [
        "{name}, which one is Two's? Tap the blue cap!",
        "Tap Two's blue cap, {name}!"
@@ -305,7 +305,7 @@
      "choose",
      {
       "key": "glasses",
-      "watch": "Watch! Uncle Five's round glasses!",
+      "watch": "Watch! Which ones does Uncle Five wear?",
       "prompt": [
        "{name}, tap Uncle Five's round glasses!",
        "Which are Uncle Five's? Tap the round glasses, {name}!"
