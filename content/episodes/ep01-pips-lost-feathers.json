@@ -66,8 +66,8 @@
     [
      "a",
      [
-      "Hi there, {name}! I'm Aara. See my halo? It glows when you play!",
-      "Hello, {name}! I'm Aara! See my halo? It shines bright when you play with me!"
+      "Hi there, {name*}! I'm Aara. See my halo? It glows when you play!",
+      "Hello, {name*}! I'm Aara! See my halo? It shines bright when you play with me!"
      ]
     ],
     [
@@ -98,8 +98,8 @@
      "ask",
      {
       "prompt": [
-       "{name}, will you help us find Pip's feathers? Say yes!",
-       "We need a super helper. {name}, will you help? Say yes!"
+       "{name*}, will you help us find Pip's feathers? Say yes!",
+       "We need a super helper. {name*}, will you help? Say yes!"
       ],
       "right": [
        "yes",
@@ -178,7 +178,7 @@
      {
       "key": "hunt",
       "prompt": [
-       "Where should we look first, {name}? In the big tree, or in the flower bushes? Choose one!",
+       "Where should we look first, {name*}? In the big tree, or in the flower bushes? Choose one!",
        "Where are the feathers hiding? Up in the big tree, or down in the flower bushes? Choose one!"
       ],
       "opts": [
@@ -226,7 +226,7 @@
         ]
        }
       ],
-      "watch": "Where should we look first? Up in the big tree, or down in the flower bushes? Let's see!"
+      "watch": "Where should we look first, Buddy? Up in the big tree, or down in the flower bushes? Let's see!"
      }
     ]
    ]
@@ -565,7 +565,7 @@
      "ask",
      {
       "prompt": [
-       "{name}, if we mix {mixA} and {mixB}, what color do we get?",
+       "{name*}, if we mix {mixA} and {mixB}, what color do we get?",
        "What color do {mixA} and {mixB} make, {name}?"
       ],
       "right": [],
@@ -616,7 +616,7 @@
        ]
       ],
       "tries": 2,
-      "watch": "What color do {mixA} and {mixB} make? Let's mix and see!"
+      "watch": "Buddy, what color do {mixA} and {mixB} make? Let's mix and see!"
      }
     ]
    ]
@@ -813,7 +813,7 @@
         ]
        }
       ],
-      "watch": "How should we cross the pond? Feather glider, or lily pads? Let's see!"
+      "watch": "How should we cross the pond, Buddy? Feather glider, or lily pads? Let's see!"
      }
     ],
     [
@@ -1002,14 +1002,14 @@
     [
      "a",
      [
-      "We found all ten feathers and a bonus one, {name}! Pip can dance again, because you helped.",
-      "You did it, {name}! Ten feathers and a bonus, one happy peacock!"
+      "We found all ten feathers and a bonus one, {name*}! Pip can dance again, because you helped.",
+      "You did it, {name*}! Ten feathers and a bonus, one happy peacock!"
      ]
     ],
     [
      "m",
      [
-      "Thank you, {name}! You're a great friend. Come back tomorrow?",
+      "Thank you, {name*}! You're a great friend. Come back tomorrow?",
       "You're the best feather finder ever! See you tomorrow?"
      ]
     ],
