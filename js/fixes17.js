@@ -69,7 +69,7 @@ Object.assign(STAGE_ACTS,{sneeze:actSneeze,tailon:actTailOn,patch:actPatch,patch
 /* ---- big sneeze sound (Aa-choo!): a quick rising "ahh" then a loud puff ---- */
 (()=>{const _sfx=sfx;sfx=function(name){
  if(name!=='sneeze')return _sfx.apply(this,arguments);
- try{const A=actx=actx||new (window.AudioContext||window.webkitAudioContext)(),t=A.currentTime+.02,out=A.createGain();out.gain.value=.6;out.connect(A.destination);
+ try{const A=actx=actx||new (window.AudioContext||window.webkitAudioContext)(),t=A.currentTime+.02,out=A.createGain();out.gain.value=1.0;out.connect(A.destination);
   [0,.22].forEach((d,i)=>{const o=A.createOscillator(),g=A.createGain(),fl=A.createBiquadFilter();o.type='sawtooth';fl.type='bandpass';fl.frequency.value=900;fl.Q.value=2;o.frequency.setValueAtTime(330+i*60,t+d);o.frequency.exponentialRampToValueAtTime(520+i*120,t+d+.2);g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.12,t+d+.08);g.gain.exponentialRampToValueAtTime(.0001,t+d+.21);o.connect(fl).connect(g).connect(out);o.start(t+d);o.stop(t+d+.25)});
   {const o=A.createOscillator(),g=A.createGain(),fl=A.createBiquadFilter();o.type='sawtooth';fl.type='lowpass';fl.frequency.value=900;o.frequency.setValueAtTime(420,t+.46);o.frequency.exponentialRampToValueAtTime(190,t+.9);g.gain.setValueAtTime(.0001,t+.46);g.gain.exponentialRampToValueAtTime(.2,t+.5);g.gain.exponentialRampToValueAtTime(.0001,t+.9);o.connect(fl).connect(g).connect(out);o.start(t+.46);o.stop(t+.95)}
   const nb=A.createBuffer(1,A.sampleRate*1.2,A.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;

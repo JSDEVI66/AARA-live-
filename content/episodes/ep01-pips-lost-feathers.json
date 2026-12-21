@@ -15,6 +15,12 @@
      "whoosh"
     ],
     [
+     "a",
+     [
+      "Hi, {name*}! I am Aara. Nice to meet you! Today we are going to help Pip, the peacock."
+     ]
+    ],
+    [
      "aout"
     ],
     [
@@ -47,7 +53,7 @@
     [
      "m",
      [
-      "Oh no! My sneeze sent all my feathers flying!"
+      "Oh no! My sneeze blew away all my feathers!"
      ]
     ],
     [
@@ -56,7 +62,7 @@
     [
      "a",
      [
-      "Bless you, Pip! Can you say bless you, {name}?"
+      "Bless you, Pip! Can you say bless you, {name*}?"
      ]
     ],
     [
@@ -66,8 +72,7 @@
     [
      "a",
      [
-      "Hi there, {name*}! I'm Aara. See my halo? It glows when you play!",
-      "Hello, {name*}! I'm Aara! See my halo? It shines bright when you play with me!"
+      "See my halo? It glows when you play!"
      ]
     ],
     [
@@ -84,22 +89,20 @@
     [
      "m",
      [
-      "And now my tail looks like a little broom! And my bottom is cold! So cold!"
+      "My tail looks like a little broom! And my bottom is cold!"
      ]
     ],
     [
      "a",
      [
-      "Oh no, Pip! Without your feathers, you can't do your rainbow dance!",
-      "Oh dear! No feathers means no rainbow dance!"
+      "Without your feathers, you can't do your rainbow dance!"
      ]
     ],
     [
      "ask",
      {
       "prompt": [
-       "{name*}, will you help us find all ten feathers? Say yes!",
-       "We need a super helper. {name*}, will you help us find all ten feathers? Say yes!"
+       "{name*}, will you help us find all ten feathers? Say yes!"
       ],
       "right": [
        "yes",
@@ -134,15 +137,11 @@
        ],
        [
         "a",
-        "Let's find all ten feathers for the rainbow dance, {name}!"
-       ],
-       [
-        "a",
-        "{praise} Let's go on a feather hunt!"
+        "Yes! Let's go!"
        ],
        [
         "m",
-        "Feather hunt! Feather hunt! Hooray!"
+        "Feather hunt! Hooray!"
        ]
       ],
       "onWrong": [],
@@ -163,7 +162,7 @@
        ]
       ],
       "tries": 1,
-      "watch": "Buddy, will you help us find all ten feathers? Say yes!"
+      "watch": "{name*}, will you help us find all ten feathers? Say yes!"
      }
     ]
    ]
