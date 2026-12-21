@@ -121,8 +121,8 @@ const WATCH={'Quick, tap STOP!':'Quick, say STOP!','Tap the coin to put it in th
 const wt=t=>YT()&&WATCH[t]||t;
 
 /* ---------- script ---------- */
-const P=[54,53],Q=[71,53]; /* Peck / Pop behind the table (feet) */
-const PLATE=[62.5,46.5],DON=[62.5,44.2];
+const P=[57,53],Q=[73,53]; /* Peck / Pop behind the table (feet) */
+const PLATE=[65,46.5],DON=[65,44.2];
 async function hook(){
  /* frame 0: action. Table, plate with a few crumbs, Peck and Pop shocked, Ziggy stuffing the last bite (side view). */
  setScene();
@@ -158,7 +158,7 @@ async function sec1(){
  const tray=document.createElement('div');tray.className='dtray';win.appendChild(tray);
  await sl(400);
  showC('peck',16,92);base('peck','neutral');showC('pop',25,93);base('pop','neutral');
- const coin=prop('coin',9,63,3.6,1100);
+ const coin=prop('coin',12.5,62,4.6,1500);
  const sign=document.createElement('div');sign.className='dsign';sign.innerHTML='<b>1 coin</b> = <b>1 donut</b>';box.appendChild(sign);
  const titleP=titleCard();
  await sayHold('peck','One coin for one donut!');
@@ -169,20 +169,20 @@ async function sec1(){
  await say('aara','Out comes the last donut!');
  /* hatch: the donut slides out onto the delivery tray, then Peck takes ONE plate and puts the donut on it */
  await fly(lastD,26,64,900,4);lastD.style.zIndex=1000;
- const pl=prop('plate',36.7,50,6,1000);pop(pl);
+ const pl=prop('plate',36.7,50,6,1000);pl.style.transition='width 2.4s';pop(pl);
  await fly(pl,26,66,700);await fly(lastD,26,64.6,300,0);
  const group=[pl,lastD];
  const px=[PLATE[0]];walkAll();
  async function walkAll(){}
- await Promise.all([walkTo('peck',56,70,2400),walkTo('pop',66,71,2400),fly(pl,PLATE[0],PLATE[1],2400,6),fly(lastD,DON[0],DON[1],2400,6)]);
+ pl.style.width='15%';await Promise.all([walkTo('peck',56,70,2400),walkTo('pop',66,71,2400),fly(pl,PLATE[0],PLATE[1],2400,6),fly(lastD,DON[0],DON[1],2400,6)]);
  /* they step round and stand behind the table */
  await Promise.all([walkTo('peck',P[0],P[1],900),walkTo('pop',Q[0],Q[1],900)]);
- const cup=prop('napkincup',93,43,4.4,720);const kn=prop('knife',93,43,0,0);kn.remove();
+ const cup=prop('napkincup',93,43,4.4,720);
  pop(cup);items.cup=cup;items.plate=pl;
  sign.remove();win.remove();
+ /* the donut is one picture made of two halves, sitting on the plate */
+ lastD.remove();donut=mkDonut('plain',DON[0],DON[1],10);donut.style.zIndex=1010;items.donut=donut;
  await say('aara','Peck and Pop have one donut. Two brothers, one donut!');
- /* the donut is one picture made of two halves */
- lastD.remove();donut=mkDonut('plain',DON[0],DON[1],11);donut.style.zIndex=1010;items.donut=donut;
 }
 async function sayHold(k,t){return say(k,t)}
 
@@ -216,9 +216,9 @@ async function sec2(){
 async function sec3(){
  await say('peck','Ziggy, can you cut it?');
  await say('pop','Please make it fair!');
- base('ziggy','knife');
- const kn=prop('knife',93,43,3.2,1200);kn.style.rotate='-25deg';
- await fly(kn,50,57,900,8);items.knife=kn;items.cup&&0;
+ await walkTo('ziggy',49,74,900);base('ziggy','knife');
+ /* he takes the knife out of the napkin cup: the cup is empty now */
+ items.cup.src='art/dn/napkincup_empty.webp';sfx('pop');
  await say('ziggy','I am good at halves! I will do the cutting.');
  const ic=icon('<img src="art/dn/knife.webp" alt="" style="height:1.1em;vertical-align:middle"> 🧑 ✋',62,3,46,1);
  await say('aara','Little ones, never cut alone. Ask a Parent to help cut!');
@@ -234,8 +234,8 @@ async function sec3(){
  await waitTap([line],'Tap the screen!','Tap the dotted line!');
  /* only after the tap: Ziggy rushes (tummy rumbling) and the cut lands a hair off the middle */
  await anim(line,[{opacity:1},{opacity:0}],{duration:200});line.remove();
- kn.style.rotate='0deg';await fly(kn,DON[0]+.4,DON[1]-7,350,2);await fly(kn,DON[0]+.4,DON[1]+1,420,0);
- await dnTo(donut,{wl:.54,wr:.46,gap:.025},420);await Promise.all([dnTo(donut,{gap:.08},500),vanish(kn,500)]);sfx('pop');
+ const kn=prop('knife',chars.ziggy._x+4,60,3,1200);base('ziggy','knife');await fly(kn,DON[0]+.4,DON[1]-7,500,2);await fly(kn,DON[0]+.4,DON[1]+1,420,0);
+ await dnTo(donut,{wl:.54,wr:.46,gap:.025},420);await dnTo(donut,{gap:.08},500);await fly(kn,chars.ziggy._x+4,60,500,4);sfx('pop');
  base('ziggy','shrug');
  await say('aara','Ziggy rushed, and it slipped a tiny bit!');
  /* stack check */
@@ -243,6 +243,8 @@ async function sec3(){
  await say('pop','Peck\'s half is a little bigger! Mine is smaller!');
  await say('aara','A tiny bit different is not the same size. Same size is fair.');
  donut._s.stack=0;await dnTo(donut,{gap:.07},600);
+ /* the knife goes neatly back into the napkin cup, no fading */
+ await fly(kn,93,43,1000,8);kn.remove();items.cup.src='art/dn/napkincup.webp';sfx('pop');
  base('ziggy','hungry');
 }
 
@@ -291,17 +293,18 @@ async function sec5(){
  base('peck','neutral');base('pop','neutral');
 }
 async function sec6(){
+ if(items.plate){vanish(items.plate,500);delete items.plate}
  /* purse with two coins, one coin = one donut */
  base('ziggy','purse');
  const sp=say('ziggy','I brought two coins, so I can buy extra! But my tummy is full now, and Peck and Pop need donuts more. One coin buys one donut. Let\'s go to the shop!');
- const pu=prop('purse',chars.ziggy._x+7,56,4.5,1200);pop(pu);
+ const pu={_x:chars.ziggy._x+5,_y:58};
  await sp;
  await say('aara','Count the coins with Ziggy! Tap the purse!');
- await waitTap([pu],'Tap the screen!','Tap the purse!');
+ await waitTap([chars.ziggy],'Tap the screen!','Tap the purse!');
  const c1=prop('coin',pu._x-2,pu._y-9,3.2,1200),c2=prop('coin',pu._x+2,pu._y-9,3.2,1200);pop(c1);pop(c2);sfx('chime');
  await say('aara','One... two!');
  /* walk to the machine: Ziggy first, brothers behind in a line */
- await Promise.all([fly(pu,40,66,2600,4),fly(c1,38.5,62,2600,6),fly(c2,41.5,62,2600,6),walkTo('ziggy',40,79,2800),walkTo('peck',48,81,3000),walkTo('pop',56,83,3200)]);
+ await Promise.all([fly(c1,34.5,64,2600,6),fly(c2,37.5,64,2600,6),walkTo('ziggy',36,79,2800),walkTo('peck',47,81,3000),walkTo('pop',58,83,3200)]);
  chars.peck.style.scale=1;
  /* the oven light turns off, the fresh tray slides into the window */
  const win=document.createElement('div');win.className='dwin';box.appendChild(win);
@@ -310,7 +313,7 @@ async function sec6(){
  await sl(1400);sfx('chime');
  await say('ziggy','Look! Fresh donuts just came out of the oven! Two coins, two donuts!');
  /* two coins into the slot, the purse is empty */
- await fly(c1,10.6,54,600,5);await vanish(c1,200);await fly(c2,10.6,54,600,5);await vanish(c2,200);vanish(pu,300);
+ await fly(c1,10.6,54,600,5);await vanish(c1,200);await fly(c2,10.6,54,600,5);await vanish(c2,200);base('ziggy','shrug');
  /* each brother takes a small plate from the shelf and sets it under the hatch */
  const p1=prop('plate',36.7,50,5.4,1000),p2=prop('plate',36.7,50,5.4,1000);
  await Promise.all([fly(p1,24,70,800),fly(p2,29,70,800)]);
@@ -365,9 +368,12 @@ async function sec8(){
  const rowI=[];
  for(const [i,t] of [['🟰','Same size is fair'],['💬','Use kind words'],['💗','Say sorry']].entries()){await sl(200)}
  await say('aara','Can you cut in half? Pretend chop! Chop, chop, chop in the air!');
- const ln=document.createElement('div');ln.className='dline';ln.style.left='50%';ln.style.top='28%';ln.style.scale='1.6';box.appendChild(ln);
+ /* a donut picture is chopped in two by a dotted line, three chops in the air */
+ const cd=mkDonut('plain',50,24,11);cd.style.zIndex=1200;pop(cd);
+ const ln=document.createElement('div');ln.className='dline';ln.style.left='50%';ln.style.top='17.5%';ln.style.zIndex=1250;box.appendChild(ln);
  for(const k of ['ziggy','peck','pop'])base(k,k==='ziggy'?'chop':'cheer');
  for(let i=0;i<3;i++){sfx('pop');ln.animate([{opacity:.3},{opacity:1},{opacity:.3}],{duration:500});await sl(520)}
+ cd._s.wl=.5;cd._s.wr=.5;rdn(cd);await dnTo(cd,{wl:.5,wr:.5,gap:.07},500);await sl(700);vanish(cd,400);
  ln.remove();for(const k of ['peck','pop'])base(k,'neutral');base('ziggy','purse');
  /* Parents card: voiced, short, lively */
  const pc=document.createElement('div');pc.className='dparents';pc.innerHTML='<b>Parents, try this at home!</b><span>One cuts, the other picks first!</span><div class="dhalves"><i></i><i></i></div>';box.appendChild(pc);pop(pc);
@@ -406,7 +412,7 @@ async function preload(){
  const u=[];for(const k of ['peck','pop'])for(const p of ['neutral','talk','shock','sad','happy','breath','cheer','dance','wave'])u.push(img(k,p));
  for(const p of ['neutral','talk','t3side','t4front34','t5freeze','t7sheep','t8pat','purse','knife','shrug','hungry','nibble','full','sheepish','sorry','chop','happy'])u.push(img('ziggy',p));
  for(const p of ['neutral','talk','wave','dance','cheer'])u.push(img('aara',p));
- for(const n of ['scene','plate','stop','coin','knife','napkincup','donut_plain','donut_pink','donut_choc','purse','thumbup','thumbdown','goldsticker','qr'])u.push(`art/dn/${n}.webp`);
+ for(const n of ['scene','plate','stop','coin','knife','napkincup','napkincup_empty','donut_plain','donut_pink','donut_choc','purse','thumbup','thumbdown','goldsticker','qr'])u.push(`art/dn/${n}.webp`);
  await Promise.race([Promise.all(u.map(x=>{const i=new Image();i.src=x;return i.decode().catch(()=>{})})),sl(8000)])}
 async function runDonut(){
  const my=++run;build();$('#cap').innerHTML='';$('#stage').classList.add('jg');$('#stage').classList.toggle('dyt',YT());
