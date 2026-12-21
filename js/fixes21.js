@@ -1,0 +1,78 @@
+/* Aara Live (Dec 21, Pip v19, storyboard v2.2): new picture props and acts.
+   carrot patch (real art), gate with blank plate + drawn shape + padlock that opens, paint pots + white feather that turns the mixed colour,
+   glider (Aara hangs on the bars, Pip rides on top), lily-pad hops, real dance poses in order, full-tail start for the sneeze. */
+(function(){
+const SV='http://www.w3.org/2000/svg';
+const slp=ms=>new Promise(r=>setTimeout(r,ms));
+/* ---------- boards: gate (lock) and paint (mix) ---------- */
+const _bf=boardFor;
+boardFor=function(node){
+ if(node.board==='lock'&&typeof V!=='undefined'&&V.shape&&SHAPES[V.shape]){
+  return `<div id="gatebox" style="position:relative;height:96%;aspect-ratio:1000/646;perspective:900px">
+   <img class="gdoor gl" src="art/props/gate.webp" alt="" style="clip-path:inset(0 50% 0 0)"><img class="gdoor gr" src="art/props/gate.webp" alt="" style="clip-path:inset(0 0 0 50%)">
+   <div id="plate" style="position:absolute;left:30%;top:50%;width:40%;height:28%;display:flex;align-items:center;justify-content:center">
+    <svg viewBox="0 0 100 100" style="height:150%;overflow:visible;filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 0 3px #fff)">${SHAPES[V.shape].svg}</svg>
+    <svg viewBox="0 0 60 70" style="position:absolute;top:-34%;left:50%;width:15%;transform:translateX(-50%)"><path d="M14 30 V20 Q14 4 30 4 Q46 4 46 20 V30" fill="none" stroke="#8d96a0" stroke-width="7"/><rect x="6" y="28" width="48" height="36" rx="8" fill="#ffca28" stroke="#b8860b" stroke-width="3"/><circle cx="30" cy="44" r="5" fill="#8a5a1a"/><rect x="28" y="46" width="4" height="10" fill="#8a5a1a"/></svg>
+   </div></div>`}
+ if(node.board==='mix'&&typeof V!=='undefined'&&V.mix){
+  const pots=V.mix[2]==='orange'?'pots-red-yellow':'pots-blue-yellow';
+  return `<div style="display:flex;align-items:center;justify-content:center;gap:3%;height:62%;width:100%"><img id="mixfeather" src="art/friends/feather-${V.msrc}.webp" alt="" style="height:100%"><img src="art/props/${pots}.webp" alt="" style="height:62%">${sign('=')}${sign('?')}</div>`}
+ return _bf(node)};
+/* ---------- helpers ---------- */
+function ov(html,css){const d=document.createElement('div');d.className='ov21';d.style.cssText='position:absolute;z-index:6;pointer-events:none;'+css;d.innerHTML=html;$('#stage').appendChild(d);return d}
+function box(el){const s=$('#stage').getBoundingClientRect(),r=el.getBoundingClientRect();return{x:r.left-s.left,y:r.top-s.top,w:r.width,h:r.height,sw:s.width,sh:s.height}}
+const A={};
+/* ---------- carrot patch (new art), purple feather ---------- */
+A.patch=async function(){const d=ov('<img src="art/props/carrot-patch.webp" style="width:100%;display:block">','left:50%;bottom:6%;width:46%;transform:translateX(-10%)');d.id='patch21';
+ d.animate([{opacity:0,transform:'translate(-10%,40px)'},{opacity:1,transform:'translate(-10%,0)'}],{duration:600,easing:'ease-out'});sfx('pop');await slp(700)};
+A.patchoff=async function(){const d=document.getElementById('patch21');if(!d)return;d.animate([{opacity:1},{opacity:0}],{duration:600,fill:'forwards'}).onfinish=()=>d.remove()};
+/* ---------- paint: the white feather turns the mixed colour ---------- */
+A.paintfeather=async function(){const f=document.getElementById('mixfeather');if(!f||typeof V==='undefined')return;
+ sfx('whoosh');const c=V.mix[2];f.animate([{transform:'rotate(-6deg)'},{transform:'rotate(6deg)'},{transform:'rotate(-4deg)'},{transform:'rotate(0)'}],{duration:900});
+ await slp(500);f.src=`art/friends/feather-${c}.webp`;sfx('chime');await slp(500)};
+/* ---------- gate: plate fades with a click, doors swing open ---------- */
+A.gateopen=async function(){const b=document.getElementById('gatebox'),p=document.getElementById('plate');if(!b)return;
+ sfx('pop');if(p)p.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'});await slp(600);
+ const l=b.querySelector('.gl'),r=b.querySelector('.gr');l.style.transformOrigin='0 50%';r.style.transformOrigin='100% 50%';
+ sfx('whoosh');l.animate([{transform:'rotateY(0)'},{transform:'rotateY(-75deg)'}],{duration:1100,easing:'ease-in-out',fill:'forwards'});
+ r.animate([{transform:'rotateY(0)'},{transform:'rotateY(75deg)'}],{duration:1100,easing:'ease-in-out',fill:'forwards'});await slp(1300);
+ b.animate([{opacity:1},{opacity:0}],{duration:600,fill:'forwards'});await slp(600)};
+/* ---------- glider: Aara hangs on the bars, Pip rides on top ---------- */
+A.glideon=async function(){const a=$('#aara'),m=$('#mayil');if(!a||!m)return;
+ const look=(typeof artG!=='undefined'&&artG)||'girl';
+ const ab=box(a),mb=box(m),gw=ab.sw*.5;
+ const d=ov(`<div style="position:relative;width:100%"><img src="art/props/glider.webp" style="width:100%;display:block"><img src="art/props/hold-${look}.webp" style="position:absolute;left:23%;top:80%;width:30%"></div>`,`left:${ab.x-gw*.12}px;top:${ab.y-gw*.1}px;width:${gw}px`);
+ d.id='glider21';a.style.visibility='hidden';
+ d.animate([{opacity:0,transform:'translateY(-30px)'},{opacity:1,transform:'translateY(0)'}],{duration:500,fill:'forwards'});await slp(500);
+ const gb=box(d);const tx=gb.x+gb.w*.46-(mb.x+mb.w/2),ty=gb.y-mb.h*.55-mb.y;
+ m.animate([{translate:'0 0'},{translate:`${tx}px ${ty}px`}],{duration:600,easing:'ease-out',fill:'forwards'});await slp(650);
+ const dist=ab.sw*.34,fl=[{translate:'0 0'},{translate:`${dist*.3}px -3%`,offset:.3},{translate:`${dist*.6}px 2%`,offset:.6},{translate:`${dist}px 0`}];
+ const o={duration:5200,easing:'ease-in-out',fill:'forwards'};
+ d.animate([{transform:'translate(0,0)'},{transform:`translate(${dist*.3}px,-3%)`,offset:.3},{transform:`translate(${dist*.6}px,2%)`,offset:.6},{transform:`translate(${dist}px,0)`}],o);
+ m.animate(fl.map((k,i)=>({translate:`${tx+parseFloat(k.translate)}px ${ty}px`})),o);
+ A._g={d,a,m,dist,tx,ty}};
+A.glideoff=async function(){const g=A._g;if(!g)return;const{d,a,m}=g;
+ d.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'});await slp(500);d.remove();
+ a.style.visibility='';a.style.translate='';m.getAnimations().forEach(x=>x.cancel());m.style.translate='';A._g=null};
+/* ---------- lily pads: both hop pad to pad ---------- */
+A.lilyon=async function(){const a=$('#aara'),m=$('#mayil');if(!a||!m)return;const s=$('#stage').getBoundingClientRect();
+ const pad=x=>`<svg viewBox="0 0 120 60" style="position:absolute;left:${x}%;bottom:3%;width:11%"><ellipse cx="60" cy="38" rx="52" ry="18" fill="#2e9d4b" stroke="#1b6b34" stroke-width="3"/><path d="M60 38 L104 28" stroke="#1b6b34" stroke-width="4"/><circle cx="40" cy="30" r="8" fill="#ff8fb3"/></svg>`;
+ const d=ov(pad(34)+pad(48)+pad(62),'left:0;top:0;width:100%;height:100%');d.id='lily21';d.animate([{opacity:0},{opacity:1}],{duration:500,fill:'forwards'});await slp(600);
+ const W=s.width*.12,hop=(el,k)=>el.animate([{translate:`${W*k}px 0`},{translate:`${W*(k+.5)}px -9%`,offset:.5},{translate:`${W*(k+1)}px 0`}],{duration:1000,easing:'ease-in-out',fill:'forwards'});
+ A._l={d,a,m,W};for(let k=0;k<3;k++){hop(a,k);hop(m,k);sfx('pop');await slp(1100)}};
+A.lilyoff=async function(){const l=A._l;if(!l)return;l.d.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'});await slp(500);l.d.remove();
+ [l.a,l.m].forEach(e=>{e.getAnimations().forEach(x=>x.cancel());e.style.translate=''});A._l=null};
+/* ---------- start with a full tail (sneeze blows it away) ---------- */
+A.tailfull=async function(){if(typeof pipTail==='function')pipTail(true)};
+Object.assign(STAGE_ACTS,A);
+/* ---------- real dance poses, in order, while the dance runs ---------- */
+(function(){let iv=null,st=[];
+ const urls=who=>{const g=(typeof artG!=='undefined'&&artG)||'girl';return Array.from({length:6},(_,i)=>who==='a'?`art/aara/${g}-dance${i+1}.webp`:`art/friends/pip-dance${i+1}.webp`)};
+ function mk(sel,who){const el=$(sel);if(!el)return null;const base=el.querySelector('image.pose.on,image.fpose.on')||el.querySelector('image.pose,image.fpose');if(!base)return null;
+  const ims=urls(who).map(u=>{const im=document.createElementNS(SV,'image');['x','y','width','height'].forEach(k=>im.setAttribute(k,base.getAttribute(k)));im.setAttribute('href',u);im.setAttribute('class','tframe');im.style.display='none';base.parentNode.appendChild(im);return im});
+  el.classList.add('tframes');return{el,ims}}
+ function start(){stop();st=[mk('#aara','a'),mk('#mayil','p')].filter(Boolean);let i=0;const show=()=>{st.forEach(s=>s.ims.forEach((m,j)=>m.style.display=j===i%6?'':'none'));i++};show();iv=setInterval(show,1400)}
+ function stop(){clearInterval(iv);iv=null;st.forEach(s=>{s.ims.forEach(m=>m.remove());s.el.classList.remove('tframes')});st=[]}
+ new MutationObserver(()=>{const on=$('#stage').classList.contains('dancing');if(on&&!iv)start();else if(!on&&iv)stop()}).observe($('#stage'),{attributes:true,attributeFilter:['class']});
+})();
+})();
