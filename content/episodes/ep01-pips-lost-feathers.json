@@ -25,6 +25,12 @@
      "enter"
     ],
     [
+     "m",
+     [
+      "Ah... ah..."
+     ]
+    ],
+    [
      "sfx",
      "sneeze"
     ],
@@ -92,8 +98,8 @@
      "ask",
      {
       "prompt": [
-       "{name*}, will you help us find Pip's feathers? Say yes!",
-       "We need a super helper. {name*}, will you help? Say yes!"
+       "{name*}, will you help us find all ten feathers? Say yes!",
+       "We need a super helper. {name*}, will you help us find all ten feathers? Say yes!"
       ],
       "right": [
        "yes",
@@ -157,7 +163,7 @@
        ]
       ],
       "tries": 1,
-      "watch": "Pip looks so sad. Let's help him find his feathers!"
+      "watch": "Buddy, will you help us find all ten feathers? Say yes!"
      }
     ]
    ]
@@ -549,7 +555,7 @@
    "steps": [
     [
      "m",
-     "Oh! This feather is {mixSrc}. I want a brand new color!"
+     "Oh! This feather is {mixSrc}, but I want it {mixC}!"
     ],
     [
      "a",
