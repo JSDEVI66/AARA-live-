@@ -49,7 +49,7 @@ const PIP_NT={neutral:'neutral',talk:'talk',blink:'blink',happy:'happy',think:'t
 ['neutral','talk','blink','happy','think','explain'].forEach(p=>{const i=new Image();i.src='art/friends/pip-'+p+'-nt.webp'});
 function pipTail(on){const m=$('#mayil');if(!m)return;m.querySelectorAll('image.fpose').forEach(i=>{const p=i.dataset.p;if(!i.dataset.o)i.dataset.o=i.getAttribute('href');
  i.setAttribute('href',on?i.dataset.o:`art/friends/pip-${PIP_NT[p]||'neutral'}-nt.webp`)})}
-async function actSneeze(){const m=$('#mayil');if(!m)return;const r=m.getBoundingClientRect(),st=$('#stage').getBoundingClientRect();
+async function actSneeze(){const m=$('#mayil');if(!m)return;m.animate([{translate:'0 0',scale:'1'},{translate:'0 -2%',scale:'1.04',offset:.5},{translate:'0 -3%',scale:'1.06'}],{duration:480,easing:'ease-out'});await sleep(480);const r=m.getBoundingClientRect(),st=$('#stage').getBoundingClientRect();
  sfx('whoosh');m.animate([{translate:'0 0'},{translate:'-8px -2%',offset:.15},{translate:'10px 0',offset:.3},{translate:'-6px 0',offset:.5},{translate:'0 0'}],{duration:700,easing:'ease-out'});
  const box=document.createElement('div');box.id='sneezeF';box.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden';$('#stage').appendChild(box);
  const cx=r.left-st.left+r.width*.5,cy=r.top-st.top+r.height*.62;
@@ -70,7 +70,8 @@ Object.assign(STAGE_ACTS,{sneeze:actSneeze,tailon:actTailOn,patch:actPatch,patch
 (()=>{const _sfx=sfx;sfx=function(name){
  if(name!=='sneeze')return _sfx.apply(this,arguments);
  try{const A=actx=actx||new (window.AudioContext||window.webkitAudioContext)(),t=A.currentTime+.02,out=A.createGain();out.gain.value=.6;out.connect(A.destination);
-  const o=A.createOscillator(),g=A.createGain();o.type='triangle';o.frequency.setValueAtTime(380,t);o.frequency.exponentialRampToValueAtTime(900,t+.35);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.12);g.gain.exponentialRampToValueAtTime(.0001,t+.4);o.connect(g).connect(out);o.start(t);o.stop(t+.45);
+  [0,.22].forEach((d,i)=>{const o=A.createOscillator(),g=A.createGain(),fl=A.createBiquadFilter();o.type='sawtooth';fl.type='bandpass';fl.frequency.value=900;fl.Q.value=2;o.frequency.setValueAtTime(330+i*60,t+d);o.frequency.exponentialRampToValueAtTime(520+i*120,t+d+.2);g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.12,t+d+.08);g.gain.exponentialRampToValueAtTime(.0001,t+d+.21);o.connect(fl).connect(g).connect(out);o.start(t+d);o.stop(t+d+.25)});
+  {const o=A.createOscillator(),g=A.createGain(),fl=A.createBiquadFilter();o.type='sawtooth';fl.type='lowpass';fl.frequency.value=900;o.frequency.setValueAtTime(420,t+.46);o.frequency.exponentialRampToValueAtTime(190,t+.9);g.gain.setValueAtTime(.0001,t+.46);g.gain.exponentialRampToValueAtTime(.2,t+.5);g.gain.exponentialRampToValueAtTime(.0001,t+.9);o.connect(fl).connect(g).connect(out);o.start(t+.46);o.stop(t+.95)}
   const nb=A.createBuffer(1,A.sampleRate*1.2,A.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
   const s=A.createBufferSource(),f=A.createBiquadFilter(),gn=A.createGain();s.buffer=nb;f.type='bandpass';f.Q.value=.8;f.frequency.setValueAtTime(2600,t+.42);f.frequency.exponentialRampToValueAtTime(500,t+1.0);
   gn.gain.setValueAtTime(.0001,t+.4);gn.gain.exponentialRampToValueAtTime(.9,t+.46);gn.gain.exponentialRampToValueAtTime(.0001,t+1.1);s.connect(f).connect(gn).connect(out);s.start(t+.4);s.stop(t+1.2)}catch(e){}
