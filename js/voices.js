@@ -27,12 +27,12 @@ say=async function(who,text){
  const sents=t=>t.split(/(?<=[.!?])\s+/).map(x=>x.trim()).flatMap(chop).filter(x=>/[A-Za-z0-9]/.test(x));
  for(const p of parts){const t=p.t||p.praise;if(!t)continue;p.clips=C[fnv(t)]?[t]:sents(t).every(x=>C[fnv(x)])?sents(t):null}
  if(parts.some(p=>(p.t||p.praise)&&!p.clips))return _say9(who,raw);
- const pr=parts.filter(p=>p.praise).map(p=>p.praise);let pi=0;const full=raw.replace(/\{praise\}/g,()=>pr[pi++]||'').replace(/(^|[.!?]\s+)\{name\}/g,(m,p)=>p+nm().charAt(0).toUpperCase()+nm().slice(1)).replace(/\{name\}/g,nm()).replace(/(^|[.!?]\s+)([a-z])/g,(m,p,c)=>p+c.toUpperCase());
+ const pr=parts.filter(p=>p.praise).map(p=>p.praise);let pi=0;const full=(self.__watch?raw.replace(/\{name\}[,!]?\s*/g,'').replace(/\s+([!?.,])/g,'$1'):raw).replace(/\{praise\}/g,()=>pr[pi++]||'').replace(/(^|[.!?]\s+)\{name\}/g,(m,p)=>p+nm().charAt(0).toUpperCase()+nm().slice(1)).replace(/\{name\}/g,nm()).replace(/(^|[.!?]\s+)([a-z])/g,(m,p,c)=>p+c.toUpperCase());
  do{await gate();interrupted=false;
   $('#cap').innerHTML=`<span class="who">${(who==='g'?((SIDE[($('#guest')||{dataset:{}}).dataset.k]||{}).name||'Friend'):who==='m'?SK.name:'Aara')}:</span> ${esc(full)}`;
   const el=(who==='g'?$('#guest'):who==='m'?$('#mayil'):$('#aara'));el.classList.add('talk');if(who==='g')gPose('talk');
   for(const p of parts){if(interrupted||quit)break;
-   if(p.name){const fk=C[fnv('friend')];if(fk&&nm()==='friend')await playClip(`audio/${k}/${fnv('friend')}.mp3`);else await speakName(nm(),who)}else for(const c of p.clips){if(interrupted||quit)break;await playClip(`audio/${k}/${fnv(c)}.mp3`)}}
+   if(p.name&&self.__watch)continue;if(p.name){const fk=C[fnv('friend')];if(fk&&nm()==='friend')await playClip(`audio/${k}/${fnv('friend')}.mp3`);else await speakName(nm(),who)}else for(const c of p.clips){if(interrupted||quit)break;await playClip(`audio/${k}/${fnv(c)}.mp3`)}}
   el.classList.remove('talk');if(who==='g')gPose('happy');
  }while(interrupted);
  await sleep(250);
