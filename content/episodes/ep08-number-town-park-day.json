@@ -14,56 +14,134 @@
   "dance": "Number Town dance! Bounce like the numbers, wiggle side to side, and wave your arms up high!"
  },
  "level": {
-  "goal": 10,
+  "goal": 8,
   "choices": 3,
   "wait": 9000
  },
  "nodes": [
   {
-   "id": "hook",
+   "id": "intro",
    "skill": null,
    "scene": "tree",
    "show": [],
    "steps": [
     [
      "act",
-     "hold"
+     "bg",
+     "town"
     ],
     [
      "act",
-     "roadon"
-    ],
-    [
-     "act",
-     "carstart"
+     "hi"
     ],
     [
      "a",
-     "Oh! A red car is coming! Let's keep our friends safe."
+     "Have you heard of Number Town?"
+    ],
+    [
+     "act",
+     "zoomin"
+    ],
+    [
+     "a",
+     "Numbers live here as families. Come, let's meet them!"
+    ],
+    [
+     "enter"
+    ],
+    [
+     "m",
+     "Hi! I'm Pip, the gold star keeper. Let's collect lots of stars!"
     ],
     [
      "choose",
      {
-      "key": "hook",
-      "watch": "Watch! The car is coming, so Aara says STOP!",
+      "key": "peek",
       "prompt": [
-       "What do we do, {name}? Tap STOP!",
-       "A car is coming! Tap STOP, {name}!"
+       "{name}, tap the Number Town sign!",
+       "Tap the sign, {name}!"
       ],
       "opts": [
        {
-        "id": "stop",
-        "pic": "pwait",
-        "lab": "STOP",
+        "id": "sign",
+        "pic": "psign",
+        "lab": "Sign",
         "words": [
-         "stop",
-         "wait",
-         "no"
+         "sign",
+         "number town",
+         "town"
         ],
         "then": [
          [
           "a",
-          "Great job, {name}! One gold star!"
+          "Welcome to Number Town!"
+         ]
+        ]
+       },
+       {
+        "id": "house",
+        "pic": "phouse",
+        "lab": "House",
+        "words": [
+         "house",
+         "home"
+        ],
+        "then": [
+         [
+          "a",
+          "Good try! That's a house. The big sign says Number Town!"
+         ]
+        ]
+       }
+      ],
+      "watch": "Watch, Buddy! The sign says Number Town!"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "one",
+   "skill": null,
+   "scene": "tree",
+   "show": [
+    1
+   ],
+   "steps": [
+    [
+     "act",
+     "bg",
+     "h1"
+    ],
+    [
+     "a",
+     "This is One!"
+    ],
+    [
+     "n",
+     1,
+     "Hi! I'm One, the littlest!"
+    ],
+    [
+     "choose",
+     {
+      "key": "one",
+      "prompt": [
+       "{name}, tap One to wave hello!",
+       "Tap One, {name}!"
+      ],
+      "opts": [
+       {
+        "id": "one",
+        "pic": "nt1",
+        "lab": "One",
+        "words": [
+         "one",
+         "1"
+        ],
+        "then": [
+         [
+          "a",
+          "Yes! Hi, One!"
          ],
          [
           "get",
@@ -72,18 +150,17 @@
         ]
        },
        {
-        "id": "go",
-        "pic": "pgo",
-        "lab": "Go",
+        "id": "three",
+        "pic": "nt3",
+        "lab": "Three",
         "words": [
-         "go",
-         "cross",
-         "yes"
+         "three",
+         "3"
         ],
         "then": [
          [
           "a",
-          "Oh, we stop when a car is coming! Good thinking! One gold star!"
+          "That's Three. One is the little pink one!"
          ],
          [
           "get",
@@ -91,56 +168,24 @@
          ]
         ]
        }
-      ]
+      ],
+      "watch": "Watch, Buddy! One waves hello!"
      }
-    ],
-    [
-     "act",
-     "roadoff"
-    ]
-   ]
-  },
-  {
-   "id": "hello",
-   "skill": null,
-   "scene": "tree",
-   "steps": [
-    [
-     "intro"
-    ],
-    [
-     "a",
-     "Hi, {name}! Look who came to play with us today!"
-    ],
-    [
-     "enter"
-    ],
-    [
-     "m",
-     "Hi, {name}! I'm Pip, the gold star keeper. Let's collect lots of stars!"
     ]
    ],
-   "show": [
-    1,
-    2,
-    3,
-    4,
-    5
-   ]
+   "showh": 84
   },
   {
-   "id": "meetkids",
+   "id": "two",
    "skill": null,
    "scene": "tree",
+   "show": [
+    2
+   ],
    "steps": [
     [
      "a",
-     "Let's say hello to each one."
-    ],
-    [
-     "n",
-     1,
-     "Hi! I'm One, the littlest!"
+     "And Two!"
     ],
     [
      "n",
@@ -153,8 +198,8 @@
       "key": "cap",
       "watch": "Watch! Which one does Two love best?",
       "prompt": [
-       "{name}, which one is Two's? Tap the blue cap!",
-       "Tap Two's blue cap, {name}!"
+       "{name}, which one is Two's? Tap it!",
+       "Tap Two's, {name}!"
       ],
       "opts": [
        {
@@ -169,11 +214,7 @@
         "then": [
          [
           "a",
-          "Yes! Two's blue cap!"
-         ],
-         [
-          "get",
-          1
+          "Yes! That one is Two's!"
          ]
         ]
        },
@@ -189,88 +230,87 @@
          [
           "a",
           "That's One's pink bow. Two has the blue cap!"
-         ],
-         [
-          "get",
-          1
          ]
         ]
        }
       ]
      }
+    ]
+   ],
+   "showh": 84
+  },
+  {
+   "id": "three",
+   "skill": null,
+   "scene": "tree",
+   "show": [
+    3
+   ],
+   "steps": [
+    [
+     "a",
+     "And Three!"
     ],
     [
      "n",
      3,
      "Hi there! I'm Three. I like my pony tails!"
+    ]
+   ],
+   "showh": 84
+  },
+  {
+   "id": "mom",
+   "skill": null,
+   "scene": "tree",
+   "show": [
+    7,
+    13
+   ],
+   "steps": [
+    [
+     "act",
+     "bg",
+     "h7"
     ],
     [
      "act",
-     "wavev"
+     "momwave"
     ],
     [
-     "move",
-     "Hello!",
-     "Wave to the number kids",
-     3,
-     "Wave hello to the kids!"
+     "a",
+     "Here live Mom Seven and Dad Thirteen."
+    ],
+    [
+     "n",
+     7,
+     "We have to go to work."
+    ],
+    [
+     "n",
+     13,
+     "Bye, kids! See you later."
     ],
     [
      "act",
      "xoff"
     ]
    ],
-   "show": [
-    1,
-    2,
-    3
-   ]
+   "showh": 84
   },
   {
-   "id": "parents",
-   "skill": null,
-   "scene": "tree",
-   "steps": [
-    [
-     "a",
-     "Mom Seven and Dad Thirteen have to go to work today."
-    ],
-    [
-     "n",
-     7,
-     "Oh dear! We have so much work today. And the kids want to play!"
-    ],
-    [
-     "n",
-     13,
-     "Who can take them to the park? I know! Let's ask the uncles next door!"
-    ],
-    [
-     "n",
-     7,
-     "Uncle Four, Uncle Five! Could you take the kids to the park today, please?"
-    ]
-   ],
-   "show": [
-    7,
-    1,
-    2,
-    3,
-    13
-   ]
-  },
-  {
-   "id": "meetfour",
+   "id": "unc4",
    "skill": null,
    "scene": "tree",
    "show": [
+    13,
     4
    ],
-   "showh": 84,
    "steps": [
     [
-     "sfx",
-     "ding"
+     "act",
+     "bg",
+     "h45"
     ],
     [
      "a",
@@ -278,23 +318,84 @@
     ],
     [
      "n",
+     13,
+     "Uncle Four, can you take the kids to the park?"
+    ],
+    [
+     "n",
      4,
      "Of course! We would love to!"
+    ],
+    [
+     "choose",
+     {
+      "key": "hat",
+      "prompt": [
+       "{name}, tap Uncle Four's hat!",
+       "Tap the hat, {name}!"
+      ],
+      "opts": [
+       {
+        "id": "hat",
+        "pic": "phat",
+        "lab": "Hat",
+        "words": [
+         "hat",
+         "brown hat"
+        ],
+        "then": [
+         [
+          "a",
+          "Yes! That's his hat!"
+         ],
+         [
+          "get",
+          1
+         ]
+        ]
+       },
+       {
+        "id": "glasses",
+        "pic": "pglasses",
+        "lab": "Glasses",
+        "words": [
+         "glasses"
+        ],
+        "then": [
+         [
+          "a",
+          "Those are glasses. Uncle Five wears them. Uncle Four has the hat!"
+         ],
+         [
+          "get",
+          1
+         ]
+        ]
+       }
+      ],
+      "watch": "Watch! Uncle Four tips his hat!"
+     }
     ]
-   ]
+   ],
+   "showh": 84
   },
   {
-   "id": "meetfive",
+   "id": "unc5",
    "skill": null,
    "scene": "tree",
    "show": [
+    13,
     5
    ],
-   "showh": 84,
    "steps": [
     [
      "a",
-     "And this is Uncle Five, with his round glasses. He loves to laugh."
+     "And this is Uncle Five. He loves to laugh."
+    ],
+    [
+     "n",
+     13,
+     "Uncle Five, you too?"
     ],
     [
      "n",
@@ -307,8 +408,8 @@
       "key": "glasses",
       "watch": "Watch! Which ones does Uncle Five wear?",
       "prompt": [
-       "{name}, tap Uncle Five's round glasses!",
-       "Which are Uncle Five's? Tap the round glasses, {name}!"
+       "{name}, tap what Uncle Five wears on his face!",
+       "Tap Uncle Five's, {name}!"
       ],
       "opts": [
        {
@@ -322,11 +423,7 @@
         "then": [
          [
           "a",
-          "Yes! Uncle Five's round glasses!"
-         ],
-         [
-          "get",
-          1
+          "Yes! Round glasses!"
          ]
         ]
        },
@@ -342,6 +439,111 @@
          [
           "a",
           "That's Uncle Four's brown hat. Uncle Five has round glasses!"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   ],
+   "showh": 84
+  },
+  {
+   "id": "walk",
+   "skill": null,
+   "scene": "tree",
+   "show": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "steps": [
+    [
+     "act",
+     "bg",
+     "walk"
+    ],
+    [
+     "a",
+     "Uncle Four takes the kids to the park!"
+    ],
+    [
+     "act",
+     "walk4"
+    ],
+    [
+     "n",
+     4,
+     "Hold hands. We walk together."
+    ],
+    [
+     "act",
+     "xoff"
+    ]
+   ],
+   "showh": 72
+  },
+  {
+   "id": "corner",
+   "skill": null,
+   "scene": "tree",
+   "show": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "steps": [
+    [
+     "act",
+     "bg",
+     "xw0"
+    ],
+    [
+     "n",
+     4,
+     "Stop. This is a crosswalk."
+    ],
+    [
+     "choose",
+     {
+      "key": "stop",
+      "prompt": [
+       "{name}, tap the STOP sign!",
+       "Tap STOP, {name}!"
+      ],
+      "opts": [
+       {
+        "id": "stop",
+        "pic": "pwait",
+        "lab": "STOP",
+        "words": [
+         "stop",
+         "wait"
+        ],
+        "then": [
+         [
+          "a",
+          "Yes! At the corner, we stop first."
+         ],
+         [
+          "get",
+          1
+         ]
+        ]
+       },
+       {
+        "id": "go",
+        "pic": "pgo",
+        "lab": "Go",
+        "words": [
+         "go"
+        ],
+        "then": [
+         [
+          "a",
+          "That's the go sign. At the corner, we stop first!"
          ],
          [
           "get",
@@ -349,58 +551,9 @@
          ]
         ]
        }
-      ]
+      ],
+      "watch": "Watch, Buddy! We stop at the corner."
      }
-    ]
-   ]
-  },
-  {
-   "id": "meetgo",
-   "skill": null,
-   "scene": "tree",
-   "show": [
-    13,
-    4,
-    5
-   ],
-   "showh": 72,
-   "steps": [
-    [
-     "n",
-     13,
-     "Thank you, uncles! Have fun, kids. Be good!"
-    ]
-   ]
-  },
-  {
-   "id": "walk",
-   "skill": null,
-   "scene": "tree",
-   "steps": [
-    [
-     "a",
-     "The kids and the uncles are going to the park!"
-    ],
-    [
-     "act",
-     "roadon"
-    ],
-    [
-     "act",
-     "walkon"
-    ],
-    [
-     "a",
-     "Everyone holds hands. The uncles walk on the outside, and the little ones stay in the middle."
-    ],
-    [
-     "n",
-     4,
-     "Hold hands, everybody. Safe walking!"
-    ],
-    [
-     "act",
-     "xoff"
     ],
     [
      "a",
@@ -448,18 +601,19 @@
     ],
     [
      "act",
-     "carpass"
+     "xcarstart"
     ],
     [
-     "a",
-     "Look! A car is coming!"
+     "n",
+     4,
+     "Here comes a car. We wait."
     ],
     [
      "choose",
      {
       "key": "roadsafe",
       "prompt": [
-       "{name}, a car is coming. Is it safe to cross, or should we wait?",
+       "{name}, is it safe to cross now, or should we wait?",
        "Safe to cross, {name}? Or wait?"
       ],
       "opts": [
@@ -476,7 +630,7 @@
         "then": [
          [
           "a",
-          "That's right! We wait for the car to go by. Then we look left, then right, then left again."
+          "That's right! We wait for the car to go by."
          ],
          [
           "get",
@@ -511,97 +665,141 @@
     ],
     [
      "act",
-     "carpass2"
-    ],
-    [
-     "act",
      "pipfly"
     ],
     [
      "m",
-     "I flew up high and checked the whole road and the park. No cars! All clear!"
+     "I will check up high!"
+    ],
+    [
+     "m",
+     "All clear! The walk sign says go."
     ],
     [
      "act",
      "pipland"
     ],
     [
-     "a",
-     "The road is clear. We cross on the crosswalk, and we wait for the walk signal. Now it says go!"
+     "act",
+     "bg",
+     "xw1"
+    ],
+    [
+     "n",
+     4,
+     "Hold hands. We cross now."
     ],
     [
      "act",
-     "signalgo"
+     "walk4"
     ],
     [
      "act",
-     "walkon"
-    ],
+     "xoff"
+    ]
+   ],
+   "showh": 72
+  },
+  {
+   "id": "park",
+   "skill": null,
+   "scene": "tree",
+   "show": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "steps": [
     [
-     "m",
-     "We're at the park! I see swings and a slide!"
+     "act",
+     "bgoff"
     ],
     [
      "act",
      "xoff"
     ],
     [
-     "act",
-     "roadoff"
+     "a",
+     "We are at the park!"
+    ],
+    [
+     "choose",
+     {
+      "key": "gate",
+      "prompt": [
+       "{name}, tap the park gate!",
+       "Tap the gate, {name}!"
+      ],
+      "opts": [
+       {
+        "id": "gate",
+        "pic": "pgate",
+        "lab": "Gate",
+        "words": [
+         "gate",
+         "arch"
+        ],
+        "then": [
+         [
+          "a",
+          "Yes! The park gate is open. Let's play!"
+         ],
+         [
+          "get",
+          1
+         ]
+        ]
+       },
+       {
+        "id": "house",
+        "pic": "phouse",
+        "lab": "House",
+        "words": [
+         "house"
+        ],
+        "then": [
+         [
+          "a",
+          "That's a house. The park gate is the big arch!"
+         ],
+         [
+          "get",
+          1
+         ]
+        ]
+       }
+      ],
+      "watch": "Watch! Here is the way in."
+     }
     ]
    ],
+   "showh": 72
+  },
+  {
+   "id": "run",
+   "skill": null,
+   "scene": "tree",
    "show": [
-    4,
-    1,
-    3,
-    2,
-    5
-   ]
-  },
-  {
-   "id": "swing",
-   "skill": null,
-   "scene": "tree",
-   "steps": [
-    [
-     "act",
-     "swingson"
-    ],
-    [
-     "a",
-     "One and Three are on the swings, and the uncles watch."
-    ],
-    [
-     "m",
-     "Push, push! Up high!"
-    ],
-    [
-     "a",
-     "On the swings, we hold on tight. And we wait until the swing stops before we get off."
-    ]
+    2
    ],
-   "show": []
-  },
-  {
-   "id": "oops",
-   "skill": null,
-   "scene": "tree",
    "steps": [
     [
      "act",
-     "swingsoff"
+     "tworun"
     ],
     [
-     "sfx",
-     "whoosh"
-    ],
-    [
-     "a",
-     "Oh! Two was running fast... and he tripped. Bump! He scraped his knee."
+     "n",
+     2,
+     "I run fast!"
     ],
     [
      "act",
      "twohurt"
+    ],
+    [
+     "a",
+     "Oh! Two was running fast... and he tripped. Bump! He scraped his knee."
     ],
     [
      "n",
@@ -609,8 +807,9 @@
      "Ouch! My knee!"
     ],
     [
-     "a",
-     "That's why we look around before we run in the park. Slow feet are safe feet."
+     "n",
+     4,
+     "You can run in the park, but you have to be watchful."
     ],
     [
      "choose",
@@ -634,10 +833,6 @@
          [
           "a",
           "Yes! When we get hurt, we ask for help. Uncle Four calls the medical team."
-         ],
-         [
-          "get",
-          1
          ]
         ]
        },
@@ -654,10 +849,6 @@
          [
           "a",
           "Hiding a hurt is not a good idea. We always ask for help. Uncle Four calls the medical team."
-         ],
-         [
-          "get",
-          1
          ]
         ]
        }
@@ -667,43 +858,115 @@
     ],
     [
      "act",
-     "phone"
+     "unc4phone"
     ],
     [
-     "m",
-     "Ring, ring! Wait till you see who is in the van!"
+     "n",
+     4,
+     "I am calling them now."
+    ],
+    [
+     "act",
+     "unc4off"
     ]
    ],
-   "show": [
-    2,
-    4
-   ]
+   "showh": 84
   },
   {
-   "id": "medvan",
+   "id": "vanarr",
    "skill": null,
    "scene": "tree",
+   "show": [],
    "steps": [
     [
      "act",
      "vanin"
     ],
     [
-     "sfx",
-     "pop"
-    ],
-    [
      "a",
-     "Here comes Eight, never late! Eight brings the medical van to the park."
-    ],
-    [
-     "a",
-     "A medical van brings the medical team, helpers who look after people when they get hurt."
+     "Here comes Eight, never late!"
     ],
     [
      "n",
      8,
-     "Hello, Two! I'm Eight, the medical van driver. Don't worry. Nine and Ten are here to help you."
+     "Hello! I am Eight. I drive this van."
+    ],
+    [
+     "choose",
+     {
+      "key": "vanstop",
+      "prompt": [
+       "{name}, tap the medical van!",
+       "Tap the van, {name}!"
+      ],
+      "opts": [
+       {
+        "id": "van",
+        "pic": "pvan",
+        "lab": "Van",
+        "words": [
+         "van",
+         "medical van"
+        ],
+        "then": [
+         [
+          "a",
+          "Yes! Eight is here to help!"
+         ],
+         [
+          "get",
+          1
+         ]
+        ]
+       },
+       {
+        "id": "house",
+        "pic": "phouse",
+        "lab": "House",
+        "words": [
+         "house"
+        ],
+        "then": [
+         [
+          "a",
+          "That's a house. The van came to help Two!"
+         ],
+         [
+          "get",
+          1
+         ]
+        ]
+       }
+      ],
+      "watch": "Watch, Buddy! The van stops right here."
+     }
+    ],
+    [
+     "a",
+     "A medical van brings the medical team, helpers who look after people when they get hurt."
+    ]
+   ],
+   "showh": 62
+  },
+  {
+   "id": "inside",
+   "skill": null,
+   "scene": "tree",
+   "show": [],
+   "steps": [
+    [
+     "act",
+     "vanon"
+    ],
+    [
+     "n",
+     9,
+     "Hello, Two. Let me look at your knee. It's a small scrape."
+    ],
+    [
+     "n",
+     9,
+     "I'm checking if it needs more help. Good news. It only needs a clean and a bandage."
     ],
     [
      "choose",
@@ -726,11 +989,7 @@
         "then": [
          [
           "a",
-          "Yes! The doctor checks the hurt first, to see what help is needed."
-         ],
-         [
-          "get",
-          1
+          "Yes! The doctor looks first, to see what help is needed."
          ]
         ]
        },
@@ -747,64 +1006,27 @@
          [
           "a",
           "Good try! The doctor checks the hurt first, and then the nurse helps too. They are a team."
-         ],
-         [
-          "get",
-          1
          ]
         ]
        }
       ],
       "watch": "Watch! The doctor checks the hurt first."
      }
-    ]
-   ],
-   "show": [
-    2
-   ],
-   "showh": 62
-  },
-  {
-   "id": "doctor",
-   "skill": null,
-   "scene": "tree",
-   "steps": [
-    [
-     "act",
-     "kneelon"
     ],
     [
      "a",
-     "Doctor Nine steps out of the medical van, right here in the park."
-    ],
-    [
-     "n",
-     9,
-     "Hello, Two. Let me look at your knee. It's a small scrape."
-    ],
-    [
-     "n",
-     9,
-     "I'm checking if it needs more help. Good news. It only needs a clean and a bandage."
-    ],
-    [
-     "a",
-     "Nurse Ten helps too."
-    ],
-    [
-     "act",
-     "nursein"
+     "The nurse helps too."
     ],
     [
      "n",
      10,
-     "I'll clean it with a soft wipe, Two."
+     "I'll clean it, Two."
     ],
     [
      "choose",
      {
       "key": "wipe",
-      "watch": "Watch! Nurse Ten cleans it with a soft wipe.",
+      "watch": "Watch! Nurse Ten uses a soft wipe.",
       "prompt": [
        "{name}, what cleans the scrape? Tap the soft wipe!",
        "Tap the soft wipe, {name}!"
@@ -821,11 +1043,7 @@
         "then": [
          [
           "a",
-          "Yes! A soft wipe cleans the scrape."
-         ],
-         [
-          "get",
-          1
+          "Yes! Clean and gentle."
          ]
         ]
        },
@@ -840,10 +1058,6 @@
          [
           "a",
           "A balloon can't clean a scrape. Nurse Ten uses a soft wipe!"
-         ],
-         [
-          "get",
-          1
          ]
         ]
        }
@@ -859,7 +1073,7 @@
      "choose",
      {
       "key": "band",
-      "watch": "Watch! Nurse Ten puts on the star bandage.",
+      "watch": "Watch! A star bandage goes on.",
       "prompt": [
        "{name}, tap the star bandage!",
        "Which one helps Two? Tap the star bandage, {name}!"
@@ -877,11 +1091,7 @@
         "then": [
          [
           "a",
-          "Yes! The star bandage! There!"
-         ],
-         [
-          "get",
-          1
+          "Yes! There! All better!"
          ]
         ]
        },
@@ -897,10 +1107,6 @@
          [
           "a",
           "Ice pops are for later! Nurse Ten puts on the star bandage."
-         ],
-         [
-          "get",
-          1
          ]
         ]
        }
@@ -909,7 +1115,7 @@
     ],
     [
      "act",
-     "kneelband"
+     "vanband"
     ],
     [
      "n",
@@ -926,14 +1132,13 @@
      2,
      "Thank you, Nurse Ten and Doctor Nine! It doesn't hurt anymore!"
     ]
-   ],
-   "show": [],
-   "showh": 62
+   ]
   },
   {
    "id": "brave",
    "skill": null,
    "scene": "tree",
+   "show": null,
    "steps": [
     [
      "act",
@@ -953,6 +1158,10 @@
     ],
     [
      "act",
+     "twoband"
+    ],
+    [
+     "act",
      "twosit"
     ],
     [
@@ -962,7 +1171,7 @@
     [
      "n",
      5,
-     "Who wants ice pops? Let me call Eleven!"
+     "Eleven is bringing ice pops!"
     ]
    ]
   },
@@ -970,30 +1179,92 @@
    "id": "icepops",
    "skill": null,
    "scene": "tree",
+   "show": [
+    11
+   ],
    "steps": [
+    [
+     "act",
+     "boardr"
+    ],
     [
      "sfx",
      "ding"
     ],
     [
      "a",
-     "Eleven's here, give a cheer! Eleven is the delivery helper, with a box of ice pops!"
+     "Eleven's here, give a cheer! Eleven is the delivery helper!"
     ],
     [
      "n",
      11,
      "Delivery for Number Town! Ice pops, nice and cold!"
+    ],
+    [
+     "choose",
+     {
+      "key": "cart",
+      "prompt": [
+       "{name}, tap the ice pops!",
+       "Tap the ice pops, {name}!"
+      ],
+      "opts": [
+       {
+        "id": "pops",
+        "pic": "ppop",
+        "lab": "Ice pops",
+        "words": [
+         "ice pops",
+         "ice pop",
+         "pops"
+        ],
+        "then": [
+         [
+          "a",
+          "Yes! The ice pops!"
+         ],
+         [
+          "get",
+          1
+         ]
+        ]
+       },
+       {
+        "id": "van",
+        "pic": "pvan",
+        "lab": "Van",
+        "words": [
+         "van"
+        ],
+        "then": [
+         [
+          "a",
+          "That's the van. The ice pops are in Eleven's bag!"
+         ],
+         [
+          "get",
+          1
+         ]
+        ]
+       }
+      ],
+      "watch": "Watch! Look what Eleven has."
+     }
     ]
-   ],
-   "show": [
-    11
    ]
   },
   {
    "id": "popsout",
    "skill": null,
    "scene": "tree",
+   "show": [
+    11
+   ],
    "steps": [
+    [
+     "act",
+     "boardr"
+    ],
     [
      "act",
      "popson"
@@ -1016,17 +1287,13 @@
      "Yum! Cold and sweet! Gold star!"
     ]
    ],
-   "show": [
-    4,
-    5,
-    11
-   ],
    "showh": 58
   },
   {
    "id": "singalong",
    "skill": null,
    "scene": "tree",
+   "show": [],
    "steps": [
     [
      "sing",
@@ -1046,27 +1313,22 @@
     [
      "m",
      "Great singing, Number Town!"
-    ],
-    [
-     "get",
-     1
     ]
-   ],
-   "show": [
-    4,
-    5,
-    8,
-    9,
-    10,
-    11
-   ],
-   "showh": 55
+   ]
   },
   {
    "id": "dance",
    "skill": null,
    "scene": "tree",
+   "show": [
+    1,
+    3
+   ],
    "steps": [
+    [
+     "act",
+     "boardr"
+    ],
     [
      "act",
      "dancepose"
@@ -1081,7 +1343,7 @@
     ],
     [
      "m",
-     "Dance with us, {name}! One, Three, and the uncles too!"
+     "Dance with us! One and Three are dancing too!"
     ],
     [
      "dance",
@@ -1094,20 +1356,14 @@
     ],
     [
      "a",
-     "What great dancing! My halo is shining as bright as ten stars!"
+     "Wow, what great dancing! My halo is shining so bright!"
     ],
     [
      "get",
      1
     ]
    ],
-   "show": [
-    1,
-    3,
-    4,
-    5
-   ],
-   "showh": 55
+   "showh": 62
   },
   {
    "id": "pickup",
@@ -1116,11 +1372,7 @@
    "show": [
     7,
     13,
-    1,
-    2,
-    3,
-    4,
-    5
+    2
    ],
    "steps": [
     [
@@ -1130,6 +1382,10 @@
     [
      "act",
      "popsoff"
+    ],
+    [
+     "act",
+     "twoband"
     ],
     [
      "a",
@@ -1142,14 +1398,23 @@
     ],
     [
      "n",
-     13,
-     "Two, what is that star on your knee?"
-    ],
-    [
-     "n",
      7,
-     "Oh dear! Did you get hurt?"
-    ],
+     "What happened to your knee, Two?"
+    ]
+   ],
+   "showh": 62
+  },
+  {
+   "id": "pickup2",
+   "skill": null,
+   "scene": "tree",
+   "show": [
+    4,
+    2,
+    1,
+    3
+   ],
+   "steps": [
     [
      "n",
      4,
@@ -1157,29 +1422,29 @@
     ],
     [
      "n",
-     5,
-     "Doctor Nine and Nurse Ten were so sweet to fix his leg. Two was very brave!"
+     4,
+     "Nine and Ten were so sweet to fix his leg. Two was very brave!"
     ],
     [
      "n",
      2,
      "It doesn't hurt anymore!"
-    ],
-    [
-     "n",
-     7,
-     "Thank you, uncles, and thank you, helpers! We are so proud of you, Two."
-    ],
-    [
-     "n",
-     7,
-     "Remember, Two, we can have fun at the park, but we play with care. No running too fast."
-    ],
-    [
-     "n",
-     2,
-     "OK, Mom! I'll be careful."
-    ],
+    ]
+   ],
+   "showh": 62
+  },
+  {
+   "id": "pickup3",
+   "skill": null,
+   "scene": "tree",
+   "show": [
+    7,
+    13,
+    1,
+    2,
+    3
+   ],
+   "steps": [
     [
      "n",
      13,
@@ -1192,10 +1457,23 @@
    "id": "bye",
    "skill": null,
    "scene": "tree",
+   "show": [
+    1,
+    2,
+    3
+   ],
    "steps": [
     [
      "a",
-     "What a day in Number Town, {name}! The park, the swings, a little bump, and our helpful medical team."
+     "We stopped, looked left, right, left, waited, and held hands."
+    ],
+    [
+     "a",
+     "The medical team helped Two."
+    ],
+    [
+     "a",
+     "We had ice pops, we sang, and we danced!"
     ],
     [
      "n",
@@ -1208,25 +1486,21 @@
     ],
     [
      "a",
-     "Big shout-out to the parents, for choosing Aara Live! Please subscribe and like!"
+     "Parents, practice looking left, right, left at your door!"
     ],
     [
      "a",
-     "Parents, try this at home: look left, right, left again, every time you cross the street!"
+     "Big shout-out to the parents, for choosing Aara Live! Please subscribe and like!"
     ],
     [
      "move",
      "High five!",
      "Give the screen a high five",
      3,
-     "Bye-bye, {name}! High five!"
+     "Bye-bye! High five!"
     ]
    ],
-   "show": [
-    1,
-    2,
-    3
-   ]
+   "showh": 62
   }
  ]
 }

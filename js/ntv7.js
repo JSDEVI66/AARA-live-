@@ -1,0 +1,33 @@
+/* Number Town v7: town opening, scene backgrounds, crosswalk with one red car, Two run/walk/bandage poses, van interior, Uncle Four on the phone */
+(()=>{
+const BG=n=>`<image href="art/nt/bg-${n}.webp" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>`;
+async function actBg(n){const g=inScene('tree','bgg',BG(n));if(g)g.animate([{opacity:0},{opacity:1}],{duration:450,fill:'backwards'})}
+async function actBgOff(){const g=document.getElementById('bgg');if(g)g.remove()}
+async function actZoomIn(){const g=document.getElementById('bgg');if(!g)return;g.style.transformOrigin='50% 60%';
+ const a=g.animate([{transform:'scale(1)'},{transform:'scale(2.6)'}],{duration:2600,easing:'ease-in',fill:'forwards'});await a.finished;await actBg('entr')}
+async function actXCar(){inScene('tree','carsg','');const h=document.getElementById('carsg');if(!h)return;sfx('beep');
+ const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=`<image href="art/nt/car-red.webp" x="0" y="452" width="340" height="177"/>`;h.appendChild(g);
+ const a=g.animate([{transform:'translateX(-380px)'},{transform:'translateX(1700px)'}],{duration:3800,easing:'linear',fill:'both'});await a.finished.catch(()=>{});g.remove()}
+async function actRun(){NTX[2]='run';ntRepaint();const b=document.getElementById('board');if(b)b.animate([{translate:'-30% 0'},{translate:'0 0'}],{duration:1500,easing:'ease-out'});sfx('whoosh')}
+async function actTwoBand(){NTX[2]='bnd';ntRepaint()}
+async function actUnc4Phone(){NTX[4]='p';ntRepaint();sfx('ding')}
+async function actUnc4Off(){delete NTX[4];ntRepaint()}
+async function actMomWave(){NTX[7]='v';ntRepaint()}
+async function actWalk4(){ntSetX('w',[1,2,3,4]);const b=document.getElementById('board');if(b)b.animate([{translate:'-24% 0'},{translate:'0 0'}],{duration:3400,easing:'ease-out'});sfx('pop')}
+const VANI=(two)=>`${BG('van')}${NTI('9',400,330,190,352)}${two}${NTI('10',1050,345,230,340)}`;
+async function actVanOn(){const b=document.getElementById('board');if(b)b.style.opacity='0';const v=document.getElementById('vang');if(v)v.remove();
+ const g=inScene('tree','kneelg',VANI(NTI('2h',590,160,243,330)));if(g)g.animate([{opacity:0},{opacity:1}],{duration:450,fill:'backwards'});sfx('pop')}
+async function actVanBand(){const g=document.getElementById('kneelg');if(!g)return;g.innerHTML=VANI(NTI('2sit',610,180,183,330));sfx('pop')}
+async function actBoardR(){const b=document.getElementById('board');if(b)b.style.translate='20% 0'}
+async function actHi(){await say('a',window.NTWATCH?'Hi Buddy! I am Aara. Nice to meet you! Today we visit Number Town!':'Hi {name}! I am Aara. Nice to meet you! Today we visit Number Town!')}
+Object.assign(STAGE_ACTS,{hi:actHi,boardr:actBoardR,bg:actBg,bgoff:actBgOff,zoomin:actZoomIn,xcar:actXCar,xcarstart:()=>{actXCar();},tworun:actRun,twoband:actTwoBand,unc4phone:actUnc4Phone,unc4off:actUnc4Off,momwave:actMomWave,walk4:actWalk4,vanon:actVanOn,vanband:actVanBand});
+/* cleanup: backgrounds and cars go away with the other scene props */
+const _rb=ntBoardReset;ntBoardReset=function(){_rb();const g=document.getElementById('bgg');if(g)g.remove();const c=document.getElementById('carsg');if(c)c.remove()};
+/* pictures for the new tap cards */
+Object.assign(PIC,{
+ psign:svgw('<rect x="8" y="30" width="84" height="40" rx="12" fill="#f4dcb0" stroke="#e8a33d" stroke-width="5"/><path d="M14 30 Q50 -4 86 30" stroke="#e8a33d" stroke-width="6" fill="none"/><text x="50" y="57" text-anchor="middle" font-size="17" font-weight="800" fill="#6a1b9a" font-family="Quicksand,sans-serif">TOWN</text>'),
+ phouse:svgw('<path d="M12 48 L50 14 L88 48Z" fill="#ec407a"/><rect x="22" y="48" width="56" height="42" fill="#fff3d6"/><rect x="42" y="60" width="16" height="30" rx="8" fill="#ec407a"/>'),
+ pgate:svgw('<path d="M14 92 V46 Q14 12 50 12 Q86 12 86 46 V92" fill="none" stroke="#e8a33d" stroke-width="12"/><circle cx="50" cy="12" r="7" fill="#ec407a"/>'),
+ pvan:svgw('<rect x="6" y="30" width="80" height="44" rx="10" fill="#fff" stroke="#26a69a" stroke-width="5"/><rect x="52" y="38" width="28" height="18" rx="4" fill="#bfe9f7"/><rect x="18" y="42" width="8" height="20" fill="#e53935"/><rect x="12" y="48" width="20" height="8" fill="#e53935"/><circle cx="26" cy="76" r="9" fill="#333"/><circle cx="68" cy="76" r="9" fill="#333"/>')
+});
+})();
