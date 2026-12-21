@@ -40,9 +40,9 @@ A.gateopen=async function(){const b=document.getElementById('gatebox'),p=documen
 /* ---------- glider: Aara hangs on the bars, Pip rides on top ---------- */
 A.glideon=async function(){const a=$('#aara'),m=$('#mayil');if(!a||!m)return;
  const look=(typeof artG!=='undefined'&&artG)||'girl';
- const ab=box(a),mb=box(m),gw=ab.sw*.5;
+ const ab=box(a),mb=box(m),gw=ab.sw*.4;
  const d=ov(`<div style="position:relative;width:100%"><img src="art/props/glider.webp" style="width:100%;display:block"><img src="art/props/hold-${look}.webp" style="position:absolute;left:23%;top:80%;width:30%"></div>`,`left:${ab.x-gw*.12}px;top:${ab.y-gw*.1}px;width:${gw}px`);
- d.id='glider21';a.style.visibility='hidden';
+ d.id='glider21';a.style.visibility='hidden';{const g0=box(d),need=mb.h*.55+10-g0.y;if(need>0)d.style.top=(parseFloat(d.style.top)+need)+'px'}
  d.animate([{opacity:0,transform:'translateY(-30px)'},{opacity:1,transform:'translateY(0)'}],{duration:500,fill:'forwards'});await slp(500);
  const gb=box(d);const tx=gb.x+gb.w*.46-(mb.x+mb.w/2),ty=gb.y-mb.h*.55-mb.y;
  m.animate([{translate:'0 0'},{translate:`${tx}px ${ty}px`}],{duration:600,easing:'ease-out',fill:'forwards'});await slp(650);
@@ -56,7 +56,7 @@ A.glideoff=async function(){const g=A._g;if(!g)return;const{d,a,m}=g;
  a.style.visibility='';a.style.translate='';m.getAnimations().forEach(x=>x.cancel());m.style.translate='';A._g=null};
 /* ---------- lily pads: both hop pad to pad ---------- */
 A.lilyon=async function(){const a=$('#aara'),m=$('#mayil');if(!a||!m)return;const s=$('#stage').getBoundingClientRect();
- const pad=x=>`<svg viewBox="0 0 120 60" style="position:absolute;left:${x}%;bottom:3%;width:11%"><ellipse cx="60" cy="38" rx="52" ry="18" fill="#2e9d4b" stroke="#1b6b34" stroke-width="3"/><path d="M60 38 L104 28" stroke="#1b6b34" stroke-width="4"/><circle cx="40" cy="30" r="8" fill="#ff8fb3"/></svg>`;
+ const pad=x=>`<svg viewBox="0 0 120 60" style="position:absolute;left:${x}%;bottom:15%;width:11%"><ellipse cx="60" cy="38" rx="52" ry="18" fill="#2e9d4b" stroke="#1b6b34" stroke-width="3"/><path d="M60 38 L104 28" stroke="#1b6b34" stroke-width="4"/><circle cx="40" cy="30" r="8" fill="#ff8fb3"/></svg>`;
  const d=ov(pad(34)+pad(48)+pad(62),'left:0;top:0;width:100%;height:100%');d.id='lily21';d.animate([{opacity:0},{opacity:1}],{duration:500,fill:'forwards'});await slp(600);
  const W=s.width*.12,hop=(el,k)=>el.animate([{translate:`${W*k}px 0`},{translate:`${W*(k+.5)}px -9%`,offset:.5},{translate:`${W*(k+1)}px 0`}],{duration:1000,easing:'ease-in-out',fill:'forwards'});
  A._l={d,a,m,W};for(let k=0;k<3;k++){hop(a,k);hop(m,k);sfx('pop');await slp(1100)}};
