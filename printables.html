@@ -16,8 +16,18 @@
 <h1>Free colouring sheets</h1>
 <div class="namebox"><b>✏️ Put your child's name on the characters!</b><label for="nm">Type a first name, up to 12 letters (optional)</label><input id="nm" maxlength="12" placeholder="e.g. Maya" autocomplete="off"><em id="cnt" style="font-style:normal;font-weight:700;font-size:13px;margin-left:8px">0/12</em><span>It shows on every character below. Then tap "Print with name". It stays in your browser: nothing is sent or saved.</span></div>
 <p>From Aara Live. For ages 3 to 4. Ask a Parent to print. No sign-up, no email.</p>
-<div class="row"><a class="btn" href="printables/number-town-colouring.pdf" download>⬇ Download all 12 pages (PDF)</a><a class="btn ghost" href="./?s=printables">▶ Play Aara Live</a></div>
+<div class="row"><a class="btn" href="printables/christmas/pip-christmas-pack-5-pages.pdf" download>🎄 Christmas pack (5 pages)</a><a class="btn" href="printables/number-town-colouring.pdf" download>⬇ Download all 12 pages (PDF)</a><a class="btn ghost" href="./?s=printables">▶ Play Aara Live</a></div>
 <p class="small">Inside: Number Town friends One to Ten, a count-and-draw page, one big page each for Pip, Aara (girl and boy), Bunny, Ziggy, Jumbo, Luna, Rusty and Tukku, plus Aara's two looks together.</p>
+<h2 id="christmas">🎄 Christmas pack (free download)</h2>
+<p>5 Christmas colouring pages with Pip. One PDF, or pick a page.</p>
+<div class="row"><a class="btn" href="printables/christmas/pip-christmas-pack-5-pages.pdf" download>⬇ Download the Christmas pack (5 pages, PDF)</a></div>
+<div class="pages">
+<div class="sheet"><img src="printables/christmas/xmas-01-pip-tree.webp" alt="Pip + the Christmas tree colouring page" loading="lazy"><div class="cap">1 · Pip + the Christmas tree</div><a class="dl" href="printables/christmas/xmas-01-pip-tree.pdf" download>⬇ Download this page</a></div>
+<div class="sheet"><img src="printables/christmas/xmas-02-pip-snowman.webp" alt="Pip + the snowman colouring page" loading="lazy"><div class="cap">2 · Pip + the snowman</div><a class="dl" href="printables/christmas/xmas-02-pip-snowman.pdf" download>⬇ Download this page</a></div>
+<div class="sheet"><img src="printables/christmas/xmas-03-pip-santa.webp" alt="Pip + Santa colouring page" loading="lazy"><div class="cap">3 · Pip + Santa</div><a class="dl" href="printables/christmas/xmas-03-pip-santa.pdf" download>⬇ Download this page</a></div>
+<div class="sheet"><img src="printables/christmas/xmas-04-pip-reindeer.webp" alt="Pip + the reindeer colouring page" loading="lazy"><div class="cap">4 · Pip + the reindeer</div><a class="dl" href="printables/christmas/xmas-04-pip-reindeer.pdf" download>⬇ Download this page</a></div>
+<div class="sheet"><img src="printables/christmas/xmas-05-pip-gingerbread.webp" alt="Pip + the gingerbread house colouring page" loading="lazy"><div class="cap">5 · Pip + the gingerbread house</div><a class="dl" href="printables/christmas/xmas-05-pip-gingerbread.pdf" download>⬇ Download this page</a></div>
+</div>
 <h2>All 12 pages</h2>
 <div class="pages">
 <div class="sheet"><img src="printables/page1.webp" alt="Page 1: Number Town friends One to Six" loading="lazy"><div class="cap">1 · Number Town friends</div><a class="dl" href="printables/pages/colouring-01-number-town-friends.pdf" download>⬇ Download this page</a></div>
@@ -47,5 +57,5 @@ document.querySelectorAll('.pbtn').forEach(b=>b.onclick=async()=>{const c=b.clos
 /* anonymous counts only (page views, downloads, prints per sheet): no name, no ID. Off if a parent switched stats off. */
 function pc(e,k){try{if(!/^https:/.test(location.protocol)||(JSON.parse(localStorage.getItem('aara.v1')||'{}').noStats))return;const s=(new URLSearchParams(location.search).get('s')||'').toLowerCase();const b=JSON.stringify({e,k,s});navigator.sendBeacon?navigator.sendBeacon('/api/pstat',new Blob([b],{type:'text/plain'})):fetch('/api/pstat',{method:'POST',body:b,keepalive:true})}catch(x){}}
 try{if(!sessionStorage.getItem('pv')){sessionStorage.setItem('pv','1');pc('view')}}catch(x){pc('view')}
-document.querySelectorAll('a[download]').forEach(a=>a.addEventListener('click',()=>{const m=(a.getAttribute('href')||'').match(/colouring-(\d\d)-/);pc('dl',m?m[1]:'all')}));
+document.querySelectorAll('a[download]').forEach(a=>a.addEventListener('click',()=>{const hr=a.getAttribute('href')||'';const x=hr.match(/xmas-(\d\d)-/);const m=hr.match(/colouring-(\d\d)-/);pc('dl',x?'x'+x[1]:/christmas-pack/.test(hr)?'xall':m?m[1]:'all')}));
 </script></body></html>

@@ -2,6 +2,9 @@
 
 Newest first. Every change gets a line here.
 
+## Dec 21 (Christmas pack)
+- Printables page: new "Christmas pack" section with 5 Pip Christmas colouring pages (tree, snowman, Santa, reindeer, gingerbread). Download all 5 as one PDF or one page at a time. Downloads are counted anonymously on the stats page.
+
 ## Dec 19 (game card picture)
 - Christmas Dinner card now shows the Christmas Party picture from the video instead of Luna.
 
