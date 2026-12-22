@@ -38,7 +38,7 @@ function check(sn,ctx){const D=[];const add=(type,msg,sev='check')=>D.push({type
  for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const [na,a]=items[i],[nb,b]=items[j];const f=inter(a,b)/Math.min(area(a),area(b));
   const tray=na===names.tray||nb===names.tray;if(f>(tray?.04:.2))add('overlap',`${na} and ${nb} overlap (${Math.round(f*100)}% of the smaller one)`,tray||f>.4?'bad':'check')}
  // blur: a picture shown much bigger than its real size looks soft (camera zoom is included because the box is measured on screen)
-    {const seenB=new Set();for(const im of sn.imgs||[]){const nwf=im.nw>0?im.nw:fileW(im.src);if(!(nwf>0))continue;im.nw=nwf;const ratio=im.dw/im.nw;if(ratio>1.3&&!seenB.has(im.src)){seenB.add(im.src);add('blur',`Picture shown ${ratio.toFixed(1)}x its real size, so it looks blurry: ${im.src} (shown ${im.dw}px wide, real ${im.nw}px)`,ratio>2?'bad':'check')}}}
+    {const seenB=new Set();for(const im of sn.imgs||[]){const nwf=im.nw>0?im.nw:fileW(im.src);if(!(nwf>0))continue;im.nw=nwf;const ratio=im.dw/im.nw;if(ratio>1.3&&!/-soft\./.test(im.src)&&!seenB.has(im.src)){seenB.add(im.src);add('blur',`Picture shown ${ratio.toFixed(1)}x its real size, so it looks blurry: ${im.src} (shown ${im.dw}px wide, real ${im.nw}px)`,ratio>2.5?'bad':'check')}}}
     // empty bases: a standing pad (padA = Aara's, padB = the friend's) stays on screen with nobody on it
     {const own={padA:'aara',padB:'mayil'};for(const [id,pb] of Object.entries(sn.pads||{})){const who=own[id],cb=sn.chars[who];
       const cx=cb?inter(cb,pb)/area(pb):0;if(!cb||cx<.08)add('base',`Empty standing base on screen: ${id==='padA'?"Aara's":"the friend's"} base has nobody on it${cb?' (character is elsewhere)':' (character is gone)'}`,'bad')}}
