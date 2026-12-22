@@ -9,6 +9,7 @@ Q.snap=()=>{
  try{if(!window.__VIDEO)document.getAnimations().forEach(a=>{if(a.constructor.name==='CSSAnimation')return;try{a.finish()}catch(e){}})}catch(e){}
  const o={t:T(),chars:{},props:[],text:{}};
  for(const id of['aara','mayil','guest']){const e=document.getElementById(id);if(e&&vis(e)&&!e.classList.contains('out')&&(id!=='guest'||e.classList.contains('in'))){const b=box(e);if(b[2]>4)o.chars[id]=b}}
+ o.pads={};for(const id of['padA','padB']){const e=document.getElementById(id);if(e&&vis(e)){const b=box(e);if(b[2]>20)o.pads[id]=b}}
  const tr=document.getElementById('tray');if(tr&&tr.children.length&&vis(tr)){const b=box(tr);if(b[2]>4)o.tray=b}
  const bd=document.getElementById('board');if(bd&&bd.children.length&&vis(bd)){o.board=box(bd)}
  const sc=document.getElementById('scene');
