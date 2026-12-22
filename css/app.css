@@ -425,6 +425,6 @@ body.meadow22 #stage.xhop .pad{opacity:0!important}
 @media(min-width:601px){#stage.listen #choices{bottom:23%;z-index:9}#stage.listen #choices.hi5{bottom:30%}}
 
 #pf{display:none}body.meadow22.pondon22 #pf{display:block}body.meadow22.pondon22.counting22 #pf{display:none}#pf image{animation:pfbob 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}#pf image+image{animation-delay:-1.3s}@keyframes pfbob{50%{translate:0 5px}}
-#board.onpond{top:60%!important;height:17%!important;width:46%!important}#board.onpond .fl{animation:pfbob 2.6s ease-in-out infinite}
+#board.onpond{top:62%!important;height:14%!important;width:52%!important}#board.onpond .fl{animation:pfbob 2.6s ease-in-out infinite}
 
 #pf{display:block!important}body.counting22 #pf{display:none!important}

@@ -82,7 +82,7 @@ A.fence=async function(){if(Q('#fence22'))return;for(let k=0;k<40&&!Q('#gatebox'
  const fh=r.height*.46,top=r.bottom-st.top-fh-r.height*.03,gl=r.left-st.left+r.width*.12,gr=r.right-st.left-r.width*.12;
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="46" height="100" viewBox="0 0 46 100"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#f0a24a"/><stop offset="1" stop-color="#d9822b"/></linearGradient></defs><path d="M6 96V16Q23 -2 40 16V96Z" fill="url(#g)" stroke="#b86a1f" stroke-width="2"/><circle cx="23" cy="34" r="2.6" fill="#8a4c14"/></svg>`;
  const rail=`<svg xmlns="http://www.w3.org/2000/svg" width="46" height="100" viewBox="0 0 46 100"><rect x="0" y="34" width="46" height="9" rx="3" fill="#c97424"/><rect x="0" y="68" width="46" height="9" rx="3" fill="#c97424"/></svg>`;
- const bg=`url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`,rg=`url("data:image/svg+xml;utf8,${encodeURIComponent(rail)}")`;
+ const bg=`url('data:image/svg+xml;utf8,${encodeURIComponent(svg).replace(/'/g,'%27')}')`,rg=`url('data:image/svg+xml;utf8,${encodeURIComponent(rail).replace(/'/g,'%27')}')`;
  const mk=(l,w)=>`<div style="position:absolute;left:${l}px;top:${top}px;width:${w}px;height:${fh}px;background:${rg} repeat-x left/46px 100%,${bg} repeat-x left/46px 100%;filter:drop-shadow(0 4px 4px #0004)"></div>`;
  const d=document.createElement('div');d.id='fence22';d.className='ov21';d.style.cssText='position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden';
  d.innerHTML=mk(0,gl)+mk(gr,st.width-gr);Q('#stage').appendChild(d);
