@@ -502,7 +502,7 @@
      "ask",
      {
       "prompt": [
-       "{name*}, which feather is white? Say white, or tap it!"
+       "{name*}, what color is the other feather? Tap it, or say its color!"
       ],
       "right": [
        "white",
@@ -573,7 +573,7 @@
        ]
       ],
       "tries": 2,
-      "watch": "Which feather is white? Let's look closely!"
+      "watch": "What color is the other feather? Let's look closely!"
      }
     ],
     [
@@ -592,7 +592,7 @@
    "steps": [
     [
      "m",
-     "Oh! This feather is {mixSrc}, but I want it {mixC}!"
+     "Oh! This feather is {mixSrc}. I want a brand new color!"
     ],
     [
      "a",
