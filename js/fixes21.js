@@ -32,7 +32,7 @@ A.paintfeather=async function(){const f=document.getElementById('mixfeather');if
  await slp(500);f.src=`art/friends/feather-${c}.webp`;sfx('chime');await slp(500)};
 /* ---------- gate: plate fades with a click, doors swing open ---------- */
 A.gateopen=async function(){const b=document.getElementById('gatebox'),p=document.getElementById('plate');if(!b)return;
- sfx('pop');if(p)p.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'});await slp(600);
+ sfx('pop');try{STAGE_ACTS.fpath&&STAGE_ACTS.fpath()}catch(e){}if(p)p.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'});await slp(600);
  const full=b.querySelector('.gfull');const mkH=(c,cp,o)=>{const i=document.createElement('img');i.src='art/props/gate.webp';i.alt='';i.className=c;i.style.cssText='position:absolute;inset:0;width:100%;height:100%;clip-path:'+cp+(o?';transform-origin:'+o:'');b.insertBefore(i,b.firstChild);return i};
  mkH('gpost gpl','inset(0 78% 0 0)');mkH('gpost gpr','inset(0 0 0 78%)');
  const l=mkH('gdoor gl','inset(0 50% 0 22%)','22% 50%'),r=mkH('gdoor gr','inset(0 22% 0 50%)','78% 50%');if(full)full.remove();

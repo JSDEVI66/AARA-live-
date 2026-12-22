@@ -428,3 +428,7 @@ body.meadow22 #stage.xhop .pad{opacity:0!important}
 #board.onpond{top:62%!important;height:14%!important;width:52%!important}#board.onpond .fl{animation:pfbob 2.6s ease-in-out infinite}
 
 #pf{display:block!important}body.counting22 #pf{display:none!important}
+
+body:has(#patch22) #patch0{display:none}
+
+@keyframes sway22{0%,100%{rotate:-3deg;translate:0 0}50%{rotate:3deg;translate:0 -1.5%}}#mayil.sway22{animation:sway22 .9s ease-in-out infinite;transform-origin:50% 100%}

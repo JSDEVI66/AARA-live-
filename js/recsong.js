@@ -8,12 +8,13 @@
  await gate();
  try{await a.play()}catch(e){return _sing(Object.assign({},o,{audio:null}))}
  const n=o.lines.length,tot=(isFinite(a.duration)&&a.duration>5?a.duration:44)*1000,half=tot/(n*2);
+ {const pm0=$('#mayil');if(pm0)pm0.classList.add('sway22')}
  for(let i=0;i<n;i++){
   if(i===2){const pm=$('#mayil');if(pm){pm.classList.add('spin');if(STAGE_ACTS.spinon)STAGE_ACTS.spinon('pip')}}
   m.style.display='block';m.innerHTML=`${esc(SK.name)} sings!<small>♪ ${esc(o.lines[i])} ♪</small>`;{const c=$('#cap');if(c)c.textContent='♪ '+o.lines[i]+' ♪'}await sleep(half);
   m.innerHTML=`Your turn!<small>♪ ${esc(o.lines[i])} ♪</small>`;$('#aara').classList.add('moving');await sleep(half);$('#aara').classList.remove('moving');
  }
- {const pm=$('#mayil');if(pm){pm.classList.remove('spin');if(STAGE_ACTS.spinoff)STAGE_ACTS.spinoff()}}{const c=$('#cap');if(c)c.textContent=''}
+ {const pm=$('#mayil');if(pm){pm.classList.remove('sway22');pm.classList.remove('spin');if(STAGE_ACTS.spinoff)STAGE_ACTS.spinoff()}}{const c=$('#cap');if(c)c.textContent=''}
  m.style.display='none';await Promise.race([done,sleep(2500)]);
  burst();sfx('chime');await say('a',"{praise} What a beautiful singer you are!");
 }})();

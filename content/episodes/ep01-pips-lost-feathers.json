@@ -37,7 +37,7 @@
     [
      "m",
      [
-      "Ah... ah..."
+      "Ah... ah... Achoo!"
      ]
     ],
     [
@@ -985,6 +985,20 @@
       "Wait, Aara! What's that shiny thing in your hair?",
       "Aara, look! There is something sparkly in your hair!"
      ]
+    ],
+    [
+     "act",
+     "tenon"
+    ],
+    [
+     "a",
+     [
+      "Oh! Something sparkly? Let me check!"
+     ]
+    ],
+    [
+     "act",
+     "tenoff"
     ],
     [
      "act",
