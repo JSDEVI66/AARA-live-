@@ -41,7 +41,7 @@ async function waitTap(c){
  else if(okList&&got!==null&&!right){hs.forEach((d,i)=>{if(okList.includes(i))d.classList.add('hint')})}
  if(got!==null){if(right){sfx('ding');try{burst()}catch(e){}}
   const fb=right?c.right:c.wrong;if(fb)await say('a',fb)}
- else if(c.choices&&c.pop)await sl(900);
+ else{if(c.choices&&c.pop)await sl(400);if(c.answer)await say('a',c.answer)}
  ask.innerHTML=''
 }
 async function doCue(c){

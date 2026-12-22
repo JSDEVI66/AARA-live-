@@ -11,7 +11,7 @@ const fnv=s=>{let h=0x811c9dc5;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imu
 const problems=[],notes=[];const bad=(p,m)=>problems.push(`[${p}] ${m}`);
 /* 1. static: cue lines have clips, cues sorted, rectangles sane */
 for(const g of ['girl','boy']){let idx=[];try{idx=JSON.parse(fs.readFileSync(`${ROOT}/audio/aara-${g}-v2/index.json`))}catch(e){}
- for(const c of EP.cues){for(const line of [c.line,c.help,c.right,c.wrong].filter(Boolean)){
+ for(const c of EP.cues){for(const line of [c.line,c.help,c.right,c.wrong,c.answer].filter(Boolean)){
    const parts=line.split(/(\{name\})/).filter(x=>x&&x!=='{name}').map(x=>x.trim()).filter(x=>/[A-Za-z0-9]/.test(x));
    for(const part of parts){const sents=part.split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(x=>/[A-Za-z0-9]/.test(x));
     const ok=idx.includes(fnv(part))&&fs.existsSync(`${ROOT}/audio/aara-${g}-v2/${fnv(part)}.mp3`)||sents.every(s=>idx.includes(fnv(s))&&fs.existsSync(`${ROOT}/audio/aara-${g}-v2/${fnv(s)}.mp3`));

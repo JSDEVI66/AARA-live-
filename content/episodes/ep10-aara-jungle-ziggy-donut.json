@@ -23,7 +23,7 @@
   {
    "id": "q1",
    "type": "ask",
-   "line": "How many donuts, {name}?",
+   "line": "How many donuts?",
    "help": "Tap the number!",
    "t": 22.6,
    "choices": [
@@ -43,12 +43,13 @@
     0.4
    ],
    "right": "Yes, one donut! Good job!",
-   "wrong": "Let's count together. One! One donut!"
+   "wrong": "Let's count together. One! One donut!",
+   "answer": "One donut!"
   },
   {
    "id": "q2",
    "type": "ask",
-   "line": "Which half is bigger? Tap it, {name}!",
+   "line": "Which half is bigger? Tap it!",
    "help": "Tap the bigger half!",
    "rects": [
     [
@@ -64,17 +65,18 @@
      0.7
     ]
    ],
-   "t": 62.0,
+   "t": 61.36,
    "ok": [
     0
    ],
    "right": "Yes! This half is bigger. Good job!",
-   "wrong": "Look! This half is bigger."
+   "wrong": "Look! This half is bigger.",
+   "answer": "This half is bigger."
   },
   {
    "id": "q3",
    "type": "ask",
-   "line": "Who ate the donut, {name}?",
+   "line": "Who ate the donut?",
    "help": "Tap Ziggy!",
    "rects": [
     [
@@ -84,19 +86,19 @@
      0.62
     ]
    ],
-   "t": 82.08
+   "t": 81.44
   },
   {
    "id": "sing",
    "type": "say",
-   "line": "Great singing, {name}!",
-   "t": 206.2
+   "line": "Great singing!",
+   "t": 201.36
   },
   {
    "id": "bye",
    "type": "say",
    "line": "See you soon, {name}!",
-   "t": 226.46
+   "t": 221.62
   }
  ]
 }
