@@ -88,6 +88,6 @@ A.fence=async function(){if(Q('#fence22'))return;for(let k=0;k<40&&!Q('#gatebox'
  d.innerHTML=mk(0,gl)+mk(gr,st.width-gr);Q('#stage').appendChild(d);
  const iv=setInterval(()=>{if(!Q('#gatebox')){const e=Q('#fence22');if(e)e.remove();clearInterval(iv)}},400)};
 A.slowbeat=async function(){await slp(1700)};
-A.countalong=async function(){if(!self.__watch)return;const n=(typeof V!=='undefined'&&V.n)||4;const els=[...document.querySelectorAll('#board .fl')];await slp(500);for(let i=1;i<=n;i++){const e=els[i-1];if(e)e.animate([{transform:'scale(1)'},{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:700});await say('a',cap(NUMW[i])+'!');await slp(850)}await slp(400)};
+A.countalong=async function(){if(!self.__watch)return;const n=(typeof V!=='undefined'&&V.n)||4;const els=[...document.querySelectorAll('#board .fl, #board > svg')];els.forEach(e=>{e.style.transition='opacity .25s,filter .25s';e.style.opacity='.35'});await slp(500);for(let i=1;i<=n;i++){const e=els[i-1];if(e){e.style.opacity='1';e.style.filter='drop-shadow(0 0 10px #fff) drop-shadow(0 0 18px #ffd257)';e.animate([{transform:'scale(1)'},{transform:'scale(1.4)'},{transform:'scale(1.1)'}],{duration:700,fill:'forwards'})}await say('a',cap(NUMW[i])+'!');await slp(850)}await slp(400);els.forEach(e=>{e.style.opacity='1';e.style.filter=''})};
 Object.assign(STAGE_ACTS,{slowbeat:A.slowbeat,countalong:A.countalong,fence:A.fence});
 })();
