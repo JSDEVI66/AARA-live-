@@ -15,18 +15,34 @@ function build(){
  $('#stage').appendChild(zs);vid=$('#zsvid');
 }
 const inRect=(e,r)=>{const b=$('#zsbox').getBoundingClientRect();const x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;return x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3]};
-/* wait for a tap inside one of the rectangles; hint after 6 s, go on after 14 s */
+/* wait for the child's answer. Two kinds of question:
+   c.choices  = number buttons (1 2 3 with dots), the right one has ok:true. c.pop = where the answer number pops up on the picture.
+   c.rects    = tap a part of the picture. c.ok = list of right rectangle numbers (leave out when every rectangle counts).
+   Right answer: ding + c.right line. Wrong answer: kind c.wrong line and the right answer is shown. No tap: help after 6 s, story goes on after 14 s. */
 async function waitTap(c){
  const ask=$('#zsask');ask.innerHTML='';
- const hs=(c.rects||[]).map(r=>{const d=document.createElement('div');d.className='zsh';d.style.cssText=`left:${r[0]*100}%;top:${r[1]*100}%;width:${(r[2]-r[0])*100}%;height:${(r[3]-r[1])*100}%`;ask.appendChild(d);return d});
- let tapped=false;
- const h=e=>{if(e.target.closest('#hud,#pausecard,#lidcard'))return;if((c.rects||[]).some(r=>inRect(e,r)))tapped=true};
+ const rects=c.rects||[],hs=rects.map(r=>{const d=document.createElement('div');d.className='zsh';d.style.cssText=`left:${r[0]*100}%;top:${r[1]*100}%;width:${(r[2]-r[0])*100}%;height:${(r[3]-r[1])*100}%`;ask.appendChild(d);return d});
+ let got=null;
+ let btns=[];
+ if(c.choices){const row=document.createElement('div');row.className='zsn';ask.appendChild(row);
+  c.choices.forEach((ch,i)=>{const b=document.createElement('button');b.className='zsb';b.type='button';
+   b.innerHTML=`<span class="zn">${ch.n}</span><span class="zd">${'<i></i>'.repeat(ch.n)}</span>`;
+   b.addEventListener('pointerdown',e=>{e.stopPropagation();if(got===null)got=i});row.appendChild(b);btns.push(b)})}
+ const h=e=>{if(c.choices||got!==null)return;if(e.target.closest('#hud,#pausecard,#lidcard'))return;const k=rects.findIndex(r=>inRect(e,r));if(k>=0)got=k};
  document.addEventListener('pointerdown',h,true);
- try{let t=0,said=0;while(!tapped){await chk();await sl(100);if(paused)continue;t+=100;
-   if(t>=6000&&!said){said=1;hs.forEach(d=>d.classList.add('hint'));if(c.help)await say('a',c.help)}
+ try{let t=0,said=0;while(got===null){await chk();await sl(100);if(paused)continue;t+=100;
+   if(t>=6000&&!said){said=1;hs.forEach(d=>d.classList.add('hint'));btns.forEach(b=>b.classList.add('hint'));if(c.help)await say('a',c.help)}
    if(t>=14000)break}}
- finally{document.removeEventListener('pointerdown',h,true);ask.innerHTML=''}
- if(tapped){sfx('ding');try{burst()}catch(e){}}
+ finally{document.removeEventListener('pointerdown',h,true)}
+ const okList=c.choices?c.choices.map((x,i)=>x.ok?i:-1).filter(i=>i>=0):(c.ok||null);
+ const right=got!==null&&(!okList||okList.includes(got));
+ if(c.choices){btns.forEach((b,i)=>{b.disabled=true;if(i===(got===null?-1:got))b.classList.add(right?'yes':'no');if(okList&&okList.includes(i)&&(got===null||!right))b.classList.add('yes')});
+  if(c.pop&&(c.choices.find(x=>x.ok)||{}).n){const p=document.createElement('div');p.className='zspop';p.textContent=c.choices.find(x=>x.ok).n;p.style.left=c.pop[0]*100+'%';p.style.top=c.pop[1]*100+'%';ask.appendChild(p)}}
+ else if(okList&&got!==null&&!right){hs.forEach((d,i)=>{if(okList.includes(i))d.classList.add('hint')})}
+ if(got!==null){if(right){sfx('ding');try{burst()}catch(e){}}
+  const fb=right?c.right:c.wrong;if(fb)await say('a',fb)}
+ else if(c.choices&&c.pop)await sl(900);
+ ask.innerHTML=''
 }
 async function doCue(c){
  await say('a',c.line);

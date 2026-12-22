@@ -11,13 +11,13 @@ const fnv=s=>{let h=0x811c9dc5;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imu
 const problems=[],notes=[];const bad=(p,m)=>problems.push(`[${p}] ${m}`);
 /* 1. static: cue lines have clips, cues sorted, rectangles sane */
 for(const g of ['girl','boy']){let idx=[];try{idx=JSON.parse(fs.readFileSync(`${ROOT}/audio/aara-${g}-v2/index.json`))}catch(e){}
- for(const c of EP.cues){for(const line of [c.line,c.help].filter(Boolean)){
+ for(const c of EP.cues){for(const line of [c.line,c.help,c.right,c.wrong].filter(Boolean)){
    const parts=line.split(/(\{name\})/).filter(x=>x&&x!=='{name}').map(x=>x.trim()).filter(x=>/[A-Za-z0-9]/.test(x));
    for(const part of parts){const sents=part.split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(x=>/[A-Za-z0-9]/.test(x));
     const ok=idx.includes(fnv(part))&&fs.existsSync(`${ROOT}/audio/aara-${g}-v2/${fnv(part)}.mp3`)||sents.every(s=>idx.includes(fnv(s))&&fs.existsSync(`${ROOT}/audio/aara-${g}-v2/${fnv(s)}.mp3`));
     if(!ok)bad('voice',`no recorded clip (${g}) for "${part}" in cue ${c.id}`)}}}}
 for(let i=1;i<EP.cues.length;i++)if(EP.cues[i].t<=EP.cues[i-1].t)bad('cues','cues not in time order');
-for(const c of EP.cues)if(c.type==='ask'){if(!c.rects||!c.rects.length)bad('cues',`${c.id} has no tap area`);for(const r of c.rects||[])if(!(r[0]>=0&&r[2]<=1&&r[1]>=0&&r[3]<=1&&r[2]>r[0]&&r[3]>r[1]))bad('cues',`${c.id} tap area outside the picture`);if(!c.help)bad('cues',`${c.id} has no help line`)}
+for(const c of EP.cues)if(c.type==='ask'){if((!c.rects||!c.rects.length)&&!(c.choices&&c.choices.some(x=>x.ok)))bad('cues',`${c.id} has no tap area`);if(c.choices&&(!c.right||!c.wrong))bad('cues',`${c.id} has number buttons but no right/wrong reply`);for(const r of c.rects||[])if(!(r[0]>=0&&r[2]<=1&&r[1]>=0&&r[3]<=1&&r[2]>r[0]&&r[3]>r[1]))bad('cues',`${c.id} tap area outside the picture`);if(!c.help)bad('cues',`${c.id} has no help line`)}
 if(!fs.existsSync(ROOT+'/'+EP.video))bad('video','video file missing: '+EP.video);
 else if(fs.statSync(ROOT+'/'+EP.video).size>24*1024*1024)bad('video','video is over 24 MB (Cloudflare Pages limit is 25 MB a file)');
 /* tiny static server (python-free) */
@@ -40,11 +40,11 @@ async function run(name,opt){
  const t0=Date.now();let asked=0,shots=0,done=false,paused=false,inAsk=false;
  for(let i=0;i<1500&&!done;i++){
   await p.waitForTimeout(200);
-  const st=await p.evaluate(()=>{const v=document.querySelector('#zsvid');return{vt:v?v.currentTime:-1,vp:v?v.paused:null,ve:v?v.ended:null,hs:[...document.querySelectorAll('.zsh')].map(e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}),body:document.body.innerText.slice(0,3000),cap:(document.querySelector('#cap')||{}).innerText||'',sum:document.querySelector('#summary').classList.contains('on')||document.querySelector('#home').classList.contains('on')}});
+  const st=await p.evaluate(()=>{const v=document.querySelector('#zsvid');return{vt:v?v.currentTime:-1,vp:v?v.paused:null,ve:v?v.ended:null,hs:[...document.querySelectorAll('.zsh,.zsb')].map(e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}),body:document.body.innerText.slice(0,3000),cap:(document.querySelector('#cap')||{}).innerText||'',sum:document.querySelector('#summary').classList.contains('on')||document.querySelector('#home').classList.contains('on')}});
   if(/undefined|\{name\}|NaN/.test(st.body))bad(name,'bad text on screen: '+st.cap);
   if(st.sum){done=true;break}
   if(st.hs.length&&!inAsk){inAsk=true;asked++;if(shots<8){shots++;await p.screenshot({path:`${OUT}/${name}-ask${asked}.png`})}
-    if(opt.tap){await p.waitForTimeout(700);await p.mouse.click(st.hs[0][0],st.hs[0][1])}}
+    if(opt.tap){await p.waitForTimeout(700);const pick=opt.wrong?st.hs[st.hs.length-1]:st.hs[0];await p.mouse.click(pick[0],pick[1])}}
   if(!st.hs.length)inAsk=false;
   if(opt.pauseAt&&!paused&&st.vt>opt.pauseAt){paused=true;await p.click('#pauseBtn');await p.waitForTimeout(500);
     const vp=await p.evaluate(()=>document.querySelector('#zsvid').paused);if(!vp)bad(name,'video kept playing after Pause');
@@ -57,7 +57,8 @@ async function run(name,opt){
  if(!opt.quit){const want=EP.cues.map(c=>c.line.replace('{name}','').trim());const order=said.filter(s=>EP.cues.some(c=>c.line===s));
   if(JSON.stringify(order.slice(0,EP.cues.length))!==JSON.stringify(EP.cues.map(c=>c.line)))bad(name,`cue lines said in the wrong order or missing: ${JSON.stringify(order)}`);
   if(!opt.tap&&!said.some(s=>EP.cues.some(c=>c.help===s)))bad(name,'no help line when nobody tapped');
-  if(opt.tap&&said.some(s=>EP.cues.some(c=>c.help===s)))bad(name,'help line said even though the child tapped');}
+  if(opt.tap&&said.some(s=>EP.cues.some(c=>c.help===s)))bad(name,'help line said even though the child tapped');
+  if(opt.tap)for(const id of ['q1','q2']){const c=EP.cues.find(x=>x.id===id),w=!!opt.wrong,want=w?c.wrong:c.right;if(want&&!said.includes(want))bad(name,`no ${w?'wrong':'right'}-answer reply for ${id}: "${want}"`)}}
  await p.screenshot({path:`${OUT}/${name}-end.png`});
  errs.slice(0,5).forEach(e=>bad(name,'console error: '+e));miss.slice(0,5).forEach(m=>bad(name,'file missing: '+m));
  notes.push(`${name}: ${((Date.now()-t0)/1000).toFixed(0)} s, asked ${asked}, said ${said.length} lines`);
@@ -66,6 +67,7 @@ async function run(name,opt){
 (async()=>{await new Promise(r=>srv.listen(8767,r));
  await run('tap',{tap:1});
  await run('notap',{noTapWait:1,g:'boy'});
+ await run('wrong-taps',{tap:1,wrong:1});
  await run('pause-continue',{tap:1,pauseAt:30});
  await run('pause-end',{pauseAt:30,quit:1});
  srv.close();
