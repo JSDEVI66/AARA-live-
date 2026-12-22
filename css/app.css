@@ -524,4 +524,4 @@ body:has(#patch22) #patch0{display:none}
 @media(min-width:900px){#eps.thumbs .epimg{width:64px;height:48px;border-radius:8px}#eps.thumbs .ek:has(.epimg){flex:none}}
 
 #board.onmix{left:24%!important;top:50%!important;width:52%!important;height:24%!important}
-#stage.nochars22 .pad,#stage.atback22 .pad{opacity:0!important;animation:none!important}
+#stage.nochars22 .pad,#stage.atback22 .pad,#stage.nopad22 .pad{opacity:0!important;animation:none!important}
