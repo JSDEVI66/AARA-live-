@@ -61,7 +61,7 @@ async function moveBreak(big,small,secs,line){
  if(line)await say('a',line);
  const m=$('#move');m.style.display='block';$('#aara').classList.add('moving');const _jk=/hop|jump|bounce|gallop|skip/i.test(String(big)+' '+String(small));if(_jk)$('#stage').classList.add('mjump');
  const _stopSnd=(typeof moveSound==='function'&&!/^dance/i.test(String(big)))?moveSound(big,secs):()=>{};
- try{for(let s=secs;s>0;s--){await gate();m.innerHTML=`${esc(big)}<small>${esc(small)} · ${s}</small>`;glow(Math.min(1,baseGlow()+.1+(secs-s)/secs*.4));await sleep(1000)}}finally{_stopSnd()}
+ try{for(let s=secs;s>0;s--){await gate();m.innerHTML=`${esc(big)}<small>${small?esc(small)+' · ':''}${s}</small>`;glow(Math.min(1,baseGlow()+.1+(secs-s)/secs*.4));await sleep(1000)}}finally{_stopSnd()}
  m.style.display='none';$('#aara').classList.remove('moving');$('#stage').classList.remove('mjump');burst();await sleep(400);
 }
 async function choose(c,node){

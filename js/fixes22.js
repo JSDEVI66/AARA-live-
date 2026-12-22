@@ -5,7 +5,7 @@
 (()=>{
 const slp=ms=>new Promise(r=>setTimeout(r,ms));
 const Q=s=>document.querySelector(s);
-const CAMS={sq:{o:'45% 27%',z:1.9}};
+const CAMS={sq:{o:'54% 38%',z:2.7}};
 const camEls=()=>['#scene','#aara','#mayil','#board','.ov21'].flatMap(s=>Array.from(document.querySelectorAll(s)));
 const A={};
 A.cam=async function(k){const c=CAMS[k||'sq'];if(!c)return;hideChars(true);camEls().forEach(e=>{e.style.transformOrigin=c.o;e.dataset.t22=e.style.transform||'';e.style.transform=(e.style.transform||'')+` scale(${c.z})`});await slp(250)};

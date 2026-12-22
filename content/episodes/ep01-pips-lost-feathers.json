@@ -659,7 +659,7 @@
     [
      "m",
      [
-      "It worked! I see the garden gate! My last feathers must be on the other side!"
+      "It worked! I see the garden gate! The rest of my feathers must be on the other side!"
      ]
     ]
    ]
@@ -709,10 +709,6 @@
        [
         "act",
         "shotoff"
-       ],
-       [
-        "get",
-        1
        ]
       ],
       "onWrong": [
@@ -739,10 +735,6 @@
        [
         "act",
         "shotoff"
-       ],
-       [
-        "get",
-        1
        ]
       ],
       "tries": 2,
@@ -759,7 +751,7 @@
     [
      "a",
      [
-      "Behind the gate is a pond! The last feathers are floating on it!"
+      "Behind the gate is a pond! The rest of Pip's feathers are floating on it!"
      ]
     ],
     [
@@ -826,7 +818,7 @@
          [
           "move",
           "Hop!",
-          "Hop from pad to pad",
+          "",
           6,
           "Lily pads! Hold my hand, Pip. Hop slow and careful. Hop, hop, hop!"
          ],
@@ -860,7 +852,7 @@
    "steps": [
     [
      "m",
-     "Before the last feathers, let's play my favorite game. Freeze dance! Move, and when Aara says freeze, be a statue!"
+     "Before we get the rest, let's play my favorite game. Freeze dance! Move, and when Aara says freeze, be a statue!"
     ],
     [
      "a",
@@ -907,8 +899,8 @@
     [
      "a",
      [
-      "Look, {name}! The last feathers are floating in the pond.",
-      "Look! The last feathers are floating in the pond!"
+      "Look, {name}! The rest of the feathers are floating in the pond.",
+      "Look! The rest of the feathers are floating in the pond!"
      ]
     ],
     [
