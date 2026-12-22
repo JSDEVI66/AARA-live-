@@ -3,6 +3,7 @@
 Newest first. Every change gets a line here.
 
 ## Dec 22 (links)
+- Pause now also freezes looping animations (Number Town dance). Press page: last old YouTube link fixed.
 - Every YouTube button now goes to the Aara Live YouTube channel, so it never goes stale. Press and teachers pages show the brand email aaralive.kids@gmail.com. Pause card z-index also set in app.css.
 
 ## Dec 22 (email wording)
