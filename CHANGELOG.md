@@ -2,6 +2,9 @@
 
 Newest first. Every change gets a line here.
 
+## Dec 22 (email wording)
+- Email box (last setup screen and Parents settings) now says why we ask: a short note when a new game or story is ready, nothing else, never shared, a link to stop in every note. Button reads "Tell me about new stories". Privacy page matches.
+
 ## Dec 22 (donut stickers)
 - Printables page: new free "Ziggy's donut stickers" sheet (12 stickers, PDF download). Downloads are counted anonymously.
 
