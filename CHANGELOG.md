@@ -2,6 +2,12 @@
 
 Newest first. Every change gets a line here.
 
+## Dec 22 (donut stickers)
+- Printables page: new free "Ziggy's donut stickers" sheet (12 stickers, PDF download). Downloads are counted anonymously.
+
+## Dec 21 (Christmas pack)
+- Printables page: new "Christmas pack" section with 5 Pip Christmas colouring pages (tree, snowman, Santa, reindeer, gingerbread). Download all 5 as one PDF or one page at a time. Downloads are counted anonymously on the stats page.
+
 ## Dec 19 (new home page)
 - End screen button now says "Play again for new learning" (games); the story says just "Play again".
 - Fix: in Number Town, after Pause the "Keep playing" and "End game" buttons did nothing, because the number board sat on top of them. The Paused card now sits on top in every game.
