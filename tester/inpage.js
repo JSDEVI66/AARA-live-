@@ -9,6 +9,8 @@ Q.snap=()=>{
  try{if(!window.__VIDEO)document.getAnimations().forEach(a=>{if(a.constructor.name==='CSSAnimation')return;try{a.finish()}catch(e){}})}catch(e){}
  const o={t:T(),chars:{},props:[],text:{}};
  for(const id of['aara','mayil','guest']){const e=document.getElementById(id);if(e&&vis(e)&&!e.classList.contains('out')&&(id!=='guest'||e.classList.contains('in'))){const b=box(e);if(b[2]>4)o.chars[id]=b}}
+ Q.nat=Q.nat||{};const nat=src=>{if(!(src in Q.nat)){Q.nat[src]=0;try{const i=new Image();i.onload=()=>{Q.nat[src]=i.naturalWidth};i.src=src}catch(e){}}return Q.nat[src]};
+ o.imgs=[];for(const e of document.querySelectorAll('#stage img, #stage svg image')){if(!vis(e))continue;const src=e.tagName.toLowerCase()==='img'?(e.currentSrc||e.src):(e.getAttribute('href')||e.getAttribute('xlink:href')||'');if(!src||/^data:/.test(src))continue;const r=e.getBoundingClientRect();if(r.width<60)continue;const nw=e.tagName.toLowerCase()==='img'?e.naturalWidth:nat(src);o.imgs.push({src:src.replace(location.origin,'').replace(/^\//,'').slice(-80),dw:Math.round(r.width),nw})}
  o.pads={};for(const id of['padA','padB']){const e=document.getElementById(id);if(e&&vis(e)){const b=box(e);if(b[2]>20)o.pads[id]=b}}
  const tr=document.getElementById('tray');if(tr&&tr.children.length&&vis(tr)){const b=box(tr);if(b[2]>4)o.tray=b}
  const bd=document.getElementById('board');if(bd&&bd.children.length&&vis(bd)){o.board=box(bd)}
