@@ -34,9 +34,9 @@ A.paintfeather=async function(){const f=document.getElementById('mixfeather');if
 A.gateopen=async function(){const b=document.getElementById('gatebox'),p=document.getElementById('plate');if(!b)return;
  sfx('pop');if(p)p.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'});await slp(600);
  const full=b.querySelector('.gfull');const mkH=(c,cp)=>{const i=document.createElement('img');i.src='art/props/gate.webp';i.alt='';i.className='gdoor '+c;i.style.cssText='position:absolute;inset:0;width:100%;height:100%;clip-path:'+cp;b.insertBefore(i,b.firstChild);return i};const l=mkH('gl','inset(0 50% 0 0)'),r=mkH('gr','inset(0 0 0 50%)');if(full)full.remove();l.style.transformOrigin='0 50%';r.style.transformOrigin='100% 50%';
- sfx('whoosh');l.animate([{transform:'rotateY(0)'},{transform:'rotateY(-75deg)'}],{duration:1100,easing:'ease-in-out',fill:'forwards'});
- r.animate([{transform:'rotateY(0)'},{transform:'rotateY(75deg)'}],{duration:1100,easing:'ease-in-out',fill:'forwards'});await slp(1300);
- b.animate([{opacity:1},{opacity:0}],{duration:600,fill:'forwards'});await slp(600)};
+ sfx('whoosh');l.animate([{transform:'rotateY(0)'},{transform:'rotateY(-58deg)'}],{duration:1100,easing:'ease-in-out',fill:'forwards'});
+ r.animate([{transform:'rotateY(0)'},{transform:'rotateY(58deg)'}],{duration:1100,easing:'ease-in-out',fill:'forwards'});await slp(1300);
+ await slp(300)};
 /* ---------- glider: Aara hangs on the bars, Pip rides on top ---------- */
 A.glideon=async function(){const a=$('#aara'),m=$('#mayil');if(!a||!m)return;
  const look=(typeof artG!=='undefined'&&artG)||'girl';

@@ -409,3 +409,8 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 /* Dec 20 (Pip v19): turn frames replace the flat card spin */
 #stage #aara.tframes.spin,#stage #mayil.tframes.spin{animation:none!important}
 .tframes image.pose,.tframes image.fpose{display:none!important}
+
+/* Pip soft meadow (Dec 22) */
+#meadowbg{display:none}
+body.meadow22 #meadowbg{display:block}
+body.meadow22 #hill1,body.meadow22 #hill2,body.meadow22 #sun,body.meadow22 .cloud{display:none}

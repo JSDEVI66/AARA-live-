@@ -13,15 +13,16 @@ A.camoff=async function(){hideChars(false);camEls().forEach(e=>{if(e.dataset.t22
 function hideChars(on){['#aara','#mayil'].forEach(s=>{const e=Q(s);if(e)e.style.visibility=on?'hidden':''})}
 function capTop(on){const c=Q('#cap');if(c)c.style.zIndex=on?'9':''}
 function scrim(){capTop(true);const d=document.createElement('div');d.id='scrim22';d.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;background:rgba(255,255,255,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)';Q('#stage').appendChild(d);d.animate([{opacity:0},{opacity:1}],{duration:200,fill:'forwards'})}
-A.shotpatch=async function(){hideChars(true);scrim();const d=document.createElement('div');d.id='patch22';d.className='ov21';d.style.cssText='position:absolute;z-index:6;left:50%;top:50%;width:58%;transform:translate(-50%,-50%);pointer-events:none';d.innerHTML='<img src="art/props/carrot-patch.webp" style="width:100%;display:block;filter:drop-shadow(0 8px 10px #0005)">';Q('#stage').appendChild(d);d.animate([{opacity:0},{opacity:1}],{duration:250,fill:'forwards'});if(typeof sfx==='function')sfx('pop');await slp(400)};
-A.shotgate=async function(){hideChars(true);scrim();const b=Q('#board');if(b){b.style.top='8%';b.style.height='64%';b.style.width='64%';b.style.zIndex=7}await slp(300)};
-A.shotoff=async function(){capTop(false);['#scrim22','#patch22'].forEach(s=>{const e=Q(s);if(e)e.remove()});const b=Q('#board');if(b){b.style.top='';b.style.height='';b.style.width='';b.style.zIndex=''}hideChars(false);await slp(250)};
+A.shotpatch=async function(){hideChars(true);capTop(true);const d=document.createElement('div');d.id='patch22';d.className='ov21';d.style.cssText='position:absolute;z-index:6;left:50%;bottom:9%;width:56%;transform:translateX(-50%);pointer-events:none';d.innerHTML='<img src="art/props/carrot-patch.webp" style="width:100%;display:block;filter:drop-shadow(0 8px 10px #0005)">';Q('#stage').appendChild(d);d.animate([{opacity:0},{opacity:1}],{duration:250,fill:'forwards'});if(typeof sfx==='function')sfx('pop');await slp(400)};
+A.shotgate=async function(){hideChars(true);capTop(true);const g0=document.getElementById('gate');if(g0){g0.style.display='none';const iv=setInterval(()=>{if(!document.getElementById('gatebox')){g0.style.display='';clearInterval(iv)}},400)}const b=Q('#board');if(b){b.style.top='auto';b.style.bottom='12%';b.style.height='62%';b.style.width='62%';b.style.zIndex=7}await slp(300)};
+A.shotoff=async function(){capTop(false);['#scrim22','#patch22'].forEach(s=>{const e=Q(s);if(e)e.remove()});const b=Q('#board');if(b&&Q('#gatebox')){b.style.zIndex='1'}else if(b){b.style.top='';b.style.bottom='';b.style.height='';b.style.width='';b.style.zIndex=''}hideChars(false);await slp(250)};
 /* lily pads as three cuts */
 A.lilyon=async function(){const a=Q('#aara'),m=Q('#mayil');if(!a||!m)return;const s=Q('#stage').getBoundingClientRect();
- const pad=x=>`<svg viewBox="0 0 120 60" style="position:absolute;left:${x}%;bottom:20%;width:12%"><ellipse cx="60" cy="38" rx="52" ry="18" fill="#2e9d4b" stroke="#1b6b34" stroke-width="3"/><path d="M60 38 L104 28" stroke="#1b6b34" stroke-width="4"/><circle cx="40" cy="30" r="8" fill="#ff8fb3"/></svg>`;
- const d=document.createElement('div');d.id='lily21';d.className='ov21';d.style.cssText='position:absolute;z-index:6;left:0;top:0;width:100%;height:100%;pointer-events:none';d.innerHTML=pad(34)+pad(48)+pad(62);Q('#stage').appendChild(d);
- const W=s.width*.12;A._l={d,a,m,W};await slp(600);
- for(let k=0;k<3;k++){const x=W*(k+1)+'px';a.style.translate=x+' -6%';m.style.translate=x+' -6%';if(typeof sfx==='function')sfx('pop');await slp(1100)}};
+ const pad=x=>`<svg viewBox="0 0 120 60" style="position:absolute;left:${x}%;bottom:17%;width:11%"><ellipse cx="60" cy="38" rx="52" ry="18" fill="#2e9d4b" stroke="#1b6b34" stroke-width="3"/><path d="M60 38 L104 28" stroke="#1b6b34" stroke-width="4"/><circle cx="40" cy="30" r="8" fill="#ff8fb3"/></svg>`;
+ const d=document.createElement('div');d.id='lily21';d.className='ov21';d.style.cssText='position:absolute;z-index:6;left:0;top:0;width:100%;height:100%;pointer-events:none';d.innerHTML=[22,34,46,58,70].map(pad).join('');Q('#stage').appendChild(d);
+ A._l={d,a,m};await slp(600);
+ const c0=e=>{const r=e.getBoundingClientRect();return r.left-s.left+r.width/2},ca=c0(a),cp=c0(m);
+ for(let k=0;k<3;k++){const ca2=(22+12*k+5.5)/100*s.width,cp2=(22+12*(k+2)+5.5)/100*s.width,up=-.13*s.height;a.style.translate=(ca2-ca)+'px '+up+'px';m.style.translate=(cp2-cp)+'px '+up+'px';if(typeof sfx==='function')sfx('pop');await slp(1100)}};
 A.lilyoff=async function(){const l=A._l;if(!l)return;l.d.remove();[l.a,l.m].forEach(e=>{e.style.translate=''});A._l=null};
 
 /* ---------- whole-pose pictures (one picture per pose, no pasted arms) ---------- */
@@ -34,7 +35,8 @@ const G=()=>((typeof artG!=='undefined'&&artG)||'girl');
 ['girl','boy'].forEach(g=>['ten','gift'].forEach(n=>{const i=new Image();i.src=`art/aara/${g}-${n}.webp`}));
 A.sneezea=async function(){poseOn('#mayil','art/friends/pip-sneeze-a.webp')};
 const sneeze0=STAGE_ACTS.sneeze;
-A.sneeze=async function(){const p=sneeze0.apply(this,arguments);await slp(480);poseOn('#mayil','art/friends/pip-sneeze-b.webp');await slp(1100);poseOff('#mayil');await p};
+A.sneeze=async function(){const p=sneeze0.apply(this,arguments);await slp(480);poseOn('#mayil','art/friends/pip-sneeze-b.webp');await slp(700)};
+A.sneezeoff=async function(){poseOff('#mayil')};
 A.tenon=async function(){poseOn('#aara',`art/aara/${G()}-ten.webp`);await slp(200)};
 A.tenoff=async function(){poseOff('#aara')};
 A.gifton=async function(){const h=Q('#aara #hfeather');if(h)h.remove();poseOn('#aara',`art/aara/${G()}-gift.webp`);if(typeof sfx==='function')sfx('pop');await slp(300)};
@@ -43,5 +45,18 @@ A.giftpip=async function(){const a=Q('#aara'),m=Q('#mayil');if(!a||!m)return;con
  const d=document.createElement('div');d.className='ov21';d.style.cssText='position:absolute;z-index:8;left:0;top:0;width:44px;height:70px;pointer-events:none';d.innerHTML='<svg viewBox="-24 -74 48 80" width="100%" height="100%">'+(typeof FEATHER_SVG==='function'?FEATHER_SVG(64):'')+'</svg>';Q('#stage').appendChild(d);
  await new Promise(r=>{d.animate([{transform:`translate(${x0}px,${y0}px) rotate(20deg)`},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-70}px) rotate(-15deg)`,offset:.5},{transform:`translate(${x1}px,${y1}px) rotate(5deg)`}],{duration:1100,easing:'ease-in-out',fill:'forwards'}).onfinish=r});
  d.remove();poseOff('#aara');if(typeof sfx==='function')sfx('chime')};
+
+/* ---------- glider: ONE whole picture (Aara hanging, Pip on top) ---------- */
+['girl','boy'].forEach(g=>{const i=new Image();i.src=`art/props/glider-whole-${g}.webp`});
+A.glideon=async function(){const a=Q('#aara'),m=Q('#mayil');if(!a||!m)return;const st=Q('#stage').getBoundingClientRect();
+ const d=document.createElement('div');d.id='glider22';d.className='ov21';const w=st.width*.34;
+ d.style.cssText=`position:absolute;z-index:6;left:${st.width*.14}px;top:${st.height*.06}px;width:${w}px;pointer-events:none`;
+ d.innerHTML=`<img src="art/props/glider-whole-${G()}.webp" style="width:100%;display:block">`;Q('#stage').appendChild(d);
+ a.style.visibility='hidden';m.style.visibility='hidden';
+ d.animate([{opacity:0,transform:'translateY(-30px)'},{opacity:1,transform:'translateY(0)'}],{duration:500,fill:'forwards'});await slp(500);
+ const dist=st.width*.36;d.animate([{transform:'translate(0,0)'},{transform:`translate(${dist*.3}px,-3%)`,offset:.3},{transform:`translate(${dist*.6}px,2%)`,offset:.6},{transform:`translate(${dist}px,0)`}],{duration:5200,easing:'ease-in-out',fill:'forwards'});
+ A._g22={d,a,m}};
+A.glideoff=async function(){const g=A._g22;if(!g)return;g.d.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'});await slp(500);g.d.remove();g.a.style.visibility='';g.m.style.visibility='';A._g22=null};
+setInterval(()=>{try{const on=typeof EPD!=='undefined'&&EPD&&/pips?-lost|ep01/i.test(String(EPD.id||EPD.slug||EPD.file||EPD.title||''))&&Q('#stage').classList.contains('on');document.body.classList.toggle('meadow22',!!on)}catch(e){}},400);
 Object.assign(STAGE_ACTS,A);
 })();
