@@ -535,7 +535,7 @@
        ],
        [
         "m",
-        "Thank you, {name*}! I'll take the green one first."
+        "Thank you, {name*}! One more for my tail!"
        ],
        [
         "get",
@@ -561,7 +561,7 @@
        ],
        [
         "m",
-        "Thank you! I'll take the green one first."
+        "Thank you! One more for my tail!"
        ],
        [
         "get",
@@ -756,7 +756,7 @@
       "reveal": [
        [
         "a",
-        "It's a {shape}! {shapeHint} Three, two, one... open!"
+        "It's {aShape}! {shapeHint} Three, two, one... open!"
        ],
        [
         "act",
