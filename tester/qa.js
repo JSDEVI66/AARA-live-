@@ -226,7 +226,8 @@ function mux(res,name){ // webm picture + soundtrack from the played clips -> on
  try{const dir=path.join(OUT,res.file.slice(0,4));if(!res.videoPath)return null;const items=res.segs.flatMap(s=>s.aud);const mj=path.join(dir,'mix-'+name+'.json'),wav=path.join(dir,'mix-'+name+'.wav'),mp4=path.join(dir,name+'.mp4');
   fs.writeFileSync(mj,JSON.stringify({root:ROOT,vstart_ms:res.vStart,total_ms:res.vEnd-res.vStart,items}));
   cp.execFileSync('python3',[path.join(__dirname,'mixaudio.py'),mj,wav]);
-  cp.execFileSync('ffmpeg',['-y','-v','error','-i',res.videoPath,'-i',wav,'-c:v','libx264','-preset','veryfast','-crf','31','-vf','scale=960:-2','-pix_fmt','yuv420p','-c:a','aac','-b:a','96k','-shortest',mp4]);
+  const first=items.length?Math.min(...items.map(a=>a.t)):res.vStart;const trim=Math.max(0,(first-res.vStart)/1000-0.4).toFixed(2); // cut the app screens before the first scene
+  cp.execFileSync('ffmpeg',['-y','-v','error','-ss',trim,'-i',res.videoPath,'-ss',trim,'-i',wav,'-c:v','libx264','-preset','veryfast','-crf','31','-vf','scale=960:-2','-pix_fmt','yuv420p','-c:a','aac','-b:a','96k','-shortest',mp4]);
   fs.rmSync(path.dirname(res.videoPath),{recursive:true,force:true});fs.unlinkSync(wav);fs.unlinkSync(mj);return path.relative(OUT,mp4)}catch(e){return null}}
 function verdict(all){ // one line per show: YES or NO plus the biggest problems
  const lines=[];for(const e of all){const bad=[],chk=[];for(const r of e.runs)for(const d of r.defects){(d.sev==='bad'?bad:chk).push(d)}

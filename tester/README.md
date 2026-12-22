@@ -34,3 +34,11 @@ Sound: the test plays every audio file for its real length (read with ffprobe), 
 `node tester/clicks.js [repoRoot]` (env `ONLY=ep03` for one game). Run it on every app PR. It clicks the home tiles, series pages and filters, the What's new preview,
 the Parents fold, every menu item, Who's watching and Settings, then starts every game from its series page and does Pause -> Keep playing and Pause -> End game
 with real clicks (so a button hidden under another layer fails). Exit code 1 on any FAIL. Added Dec 19 after the Pause/End bug (#pausecard had no z-index, #board sat on top).
+
+## Dec 22 additions
+- `clicks.js`: click-everything pass (see above). `pausetest.js <repo>`: Pause, Continue, End game, tab away and back (Continue / Start again) with REAL clicks at four moments (speech, question, song, move) in every game, in real time (about 40 min; PAR=3; ONLY=ep03; PH=speech,question). Fails when a button is covered by another layer.
+- Why the older robot missed the Pause bug: qa.js presses buttons by code (el.click()), which ignores layers. A child uses a finger, so the new tests use real mouse clicks, which fail if something sits on top.
+- `links.js <repo>`: checks every link on every page (internal files exist, external ones listed and flagged if old or private), clicks every button, checks the end screen.
+- `email.js <repo>`: the email box on the All set screen, in Parents settings and on adding another child (fake server).
+- `firstsecond.py video.mp4`: first-second video check (app page, dark frame, test name). qa.js video mode now trims the app screens off the start.
+- Known flake in pausetest.js: Game 8 [song] "game keeps going after Continue (try 1)" fails because the Number Town dance is ONE long step and the progress counter only ticks at step starts. A direct check (pause during the dance, Continue) showed music running and the picture moving again, so it is a test artefact, not an app bug.
