@@ -1,6 +1,6 @@
 {
  "id": "ep01",
- "title": "Pip's Lost Feathers",
+ "title": "Pip and the Missing Feathers",
  "ages": "4-5",
  "sidekick": "pip",
  "minutes": 7,
@@ -17,7 +17,7 @@
     [
      "a",
      [
-      "Hi, {name*}! I am Aara. Nice to meet you! Today we are going to help Pip, the peacock."
+      "Hi, {name*}! I am Aara. Nice to meet you! Today we are going to play Pip and the Missing Feathers! Let's help Pip, the peacock."
      ]
     ],
     [
@@ -70,7 +70,7 @@
     [
      "a",
      [
-      "Bless you, Pip! Can you say bless you, {name*}?"
+      "Bless you, Pip!"
      ]
     ],
     [
@@ -97,7 +97,7 @@
     [
      "m",
      [
-      "My tail looks like a little broom! And my bottom is cold!"
+      "Brrr! It's so cold without my feathers!"
      ]
     ],
     [
@@ -185,8 +185,8 @@
      {
       "key": "hunt",
       "prompt": [
-       "Where should we look first, {name*}? In the big tree, or in the flower bushes? Choose one!",
-       "Where are the feathers hiding? Up in the big tree, or down in the flower bushes? Choose one!"
+       "Where should we look first, {name*}? In the big tree, or in the bushes? Choose one!",
+       "Where are the feathers hiding? Up in the big tree, or down in the bushes? Choose one!"
       ],
       "opts": [
        {
@@ -213,7 +213,7 @@
        {
         "id": "bush",
         "pic": "pbush",
-        "lab": "Flowers",
+        "lab": "Bushes",
         "words": [
          "flower",
          "flowers",
@@ -226,14 +226,14 @@
          [
           "a",
           [
-           "The flower bushes! Great idea!",
-           "Down in the flowers! Let's look!"
+           "The bushes! Great idea!",
+           "Down in the bushes! Let's look!"
           ]
          ]
         ]
        }
       ],
-      "watch": "Where should we look first, Buddy? Up in the big tree, or down in the flower bushes? Let's see!"
+      "watch": "Where should we look first, Buddy? Up in the big tree, or down in the bushes? Let's see!"
      }
     ]
    ]
@@ -275,6 +275,10 @@
       "wrongw": [],
       "choices": [],
       "onRight": [
+       [
+        "act",
+        "countalong"
+       ],
        [
         "a",
         "{Num}! {praise}"
@@ -337,8 +341,8 @@
     [
      "a",
      [
-      "Look, in the flower bushes! Feathers peeking out!",
-      "Hey, listen... look closely at the flowers. Feathers!"
+      "Look, in the bushes! Feathers peeking out!",
+      "Hey, listen... look closely at the bushes. Feathers!"
      ]
     ],
     [
@@ -359,6 +363,10 @@
       "wrongw": [],
       "choices": [],
       "onRight": [
+       [
+        "act",
+        "countalong"
+       ],
        [
         "a",
         "{Num}! {praise}"
@@ -454,12 +462,16 @@
     [
      "act",
      "sqout"
+    ],
+    [
+     "act",
+     "slowbeat"
     ]
    ]
   },
   {
    "id": "patch",
-   "skill": null,
+   "skill": "Color: white",
    "scene": "tree",
    "steps": [
     [
@@ -468,62 +480,50 @@
     ],
     [
      "m",
-     "Look, Aara! A feather in the carrot patch!"
-    ],
-    [
-     "get",
-     1
-    ],
-    [
-     "act",
-     "shotoff"
-    ]
-   ]
-  },
-  {
-   "id": "colour",
-   "kind": "colour",
-   "skill": "Color: {col}",
-   "scene": "tree",
-   "board": "fcol",
-   "steps": [
-    [
-     "sfx",
-     "pop"
-    ],
-    [
-     "m",
-     [
-      "Look, Aara! I found one stuck in this bush. I'm a good finder!",
-      "Oh! Something is peeking out of this bush. A feather!"
-     ]
+     "Look, Aara! Two feathers in the carrot patch!"
     ],
     [
      "a",
-     "Well done, Pip!"
-    ],
-    [
-     "m",
-     "But it's hiding in the shade, and I'm not sure of the color. Is it {colGuess}? Let me think. I don't think so."
+     "One is green, and one is hiding in the shade."
     ],
     [
      "ask",
      {
       "prompt": [
-       "{name}, can you help Pip? What color is this feather?",
-       "{name}, you have super eyes. What color is it?"
+       "{name*}, which feather is white? Say white, or tap it!"
       ],
-      "right": [],
-      "wrongw": [],
-      "choices": [],
+      "right": [
+       "white",
+       "wait",
+       "the white one"
+      ],
+      "wrongw": [
+       "green",
+       "blue",
+       "red",
+       "yellow",
+       "purple"
+      ],
+      "choices": [
+       {
+        "pic": "fwhite",
+        "lab": "White",
+        "ok": true
+       },
+       {
+        "pic": "fgreen",
+        "lab": "Green",
+        "ok": false
+       }
+      ],
       "onRight": [
        [
         "a",
-        "{Col}! {colLike}! {praise}"
+        "White! You found it! {praise}"
        ],
        [
         "m",
-        "Of course! {colMayil} Thank you, {name}!"
+        "Thank you, {name*}! I'll take the green one first."
        ],
        [
         "get",
@@ -533,19 +533,23 @@
       "onWrong": [
        [
         "a",
-        "Look again. {colHint}"
+        "Look again. White is the color of snow."
        ]
       ],
       "onSilence": [
        [
         "a",
-        "Is it {colOpts}? Say it, or tap it."
+        "Is it white or green? Say it, or tap it."
        ]
       ],
       "reveal": [
        [
         "a",
-        "It's {col}! {colLike}."
+        "It's the white one! White like snow."
+       ],
+       [
+        "m",
+        "Thank you! I'll take the green one first."
        ],
        [
         "get",
@@ -553,10 +557,15 @@
        ]
       ],
       "tries": 2,
-      "watch": "What color is this feather? Let's look closely!"
+      "watch": "Which feather is white? Let's look closely!"
      }
+    ],
+    [
+     "act",
+     "shotoff"
     ]
-   ]
+   ],
+   "kind": "pickwhite"
   },
   {
    "id": "mix",
@@ -985,6 +994,12 @@
    "scene": "pond",
    "steps": [
     [
+     "a",
+     [
+      "This is the famous rainbow dance from Pip!"
+     ]
+    ],
+    [
      "sing",
      {
       "audio": "audio/song/pip-turns-around.mp3",
@@ -1018,6 +1033,10 @@
      20
     ],
     [
+     "act",
+     "halostars"
+    ],
+    [
      "a",
      [
       "Wow! My halo is shining as bright as the sun!",
@@ -1047,7 +1066,7 @@
     ],
     [
      "m",
-     "Oh! And guess what? Tomorrow my cousin is coming to visit. He is very, very noisy! See you then!"
+     "See you in the next story!"
     ],
     [
      "a",

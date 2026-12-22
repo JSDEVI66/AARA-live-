@@ -39,7 +39,7 @@ const SQUIRREL=`<g class="sqb">
  <path d="M12 -44 Q22 -46 26 -38 M0 -44 Q-8 -40 -2 -34" stroke="#5a2a0c" stroke-width="5" stroke-linecap="round" fill="none"/>
 </g>`;
 async function actSquirrel(){
- const g=sceneG('squirrel',`<g class="sqb"><image class="sqw" href="art/friends/squirrel-feather.webp" x="804" y="258" width="112" height="150" style="filter:drop-shadow(0 0 7px rgba(255,255,255,.85))" preserveAspectRatio="xMidYMax meet"/><image class="sqo" href="art/friends/squirrel.webp" x="804" y="258" width="112" height="150" preserveAspectRatio="xMidYMax meet" style="display:none;filter:drop-shadow(0 0 7px rgba(255,255,255,.85))"/><image class="sqk" href="art/friends/squirrel-wink.webp" x="780" y="258" width="160" height="150" preserveAspectRatio="xMidYMax meet" style="display:none;filter:drop-shadow(0 0 7px rgba(255,255,255,.85))"/></g>`);
+ const g=sceneG('squirrel',`<g class="sqb"><image class="sqw" href="art/friends/squirrel-feather.webp" x="774" y="272" width="112" height="150" style="filter:drop-shadow(0 0 7px rgba(255,255,255,.85))" preserveAspectRatio="xMidYMax meet"/><image class="sqo" href="art/friends/squirrel.webp" x="774" y="272" width="112" height="150" preserveAspectRatio="xMidYMax meet" style="display:none;filter:drop-shadow(0 0 7px rgba(255,255,255,.85))"/><image class="sqk" href="art/friends/squirrel-wink.webp" x="750" y="272" width="160" height="150" preserveAspectRatio="xMidYMax meet" style="display:none;filter:drop-shadow(0 0 7px rgba(255,255,255,.85))"/></g>`);
  const b=g.querySelector('.sqb');b.style.transformBox='fill-box';b.style.transformOrigin='50% 100%';
  b.animate([{transform:'translateY(40px) scale(.2)',opacity:0},{transform:'translateY(-8px) scale(1.06)',opacity:1,offset:.7},{transform:'translateY(0) scale(1)',opacity:1}],{duration:700,easing:'ease-out'});
  sfx('pop');await sleep(700)}
@@ -50,7 +50,7 @@ async function actSqWink(){
  sfx('pop');await sleep(1200)}
 async function actSqBow(){
  const g=$('#squirrel');if(!g)return;const b=g.querySelector('.sqb'),k=g.querySelector('.sqk'),wk=k&&k.style.display!=='none',f=wk?k:g.querySelector('.sqw');
- const X0=wk?874:873,Y0=wk?354:271;
+ const X0=wk?844:843,Y0=wk?368:285;
  b.animate([{transform:'rotate(0deg)'},{transform:'rotate(28deg)',offset:.4},{transform:'rotate(28deg)',offset:.6},{transform:'rotate(0deg)'}],{duration:1600,easing:'ease-in-out'});
  await sleep(700);
  if(f){const fg=sceneG('sqfall',`<g transform="translate(${X0} ${Y0})"><g transform="scale(1.1)">${FEATHER_SVG(58)}</g></g>`);f.style.display='none';const o=g.querySelector('.sqo');if(o)o.style.display='';
@@ -82,7 +82,7 @@ async function actHeadToPip(){const a=$('#aara'),h=a&&a.querySelector('#hfeather
  await new Promise(r=>{g.animate([{transform:`translate(${x0}px,${y0}px) rotate(30deg)`},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-90}px) rotate(-20deg)`,offset:.5},{transform:`translate(${x1}px,${y1}px) rotate(10deg)`}],{duration:1300,easing:'ease-in-out',fill:'forwards'}).onfinish=r});
  sfx('pop');fg.remove();if(typeof setFPose==='function')setFPose('cheer')}
 async function actTitle(){const st=$('#stage');if(!st)return;let t=document.getElementById('titleBanner');if(t)t.remove();
- t=document.createElement('div');t.id='titleBanner';t.textContent=(typeof EPD!=="undefined"&&EPD.title)||"Pip's Lost Feathers";st.appendChild(t);
+ t=document.createElement('div');t.id='titleBanner';t.textContent=(typeof EPD!=="undefined"&&EPD.title)||"Pip and the Missing Feathers";st.appendChild(t);
  t.animate([{opacity:0,transform:'translate(-50%,-14px)'},{opacity:1,transform:'translate(-50%,0)',offset:.2},{opacity:1,transform:'translate(-50%,0)',offset:.85},{opacity:0,transform:'translate(-50%,-8px)'}],{duration:2600,fill:'forwards'}).onfinish=()=>t.remove()}
 function actNoHead(){const h=$('#aara #hfeather');if(!h)return;
  h.animate([{opacity:1,transform:'translate(0,0) rotate(0deg)'},{opacity:0,transform:'translate(40px,-60px) rotate(90deg)'}],{duration:600,fill:'forwards'}).onfinish=()=>h.remove()}

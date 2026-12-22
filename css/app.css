@@ -421,3 +421,8 @@ body.meadow22 #propg{display:none}
 body.meadow22 #propg path{fill:#6bbf79;stroke:#3f9a55;stroke-width:3}
 body.meadow22 #stage.xhop #aara,body.meadow22 #stage.xhop #mayil{translate:0 -11.5vh}
 body.meadow22 #stage.xhop .pad{opacity:0!important}
+
+@media(min-width:601px){#stage.listen #choices{bottom:23%;z-index:9}#stage.listen #choices.hi5{bottom:30%}}
+
+#pf{display:none}body.meadow22.pondon22 #pf{display:block}body.meadow22.pondon22.counting22 #pf{display:none}#pf image{animation:pfbob 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}#pf image+image{animation-delay:-1.3s}@keyframes pfbob{50%{translate:0 5px}}
+#board.onpond{top:60%!important;height:17%!important;width:46%!important}#board.onpond .fl{animation:pfbob 2.6s ease-in-out infinite}
