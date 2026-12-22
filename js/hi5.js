@@ -7,7 +7,7 @@ const _finish11=finish;
 finish=async function(done){
  if(!done||finish.busy)return _finish11(done);finish.busy=1;
  try{
-  await say('a',["Did you like today's show? Give me a big high five! Tap the hand, or shout high five!","If you had fun, give the screen a big high five! Tap the hand, or say high five!"]);
+  await say('a',self.__watch?["Did you like today's show? Give me a big high five! Hold up your hand!","If you had fun, give me a big high five! Hold up your hand!"]:["Did you like today's show? Give me a big high five! Tap the hand, or shout high five!","If you had fun, give the screen a big high five! Tap the hand, or say high five!"]);
   $('#choices').classList.add('hi5');
   const r=await listen({right:['high five','highfive','high 5','hi five','five','yes','yay'],wrongw:[],choices:[{pic:'hi5',lab:'High five!',ok:true}]},12000);
   $('#choices').classList.remove('hi5');

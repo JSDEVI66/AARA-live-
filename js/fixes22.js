@@ -5,10 +5,10 @@
 (()=>{
 const slp=ms=>new Promise(r=>setTimeout(r,ms));
 const Q=s=>document.querySelector(s);
-const CAMS={sq:{o:'54% 38%',z:2.7}};
+const CAMS={sq:{o:'54% 38%',z:2.4}};
 const camEls=()=>['#scene','#aara','#mayil','#board','.ov21'].flatMap(s=>Array.from(document.querySelectorAll(s)));
 const A={};
-A.cam=async function(k){const c=CAMS[k||'sq'];if(!c)return;hideChars(true);camEls().forEach(e=>{e.style.transformOrigin=c.o;e.dataset.t22=e.style.transform||'';e.style.transform=(e.style.transform||'')+` scale(${c.z})`});await slp(250)};
+A.cam=async function(k){const c=CAMS[k||'sq'];if(!c)return;document.querySelectorAll('#squirrel image').forEach(i=>{i.style.filter='none'});hideChars(true);camEls().forEach(e=>{e.style.transformOrigin=c.o;e.dataset.t22=e.style.transform||'';e.style.transform=(e.style.transform||'')+` scale(${c.z})`});await slp(250)};
 A.camoff=async function(){hideChars(false);camEls().forEach(e=>{if(e.dataset.t22!==undefined){e.style.transform=e.dataset.t22;delete e.dataset.t22}});await slp(150)};
 function hideChars(on){['#aara','#mayil'].forEach(s=>{const e=Q(s);if(e)e.style.visibility=on?'hidden':''})}
 function capTop(on){const c=Q('#cap');if(c)c.style.zIndex=on?'9':''}
