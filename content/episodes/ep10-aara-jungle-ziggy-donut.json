@@ -1,0 +1,87 @@
+{
+ "id": "ep10",
+ "kind": "ziggystory",
+ "title": "Aara Jungle: Ziggy and the One Donut",
+ "ages": "2-3",
+ "sidekick": "ziggy",
+ "minutes": 4,
+ "theme": "jungle",
+ "level": {
+  "goal": 0,
+  "choices": 1,
+  "wait": 9000
+ },
+ "steps": [],
+ "video": "media/ziggy-one-donut-app.mp4",
+ "cues": [
+  {
+   "id": "hello",
+   "type": "say",
+   "line": "Hi, {name}!",
+   "t": 0.4
+  },
+  {
+   "id": "q1",
+   "type": "ask",
+   "line": "How many donuts, {name}?",
+   "help": "Tap the donut!",
+   "rects": [
+    [
+     0.46,
+     0.45,
+     0.64,
+     0.7
+    ]
+   ],
+   "t": 22.8
+  },
+  {
+   "id": "q2",
+   "type": "ask",
+   "line": "Which half is bigger? Tap it, {name}!",
+   "help": "Tap the bigger half!",
+   "rects": [
+    [
+     0.34,
+     0.38,
+     0.49,
+     0.7
+    ],
+    [
+     0.49,
+     0.38,
+     0.63,
+     0.7
+    ]
+   ],
+   "t": 62.2
+  },
+  {
+   "id": "q3",
+   "type": "ask",
+   "line": "What is on the plate, {name}?",
+   "help": "Tap the plate!",
+   "rects": [
+    [
+     0.33,
+     0.38,
+     0.66,
+     0.76
+    ]
+   ],
+   "t": 82.28
+  },
+  {
+   "id": "sing",
+   "type": "say",
+   "line": "Great singing, {name}!",
+   "t": 198.56
+  },
+  {
+   "id": "bye",
+   "type": "say",
+   "line": "See you soon, {name}!",
+   "t": 218.82
+  }
+ ]
+}
