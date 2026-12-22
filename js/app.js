@@ -67,7 +67,7 @@ async function choose(c,node){
  const q={right:c.opts[0].words,wrongw:c.opts[1].words,choices:c.opts.map((o,i)=>({pic:o.pic,lab:o.lab,ok:i===0}))};
  await say('a',(self.__watch&&c.watch)||c.prompt);let r,tries=0;
  for(;;){r=await listen(q,WAIT());if(r.kind==='right'||r.kind==='wrong')break;
-  if(++tries>=2){r={kind:Math.random()<.5?'right':'wrong'};await say('a',"Let me pick... this one!");break}
+  if(++tries>=2){r={kind:Math.random()<.5?'right':'wrong'};await say('a',"That's okay! Let's look here first.");break}
   await say('a',"Which one? Say it, or tap a picture!")}
  const o=c.opts[r.kind==='right'?0:1];ROUTE[c.key]=o.id;burst();sfx('ding');await runSteps(o.then,node);
 }

@@ -660,7 +660,8 @@
       "watch": "Buddy, what color do {mixA} and {mixB} make? Let's mix and see!"
      }
     ]
-   ]
+   ],
+   "pos": "onmix"
   },
   {
    "id": "flap",
@@ -1023,13 +1024,17 @@
     [
      "sfx",
      "pop"
+    ],
+    [
+     "act",
+     "backoff"
     ]
    ]
   },
   {
    "id": "singalong",
    "skill": null,
-   "scene": "pond",
+   "scene": "tree",
    "steps": [
     [
      "a",
@@ -1054,7 +1059,7 @@
   {
    "id": "dance",
    "skill": null,
-   "scene": "pond",
+   "scene": "tree",
    "steps": [
     [
      "m",
@@ -1086,7 +1091,7 @@
   {
    "id": "bye",
    "skill": null,
-   "scene": "pond",
+   "scene": "tree",
    "steps": [
     [
      "a",

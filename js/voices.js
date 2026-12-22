@@ -26,7 +26,7 @@ say=async function(who,text){
  const chop=x=>(/, or /.test(x)||(x.match(/,/g)||[]).length>=3)?x.split(/(?<=,)\s+/).map(c=>c.trim()):[x];
  const sents=t=>t.split(/(?<=[.!?])\s+/).map(x=>x.trim()).flatMap(chop).filter(x=>/[A-Za-z0-9]/.test(x));
  for(const p of parts){const t=p.t||p.praise;if(!t)continue;p.clips=C[fnv(t)]?[t]:sents(t).every(x=>C[fnv(x)])?sents(t):null}
- if(parts.some(p=>(p.t||p.praise)&&!p.clips))return _say9(who,raw);
+ if(parts.some(p=>(p.t||p.praise)&&!p.clips)){try{console.warn('FALLBACK '+who+': '+raw)}catch(e){}return _say9(who,raw)}
  const pr=parts.filter(p=>p.praise).map(p=>p.praise);let pi=0;const full=((self.__watch||nm()==='friend')?raw.replace(/\{name\}[,!]?\s*/g,'').replace(/\s+([!?.,])/g,'$1'):raw).replace(/\{praise\}/g,()=>pr[pi++]||'').replace(/(^|[.!?]\s+)\{name\}/g,(m,p)=>p+nm().charAt(0).toUpperCase()+nm().slice(1)).replace(/\{name\}/g,nm()).replace(/(^|[.!?]\s+)([a-z])/g,(m,p,c)=>p+c.toUpperCase());
  do{await gate();interrupted=false;
   $('#cap').innerHTML=`<span class="who">${(who==='g'?((SIDE[($('#guest')||{dataset:{}}).dataset.k]||{}).name||'Friend'):who==='m'?SK.name:'Aara')}:</span> ${esc(full)}`;
