@@ -2,6 +2,9 @@
 
 Newest first. Every change gets a line here.
 
+## Dec 22 (links)
+- Every YouTube button now goes to the Aara Live YouTube channel, so it never goes stale. Press and teachers pages show the brand email aaralive.kids@gmail.com. Pause card z-index also set in app.css.
+
 ## Dec 22 (email wording)
 - Email box (last setup screen and Parents settings) now says why we ask: a short note when a new game or story is ready, nothing else, never shared, a link to stop in every note. Button reads "Tell me about new stories". Privacy page matches.
 

@@ -74,7 +74,7 @@ h1{font-size:40px;line-height:1.05;margin:0 0 6px;text-wrap:balance}h2{font-size
 #micbtn{display:none}
 .burst #halo{animation:burst 1s}@keyframes burst{40%{opacity:1;transform:scale(1.6)}}
 .tail use{transition:opacity .6s}
-#pausecard{position:absolute;inset:0;background:#000b;display:none;place-items:center;text-align:center}
+#pausecard{z-index:1500;position:absolute;inset:0;background:#000b;display:none;place-items:center;text-align:center}
 .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 #arm{transform-box:fill-box;transform-origin:10% 5%}#armL{transform-box:fill-box;transform-origin:90% 5%}#aara.talk{animation:breathe 3.2s ease-in-out infinite!important}.talk #arm{animation:gest 1.3s ease-in-out infinite alternate}.talk #armL{animation:gestL 1.6s ease-in-out infinite alternate}@keyframes gest{0%{transform:rotate(0)}50%{transform:rotate(-28deg)}100%{transform:rotate(-12deg)}}@keyframes gestL{0%{transform:rotate(4deg)}60%{transform:rotate(22deg)}100%{transform:rotate(10deg)}}.moving #arm{animation:wave .6s ease-in-out infinite alternate}@keyframes wave{to{transform:rotate(-120deg)}}
 .talk #mouth{animation:yak .25s infinite alternate;transform-box:fill-box;transform-origin:top}@keyframes yak{to{transform:scaleY(.55)}}
