@@ -31,6 +31,10 @@
      "enter"
     ],
     [
+     "act",
+     "sneezea"
+    ],
+    [
      "m",
      [
       "Ah... ah..."
@@ -916,11 +920,19 @@
      ]
     ],
     [
+     "act",
+     "tenon"
+    ],
+    [
      "move",
      "10!",
      "Show ten fingers and wiggle them",
      4,
      "Show me ten fingers! Wiggle, wiggle!"
+    ],
+    [
+     "act",
+     "tenoff"
     ]
    ],
    "where": "in the pond"
@@ -946,12 +958,16 @@
      "pathead"
     ],
     [
+     "act",
+     "gifton"
+    ],
+    [
      "a",
      "Oh! A feather! One more feather! Here, Pip, take it as a gift!"
     ],
     [
      "act",
-     "headtopip"
+     "giftpip"
     ],
     [
      "m",
