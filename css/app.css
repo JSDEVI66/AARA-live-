@@ -499,7 +499,7 @@ body.meadow22 #meadowbg{display:block}
 body.meadow22 #hill1,body.meadow22 #hill2,body.meadow22 #sun,body.meadow22 .cloud{display:none}
 #pondart{display:none}
 body.meadow22 #pondart{display:block}
-body.meadow22 #pond ellipse,body.meadow22 #pond circle{display:none}
+body.meadow22 #pond>ellipse,body.meadow22 #pond>circle{display:none}
 body.meadow22 #propg{display:none}
 body.meadow22 #propg path{fill:#6bbf79;stroke:#3f9a55;stroke-width:3}
 body.meadow22 #stage.xhop #aara,body.meadow22 #stage.xhop #mayil{translate:0 -11.5vh}
