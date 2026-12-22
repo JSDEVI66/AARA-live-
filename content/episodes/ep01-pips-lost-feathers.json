@@ -1024,17 +1024,13 @@
     [
      "sfx",
      "pop"
-    ],
-    [
-     "act",
-     "backoff"
     ]
    ]
   },
   {
    "id": "singalong",
    "skill": null,
-   "scene": "tree",
+   "scene": "pond",
    "steps": [
     [
      "a",
@@ -1059,7 +1055,7 @@
   {
    "id": "dance",
    "skill": null,
-   "scene": "tree",
+   "scene": "pond",
    "steps": [
     [
      "m",
@@ -1091,7 +1087,7 @@
   {
    "id": "bye",
    "skill": null,
-   "scene": "tree",
+   "scene": "pond",
    "steps": [
     [
      "a",
