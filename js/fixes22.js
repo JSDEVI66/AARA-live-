@@ -17,13 +17,19 @@ A.shotpatch=async function(){hideChars(true);capTop(true);const d=document.creat
 A.shotgate=async function(){hideChars(true);capTop(true);const g0=document.getElementById('gate');if(g0){g0.style.display='none';const iv=setInterval(()=>{if(!document.getElementById('gatebox')){g0.style.display='';clearInterval(iv)}},400)}const b=Q('#board');if(b){b.style.top='auto';b.style.bottom='12%';b.style.height='62%';b.style.width='62%';b.style.zIndex=7}await slp(300)};
 A.shotoff=async function(){capTop(false);['#scrim22','#patch22'].forEach(s=>{const e=Q(s);if(e)e.remove()});const b=Q('#board');if(b&&Q('#gatebox')){b.style.zIndex='1'}else if(b){b.style.top='';b.style.bottom='';b.style.height='';b.style.width='';b.style.zIndex=''}hideChars(false);await slp(250)};
 /* lily pads as three cuts */
-A.lilyon=async function(){const a=Q('#aara'),m=Q('#mayil');if(!a||!m)return;const s=Q('#stage').getBoundingClientRect();
- const pad=x=>`<svg viewBox="0 0 120 60" style="position:absolute;left:${x}%;bottom:17%;width:11%"><ellipse cx="60" cy="38" rx="52" ry="18" fill="#2e9d4b" stroke="#1b6b34" stroke-width="3"/><path d="M60 38 L104 28" stroke="#1b6b34" stroke-width="4"/><circle cx="40" cy="30" r="8" fill="#ff8fb3"/></svg>`;
- const d=document.createElement('div');d.id='lily21';d.className='ov21';d.style.cssText='position:absolute;z-index:6;left:0;top:0;width:100%;height:100%;pointer-events:none';d.innerHTML=[22,34,46,58,70].map(pad).join('');Q('#stage').appendChild(d);
- A._l={d,a,m};await slp(600);
- const c0=e=>{const r=e.getBoundingClientRect();return r.left-s.left+r.width/2},ca=c0(a),cp=c0(m);
- for(let k=0;k<3;k++){const ca2=(22+12*k+5.5)/100*s.width,cp2=(22+12*(k+2)+5.5)/100*s.width,up=-.13*s.height;a.style.translate=(ca2-ca)+'px '+up+'px';m.style.translate=(cp2-cp)+'px '+up+'px';if(typeof sfx==='function')sfx('pop');await slp(1100)}};
-A.lilyoff=async function(){const l=A._l;if(!l)return;l.d.remove();[l.a,l.m].forEach(e=>{e.style.translate=''});A._l=null};
+try{XMOVE.lily='xnone'}catch(e){}
+const LX=[.30,.40,.50,.60,.70];
+A.lilyon=async function(){const s=Q('#stage').getBoundingClientRect();
+ ['#padA','#padB'].forEach(q=>{const e=Q(q);if(e)e.style.display='none'});
+ const padW=s.width*.1,padH=padW*.5,py=s.height*.76;
+ const pad=(x,y,n)=>`<svg viewBox="0 0 120 60" style="position:absolute;left:${x-padW/2}px;top:${y-padH*38/60}px;width:${padW}px;height:${padH}px;overflow:visible"><ellipse cx="60" cy="40" rx="54" ry="19" fill="#1f6b36" opacity=".3"/><ellipse cx="60" cy="37" rx="52" ry="18" fill="#6bbf79" stroke="#3f9a55" stroke-width="2.5"/><path d="M60 37 L106 27" stroke="#3f9a55" stroke-width="3.5"/><circle cx="40" cy="30" r="8" fill="#f6a6c4"/><circle cx="40" cy="30" r="3.5" fill="#ffe08a"/></svg>`;
+ const d=document.createElement('div');d.id='lily22';d.className='ov21';d.style.cssText='position:absolute;z-index:1;left:0;top:0;width:100%;height:100%;pointer-events:none';
+ d.innerHTML=LX.map((x,i)=>pad(x*s.width,py+(i%2?-3:0))).join('');Q('#stage').appendChild(d);d.animate([{opacity:0},{opacity:1}],{duration:400,fill:'forwards'});A._l={d};await slp(500)};
+A.lilyhop=async function(){const a=Q('#aara'),m=Q('#mayil');if(!a||!m)return;const s=Q('#stage').getBoundingClientRect();
+ const feet=e=>{const r=e.getBoundingClientRect();return{x:r.left-s.left+r.width/2,y:r.bottom-s.top}};
+ const fa=feet(a),fp=feet(m),py=s.height*.76,off=s.width*.02,IA=[0,1,2],IP=[4,4,3];
+ for(let k=0;k<3;k++){a.style.translate=(LX[IA[k]]*s.width-off-fa.x)+'px '+(py-fa.y)+'px';m.style.translate=(LX[IP[k]]*s.width+off-fp.x)+'px '+(py-fp.y)+'px';if(typeof sfx==='function')sfx('pop');await slp(1000)}};
+A.lilyoff=async function(){const l=A._l;if(l)l.d.remove();['#aara','#mayil'].forEach(q=>{const e=Q(q);if(e)e.style.translate=''});['#padA','#padB'].forEach(q=>{const e=Q(q);if(e)e.style.display=''});A._l=null};
 
 /* ---------- whole-pose pictures (one picture per pose, no pasted arms) ---------- */
 const SVN='http://www.w3.org/2000/svg';
