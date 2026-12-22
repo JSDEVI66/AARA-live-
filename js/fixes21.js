@@ -41,7 +41,7 @@ A.gateopen=async function(){const b=document.getElementById('gatebox'),p=documen
 A.glideon=async function(){const a=$('#aara'),m=$('#mayil');if(!a||!m)return;
  const look=(typeof artG!=='undefined'&&artG)||'girl';
  const ab=box(a),mb=box(m),gw=ab.sw*.3;
- const d=ov(`<div style="position:relative;width:100%"><img src="art/props/glider.webp" style="width:100%;display:block"><img src="art/props/hold-${look}.webp" style="position:absolute;left:23%;top:80%;width:30%"></div>`,`left:${ab.x+ab.sw*.04}px;top:${ab.sh*.22}px;width:${gw}px`);
+ const d=ov(`<div style="position:relative;width:100%"><img src="art/props/glider.webp" style="width:100%;display:block"><img src="art/props/hold-${look}.webp" style="position:absolute;left:23%;top:80%;width:30%"></div>`,`left:${ab.x+ab.sw*.04}px;top:${ab.sh*.27}px;width:${gw}px`);
  d.id='glider21';a.style.visibility='hidden';
  d.animate([{opacity:0,transform:'translateY(-30px)'},{opacity:1,transform:'translateY(0)'}],{duration:500,fill:'forwards'});await slp(500);
  const gb=box(d);const tx=gb.x+gb.w*.46-(mb.x+mb.w/2),ty=gb.y-mb.h*.55-mb.y;
