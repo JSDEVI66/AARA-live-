@@ -135,3 +135,6 @@ body:has(#home.h2.on),body:has(#series.on){background:linear-gradient(165deg,#2f
 #pausecard,#lidcard{z-index:1500}
 
 #home.h2 .tile .open .nw{white-space:nowrap}
+
+/* freeze looping animations while the Paused card is showing */
+#stage:has(#pausecard[style*="grid"]) *{animation-play-state:paused!important}
