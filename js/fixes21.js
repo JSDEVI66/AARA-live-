@@ -9,7 +9,7 @@ const _bf=boardFor;
 boardFor=function(node){
  if(node.board==='lock'&&typeof V!=='undefined'&&V.shape&&SHAPES[V.shape]){
   return `<div id="gatebox" style="position:relative;height:96%;aspect-ratio:1000/646;perspective:900px">
-   <img class="gdoor gl" src="art/props/gate.webp" alt="" style="clip-path:inset(0 50% 0 0)"><img class="gdoor gr" src="art/props/gate.webp" alt="" style="clip-path:inset(0 0 0 50%)">
+   <img class="gfull" src="art/props/gate.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%">
    <div id="plate" style="position:absolute;left:30%;top:50%;width:40%;height:28%;display:flex;align-items:center;justify-content:center">
     <svg viewBox="0 0 100 100" style="height:150%;overflow:visible;filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 0 3px #fff)">${SHAPES[V.shape].svg}</svg>
     <svg viewBox="0 0 60 70" style="position:absolute;top:-34%;left:50%;width:15%;transform:translateX(-50%)"><path d="M14 30 V20 Q14 4 30 4 Q46 4 46 20 V30" fill="none" stroke="#8d96a0" stroke-width="7"/><rect x="6" y="28" width="48" height="36" rx="8" fill="#ffca28" stroke="#b8860b" stroke-width="3"/><circle cx="30" cy="44" r="5" fill="#8a5a1a"/><rect x="28" y="46" width="4" height="10" fill="#8a5a1a"/></svg>
@@ -33,16 +33,16 @@ A.paintfeather=async function(){const f=document.getElementById('mixfeather');if
 /* ---------- gate: plate fades with a click, doors swing open ---------- */
 A.gateopen=async function(){const b=document.getElementById('gatebox'),p=document.getElementById('plate');if(!b)return;
  sfx('pop');if(p)p.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'});await slp(600);
- const l=b.querySelector('.gl'),r=b.querySelector('.gr');l.style.transformOrigin='0 50%';r.style.transformOrigin='100% 50%';
+ const full=b.querySelector('.gfull');const mkH=(c,cp)=>{const i=document.createElement('img');i.src='art/props/gate.webp';i.alt='';i.className='gdoor '+c;i.style.cssText='position:absolute;inset:0;width:100%;height:100%;clip-path:'+cp;b.insertBefore(i,b.firstChild);return i};const l=mkH('gl','inset(0 50% 0 0)'),r=mkH('gr','inset(0 0 0 50%)');if(full)full.remove();l.style.transformOrigin='0 50%';r.style.transformOrigin='100% 50%';
  sfx('whoosh');l.animate([{transform:'rotateY(0)'},{transform:'rotateY(-75deg)'}],{duration:1100,easing:'ease-in-out',fill:'forwards'});
  r.animate([{transform:'rotateY(0)'},{transform:'rotateY(75deg)'}],{duration:1100,easing:'ease-in-out',fill:'forwards'});await slp(1300);
  b.animate([{opacity:1},{opacity:0}],{duration:600,fill:'forwards'});await slp(600)};
 /* ---------- glider: Aara hangs on the bars, Pip rides on top ---------- */
 A.glideon=async function(){const a=$('#aara'),m=$('#mayil');if(!a||!m)return;
  const look=(typeof artG!=='undefined'&&artG)||'girl';
- const ab=box(a),mb=box(m),gw=ab.sw*.4;
- const d=ov(`<div style="position:relative;width:100%"><img src="art/props/glider.webp" style="width:100%;display:block"><img src="art/props/hold-${look}.webp" style="position:absolute;left:23%;top:80%;width:30%"></div>`,`left:${ab.x-gw*.12}px;top:${ab.y-gw*.1}px;width:${gw}px`);
- d.id='glider21';a.style.visibility='hidden';{const g0=box(d),need=mb.h*.55+10-g0.y;if(need>0)d.style.top=(parseFloat(d.style.top)+need)+'px'}
+ const ab=box(a),mb=box(m),gw=ab.sw*.3;
+ const d=ov(`<div style="position:relative;width:100%"><img src="art/props/glider.webp" style="width:100%;display:block"><img src="art/props/hold-${look}.webp" style="position:absolute;left:23%;top:80%;width:30%"></div>`,`left:${ab.x+ab.sw*.04}px;top:${ab.sh*.22}px;width:${gw}px`);
+ d.id='glider21';a.style.visibility='hidden';
  d.animate([{opacity:0,transform:'translateY(-30px)'},{opacity:1,transform:'translateY(0)'}],{duration:500,fill:'forwards'});await slp(500);
  const gb=box(d);const tx=gb.x+gb.w*.46-(mb.x+mb.w/2),ty=gb.y-mb.h*.55-mb.y;
  m.animate([{translate:'0 0'},{translate:`${tx}px ${ty}px`}],{duration:600,easing:'ease-out',fill:'forwards'});await slp(650);
