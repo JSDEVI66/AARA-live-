@@ -1,0 +1,399 @@
+{
+ "id": "ep09",
+ "kind": "jungle",
+ "title": "Aara Jungle: Christmas Dinner",
+ "ages": "2-3",
+ "sidekick": "luna",
+ "minutes": 5,
+ "theme": "jungle",
+ "level": {
+  "goal": 0,
+  "choices": 1,
+  "wait": 9000
+ },
+ "foodOrder": [],
+ "steps": [
+  [
+   "node",
+   "song"
+  ],
+  [
+   "scene",
+   "gate"
+  ],
+  [
+   "enter",
+   "luna"
+  ],
+  [
+   "song",
+   "theme",
+   [
+    [
+     0.3,
+     "stars",
+     "luna"
+    ],
+    [
+     4.4,
+     "enter",
+     "pip"
+    ],
+    [
+     4.9,
+     "enter",
+     "bunny"
+    ],
+    [
+     5.4,
+     "enter",
+     "ziggy"
+    ],
+    [
+     5.9,
+     "enter",
+     "jumbo"
+    ],
+    [
+     8.1,
+     "stars",
+     "luna"
+    ],
+    [
+     8.8,
+     "enter",
+     "tukku"
+    ],
+    [
+     9.8,
+     "enter",
+     "rusty"
+    ],
+    [
+     12.4,
+     "enter",
+     "aara"
+    ],
+    [
+     16.0,
+     "stars",
+     "luna"
+    ],
+    [
+     20.0,
+     "bounce",
+     "pip"
+    ],
+    [
+     20.4,
+     "bounce",
+     "bunny"
+    ],
+    [
+     20.9,
+     "bounce",
+     "ziggy"
+    ],
+    [
+     21.4,
+     "bounce",
+     "jumbo"
+    ],
+    [
+     23.4,
+     "waveall"
+    ]
+   ]
+  ],
+  [
+   "pause",
+   1200
+  ],
+  [
+   "node",
+   "hellos"
+  ],
+  [
+   "say",
+   "luna",
+   "Welcome! Hi, Bunny rabbit!"
+  ],
+  [
+   "say",
+   "bunny",
+   "Hi, Luna!"
+  ],
+  [
+   "say",
+   "jumbo",
+   "Hi, Ziggy monkey!"
+  ],
+  [
+   "say",
+   "ziggy",
+   "Hi, Jumbo!"
+  ],
+  [
+   "say",
+   "aara",
+   "Wave hello!"
+  ],
+  [
+   "waveall"
+  ],
+  [
+   "say",
+   "luna",
+   "Hi, Rusty puppy!"
+  ],
+  [
+   "say",
+   "rusty",
+   "Woof! Hi, Luna!"
+  ],
+  [
+   "say",
+   "tukku",
+   "Beep boop! Hi, everybody!"
+  ],
+  [
+   "sayall",
+   [
+    "luna",
+    "bunny",
+    "pip"
+   ],
+   "Hi, Tukku!"
+  ],
+  [
+   "say",
+   "aara",
+   [
+    "Hi, friends! Wave hello!",
+    "Hello, friends! Wave hello!"
+   ]
+  ],
+  [
+   "waveall",
+   "tap"
+  ],
+  [
+   "node",
+   "sit"
+  ],
+  [
+   "say",
+   "aara",
+   "Come to the Christmas dinner!"
+  ],
+  [
+   "autogo"
+  ],
+  [
+   "scene",
+   "party"
+  ],
+  [
+   "pause",
+   800
+  ],
+  [
+   "say",
+   "aara",
+   "Sit, sit, sit on the blanket! Everybody sit!"
+  ],
+  [
+   "tapsit"
+  ],
+  [
+   "pause",
+   600
+  ],
+  [
+   "node",
+   "dinner"
+  ],
+  [
+   "xfood"
+  ],
+  [
+   "say",
+   "aara",
+   "Look at our Christmas dinner!"
+  ],
+  [
+   "say",
+   "aara",
+   "Let's eat, everybody!"
+  ],
+  [
+   "xdine",
+   [
+    [
+     "luna",
+     "Yum! The pudding is so sweet!",
+     0
+    ],
+    [
+     "bunny",
+     "Yum! The cucumber is so crisp!",
+     1
+    ],
+    [
+     "pip",
+     "Yum! The cookies are yummy!",
+     2
+    ],
+    [
+     "jumbo",
+     "Yum! The turkey is so juicy and so good!",
+     3
+    ],
+    [
+     "ziggy",
+     "Yum! The fruit is so fresh!",
+     4
+    ],
+    [
+     "tukku",
+     "Yum! The hot cocoa is hot and yummy!",
+     5
+    ],
+    [
+     "rusty",
+     "Woof! So yummy! Can I have one more?",
+     6
+    ]
+   ]
+  ],
+  [
+   "xeat"
+  ],
+  [
+   "node",
+   "dance"
+  ],
+  [
+   "blanket"
+  ],
+  [
+   "say",
+   "tukku",
+   "Music time! Let's dance, everybody!"
+  ],
+  [
+   "say",
+   "aara",
+   "Clap, clap, clap, it's party time!"
+  ],
+  [
+   "clap",
+   3
+  ],
+  [
+   "dancesong",
+   "sing"
+  ],
+  [
+   "unblanket"
+  ],
+  [
+   "node",
+   "santa"
+  ],
+  [
+   "say",
+   "aara",
+   "Look! Santa is here!"
+  ],
+  [
+   "bgm",
+   "jingle",
+   0.3
+  ],
+  [
+   "santaenter"
+  ],
+  [
+   "say",
+   "santa",
+   "Ho ho ho! Merry Christmas, friends!"
+  ],
+  [
+   "say",
+   "santa",
+   "A present for everybody!"
+  ],
+  [
+   "gifts"
+  ],
+  [
+   "bgmstop"
+  ],
+  [
+   "blanket"
+  ],
+  [
+   "dancesong",
+   "merry"
+  ],
+  [
+   "unblanket"
+  ],
+  [
+   "xballoons"
+  ],
+  [
+   "say",
+   "aara",
+   "Merry Christmas, everybody!"
+  ],
+  [
+   "node",
+   "bye"
+  ],
+  [
+   "sayall",
+   [
+    "luna",
+    "bunny",
+    "pip",
+    "jumbo",
+    "ziggy",
+    "tukku",
+    "rusty"
+   ],
+   "Merry Christmas!"
+  ],
+  [
+   "say",
+   "aara",
+   "Have fun, friends! See you soon!"
+  ],
+  [
+   "byeall"
+  ]
+ ],
+ "foods": {},
+ "hints": [
+  "Tap to pass it on!",
+  "Tap the screen!"
+ ],
+ "tapHints": {
+  "go": "Tap to go!",
+  "sit": "Tap to sit down!",
+  "laugh": "Tap Jumbo!",
+  "balloons": "Tap the balloons!",
+  "presents": "Tap the presents!"
+ },
+ "cues": {
+  "normal": [
+   "Party time! Pass it on!",
+   "Pass it on! It's party time!"
+  ],
+  "last": [
+   "One more treat! Pass it on!"
+  ]
+ },
+ "tip": "Set the table together and say thank you when food is passed. Wave hello to everyone at home. Clap and dance to the Aara Jungle song."
+}

@@ -19,7 +19,7 @@ async function where(sa){const o=await order(),keys=Object.keys(sa).sort();if(!k
   const ids=info.ids.filter(i=>sc[i]).concat(Object.keys(sc).filter(i=>!info.ids.includes(i)));
   h+=T(info.t,[['Step','Scene','Ended early','Closed/refreshed','Error'],...ids.map(i=>[info.ids.indexOf(i)+1||'?',i,sc[i].stop||0,sc[i].left||0,sc[i].err||0])])}
  return h}
-const PN={'01':'1 Number Town friends','02':'2 Count and colour','03':'3 Pip','04':'4 Aara girl','05':'5 Aara boy','06':'6 Bunny','07':'7 Ziggy','08':'8 Jumbo','09':'9 Luna','10':'10 Rusty','11':'11 Tukku','12':'12 Aara together','all':'All 12 pages (one PDF)'};
+const PN={'01':'1 Number Town friends','02':'2 Count and colour','03':'3 Pip','04':'4 Aara girl','05':'5 Aara boy','06':'6 Bunny','07':'7 Ziggy','08':'8 Jumbo','09':'9 Luna','10':'10 Rusty','11':'11 Tukku','12':'12 Aara together','all':'All 12 pages (one PDF)','x01':'Xmas 1 Pip + tree','x02':'Xmas 2 Pip + snowman','x03':'Xmas 3 Pip + Santa','x04':'Xmas 4 Pip + reindeer','x05':'Xmas 5 Pip + gingerbread','xall':'Christmas pack (5 pages PDF)','dstk':'Ziggy donut stickers (PDF)'};
 function printT(p){if(!p.v&&!Object.keys(p.dl||{}).length)return '<h2>Printables</h2><p class="small">No printables visits yet.</p>';
  const dl=p.dl||{},pr=p.pr||{},sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
  const days=Object.entries(p.day||{}).sort().reverse().slice(0,14);
@@ -33,13 +33,20 @@ async function load(tok,remember){$('out').textContent='Loading…';
  try{const r=await fetch('/api/stats?t='+encodeURIComponent(tok),{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();
   if(remember)localStorage.setItem(K,tok);$('login').hidden=true;$('bar').hidden=false;
   $('out').innerHTML=`<div class="card"><b>${d.devices}</b> devices · <b>${d.returning}</b> came back <span class="small">· updated ${new Date().toLocaleTimeString()}</span></div>`+
+   `<div class="card"><b>${d.emails||0}</b> parent emails <button class="btn ghost" id="dlMail" type="button">⬇ Download list (CSV)</button><span class="small"> Has a ready unsubscribe link for each row. Keep the file private.</span></div>`+
+   '<div class="card" id="mailList"><span class="small">Loading emails…</span></div>'+
+   T('Setup to first game',[['Finished setup (new version)',d.setup||0],['Then started a first game',d.firstGame||0],['Started within 2 minutes',d.fgFast||0],['Average minutes from setup to first game',d.firstGame?(d.fgSec/d.firstGame/60).toFixed(1):'-'],['Tapped the email signup',d.mailTaps||0]])+
    T('Where they came from',sorted(d.src))+T('Country',sorted(d.country))+T('Region',sorted(d.region).slice(0,30))+T('Age range',sorted(d.age))+
    T('Games',[['Game','Started','Finished','Ended early (End pressed)','Closed or refreshed','Show error','High-fives','Avg sec to first answer','Ended with no answer','Avg min, finished','Avg min, quit early','Devices that replayed'],...Object.entries(d.ep).sort().map(([k,v])=>[k,v.start,v.finish,v.stop,v.left||0,v.err||0,v.hf,(v.faN?(v.faSec/v.faN).toFixed(0):'-'),v.noFa||0,avg(v.finSec,v.finN),avg(v.stopSec+0,v.stopN),v.repeatDevices])])+
    '<p class="small">Quit early = End, closed or refreshed or error. Minutes count only time actually watching (pauses and hidden tab excluded). Data with scene info starts from the Dec 14 update; older stops have no scene.</p>'+
    await where(d.stopAt||{})+
    printT(d.print||{})+
-   T('Teachers interested ('+d.teachers.length+')',d.teachers.map(t=>[t.d,t.n,t.e,t.p,t.g,t.m]))}
+   T('Teachers interested ('+d.teachers.length+')',d.teachers.map(t=>[t.d,t.n,t.e,t.p,t.g,t.m]))
+  try{const mr=await fetch('/api/emails',{headers:{'x-token':tok},cache:'no-store'});const md=await mr.json();const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));$('mailList').innerHTML='<b>Parent emails ('+md.count+')</b>'+(md.rows.length?'<table>'+md.rows.map(x=>'<tr><td>'+esc((x.added||'').slice(0,16).replace('T',' '))+'</td><td>'+esc(x.email)+'</td></tr>').join('')+'</table>':'<p class="small">None yet.</p>')}catch(e){$('mailList').innerHTML='<span class="small">Could not load the email list.</span>'}
+}
  catch(e){localStorage.removeItem(K);$('login').hidden=false;$('bar').hidden=true;$('out').textContent='Could not load. Check the token and that STATS-SETUP.md is done.'}}
+document.addEventListener('click',async e=>{if(e.target.id!=='dlMail')return;const tok=localStorage.getItem(K)||$('t').value;
+ try{const r=await fetch('/api/emails?fmt=csv',{headers:{'x-token':tok},cache:'no-store'});if(!r.ok)throw 0;const u=URL.createObjectURL(await r.blob());const a=document.createElement('a');a.href=u;a.download='aara-parent-emails.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u)}catch(x){alert('Could not download. Check the token.')}});
 $('go').onclick=()=>load($('t').value,true);
 $('t').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
 $('refresh').onclick=()=>load(localStorage.getItem(K)||'',false);

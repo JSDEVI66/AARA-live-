@@ -2,6 +2,62 @@
 
 Newest first. Every change gets a line here.
 
+## Dec 22 (links)
+- Pause now also freezes looping animations (Number Town dance). Press page: last old YouTube link fixed.
+- Every YouTube button now goes to the Aara Live YouTube channel, so it never goes stale. Press and teachers pages show the brand email aaralive.kids@gmail.com. Pause card z-index also set in app.css.
+
+## Dec 22 (email wording)
+- Email box (last setup screen and Parents settings) now says why we ask: a short note when a new game or story is ready, nothing else, never shared, a link to stop in every note. Button reads "Tell me about new stories". Privacy page matches.
+
+## Dec 22 (donut stickers)
+- Printables page: new free "Ziggy's donut stickers" sheet (12 stickers, PDF download). Downloads are counted anonymously.
+
+## Dec 21 (Christmas pack)
+- Printables page: new "Christmas pack" section with 5 Pip Christmas colouring pages (tree, snowman, Santa, reindeer, gingerbread). Download all 5 as one PDF or one page at a time. Downloads are counted anonymously on the stats page.
+
+## Dec 19 (new home page)
+- End screen button now says "Play again for new learning" (games); the story says just "Play again".
+- Fix: in Number Town, after Pause the "Keep playing" and "End game" buttons did nothing, because the number board sat on top of them. The Paused card now sits on top in every game.
+- Removed the small "Aara Jungle · Episode 9" heading from inside the Christmas story. The sneak-peek clip never had it.
+- Fix: in the Jungle story, Pause then End game now ends the story straight away (before, the story kept going until the current step was done).
+- Home page redone: three big cards (Aara Games ages 4-7, Number Town Missions ages 3-5, Aara Jungle Stories ages 2-5). The whole card is tappable and opens a page with all the games, missions or stories (the skill filter stays on the Games page).
+- What's new panel with a golden NEW bow and a 15-second sneak-peek clip of the Christmas party (tap the picture), plus a "Play the story" button.
+- "Continue where you left off" button for children who have played before.
+- Aara's smiling face (girl or boy, to match the setting) beside "Hi Mia!". Gentle animations: twinkling stars, blinking animals, swaying number kids (off when the device asks for reduced motion).
+- Sidebar tidied into four soft panels; "For parents" folds up.
+- New Fredoka font, hosted in the app. Cards are labelled Game N, Mission 1 and Story 1.
+
+## Dec 19 (game card picture)
+- Christmas Dinner card now shows the Christmas Party picture from the video instead of Luna.
+
+## Dec 19 (app batch 2)
+- Games list now newest first.
+- "All set!" screen: no Play button before the email box, a push for the parent email (date wording removed), a small "skip for now" link, and after signup "You will get updates" plus a Let's play button.
+- Parents menu: "Add a child" (opens the add-child setup, with the email prompt). Erase everything stays deep in Settings (Start over). Parents settings: email box. Adding another child asks for the email once (until one is saved).
+- Clearer microphone wording with plain explanations in brackets.
+
+## Dec 19 (email signup, stricter)
+- The app now says thank you only when the server confirms the email was saved; otherwise it shows a clear error. Removed the hidden anti-spam box from the page.
+
+## Dec 19 (email signup fix)
+- The hidden anti-spam box was called "website", which Chrome can autofill, so a real signup could be silently dropped. Renamed it so it is never autofilled.
+
+## Dec 19 (stats page)
+- Stats page now lists each parent email with its date (owner only), not just the count.
+
+## Dec 18 (parent email, our own private list)
+- Parent email signup now stores emails in our own private list instead of an outside email service. Write-only, only the owner can download it (stats page, CSV with unsubscribe links). Stores email + date + consent only. Anti-spam: hidden trap field, rate limits, same-site only. Unsubscribe page deletes the email. Privacy page updated. The "All set!" screen now fits one screen on short phones even with the email box.
+
+## Dec 18 (app-level batch)
+- Wording: episodes are now "games" on cards, menu, captions, reports, stats page, press page. (Spoken lines still say "show" until re-voiced.)
+- End card: stronger follow ask ("Loved it? Follow Aara so you never miss a new game"), free colouring sheets button, "Play again with new surprises" button. Everything fits on one screen on TV, laptop and phone, no scrolling.
+- End card: fits one screen at every size even with a game's results (compact result rows, same layout as the Pip branch). Two more "show" lines on setup and settings now say "game".
+- Setup: after the last step there is now an "All set!" screen with one big "Play your first game" button, so families start a game right away (7 families had set up and never started).
+- Setup: optional parent email box (hidden until MailerLite is connected, see STATS-SETUP.md). Email only, goes straight to MailerLite, which sends the confirmation and unsubscribe links. Skip any time. Privacy page updated.
+- Stats: anonymous "setup to first game" counter (how many finished setup, how many then started a game, how fast). Shown on the stats page.
+- Stats: time to first answer (seconds of watching until the first answer) and how many games ended with no answer, per game, on the stats page.
+
+
 ## Dec 17 (app bundle, with the Pip redo)
 - Wording: episodes are now "games" on cards, menu, captions, reports, stats page, press page. (Spoken lines still say "show" until re-voiced.)
 - End card: stronger follow ask ("Loved it? Follow Aara so you never miss a new game"), free colouring sheets button, "Play again with new surprises" button. Everything fits on one screen on TV, laptop and phone, no scrolling.
@@ -21,6 +77,30 @@ Newest first. Every change gets a line here.
 - Answer time: kids get too little time to count feathers and do additions. Set a fair wait per task type and age band (longer for counting past 10 and for adding, shorter for colour taps), then tune with the stats scene data. On hold: episodes are being reworked first.
 
 - New voices for the other episodes (Aara + remaining friends). Episode 1 done; the rest wait for clips.
+
+## Dec 18 (Christmas Dinner v11, shorter)
+- Aara Jungle: Christmas Dinner is about 17 seconds shorter. Fewer greeting pairs (Pip/Ziggy and the second wave are gone, Rusty still says hi), and no extra bites or "take your time" line while eating.
+
+## Dec 17 (Christmas Dinner v10, Gemini review)
+- Aara Jungle: subtitles at the bottom now sit on a dark pill (like the song lyrics); the Episode badge no longer overlaps the Taps-only tag. No more tap-the-presents: presents stay beside each friend to take home. Santa just steps side to side while dancing.
+
+## Dec 17 (Christmas Dinner v4, Aara Jungle)
+- New long rectangular table scene (art/jungle/scene3.webp): all friends sit in one row behind it, legs hidden. Food laid out on the table top.
+- Fix round: Aara wears a Santa hat, food sits fully on the table top, friends eat one after another (about 30 s, calm lines like "the turkey is so juicy"), Santa carries the bag on his shoulder and the gifts come out of it.
+- Round 2: Santa hats removed, food moved to the middle of the table, friends eat in a random order, slow walk-off at bye.
+- New big-tummy Santa art. Santa carries a big red bag and pulls the gift boxes out one by one onto the table.
+
+## Dec 17 (new series: Aara Jungle)
+- **Christmas Dinner (v3, her notes)**: the show is now Aara Jungle: Christmas Dinner. Santa (new art, 3 poses, deep Ho ho ho voice) comes in after the dance and gives every friend a present; tap the presents once and balloons float up by themselves, everybody says Merry Christmas, balloons pop together. Whoever talks raises a hand, glows, and there is a pause so children can see them. All the Christmas food (turkey, veggies, fruit, cookies, pudding, hot cocoa) appears on the table at once and everybody sits and eats calmly. Santa hats, lights, snow and a tree. Only 2 taps (Hi, presents). Removed: Ziggy wiggle, Tap Jumbo, pass-it-on taps, eating sounds. Sing-along is now the Gemini call-and-response take (Jumbo sings a line, children echo), song words on screen.
+- Jungle Party round 3 (her notes; Gemini video check added: High five card moved up, friends open their mouths when they bite): song words show on screen while the song plays; big "Tap the screen to say Hi!" style prompts on every tap; far fewer taps (hellos, sit and most passing happen by themselves; taps are Hi, go, first pass, Jumbo, balloons); every friend gets food and drink, passes it around the table and eats together; Ziggy's wiggle replaced by a silly pizza hat that slides off while he spins; 48 soft-color balloons float up from the table and pop on tap; last page fits one screen with Try today at home on top.
+- New show for ages 2-3: **Aara Jungle Party** (Episode 9). Tap-only party with all seven friends, about 4 minutes, no questions. Luna is the host at the park gate.
+- Theme song (first 32 s of the final take) plays while the friends walk in on their names; Aara walks in on "Aara Jungle is here for you".
+- Hellos, a bench to sit on, then four foods are passed around by tapping (pizza, veggies, ice cream, fruit and juice). Food is drawn, then eaten and gone. Replays shuffle the food order and Aara's lines.
+- Ziggy's wiggle, Jumbo's giggle (tap Jumbo to make him laugh again), clap-clap-clap, Tukku's music and a dance to the 16 s song, then goodbyes with balloons left floating.
+- New voices (locked Qwen3-TTS): Aara, Luna, Pip, Bunny, Ziggy, Jumbo, Tukku, Rusty. 49 clips in `audio/jungle/`. End-of-show high-five uses Aara's new voice.
+- Script v2 after a Gemini review: Pip greets Ziggy (not Jumbo), shorter replies, two extra "Wave hello!" taps, "please" and "thank you" in veggies and fruit, Rusty asks for the carrot, juice cups tilt for a sip, "Tap Jumbo!" cue, taps sprinkle stars during the song, last food says "One more treat! Pass it on!", "Tap the balloons!" ending, nudge after 5 s and auto-continue after 12 s. 12 new voice clips. The dance now uses the 32 s sing-along from Gemini (the clear sung second half of her favourite take, `audio/jungle/sing.mp3`) instead of the 16 s clip.
+- Smooth mouth movement in Jungle: the mouth opens and closes with each voice clip's loudness (`tools/mouth_env.py` makes `audio/jungle/mouth.json`; the player follows the clip's own clock). Recipe in project files aara-qa/lip-sync-recipe.md for all new games.
+- New player `js/jungle.js` (episode files with `"kind":"jungle"`), robot check `tester/jungle-qa.js`. sw v79.
 
 ## Dec 16 (menu order)
 - Printables page: child name now prints top-left in a calligraphy font (Dancing Script, self-hosted, OFL) on every character page.
@@ -84,6 +164,13 @@ Newest first. Every change gets a line here.
 - Number Town clinic: Two's red scrape now shows at the clinic before the star band-aid covers it.
 - Number Town walk: a road with a zebra crossing and sidewalk is now drawn when Aara talks about stopping at the road, and it goes away at the park.
 - Printables name box: shows "up to 12 letters" and a live 0/12 counter so names fit when printed (PR 26).
+
+- Dec 17 (Christmas Dinner): goodbye is now one chorus, all friends say "Merry Christmas!" together, then Aara says "Have fun, friends! See you soon!".
+- Dec 17 (Christmas Dinner v5): dinner, dance and Santa now use the ChatGPT picnic picture (friends sit on a checked blanket with food, some eating). The talking friend glows and bounces, all eight bounce for the dances. At goodbye the picture fades to the empty table and Aara stays for the high five. Sw v86.
+- Dec 17 (Christmas Dinner v6): "Sit on the blanket" line, hot cocoa is "hot", presents land beside each friend, Merry Christmas song lyrics (from the song's own subtitles) shown to sing along, hi five stays on the picnic picture.
+- Dec 17 (Christmas Dinner v7): after dinner the picnic picture fades to an "after eating" one (empty hands, empty plates). Song lyrics re-timed to the real singing. Sw v87.
+- Dec 17 (Christmas Dinner v8): after-eating picture has leftovers and empty cups; Santa dances and sings along to the Merry Christmas song, then waves and walks away. Robot: no problems on all 5 paths.
+- Dec 17 (Christmas Dinner v9): first sing-along lyrics re-timed to the real singing (Luna, Tukku, Rusty line no longer shows early); Santa dances in the middle gap away from the friends and leaves downward after the song.
 
 ## Dec 17 (printables stats)
 - Printables page now counts visits, downloads and prints per sheet (anonymous totals, no device code, no name; respects the stats-off setting). New /api/pstat; /stats.html has a Printables section. Privacy text updated. sw v79.

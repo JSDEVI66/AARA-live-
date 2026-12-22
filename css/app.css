@@ -74,7 +74,7 @@ h1{font-size:40px;line-height:1.05;margin:0 0 6px;text-wrap:balance}h2{font-size
 #micbtn{display:none}
 .burst #halo{animation:burst 1s}@keyframes burst{40%{opacity:1;transform:scale(1.6)}}
 .tail use{transition:opacity .6s}
-#pausecard{position:absolute;inset:0;background:#000b;display:none;place-items:center;text-align:center}
+#pausecard{z-index:1500;position:absolute;inset:0;background:#000b;display:none;place-items:center;text-align:center}
 .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 #arm{transform-box:fill-box;transform-origin:10% 5%}#armL{transform-box:fill-box;transform-origin:90% 5%}#aara.talk{animation:breathe 3.2s ease-in-out infinite!important}.talk #arm{animation:gest 1.3s ease-in-out infinite alternate}.talk #armL{animation:gestL 1.6s ease-in-out infinite alternate}@keyframes gest{0%{transform:rotate(0)}50%{transform:rotate(-28deg)}100%{transform:rotate(-12deg)}}@keyframes gestL{0%{transform:rotate(4deg)}60%{transform:rotate(22deg)}100%{transform:rotate(10deg)}}.moving #arm{animation:wave .6s ease-in-out infinite alternate}@keyframes wave{to{transform:rotate(-120deg)}}
 .talk #mouth{animation:yak .25s infinite alternate;transform-box:fill-box;transform-origin:top}@keyframes yak{to{transform:scaleY(.55)}}
@@ -362,6 +362,87 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 @keyframes turnround{0%{transform:scaleX(1)}25%{transform:scaleX(.04)}50%{transform:scaleX(-1)}75%{transform:scaleX(.04)}100%{transform:scaleX(1)}}
 #stage #aara.spin,#stage #mayil.spin{animation:turnround .9s ease-in-out infinite!important}
 
+/* ===== Aara Jungle (js/jungle.js) ===== */
+#stage.jg #scene,#stage.jg #aara,#stage.jg #mayil,#stage.jg #board,#stage.jg #move,#stage.jg #guest,#stage.jg #tray,#stage.jg #ear,#stage.jg #maxveh{display:none!important}
+#stage.jg #hud{z-index:6}
+#jg{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:#2f8f46}
+#jgbox{position:relative;width:min(100%,calc(100vh*16/9));aspect-ratio:16/9;max-height:100%;overflow:hidden;background:#4cb050}
+#jgbox>img.jgbg,#jgbox>img.jgtable{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;pointer-events:none}
+#jgbox>img.jgtable{display:none;z-index:650;clip-path:inset(49.3% 2.8% 11.8% 3%)}
+.jc{position:absolute;translate:-50% 0;pointer-events:none;transform-origin:50% 100%}
+.jc img{height:100%;width:auto;display:block;user-select:none;-webkit-user-drag:none}
+.jc.idle{animation:jgb 2.6s ease-in-out infinite}
+.jc.dancing{animation:jgd .5s ease-in-out infinite}
+@keyframes jgb{50%{transform:translateY(-1.2%)}}
+@keyframes jgd{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-4%) rotate(4deg)}}
+.jfood{position:absolute;z-index:1000;translate:-50% -50%;pointer-events:none;filter:drop-shadow(0 6px 6px #0005);height:auto}
+.jfood.jbob{animation:jgb 3s ease-in-out infinite}
+.jcarrot{position:absolute;z-index:1100;width:2.6%;pointer-events:none;translate:-50% 0}.jcarrot svg{width:100%;display:block;filter:drop-shadow(0 3px 3px #0005)}
+.jstar,.jnote,.jclap{position:absolute;z-index:1200;pointer-events:none;color:#ffd54f;font-size:clamp(14px,3vw,34px);text-shadow:0 2px 0 #b57a00}
+.jnote{color:#fff;text-shadow:0 2px 0 #1565c0,0 0 8px #4fc3f7}
+.jclap{left:50%;top:44%;translate:-50% -50%;font-size:clamp(40px,10vw,110px);text-shadow:none}
+.jhint{animation:jgh 1s ease-in-out infinite}
+.jc.jhint img,.jfood.jhint{filter:drop-shadow(0 0 14px #fff176) drop-shadow(0 0 6px #fff)}
+@keyframes jgh{50%{scale:1.06}}
+.jgbadge{position:absolute;left:2%;top:2%;z-index:1300;background:#0007;color:#fff;border-radius:999px;padding:3px 12px;font-size:clamp(11px,1.6vw,18px);font-weight:700;pointer-events:none}
+#stage.jg #pausecard,#stage.jg #lidcard{z-index:30}
+
+/* Aara Jungle: on-screen prompt, song words, balloons, one-screen summary */
+#jgprompt{position:absolute;left:50%;top:10%;translate:-50% 0;z-index:1400;background:#fff8d6;color:#4a3300;border:3px solid #f2b705;border-radius:999px;padding:.35em 1.1em;font-weight:800;font-size:clamp(16px,3vw,38px);pointer-events:none;opacity:0;white-space:nowrap;box-shadow:0 6px 18px #0004}
+#jgprompt.on{opacity:1;animation:jgp 1.1s ease-in-out infinite}
+@keyframes jgp{50%{scale:1.06}}
+#jglyr{position:absolute;left:50%;top:10%;translate:-50% 0;z-index:1400;background:#2b1b5acc;color:#fff;border-radius:22px;padding:.25em .9em;font-weight:800;font-size:clamp(16px,2.8vw,38px);max-width:84%;line-height:1.15;pointer-events:none;opacity:0;white-space:normal;text-align:center}
+#jglyr.on{opacity:1}
+.jbal{position:absolute;z-index:500;width:5.2%;aspect-ratio:3/4;translate:-50% -50%;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 35% 30%,#fff9 0,#fff0 28%),var(--c,#f99);box-shadow:inset -6px -8px 12px #0002,0 4px 8px #0002;pointer-events:auto;touch-action:manipulation}
+.jbal::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:60%;background:#fff9;translate:-50% 0}
+#jgbox .jstar{color:#ffe082}
+#summary.sumJ .col{max-width:1100px;display:grid;grid-template-columns:1.15fr 1fr;grid-template-areas:'h h' 'tip card' 'body card' 'note note' 'btn btn';gap:6px 18px;padding:10px 20px;align-content:center;min-height:100vh;box-sizing:border-box}
+#summary.sumJ h1{grid-area:h;margin:.1em 0;font-size:clamp(22px,4vw,34px)}
+#summary.sumJ .col>.box:not(#parentCard){grid-area:tip;margin:0;padding:10px 14px;order:1}
+#summary.sumJ #sumBody{grid-area:body}
+#summary.sumJ #sumBody p{margin:.25em 0}
+#summary.sumJ #sumBody .box{margin:6px 0;padding:8px 12px}
+#summary.sumJ #parentCard{grid-area:card;margin:0;padding:10px 14px}
+#summary.sumJ #parentCard p{margin:.2em 0}
+#summary.sumJ .pcQr img{width:clamp(90px,12vw,140px);padding:6px}
+#summary.sumJ .pcLinks{min-width:150px;gap:6px}#summary.sumJ .pcb{padding:7px 12px;font-size:14px;border-radius:14px}
+#summary.sumJ .col>p.small{grid-area:note;margin:2px 0;text-align:center}
+#summary.sumJ .col>.row{grid-area:btn;justify-content:center;margin:2px 0}
+@media (max-width:700px){#summary.sumJ .col{grid-template-columns:1fr;grid-template-areas:'h' 'tip' 'body' 'card' 'note' 'btn';min-height:0}}
+#stage.jg #choices{bottom:34%;z-index:1500}
+/* Christmas dinner decor */
+.jlights{position:absolute;inset:0;z-index:1300;pointer-events:none}
+.jlights i{position:absolute;width:1.3%;aspect-ratio:3/4;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;box-shadow:0 0 10px 2px currentColor;animation:jtw 1.8s ease-in-out infinite;opacity:.9;color:#fff}
+.jlights i:nth-child(5n+1){color:#ff8a80}.jlights i:nth-child(5n+2){color:#ffd54f}.jlights i:nth-child(5n+3){color:#81c784}.jlights i:nth-child(5n+4){color:#90caf9}.jlights i:nth-child(5n){color:#ffb74d}
+@keyframes jtw{50%{opacity:.45}}
+.jsnowbox{position:absolute;inset:0;z-index:1250;pointer-events:none;overflow:hidden}
+.jsnowbox b{position:absolute;top:-4%;background:#fff;border-radius:50%;animation:jsn linear infinite}
+@keyframes jsn{to{transform:translate(18px,112vh)}}
+.jtree{position:absolute;left:1%;top:40%;width:9%;z-index:610;pointer-events:none;filter:drop-shadow(0 6px 6px #0004)}
+.jhat{position:absolute;translate:-50% -62%;pointer-events:none;z-index:5}
+.jhat svg{width:100%;height:auto;display:block}
+.jc.speaking img{filter:drop-shadow(0 0 12px #ffe680) drop-shadow(0 0 5px #fff)}
+.jgift{position:absolute;width:5.2%;aspect-ratio:1;translate:-50% -50%;z-index:1000;pointer-events:none}
+.jgift .gb{position:absolute;left:6%;right:6%;top:36%;bottom:0;background:var(--b);border-radius:8%;box-shadow:inset 0 -6px 0 #0002,0 4px 6px #0003}
+.jgift .gb::after{content:'';position:absolute;left:42%;width:16%;top:0;bottom:0;background:var(--r)}
+.jgift .gl{position:absolute;left:0;right:0;top:20%;height:24%;background:var(--b);border-radius:10%;box-shadow:inset 0 -4px 0 #0002}
+.jgift .gl::before{content:'';position:absolute;left:42%;width:16%;top:0;bottom:0;background:var(--r)}
+.jgift .gl::after{content:'';position:absolute;left:30%;width:40%;top:-55%;height:60%;border-radius:50%;border:5px solid var(--r);box-sizing:border-box}
+
+.jbag{position:absolute;width:62%;aspect-ratio:120/140;left:-34%;top:9%;rotate:12deg;z-index:-1;pointer-events:none;filter:drop-shadow(0 4px 4px #0004)}.jbag svg{width:100%;height:100%;display:block}
+
+.jwel{display:none;position:absolute;left:50%;top:30.5%;translate:-50% 0;z-index:700;pointer-events:none;font-weight:800;font-size:min(4.4vw,7.8vh);color:#8d3a12;letter-spacing:.02em;-webkit-text-stroke:min(.5vw,.9vh) #fff6dc;paint-order:stroke fill;text-shadow:0 .4vh 0 #0002;white-space:nowrap}
+.jsign{display:none;position:absolute;left:49.5%;top:28.8%;translate:-50% 0;z-index:640;pointer-events:none;text-align:center;font-weight:800;font-size:min(2.1vw,3.7vh);line-height:1.15;color:#7a3210;text-shadow:0 1px 0 #ffe9b0}
+
+.jblanket{position:absolute;left:0;top:0;width:100%;height:100%;z-index:700;pointer-events:none;opacity:0;clip-path:polygon(20% 80%,89% 80%,98% 99.5%,12% 99.5%);background:repeating-conic-gradient(#ea9a96 0 25%,#fff2de 0 50%) 0 0/5% 9%;filter:drop-shadow(0 6px 5px #0004)}
+
+.jspot{position:absolute;translate:-50% -50%;z-index:660;pointer-events:none;background-image:url(../art/jungle/scene5.webp);background-repeat:no-repeat;clip-path:ellipse(50% 50%)}
+.jglow{position:absolute;translate:-50% -50%;z-index:665;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(255,240,120,0) 55%,rgba(255,240,120,.8) 78%,rgba(255,240,120,0) 100%)}
+/* jungle: readable subtitle pill + badge clear of the Taps-only tag */
+#stage.jg #cap{background:#2b1b5acc;border-radius:22px;padding:.25em .9em;width:auto;max-width:90%;min-height:0;text-shadow:none;bottom:2.5%}
+#stage.jg #cap:empty{display:none}
+#stage.jg #cap .who{color:#ffe27a}
+.jgbadge{left:14%!important}
 /* Dec 17: high five card sits above the subtitle */
 #choices.hi5{bottom:30%}
 
@@ -375,6 +456,8 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 @media(max-height:560px){#sumBody{display:none}#summary .box:last-of-type{display:none}}
 @media(max-height:560px){#summary h1{display:none}}
 #summary .box+.box{margin-top:8px}
+
+.bigplay{font-size:clamp(1.3rem,4vh,2rem);padding:.7em 1.6em;border-radius:28px;box-shadow:0 6px 0 #c98a00}#mailIn{flex:1 1 220px;min-width:0;font:inherit;background:#fff;color:#1b1450;padding:10px 12px;border-radius:12px;border:2px solid #e0c36a}
 
 /* Dec 17: end screen rows packed tight so nothing needs scrolling */
 #sumBody{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center}
@@ -432,3 +515,10 @@ body.meadow22 #stage.xhop .pad{opacity:0!important}
 body:has(#patch22) #patch0{display:none}
 
 @keyframes sway22{0%,100%{rotate:-3deg;translate:0 0}50%{rotate:3deg;translate:0 -1.5%}}#mayil.sway22{animation:sway22 .9s ease-in-out infinite;transform-origin:50% 100%}
+/* "All set!" screen: stays on one screen on short phones even with the email box */
+#ready .col{gap:6px}
+@media(max-height:560px){#ready h1{font-size:1.3rem;margin:.1em 0}#ready>.col>p{display:none}#ready .bigplay{font-size:1.2rem;padding:.4em 1.2em}#mailBox{padding:6px 10px}#mailBox>p.small:first-of-type{display:none}#mailBox .row{margin:2px 0}#mailMsg{margin:2px 0}#ready .row{margin-top:2px}}
+#readySkip.quiet{background:none;border:0;box-shadow:none;color:#9a97c4;font-size:.85rem;text-decoration:underline;min-height:0;padding:.4em .8em}
+#setMailBox{margin:.6em 0}#setMailIn{flex:1 1 220px;min-width:0;font:inherit;background:#fff;color:#1b1450;padding:10px 12px;border-radius:12px;border:2px solid #e0c36a}
+.epimg{display:block;width:120px;height:68px;object-fit:cover;border-radius:10px}.ek:has(.epimg){flex:0 0 120px}.eps.feat .epimg{width:300px;height:169px}.eps.feat .ek:has(.epimg){flex:0 0 auto}
+@media(min-width:900px){#eps.thumbs .epimg{width:64px;height:48px;border-radius:8px}#eps.thumbs .ek:has(.epimg){flex:none}}
