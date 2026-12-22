@@ -26,8 +26,8 @@ STAGE_ACTS.halo=async function(){const a=$('#aara');if(!a)return;a.classList.add
 STAGE_ACTS.halostars=async function(){const a=$('#aara');if(!a)return;a.classList.add('burst');setTimeout(()=>a.classList.remove('burst'),1100);
  try{const st=$('#stage'),sr=st.getBoundingClientRect(),r=a.getBoundingClientRect(),cx=r.left-sr.left+r.width*.47,cy=r.top-sr.top+r.height*.085,R=Math.max(34,r.width*.32);
   const box=document.createElement('div');box.className='halo22';box.style.cssText='position:absolute;inset:0;z-index:5;pointer-events:none';st.appendChild(box);
-  const fs0=sr.width*.03;for(let i=0;i<12;i++){const g=document.createElement('div');const an=i/12*6.283;g.textContent='\u2605';
-   g.style.cssText=`position:absolute;left:${cx+Math.cos(an)*R*1.35-fs0/2}px;top:${cy+Math.sin(an)*R*.7-fs0/2}px;font-size:${Math.round(fs0*(1+(i%3)*.45))}px;color:#ffd257;text-shadow:0 0 8px #fff,0 0 14px #ffd257;opacity:0`;
+  const fs0=sr.width*.03;for(let i=0;i<12;i++){const g=document.createElement('div');const an=Math.PI*(1+i/11);g.textContent='\u2605';
+   g.style.cssText=`position:absolute;left:${cx+Math.cos(an)*R*1.7-fs0/2}px;top:${cy+Math.sin(an)*R*.95-fs0*.9}px;font-size:${Math.round(fs0*(1+(i%3)*.45))}px;color:#ffd257;text-shadow:0 0 8px #fff,0 0 14px #ffd257;opacity:0`;
    box.appendChild(g);g.animate([{opacity:0,transform:'scale(.2) rotate(0deg)'},{opacity:1,transform:'scale(1.2) rotate(90deg)',offset:.35},{opacity:.2,transform:'scale(.8) rotate(180deg)',offset:.7},{opacity:1,transform:'scale(1.2) rotate(270deg)'},{opacity:0,transform:'scale(.3) rotate(360deg)'}],{duration:3200,delay:i*90,fill:'forwards'})}
   setTimeout(()=>box.remove(),5000)}catch(e){}};
 })();
