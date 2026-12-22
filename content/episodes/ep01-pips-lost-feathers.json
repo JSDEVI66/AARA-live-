@@ -167,6 +167,10 @@
        [
         "a",
         "Let me think. Pip looks so sad. Let's help him, just a little bit!"
+       ],
+       [
+        "a",
+        "That's okay! You're doing great. Let's keep going!"
        ]
       ],
       "tries": 1,
@@ -315,6 +319,10 @@
        [
         "get",
         "{n}"
+       ],
+       [
+        "a",
+        "That's okay! You're doing great. Let's keep going!"
        ]
       ],
       "tries": 2,
@@ -403,6 +411,10 @@
        [
         "get",
         "{n}"
+       ],
+       [
+        "a",
+        "That's okay! You're doing great. Let's keep going!"
        ]
       ],
       "tries": 2,
@@ -554,6 +566,10 @@
        [
         "get",
         1
+       ],
+       [
+        "a",
+        "That's okay! You're doing great. Let's keep going!"
        ]
       ],
       "tries": 2,
@@ -634,6 +650,10 @@
        [
         "get",
         1
+       ],
+       [
+        "a",
+        "That's okay! You're doing great. Let's keep going!"
        ]
       ],
       "tries": 2,
@@ -744,6 +764,10 @@
        [
         "act",
         "shotoff"
+       ],
+       [
+        "a",
+        "That's okay! You're doing great. Let's keep going!"
        ]
       ],
       "tries": 2,
