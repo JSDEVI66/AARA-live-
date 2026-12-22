@@ -8,7 +8,7 @@ const slp=ms=>new Promise(r=>setTimeout(r,ms));
 const _bf=boardFor;
 boardFor=function(node){
  if(node.board==='lock'&&typeof V!=='undefined'&&V.shape&&SHAPES[V.shape]){
-  return `<div id="gatebox" style="position:relative;height:96%;aspect-ratio:1000/646;perspective:900px">
+  return `<div id="gatebox" style="position:relative;height:96%;aspect-ratio:1000/646;perspective:2200px">
    <img class="gfull" src="art/props/gate.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%">
    <div id="plate" style="position:absolute;left:30%;top:50%;width:40%;height:28%;display:flex;align-items:center;justify-content:center">
     <svg viewBox="0 0 100 100" style="height:150%;overflow:visible;filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 0 3px #fff)">${SHAPES[V.shape].svg}</svg>
@@ -34,10 +34,10 @@ A.paintfeather=async function(){const f=document.getElementById('mixfeather');if
 A.gateopen=async function(){const b=document.getElementById('gatebox'),p=document.getElementById('plate');if(!b)return;
  sfx('pop');if(p)p.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'});await slp(600);
  const full=b.querySelector('.gfull');const mkH=(c,cp,o)=>{const i=document.createElement('img');i.src='art/props/gate.webp';i.alt='';i.className=c;i.style.cssText='position:absolute;inset:0;width:100%;height:100%;clip-path:'+cp+(o?';transform-origin:'+o:'');b.insertBefore(i,b.firstChild);return i};
- mkH('gpost gpl','inset(0 86% 0 0)');mkH('gpost gpr','inset(0 0 0 86%)');
- const l=mkH('gdoor gl','inset(0 50% 0 14%)','14% 50%'),r=mkH('gdoor gr','inset(0 14% 0 50%)','86% 50%');if(full)full.remove();
- sfx('whoosh');l.animate([{transform:'rotateY(0)'},{transform:'rotateY(-62deg)'}],{duration:1100,easing:'ease-in-out',fill:'forwards'});
- r.animate([{transform:'rotateY(0)'},{transform:'rotateY(62deg)'}],{duration:1100,easing:'ease-in-out',fill:'forwards'});await slp(1300);
+ mkH('gpost gpl','inset(0 78% 0 0)');mkH('gpost gpr','inset(0 0 0 78%)');
+ const l=mkH('gdoor gl','inset(0 50% 0 22%)','22% 50%'),r=mkH('gdoor gr','inset(0 22% 0 50%)','78% 50%');if(full)full.remove();
+ sfx('whoosh');l.animate([{transform:'rotateY(0)'},{transform:'rotateY(60deg)'}],{duration:1100,easing:'ease-in-out',fill:'forwards'});
+ r.animate([{transform:'rotateY(0)'},{transform:'rotateY(-60deg)'}],{duration:1100,easing:'ease-in-out',fill:'forwards'});await slp(1300);
  await slp(300)};
 /* ---------- glider: Aara hangs on the bars, Pip rides on top ---------- */
 A.glideon=async function(){const a=$('#aara'),m=$('#mayil');if(!a||!m)return;

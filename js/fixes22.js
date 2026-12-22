@@ -18,7 +18,7 @@ A.shotgate=async function(){hideChars(true);capTop(true);const g0=document.getEl
 A.shotoff=async function(){capTop(false);['#scrim22','#patch22'].forEach(s=>{const e=Q(s);if(e)e.remove()});const b=Q('#board');if(b&&Q('#gatebox')){b.style.zIndex='1'}else if(b){b.style.top='';b.style.bottom='';b.style.height='';b.style.width='';b.style.zIndex=''}hideChars(false);await slp(250)};
 /* lily pads as three cuts */
 try{XMOVE.lily='xnone'}catch(e){}
-const LX=[.30,.40,.50,.60,.70];
+const LX=[.28,.37,.46,.55,.64];
 A.lilyon=async function(){const s=Q('#stage').getBoundingClientRect();
  ['#padA','#padB'].forEach(q=>{const e=Q(q);if(e)e.style.display='none'});
  const padW=s.width*.1,padH=padW*.5,py=s.height*.76;
@@ -27,9 +27,13 @@ A.lilyon=async function(){const s=Q('#stage').getBoundingClientRect();
  d.innerHTML=LX.map((x,i)=>pad(x*s.width,py+(i%2?-3:0))).join('');Q('#stage').appendChild(d);d.animate([{opacity:0},{opacity:1}],{duration:400,fill:'forwards'});A._l={d};await slp(500)};
 A.lilyhop=async function(){const a=Q('#aara'),m=Q('#mayil');if(!a||!m)return;const s=Q('#stage').getBoundingClientRect();
  const feet=e=>{const r=e.getBoundingClientRect();return{x:r.left-s.left+r.width/2,y:r.bottom-s.top}};
- const fa=feet(a),fp=feet(m),py=s.height*.76,off=s.width*.02,IA=[0,1,2],IP=[4,4,3];
- for(let k=0;k<3;k++){a.style.translate=(LX[IA[k]]*s.width-off-fa.x)+'px '+(py-fa.y)+'px';m.style.translate=(LX[IP[k]]*s.width+off-fp.x)+'px '+(py-fp.y)+'px';if(typeof sfx==='function')sfx('pop');await slp(1000)}};
-A.lilyoff=async function(){const l=A._l;if(l)l.d.remove();['#aara','#mayil'].forEach(q=>{const e=Q(q);if(e)e.style.translate=''});['#padA','#padB'].forEach(q=>{const e=Q(q);if(e)e.style.display=''});A._l=null};
+ const fa=feet(a),fp=feet(m),py=s.height*.76,off=s.width*.02,IA=[0,1],IP=[4,3];
+ for(let k=0;k<2;k++){a.style.translate=(LX[IA[k]]*s.width-off-fa.x)+'px '+(py-fa.y)+'px';m.style.translate=(LX[IP[k]]*s.width+off-fp.x)+'px '+(py-fp.y)+'px';if(typeof sfx==='function')sfx('pop');await slp(1000)}
+ /* last cut: one whole picture, Aara holding Pip's wing tip */
+ const w=s.width*.36,hh=document.createElement('div');hh.id='hold22';hh.className='ov21';hh.style.cssText=`position:absolute;z-index:2;left:${s.width*.505-w/2}px;top:${py+s.height*.012-w*536/594}px;width:${w}px;pointer-events:none`;
+ hh.innerHTML=`<img src="art/props/holdhands-${G()}.webp" style="width:100%;display:block">`;Q('#stage').appendChild(hh);a.style.visibility='hidden';m.style.visibility='hidden';
+ if(typeof sfx==='function')sfx('chime');await slp(1600)};
+A.lilyoff=async function(){const l=A._l;if(l)l.d.remove();const hh=Q('#hold22');if(hh)hh.remove();['#aara','#mayil'].forEach(q=>{const e=Q(q);if(e)e.style.visibility=''});['#aara','#mayil'].forEach(q=>{const e=Q(q);if(e)e.style.translate=''});['#padA','#padB'].forEach(q=>{const e=Q(q);if(e)e.style.display=''});A._l=null};
 
 /* ---------- whole-pose pictures (one picture per pose, no pasted arms) ---------- */
 const SVN='http://www.w3.org/2000/svg';
@@ -38,6 +42,7 @@ function poseOn(sel,url){poseOff(sel);const el=Q(sel);if(!el)return null;const b
 function poseOff(sel){const el=Q(sel);if(!el)return;el.querySelectorAll('image.p22').forEach(i=>i.remove());if(!el.querySelector('image.tframe'))el.classList.remove('tframes')}
 const G=()=>((typeof artG!=='undefined'&&artG)||'girl');
 ['pip-sneeze-a','pip-sneeze-b'].forEach(n=>{const i=new Image();i.src='art/friends/'+n+'.webp'});
+['girl','boy'].forEach(g=>{const i=new Image();i.src=`art/props/holdhands-${g}.webp`});
 ['girl','boy'].forEach(g=>['ten','gift'].forEach(n=>{const i=new Image();i.src=`art/aara/${g}-${n}.webp`}));
 A.sneezea=async function(){poseOn('#mayil','art/friends/pip-sneeze-a.webp')};
 const sneeze0=STAGE_ACTS.sneeze;
