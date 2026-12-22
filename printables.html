@@ -18,6 +18,10 @@
 <p>From Aara Live. For ages 3 to 4. Ask a Parent to print. No sign-up, no email.</p>
 <div class="row"><a class="btn" href="printables/christmas/pip-christmas-pack-5-pages.pdf" download>🎄 Christmas pack (5 pages)</a><a class="btn" href="printables/number-town-colouring.pdf" download>⬇ Download all 12 pages (PDF)</a><a class="btn ghost" href="./?s=printables">▶ Play Aara Live</a></div>
 <p class="small">Inside: Number Town friends One to Ten, a count-and-draw page, one big page each for Pip, Aara (girl and boy), Bunny, Ziggy, Jumbo, Luna, Rusty and Tukku, plus Aara's two looks together.</p>
+<h2 id="donut-stickers">🍩 Ziggy's donut stickers (free download)</h2>
+<p>12 stickers from Ziggy's donut story: donuts, Ziggy, Peck, Pop, Aara and sharing badges. Print on sticker paper, or plain paper and tape. Ask a Parent to help cut them out.</p>
+<div class="row"><a class="btn" href="printables/donut/ziggy-donut-stickers.pdf" download>⬇ Download the donut stickers (PDF)</a></div>
+<div class="pages"><div class="sheet"><img src="printables/donut/ziggy-donut-stickers.webp" alt="Sheet of 12 donut stickers with Ziggy, Peck, Pop and Aara" loading="lazy"><div class="cap">Ziggy's donut stickers</div></div></div>
 <h2 id="christmas">🎄 Christmas pack (free download)</h2>
 <p>5 Christmas colouring pages with Pip. One PDF, or pick a page.</p>
 <div class="row"><a class="btn" href="printables/christmas/pip-christmas-pack-5-pages.pdf" download>⬇ Download the Christmas pack (5 pages, PDF)</a></div>
@@ -57,5 +61,5 @@ document.querySelectorAll('.pbtn').forEach(b=>b.onclick=async()=>{const c=b.clos
 /* anonymous counts only (page views, downloads, prints per sheet): no name, no ID. Off if a parent switched stats off. */
 function pc(e,k){try{if(!/^https:/.test(location.protocol)||(JSON.parse(localStorage.getItem('aara.v1')||'{}').noStats))return;const s=(new URLSearchParams(location.search).get('s')||'').toLowerCase();const b=JSON.stringify({e,k,s});navigator.sendBeacon?navigator.sendBeacon('/api/pstat',new Blob([b],{type:'text/plain'})):fetch('/api/pstat',{method:'POST',body:b,keepalive:true})}catch(x){}}
 try{if(!sessionStorage.getItem('pv')){sessionStorage.setItem('pv','1');pc('view')}}catch(x){pc('view')}
-document.querySelectorAll('a[download]').forEach(a=>a.addEventListener('click',()=>{const hr=a.getAttribute('href')||'';const x=hr.match(/xmas-(\d\d)-/);const m=hr.match(/colouring-(\d\d)-/);pc('dl',x?'x'+x[1]:/christmas-pack/.test(hr)?'xall':m?m[1]:'all')}));
+document.querySelectorAll('a[download]').forEach(a=>a.addEventListener('click',()=>{const hr=a.getAttribute('href')||'';const x=hr.match(/xmas-(\d\d)-/);const m=hr.match(/colouring-(\d\d)-/);pc('dl',x?'x'+x[1]:/christmas-pack/.test(hr)?'xall':/donut-stickers/.test(hr)?'dstk':m?m[1]:'all')}));
 </script></body></html>

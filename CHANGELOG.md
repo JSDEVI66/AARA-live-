@@ -2,6 +2,9 @@
 
 Newest first. Every change gets a line here.
 
+## Dec 22 (donut stickers)
+- Printables page: new free "Ziggy's donut stickers" sheet (12 stickers, PDF download). Downloads are counted anonymously.
+
 ## Dec 21 (Christmas pack)
 - Printables page: new "Christmas pack" section with 5 Pip Christmas colouring pages (tree, snowman, Santa, reindeer, gingerbread). Download all 5 as one PDF or one page at a time. Downloads are counted anonymously on the stats page.
 
