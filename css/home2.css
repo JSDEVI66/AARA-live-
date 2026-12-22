@@ -162,3 +162,7 @@ body:has(#home.h2.on),body:has(#series.on){background:linear-gradient(165deg,#2f
  #home.h2 .tile .sub span{font-size:19px}#home.h2 .tile .sub .age{font-size:18px}
  #home.h2 .tile .open{font-size:26px!important;padding:12px 34px!important}
 }
+
+/* the bow hangs over the card edge: never let it make the page scroll sideways */
+#home.h2.on{overflow-x:hidden}
+body:has(#home.h2.on){overflow-x:hidden}
