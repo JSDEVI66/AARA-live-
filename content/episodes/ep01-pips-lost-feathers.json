@@ -1028,12 +1028,6 @@
    "scene": "pond",
    "steps": [
     [
-     "a",
-     [
-      "Sing-along time! Pip sings a line, then you sing it back. Ready?"
-     ]
-    ],
-    [
      "sing",
      {
       "audio": "audio/song/pip-turns-around.mp3",
@@ -1042,7 +1036,8 @@
        "the brightest tail you've ever seen!",
        "Spread it wide and turn around,",
        "Pip is dancing round and round!"
-      ]
+      ],
+      "intro": "Sing-along time! Pip sings a line, then you sing it back. Ready?"
      }
     ]
    ]
