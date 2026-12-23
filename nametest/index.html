@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Aara share test</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;padding:18px;background:#fff8ec;color:#333;text-align:center}button{font-size:20px;padding:14px 22px;margin:8px;border-radius:14px;border:0;background:#f4a340;color:#fff}button:disabled{opacity:.4}canvas{width:60vw;max-width:260px;border-radius:12px;background:#fc9}pre{text-align:left;font-size:13px;white-space:pre-wrap;background:#fff;padding:8px;border-radius:8px}</style></head><body>
+<h2>Share test (5 seconds)</h2><p>Test name: <b>Testname</b>. No real data.</p>
+<canvas id="c" width="360" height="640"></canvas><br>
+<button id="mk">1. Make video</button><button id="sh" disabled>2. Share</button><button id="sv" disabled>Save instead</button>
+<p id="st">Ready.</p><pre id="log"></pre>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),st=document.getElementById('st'),lg=document.getElementById('log');
+const log=m=>lg.textContent+=m+'\n';let blob=null,ext='mp4',mime='';
+log('canShare fn: '+(typeof navigator.canShare)+' | MediaRecorder: '+(typeof MediaRecorder)+' | UA: '+navigator.userAgent.slice(0,90));
+function draw(t){x.fillStyle='#ffd9a0';x.fillRect(0,0,360,640);x.fillStyle='#ff9b3d';x.beginPath();x.arc(180,260+Math.sin(t*6)*12,70,0,7);x.fill();x.fillStyle='#333';x.font='bold 44px sans-serif';x.textAlign='center';x.fillText('Hi there,',180,430);x.fillText('Testname!',180,485);x.font='20px sans-serif';x.fillText('Share test '+t.toFixed(1)+'s',180,600)}
+document.getElementById('mk').onclick=async()=>{
+ try{
+ const types=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'];
+ mime=types.find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
+ if(!mime){st.textContent='This browser cannot record video.';log('NO recorder type');return}
+ ext=mime.startsWith('video/mp4')?'mp4':'webm';log('recording as '+mime);
+ const AC=window.AudioContext||window.webkitAudioContext;const ac=new AC();await ac.resume();const dest=ac.createMediaStreamDestination();
+ const g=ac.createGain();g.gain.value=.15;g.connect(dest);
+ [523,659,784,1047].forEach((f,i)=>{const o=ac.createOscillator();o.frequency.value=f;o.connect(g);o.start(ac.currentTime+i*1.2);o.stop(ac.currentTime+i*1.2+.5)});
+ const s=c.captureStream(30);dest.stream.getAudioTracks().forEach(t=>s.addTrack(t));
+ const mr=new MediaRecorder(s,{mimeType:mime,videoBitsPerSecond:2000000});const ch=[];mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
+ const done=new Promise(r=>mr.onstop=r);mr.start(250);const t0=performance.now();st.textContent='Making video... 5 s';
+ await new Promise(r=>{(function f(){const t=(performance.now()-t0)/1000;draw(t);if(t<5)requestAnimationFrame(f);else r()})()});
+ mr.stop();await done;ac.close();blob=new Blob(ch,{type:mime.split(';')[0]});
+ st.textContent='Done: '+ext.toUpperCase()+', '+Math.round(blob.size/1024)+' KB. Now tap Share.';log('size '+blob.size);
+ const f=new File([blob],'aara-test.'+ext,{type:blob.type});const can=navigator.canShare&&navigator.canShare({files:[f]});log('canShare files: '+can);
+ document.getElementById('sh').disabled=!can;document.getElementById('sv').disabled=false;
+ }catch(e){st.textContent='Problem: '+e.message;log('ERR '+e.name+' '+e.message)}};
+document.getElementById('sh').onclick=async()=>{try{const f=new File([blob],'aara-test.'+ext,{type:blob.type});await navigator.share({files:[f],text:'Aara share test (made on my phone)'});st.textContent='Share menu finished.';log('share ok')}catch(e){st.textContent='Share: '+e.name;log('share '+e.name+' '+e.message)}};
+document.getElementById('sv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='aara-test.'+ext;a.click();log('save clicked')};
+</script></body></html>
