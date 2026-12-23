@@ -129,7 +129,7 @@ async function ask(q,node){
  const tries=q.tries||2;let wrongs=0,silences=0,result='helped';
  await say('a',q.prompt);
  for(;;){
-  const r=await listen(q,WAIT());
+  const r=await listen(q,q.wait||WAIT());
   if(r.kind==='right'){burst();sfx('ding');result=wrongs+silences?'second':'first';if(r.tap)result+='-tap';await runSteps(q.onRight,node);break}
   if(r.kind==='wrong'){wrongs++;if(wrongs>=tries){sfx('chime');await runSteps(q.reveal,node);break}await runSteps(q.onWrong,node)}
   else{silences++;if(silences>=2){sfx('chime');await runSteps(q.reveal,node);break}
@@ -181,7 +181,7 @@ const EPS=[
  {lv:'5-6',file:'ep05-lunas-lost-stars.json',title:"Luna's Lost Stars",sk:'luna',about:'Counting to 20, adding, patterns, rhymes, letter sounds. Magic!'},
  {lv:'6-7',file:'ep04-jumbos-balloon-party.json',title:"Jumbo and the Balloon Bandit",sk:'jumbo',about:'Adding to 20, ten frames, story problems, reading words, counting by twos.'},
  {lv:'6-7',file:'ep06-rustys-big-rescue.json',title:"Rusty and the Missing Badges",sk:'rusty',about:'Taking away, telling time, patterns, bigger numbers, reading words, counting by fives.'},
- {lv:'6-7',file:'ep07-tukkus-road-trip.json',title:"Tukku and the Mystery Magnet",sk:'tukku',about:'Adding to 20, left and right, spelling, counting by tens, reading words. Transform!'}];
+ {lv:'6-7',file:'ep07-tukkus-road-trip.json',title:"Tukku and the Lost Gears",sk:'tukku',about:'Adding, left and right, magnets (stick or no stick), counting by tens. Tukku transforms!'}];
 /* the New badge ends by itself 14 days after the game's nd date */
 /* the Christmas party introduces every friend: suggested first for any child who has not played it yet */
 const startHere=e=>/ep09/.test(e.file)&&!(S.hist||[]).some(h=>h.t===e.title||h.t==='Aara Jungle: Christmas Dinner');

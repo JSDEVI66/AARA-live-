@@ -165,3 +165,14 @@ Newest first. Every change gets a line here.
 
 ## Dec 17 (printables stats)
 - Printables page now counts visits, downloads and prints per sheet (anonymous totals, no device code, no name; respects the stats-off setting). New /api/pstat; /stats.html has a Printables section. Privacy text updated. sw v79.
+## Dec 20 (Tukku v9, PR 25, not live)
+- Tukku story rebuilt: 10 red gears in town and 10 blue gears in the mud, new red and blue gear art, race car sticks in the mud by itself, no choice, the tow truck magnet lifts the muddy gears, the gears are washed at the car wash, then they go back into Tukku. 8 second answers with a hint, tens count to twenty, new voices.
+- Tukku: answer buttons sit below the open building, 4-item magnet quiz, tap-per-letter G-E-A-R spelling, soft wait music while the child thinks (stops before anyone speaks).
+## Dec 16 (Tukku and the Lost Gears)
+- End of every show: "Want to print this? 🖨" with that friend's coloring sheet preview, Print (child's saved name on it) and More sheets. New "Coloring sheets" item in the menu.
+- Tukku's episode rebuilt as one clear story: Tukku's 20 gears pop out when he transforms too fast and roll away. The child finds them (crossroads left/right, repair shed or car wash addition), then at the river bank picks a race car or a tow truck. Either way Tukku transforms on screen. The race car gets stuck in the mud, so he transforms again into the tow truck, and the magnet lesson (stick or no stick) pulls the gears out. Mud stays behind.
+- Opens straight on Tukku rolling in as a car and transforming. Gear Box counter ("n of 20") shows at the top the whole show. Gear intro, early promise, rumble before the river, co-pilot badge with the child's name, treasure map, fridge tip, Tukku coloring page button on the Parents card.
+- Removed: stolen-metal mystery, giant tunnel magnet, Jumbo visit, reading sign, spelling map, sing-along, ferry/ramp, toaster joke, M sticker. About 7 to 8 minutes now.
+- Second magnet set (leaf and sock) plays on about every other run and always on a repeat.
+- New Aara and Tukku voice clips for the whole show.
+- Tukku v10b: gears are big and drawn (hook, shed/car wash piles, mud, wash, tens board), blue gears ride the magnet to the Gear Box, car wash stands on the road, Aara really jumps when counting by tens, answer buttons sit above the caption, the high-five hand sits at the right.

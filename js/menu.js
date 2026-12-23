@@ -55,6 +55,7 @@ $('#infoBack').onclick=()=>goHome();
   if(b.dataset.lock)return grownUp(b.dataset.lock==='reports'?openReports:b.dataset.lock==='settings'?openSettings:()=>openInfo('feedback'));
   if(b.dataset.i==='addkid')return pfAdd();
   if(b.dataset.i==='share')return shareAara();
+  if(b.dataset.i==='colour'){location.href='printables.html';return}
   if(b.dataset.i==='teachers'){location.href='teachers.html';return}
   if(b.dataset.i==='printables'){location.href='printables.html';return}
   if(b.dataset.i)openInfo(b.dataset.i)}})();

@@ -1,52 +1,31 @@
 {
  "id": "ep07",
- "title": "Tukku and the Mystery Magnet",
+ "title": "Tukku and the Lost Gears",
  "ages": "6-7",
  "sidekick": "tukku",
- "minutes": 11,
+ "minutes": 7,
  "theme": "road",
  "level": {
   "goal": 20,
   "choices": 3,
-  "wait": 9000
+  "wait": 4500
  },
  "nodes": [
   {
    "id": "hello",
-   "skill": null,
+   "skill": "Joining in",
    "scene": "tree",
    "steps": [
     [
-     "a",
-     [
-      "Hi, {name}! It's Aara. Something very weird is happening on the road today...",
-      "Hello, {name}! Aara here. Get ready for a strange road trip!"
-     ]
+     "act",
+     "carin"
     ],
     [
-     "a",
-     [
-      "Do you hear that? Something is rolling this way! My friend is coming!",
-      "Listen! Here comes someone shiny!"
-     ]
+     "act",
+     "barrier"
     ],
     [
      "enter"
-    ],
-    [
-     "sfx",
-     "pop"
-    ],
-    [
-     "m",
-     [
-      "Hello! I'm Tukku! I'm a robot... and I can turn into a car! Watch!",
-      "Greetings, human friend! I'm Tukku! Robot by day... car by... also day! Watch!"
-     ]
-    ],
-    [
-     "m",
-     "Tukku... transform!"
     ],
     [
      "sfx",
@@ -54,40 +33,38 @@
     ],
     [
      "act",
-     "sputter"
+     "carbump"
+    ],
+    [
+     "transform",
+     "robot"
+    ],
+    [
+     "act",
+     "gearspop"
+    ],
+    [
+     "act",
+     "mudspot"
     ],
     [
      "m",
-     [
-      "Huh? Nothing happened. Uh oh.",
-      "Wait. I'm still a robot. That's not right."
-     ]
-    ]
-   ]
-  },
-  {
-   "id": "problem",
-   "skill": "Joining in",
-   "scene": "tree",
-   "steps": [
+     "Oh no! My gears! Without all twenty, I'm stuck!"
+    ],
     [
-     "m",
-     "Last night I heard a giant noise! Something pulled twenty gears right out of me while I was charging!"
+     "act",
+     "tkhome"
     ],
     [
      "a",
-     "And look around! Every spoon, key and bike bell in town is gone too. Only metal things!"
-    ],
-    [
-     "m",
-     "Something is stealing metal. A mystery! Without my gears, I can't transform."
+     "Hi, {name}! It's Aara. Ten gears went into town. Ten rolled into the mud."
     ],
     [
      "ask",
      {
       "prompt": [
-       "{name}, will you be Tukku's co-pilot detective? Say yes!",
-       "Will you help solve the mystery, {name}? Say yes!"
+       "Can you help Tukku find his gears, {name}? Say yes!",
+       "{name}, can you help Tukku find his gears? Say yes!"
       ],
       "right": [
        "yes",
@@ -114,12 +91,16 @@
       ],
       "onRight": [
        [
+        "act",
+        "boardoff"
+       ],
+       [
         "a",
-        "{praise} Road trip detectives, go!"
+        "{praise} Let's go find them!"
        ],
        [
         "m",
-        "Co-pilot activated!"
+        "Thank you, co-pilot {name}!"
        ]
       ],
       "onWrong": [],
@@ -131,113 +112,15 @@
       ],
       "reveal": [
        [
+        "act",
+        "boardoff"
+       ],
+       [
         "a",
         "Let's help, just a little bit!"
        ]
       ],
       "tries": 1
-     }
-    ]
-   ]
-  },
-  {
-   "id": "robotwalk",
-   "skill": null,
-   "scene": "tree",
-   "steps": [
-    [
-     "m",
-     "Until I can be a car, I'll walk like a robot. Walk with me!"
-    ],
-    [
-     "move",
-     "Robot walk!",
-     "Stiff arms and robot steps",
-     6,
-     [
-      "Stiff arms, stiff legs... robot walk!",
-      "Walk like a robot! Stiff steps! Turn your head, left and right!"
-     ]
-    ],
-    [
-     "m",
-     "Excellent robot walking! And look... giant tire tracks on the road!"
-    ]
-   ]
-  },
-  {
-   "id": "lr",
-   "kind": "q7",
-   "gen": "lr",
-   "skill": "Left and right: {Qa}",
-   "scene": "tree",
-   "steps": [
-    [
-     "a",
-     "The giant tire tracks go past a sign at the crossroads!"
-    ],
-    [
-     "m",
-     "I mix up left and right. Once I turned left all day and drove in a circle!"
-    ],
-    [
-     "ask",
-     {
-      "prompt": [
-       "{name}, which way does the arrow point? Left or right?",
-       "Left or right, {name}? Which way is the arrow pointing?"
-      ],
-      "right": [],
-      "wrongw": [],
-      "choices": [],
-      "onRight": [
-       [
-        "a",
-        "{Qa}! {praise} Point {qa} with me!"
-       ],
-       [
-        "move",
-        "{Qa}!",
-        "Point {qa} and lean {qa}",
-        3,
-        "Everybody point {qa}! Lean {qa}... turning {qa}!"
-       ],
-       [
-        "m",
-        "The tracks turn {qa}, and there's a lost bike bell in them! Clue number one!"
-       ],
-       [
-        "get",
-        2
-       ]
-      ],
-      "onWrong": [
-       [
-        "a",
-        "Here's a trick: hold up both hands. Your left hand makes an L with your thumb and finger!"
-       ]
-      ],
-      "onSilence": [
-       [
-        "a",
-        "Is it {qopts}? Say it, or tap it."
-       ]
-      ],
-      "reveal": [
-       [
-        "a",
-        "It points {qa}! Hold up your hands. The left hand makes an L."
-       ],
-       [
-        "m",
-        "The tracks turn {qa}, and there's a lost bike bell in them! Clue number one!"
-       ],
-       [
-        "get",
-        2
-       ]
-      ],
-      "tries": 2
      }
     ]
    ]
@@ -252,8 +135,8 @@
      {
       "key": "hunt",
       "prompt": [
-       "The tracks lead to two places! The repair shed, or the car wash, {name}?",
-       "Repair shed or car wash, {name}? Where do the tracks go?"
+       "Some red gears are hiding in one of these places. Tap one, {name}! The repair shed, or the car wash?",
+       "The red gears are in the repair shed, or in the car wash. Tap one to look, {name}!"
       ],
       "opts": [
        {
@@ -276,6 +159,11 @@
            "The repair shed! Let's investigate!",
            "Into the repair shed, detective!"
           ]
+         ],
+         [
+          "act",
+          "bldon",
+          "shed"
          ]
         ]
        },
@@ -296,6 +184,11 @@
            "The car wash! Let's investigate!",
            "To the car wash, detective!"
           ]
+         ],
+         [
+          "act",
+          "bldon",
+          "wash"
          ]
         ]
        }
@@ -307,20 +200,22 @@
   {
    "id": "add_tree",
    "kind": "q7",
-   "gen": "add2",
+   "gen": "add10",
    "skill": "Story problem: {qx} + {qy}",
    "scene": "tree",
    "steps": [
+    [
+     "act",
+     "bldopen",
+     "shed"
+    ],
     [
      "sfx",
      "pop"
     ],
     [
      "a",
-     [
-      "On the repair shed shelf! Some of my gears!",
-      "Gears, next to the toolbox!"
-     ]
+     "Look! Some red gears are inside the repair shed! Solve the problem to get them."
     ],
     [
      "m",
@@ -338,30 +233,50 @@
       "choices": [],
       "onRight": [
        [
+        "act",
+        "boardoff"
+       ],
+       [
         "a",
         "{Qa}! {praise} {qx} plus {qy} makes {qa}."
        ],
        [
         "m",
-        "{Qa} gears! My lights are getting brighter!"
+        "Ten red gears! My lights are getting brighter!"
        ],
        [
         "act",
-        "gearbox"
+        "gearfind",
+        450,
+        640,
+        10
+       ],
+       [
+        "act",
+        "gearget",
+        10
+       ],
+       [
+        "act",
+        "bldoff"
+       ],
+       [
+        "act",
+        "bodygears"
        ],
        [
         "m",
-        "Hey, a sticker was stuck to the gears! It's a great big letter M. M for... magnet? Clue number two!"
+        "Thank you, {name}! Ten red gears are back inside me!"
        ],
        [
-        "get",
-        3
+        "a",
+        "The ten blue gears rolled all the way down to the river. Let's go!"
        ]
       ],
       "onWrong": [
        [
         "a",
-        "Here's a trick: make ten first! {qx} plus {qten} makes ten. Then add the {qleft} left over."
+        "Here's a trick: start at {qx} and count up {qy} more. Use your fingers!"
        ]
       ],
       "onSilence": [
@@ -372,45 +287,69 @@
       ],
       "reveal": [
        [
+        "act",
+        "boardoff"
+       ],
+       [
         "a",
-        "It's {qa}! {qx} plus {qten} makes ten, and {qleft} more makes {qa}."
+        "It's {qa}! {qx} plus {qy} makes {qa}."
        ],
        [
         "act",
-        "gearbox"
+        "gearfind",
+        450,
+        640,
+        10
+       ],
+       [
+        "act",
+        "gearget",
+        10
+       ],
+       [
+        "act",
+        "bldoff"
+       ],
+       [
+        "act",
+        "bodygears"
        ],
        [
         "m",
-        "Hey, a sticker was stuck to the gears! It's a great big letter M. M for... magnet? Clue number two!"
+        "Thank you, {name}! Ten red gears are back inside me!"
        ],
        [
-        "get",
-        3
+        "a",
+        "The ten blue gears rolled all the way down to the river. Let's go!"
        ]
       ],
-      "tries": 2
+      "tries": 2,
+      "wait": 4500
      }
     ]
    ],
-   "route": "hunt:tree"
+   "route": "hunt:tree",
+   "pos": "sumtop"
   },
   {
    "id": "add_bush",
    "kind": "q7",
-   "gen": "add2",
+   "gen": "add10",
    "skill": "Story problem: {qx} + {qy}",
    "scene": "tree",
    "steps": [
+    [
+     "act",
+     "bldopen",
+     "wash"
+    ],
     [
      "sfx",
      "pop"
     ],
     [
      "a",
-     [
-      "In the bubbles! Some of my gears!",
-      "Gears, all soapy in the car wash!"
-     ]
+     "Look! Some red gears are inside the car wash! Solve the problem to get them."
     ],
     [
      "m",
@@ -428,30 +367,50 @@
       "choices": [],
       "onRight": [
        [
+        "act",
+        "boardoff"
+       ],
+       [
         "a",
         "{Qa}! {praise} {qx} plus {qy} makes {qa}."
        ],
        [
         "m",
-        "{Qa} gears! My lights are getting brighter!"
+        "Ten red gears! My lights are getting brighter!"
        ],
        [
         "act",
-        "gearbox"
+        "gearfind",
+        450,
+        640,
+        10
+       ],
+       [
+        "act",
+        "gearget",
+        10
+       ],
+       [
+        "act",
+        "bldoff"
+       ],
+       [
+        "act",
+        "bodygears"
        ],
        [
         "m",
-        "Hey, a sticker was stuck to the gears! It's a great big letter M. M for... magnet? Clue number two!"
+        "Thank you, {name}! Ten red gears are back inside me!"
        ],
        [
-        "get",
-        3
+        "a",
+        "The ten blue gears rolled all the way down to the river. Let's go!"
        ]
       ],
       "onWrong": [
        [
         "a",
-        "Here's a trick: make ten first! {qx} plus {qten} makes ten. Then add the {qleft} left over."
+        "Here's a trick: start at {qx} and count up {qy} more. Use your fingers!"
        ]
       ],
       "onSilence": [
@@ -462,853 +421,636 @@
       ],
       "reveal": [
        [
+        "act",
+        "boardoff"
+       ],
+       [
         "a",
-        "It's {qa}! {qx} plus {qten} makes ten, and {qleft} more makes {qa}."
+        "It's {qa}! {qx} plus {qy} makes {qa}."
        ],
        [
         "act",
-        "gearbox"
+        "gearfind",
+        450,
+        640,
+        10
+       ],
+       [
+        "act",
+        "gearget",
+        10
+       ],
+       [
+        "act",
+        "bldoff"
+       ],
+       [
+        "act",
+        "bodygears"
        ],
        [
         "m",
-        "Hey, a sticker was stuck to the gears! It's a great big letter M. M for... magnet? Clue number two!"
+        "Thank you, {name}! Ten red gears are back inside me!"
        ],
        [
-        "get",
-        3
+        "a",
+        "The ten blue gears rolled all the way down to the river. Let's go!"
        ]
       ],
-      "tries": 2
+      "tries": 2,
+      "wait": 4500
      }
     ]
    ],
    "route": "hunt:bush",
-   "pos": "atbush2"
+   "pos": "sumtop"
   },
   {
-   "id": "spell",
-   "kind": "q7",
-   "gen": "spell",
-   "skill": "Spelling: first letter of {Qw}",
-   "scene": "tree",
-   "steps": [
-    [
-     "a",
-     "Look, a map on the ground! It has a word with a missing letter."
-    ],
-    [
-     "m",
-     "My printer ran out of ink. The word is {qw}, but the first letter is missing!"
-    ],
-    [
-     "ask",
-     {
-      "prompt": [
-       "{name}, what letter is missing at the start of {qw}?",
-       "{Qw}. Which letter goes first, {name}?"
-      ],
-      "right": [],
-      "wrongw": [],
-      "choices": [],
-      "onRight": [
-       [
-        "a",
-        "{qa}! {praise} {qa} for {qw}!"
-       ],
-       [
-        "act",
-        "mapcircle"
-       ],
-       [
-        "m",
-        "Map fixed! And look... a big red circle around the tunnel. Something strong is in the tunnel! Clue number three!"
-       ],
-       [
-        "get",
-        2
-       ]
-      ],
-      "onWrong": [
-       [
-        "a",
-        "Say it slowly: {qw}. What sound do you hear first?"
-       ]
-      ],
-      "onSilence": [
-       [
-        "a",
-        "Is it {qopts}? Say it, or tap it."
-       ]
-      ],
-      "reveal": [
-       [
-        "a",
-        "It's {qa}! {Qw} starts with {qa}."
-       ],
-       [
-        "act",
-        "mapcircle"
-       ],
-       [
-        "m",
-        "Map fixed! And look... a big red circle around the tunnel. Something strong is in the tunnel! Clue number three!"
-       ],
-       [
-        "get",
-        2
-       ]
-      ],
-      "tries": 2
-     }
-    ]
-   ]
-  },
-  {
-   "id": "transform",
+   "id": "bank",
    "skill": null,
-   "scene": "gate",
+   "scene": "pond",
    "steps": [
     [
-     "a",
-     "We're at the tunnel. Tukku, do you have enough gears to transform now?"
+     "act",
+     "bankon"
     ],
     [
      "m",
-     "Maybe! Count down with me, {name}! Three... two... one... Tukku... TRANSFORM!"
-    ],
-    [
-     "transform",
-     "toaster"
-    ],
-    [
-     "m",
-     "Ta-da! I'm a... toaster? That's not right. Toast is ready!"
-    ],
-    [
-     "a",
-     "Ha ha! Try again, Tukku!"
-    ],
-    [
-     "m",
-     "Tukku... TRANSFORM!"
-    ],
-    [
-     "transform",
-     "car"
-    ],
-    [
-     "m",
-     [
-      "Yes! I'm a car! A very small one, but a car!",
-      "Car mode! Let's go!"
-     ]
-    ],
-    [
-     "move",
-     "Transform!",
-     "Spin around, then drive like a car",
-     6,
-     [
-      "Your turn! Spin around... and transform into a car! Hands on the wheel. Let's drive!",
-      "Spin around and transform! Now steer your car!"
-     ]
-    ]
-   ]
-  },
-  {
-   "id": "guest",
-   "skill": null,
-   "scene": "gate",
-   "steps": [
-    [
-     "guest",
-     "in"
-    ],
-    [
-     "g",
-     "Hello, Tukku! Hi, {name}! I'm Jumbo! Wow, Tukku, you're a car!"
-    ],
-    [
-     "m",
-     "I am! Thank you, Jumbo!"
-    ],
-    [
-     "g",
-     "Let's stomp to cheer for Tukku! Stomp with me!"
-    ],
-    [
-     "move",
-     "Stomp!",
-     "Stomp like Jumbo",
-     5,
-     "Big, heavy stomps, {name}!"
-    ],
-    [
-     "g",
-     "Bye! Go solve that mystery!"
-    ],
-    [
-     "guest",
-     "out"
-    ]
-   ]
-  },
-  {
-   "id": "twist",
-   "skill": null,
-   "scene": "gate",
-   "steps": [
-    [
-     "sfx",
-     "whoosh"
+     "My other gears, the blue ones, are in the mud! But the mud is gooey, and I can't go in it with my robot feet."
     ],
     [
      "act",
-     "bigmagnet"
-    ],
-    [
-     "a",
-     "Look, {name}! Spoons, keys and bike bells are stuck all over the tunnel wall! There's a GIANT magnet in there!"
-    ],
-    [
-     "a",
-     "A magnet pulls things made of metal. This one is stuck ON, so it grabs everything it can!"
+     "carnear"
     ],
     [
      "m",
-     "It's not a thief! It's just a stuck magnet. Let's switch it off!"
-    ]
-   ]
-  },
-  {
-   "id": "skip10",
-   "kind": "q7",
-   "gen": "skip10",
-   "skill": "Counting by tens",
-   "scene": "gate",
-   "steps": [
+     "Tukku... TRANSFORM! Race car mode! I will get my blue gears!"
+    ],
     [
-     "a",
-     "The magnet has an off switch with a number code. It counts by tens!"
+     "transform",
+     "race"
+    ],
+    [
+     "act",
+     "racedrive"
+    ],
+    [
+     "act",
+     "wheelspin"
     ],
     [
      "m",
-     "{qseq}... and then? Robots love tens!"
+     "Oh no! My wheels are stuck in the mud!"
     ],
-    [
-     "ask",
-     {
-      "prompt": [
-       "{name}, what comes next? Count by tens.",
-       "Count by tens, {name}. What's next?"
-      ],
-      "right": [],
-      "wrongw": [],
-      "choices": [],
-      "onRight": [
-       [
-        "a",
-        "{Qa}! {praise} Counting by tens!"
-       ],
-       [
-        "sfx",
-        "pop"
-       ],
-       [
-        "a",
-        "The magnet turns off! Spoons, keys and bells fall to the ground!"
-       ],
-       [
-        "act",
-        "bigmagnetoff"
-       ],
-       [
-        "m",
-        "My gears! Some of them flew all the way across the river!"
-       ],
-       [
-        "get",
-        2
-       ]
-      ],
-      "onWrong": [
-       [
-        "a",
-        "Tens go 10, 20, 30, 40... add ten more each time."
-       ]
-      ],
-      "onSilence": [
-       [
-        "a",
-        "Is it {qopts}? Say it, or tap it."
-       ]
-      ],
-      "reveal": [
-       [
-        "a",
-        "It's {qa}! Add ten each time. {qseq}, {qa}!"
-       ],
-       [
-        "sfx",
-        "pop"
-       ],
-       [
-        "a",
-        "The magnet turns off! Spoons, keys and bells fall to the ground!"
-       ],
-       [
-        "act",
-        "bigmagnetoff"
-       ],
-       [
-        "m",
-        "My gears! Some of them flew all the way across the river!"
-       ],
-       [
-        "get",
-        2
-       ]
-      ],
-      "tries": 2
-     }
-    ]
-   ]
-  },
-  {
-   "id": "cross",
-   "skill": null,
-   "scene": "pond",
-   "steps": [
     [
      "a",
-     [
-      "The last gears are across the river!",
-      "Just a river between us and the last gears!"
-     ]
-    ],
-    [
-     "choose",
-     {
-      "key": "cross",
-      "prompt": [
-       "How should we cross the river, {name}? Drive onto the ferry boat, or zoom over the ramp?",
-       "Ferry or ramp, {name}? Which one?"
-      ],
-      "opts": [
-       {
-        "id": "ferry",
-        "pic": "pferry",
-        "lab": "Ferry",
-        "words": [
-         "ferry",
-         "boat",
-         "float",
-         "sail"
-        ],
-        "then": [
-         [
-          "move",
-          "Steer!",
-          "Steer the wheel left and right",
-          6,
-          "The ferry! Park on the deck, and steer the big wheel! Left... right... honk the horn!"
-         ]
-        ]
-       },
-       {
-        "id": "ramp",
-        "pic": "pramp",
-        "lab": "Ramp",
-        "words": [
-         "ramp",
-         "jump",
-         "zoom",
-         "fly"
-        ],
-        "then": [
-         [
-          "move",
-          "Zoom!",
-          "Crouch down, then jump high",
-          6,
-          "The ramp! Crouch down low... rev your engine... and JUMP! Wohoo!"
-         ]
-        ]
-       }
-      ]
-     }
-    ],
-    [
-     "m",
-     [
-      "We made it! {praise}",
-      "Across the river! We did it!"
-     ]
+     "A race car is fast, but it can't pull things out of mud. The mud is soft and the gears are metal. Tukku needs a new idea! A tow truck with a magnet crane!"
     ]
    ]
   },
   {
-   "id": "singalong",
-   "skill": null,
-   "scene": "pond",
-   "steps": [
-    [
-     "sing",
-     {}
-    ]
-   ]
-  },
-  {
-   "id": "read",
-   "kind": "q7",
-   "gen": "cvc",
-   "skill": "Reading: {Qa}",
-   "scene": "pond",
-   "steps": [
-    [
-     "a",
-     "Look, a sign on the riverbank!"
-    ],
-    [
-     "m",
-     "My reading chip needs an update. Can you read it?"
-    ],
-    [
-     "ask",
-     {
-      "prompt": [
-       "{name}, what does the sign say? Tap the picture or say it.",
-       "Read the sign, {name}. Which picture?"
-      ],
-      "right": [],
-      "wrongw": [],
-      "choices": [],
-      "onRight": [
-       [
-        "a",
-        "{Qa}! {praise} Great reading!"
-       ],
-       [
-        "m",
-        "{Qa}! Reading chip... updated!"
-       ],
-       [
-        "get",
-        2
-       ]
-      ],
-      "onWrong": [
-       [
-        "a",
-        "Spell it slowly: {qsound}. What word is it?"
-       ]
-      ],
-      "onSilence": [
-       [
-        "a",
-        "Is it {qopts}? Say it, or tap it."
-       ]
-      ],
-      "reveal": [
-       [
-        "a",
-        "It says {qa}! {qsound}. {Qa}!"
-       ],
-       [
-        "get",
-        2
-       ]
-      ],
-      "tries": 2
-     }
-    ]
-   ]
-  },
-  {
-   "id": "endchoice",
+   "id": "magnet",
    "skill": "Magnets: stick or no stick",
    "scene": "pond",
    "steps": [
     [
-     "choose",
+     "m",
+     "I can't move, but I can still transform! Tow truck mode! Magnet on!"
+    ],
+    [
+     "transform",
+     "tow"
+    ],
+    [
+     "act",
+     "magin"
+    ],
+    [
+     "m",
+     "This is a magnet! It has a secret invisible pull. It pulls things made of metal. Metal is hard and shiny, like spoons and keys."
+    ],
+    [
+     "act",
+     "magzoom"
+    ],
+    [
+     "a",
+     "Zoom! Clink! The spoon and the key stuck on, because they are metal."
+    ],
+    [
+     "act",
+     "magdrop"
+    ],
+    [
+     "a",
+     "Now you guess! Will each thing stick to the magnet?"
+    ],
+    [
+     "act",
+     "magitem",
+     "teddy"
+    ],
+    [
+     "ask",
      {
-      "key": "end",
       "prompt": [
-       "How should Tukku get the gears from the river bank, {name}? As a race car, or as a tow truck with a magnet?",
-       "Race car or tow truck, {name}?"
+       "Here's a teddy bear. Will it stick, {name}? Say stick, or no stick."
       ],
-      "opts": [
+      "right": [
+       "no",
+       "nope",
+       "not",
+       "doesn't",
+       "doesnt",
+       "no stick"
+      ],
+      "wrongw": [
+       "yes",
+       "yeah",
+       "yep",
+       "sticks"
+      ],
+      "choices": [
        {
-        "id": "a",
-        "pic": "prace",
-        "lab": "Race car",
-        "words": [
-         "race",
-         "racecar",
-         "race car",
-         "fast"
-        ],
-        "then": [
-         [
-          "m",
-          "Tukku... TRANSFORM! Race car mode! Ready, set, go!"
-         ],
-         [
-          "transform",
-          "race"
-         ],
-         [
-          "act",
-          "gearsbank"
-         ],
-         [
-          "a",
-          "Tukku zooms along the river bank and scoops up the gears!"
-         ],
-         [
-          "act",
-          "racelap"
-         ]
-        ]
+        "pic": "pnostick",
+        "lab": "No stick",
+        "ok": true
        },
        {
-        "id": "b",
-        "pic": "ptow",
-        "lab": "Tow truck",
-        "words": [
-         "tow",
-         "truck",
-         "magnet",
-         "help"
-        ],
-        "then": [
-         [
-          "m",
-          "Tukku... TRANSFORM! Tow truck mode! Magnet on!"
-         ],
-         [
-          "transform",
-          "tow"
-         ],
-         [
-          "act",
-          "gearsbank"
-         ],
-         [
-          "act",
-          "magin"
-         ],
-         [
-          "m",
-          "This is a magnet! It has a secret invisible pull. It pulls things made of metal. Metal is hard and shiny, like spoons and keys."
-         ],
-         [
-          "act",
-          "magzoom"
-         ],
-         [
-          "a",
-          "Zoom! Clink! The spoon and the key stuck on, because they are metal."
-         ],
-         [
-          "act",
-          "magdrop"
-         ],
-         [
-          "a",
-          "Now you guess! Will each thing stick to the magnet, or not?"
-         ],
-         [
-          "act",
-          "magitem",
-          "crayon"
-         ],
-         [
-          "ask",
-          {
-           "prompt": [
-            "Here's a crayon. Will it stick to the magnet, {name}? Stick, or no stick?"
-           ],
-           "right": [
-            "no",
-            "nope",
-            "not",
-            "doesn't",
-            "doesnt",
-            "no stick"
-           ],
-           "wrongw": [
-            "yes",
-            "yeah",
-            "yep",
-            "sticks"
-           ],
-           "choices": [
-            {
-             "pic": "pnostick",
-             "lab": "No stick",
-             "ok": true
-            },
-            {
-             "pic": "pstick",
-             "lab": "Sticks!",
-             "ok": false
-            }
-           ],
-           "onRight": [
-            [
-             "a",
-             "{praise} Not metal! A crayon is made of wax, so it does not stick."
-            ],
-            [
-             "act",
-             "magtry",
-             "crayon",
-             "no"
-            ]
-           ],
-           "onWrong": [
-            [
-             "a",
-             "Is a crayon hard and shiny like a spoon?"
-            ]
-           ],
-           "onSilence": [
-            [
-             "a",
-             "Stick, or no stick? Say it, or tap it."
-            ]
-           ],
-           "reveal": [
-            [
-             "a",
-             "A crayon is made of wax, not metal. No stick!"
-            ],
-            [
-             "act",
-             "magtry",
-             "crayon",
-             "no"
-            ]
-           ],
-           "tries": 2
-          }
-         ],
-         [
-          "act",
-          "magitem",
-          "teddy"
-         ],
-         [
-          "ask",
-          {
-           "prompt": [
-            "Here's a teddy bear. Will it stick, {name}? Stick, or no stick?"
-           ],
-           "right": [
-            "no",
-            "nope",
-            "not",
-            "doesn't",
-            "doesnt",
-            "no stick"
-           ],
-           "wrongw": [
-            "yes",
-            "yeah",
-            "yep",
-            "sticks"
-           ],
-           "choices": [
-            {
-             "pic": "pnostick",
-             "lab": "No stick",
-             "ok": true
-            },
-            {
-             "pic": "pstick",
-             "lab": "Sticks!",
-             "ok": false
-            }
-           ],
-           "onRight": [
-            [
-             "a",
-             "{praise} Not metal! A teddy is soft and fluffy, so it does not stick."
-            ],
-            [
-             "act",
-             "magtry",
-             "teddy",
-             "no"
-            ]
-           ],
-           "onWrong": [
-            [
-             "a",
-             "Is a teddy hard and shiny, or soft and fluffy?"
-            ]
-           ],
-           "onSilence": [
-            [
-             "a",
-             "Stick, or no stick? Say it, or tap it."
-            ]
-           ],
-           "reveal": [
-            [
-             "a",
-             "A teddy is soft and fluffy, not metal. No stick!"
-            ],
-            [
-             "act",
-             "magtry",
-             "teddy",
-             "no"
-            ]
-           ],
-           "tries": 2
-          }
-         ],
-         [
-          "act",
-          "magitem",
-          "gear"
-         ],
-         [
-          "ask",
-          {
-           "prompt": [
-            "And here's one of Tukku's gears. Will it stick, {name}? Stick, or no stick?"
-           ],
-           "right": [
-            "yes",
-            "yeah",
-            "yep",
-            "stick",
-            "sticks",
-            "it sticks"
-           ],
-           "wrongw": [
-            "no",
-            "nope",
-            "not",
-            "doesn't",
-            "doesnt"
-           ],
-           "choices": [
-            {
-             "pic": "pstick",
-             "lab": "Sticks!",
-             "ok": true
-            },
-            {
-             "pic": "pnostick",
-             "lab": "No stick",
-             "ok": false
-            }
-           ],
-           "onRight": [
-            [
-             "a",
-             "{praise} Clink! Gears are made of metal, so they stick!"
-            ],
-            [
-             "act",
-             "magtry",
-             "gear",
-             "yes"
-            ]
-           ],
-           "onWrong": [
-            [
-             "a",
-             "Gears are hard and shiny, like spoons and keys. Are they metal?"
-            ]
-           ],
-           "onSilence": [
-            [
-             "a",
-             "Stick, or no stick? Say it, or tap it."
-            ]
-           ],
-           "reveal": [
-            [
-             "a",
-             "Clink! A gear is hard and shiny. Gears are metal, so they stick!"
-            ],
-            [
-             "act",
-             "magtry",
-             "gear",
-             "yes"
-            ]
-           ],
-           "tries": 2
-          }
-         ],
-         [
-          "act",
-          "magout"
-         ],
-         [
-          "a",
-          "Magnet pulls up all of Tukku's gears from the river bank!"
-         ],
-         [
-          "act",
-          "magpull"
-         ],
-         [
-          "m",
-          "My gears! Thank you, {name}!"
-         ]
-        ]
+        "pic": "pstick",
+        "lab": "Sticks!",
+        "ok": false
        }
-      ]
+      ],
+      "onRight": [
+       [
+        "act",
+        "boardoff"
+       ],
+       [
+        "a",
+        "{praise} Not metal! A teddy is soft and fluffy, so the magnet cannot grab it."
+       ],
+       [
+        "act",
+        "magtry",
+        "teddy",
+        "no"
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Is a teddy hard and shiny, or soft and fluffy?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Say stick, or no stick. Or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "act",
+        "boardoff"
+       ],
+       [
+        "a",
+        "A teddy is soft and fluffy, not metal. No stick!"
+       ],
+       [
+        "act",
+        "magtry",
+        "teddy",
+        "no"
+       ]
+      ],
+      "tries": 2
      }
+    ],
+    [
+     "act",
+     "magitem",
+     "gear"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "And here's one of Tukku's gears. Will it stick, {name}? Say stick, or no stick."
+      ],
+      "right": [
+       "yes",
+       "yeah",
+       "yep",
+       "stick",
+       "sticks",
+       "it sticks"
+      ],
+      "wrongw": [
+       "no",
+       "nope",
+       "not",
+       "doesn't",
+       "doesnt"
+      ],
+      "choices": [
+       {
+        "pic": "pstick",
+        "lab": "Sticks!",
+        "ok": true
+       },
+       {
+        "pic": "pnostick",
+        "lab": "No stick",
+        "ok": false
+       }
+      ],
+      "onRight": [
+       [
+        "act",
+        "boardoff"
+       ],
+       [
+        "a",
+        "{praise} Clink! Gears are made of metal, so they stick!"
+       ],
+       [
+        "act",
+        "magtry",
+        "gear",
+        "yes"
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Gears are hard and shiny, like spoons and keys. Are they metal?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Say stick, or no stick. Or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "act",
+        "boardoff"
+       ],
+       [
+        "a",
+        "Clink! A gear is hard and shiny. Gears are metal, so they stick!"
+       ],
+       [
+        "act",
+        "magtry",
+        "gear",
+        "yes"
+       ]
+      ],
+      "tries": 2
+     }
+    ],
+    [
+     "a",
+     "The magnet holds on to metal, but not mud. And the truck holds the magnet, so the truck stays put!"
+    ],
+    [
+     "a",
+     "Now the magnet pulls the blue gears out of the mud!"
+    ],
+    [
+     "act",
+     "bankpull"
+    ],
+    [
+     "act",
+     "magout"
+    ],
+    [
+     "m",
+     "The mud stayed behind. Mud is not metal! But my blue gears are all muddy, {name}."
     ]
    ]
   },
   {
-   "id": "countgears",
-   "skill": "Counting by tens to 100",
+   "id": "magnetB",
+   "skill": "Magnets: stick or no stick",
    "scene": "pond",
-   "board": "f10",
-   "pos": "onbank",
-   "where": "rolling down the riverbank",
    "steps": [
     [
-     "a",
-     [
-      "Look, {name}! The last gears are rolling down the riverbank!",
-      "There they are! The rest of the gears!"
-     ]
+     "m",
+     "I can't move, but I can still transform! Tow truck mode! Magnet on!"
     ],
     [
-     "countby",
-     100,
-     10,
-     "Clap"
+     "transform",
+     "tow"
+    ],
+    [
+     "act",
+     "magin"
     ],
     [
      "m",
-     [
-      "All twenty gears! Power at one hundred percent!",
-      "Every gear is back! Fully charged!"
-     ]
+     "This is a magnet! It has a secret invisible pull. It pulls things made of metal. Metal is hard and shiny, like spoons and keys."
+    ],
+    [
+     "act",
+     "magzoom"
+    ],
+    [
+     "a",
+     "Zoom! Clink! The spoon and the key stuck on, because they are metal."
+    ],
+    [
+     "act",
+     "magdrop"
+    ],
+    [
+     "a",
+     "Now you guess! Will each thing stick to the magnet?"
+    ],
+    [
+     "act",
+     "magitem",
+     "sock"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "Here's a sock. Will it stick, {name}? Say stick, or no stick."
+      ],
+      "right": [
+       "no",
+       "nope",
+       "not",
+       "doesn't",
+       "doesnt",
+       "no stick"
+      ],
+      "wrongw": [
+       "yes",
+       "yeah",
+       "yep",
+       "sticks"
+      ],
+      "choices": [
+       {
+        "pic": "pnostick",
+        "lab": "No stick",
+        "ok": true
+       },
+       {
+        "pic": "pstick",
+        "lab": "Sticks!",
+        "ok": false
+       }
+      ],
+      "onRight": [
+       [
+        "act",
+        "boardoff"
+       ],
+       [
+        "a",
+        "{praise} Not metal! A sock is made of cotton, so the magnet cannot grab it."
+       ],
+       [
+        "act",
+        "magtry",
+        "sock",
+        "no"
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Is a sock hard and shiny, or soft cotton?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Say stick, or no stick. Or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "act",
+        "boardoff"
+       ],
+       [
+        "a",
+        "A sock is made of cotton, not metal. No stick!"
+       ],
+       [
+        "act",
+        "magtry",
+        "sock",
+        "no"
+       ]
+      ],
+      "tries": 2
+     }
+    ],
+    [
+     "act",
+     "magitem",
+     "gear"
+    ],
+    [
+     "ask",
+     {
+      "prompt": [
+       "And here's one of Tukku's gears. Will it stick, {name}? Say stick, or no stick."
+      ],
+      "right": [
+       "yes",
+       "yeah",
+       "yep",
+       "stick",
+       "sticks",
+       "it sticks"
+      ],
+      "wrongw": [
+       "no",
+       "nope",
+       "not",
+       "doesn't",
+       "doesnt"
+      ],
+      "choices": [
+       {
+        "pic": "pstick",
+        "lab": "Sticks!",
+        "ok": true
+       },
+       {
+        "pic": "pnostick",
+        "lab": "No stick",
+        "ok": false
+       }
+      ],
+      "onRight": [
+       [
+        "act",
+        "boardoff"
+       ],
+       [
+        "a",
+        "{praise} Clink! Gears are made of metal, so they stick!"
+       ],
+       [
+        "act",
+        "magtry",
+        "gear",
+        "yes"
+       ]
+      ],
+      "onWrong": [
+       [
+        "a",
+        "Gears are hard and shiny, like spoons and keys. Are they metal?"
+       ]
+      ],
+      "onSilence": [
+       [
+        "a",
+        "Say stick, or no stick. Or tap it."
+       ]
+      ],
+      "reveal": [
+       [
+        "act",
+        "boardoff"
+       ],
+       [
+        "a",
+        "Clink! A gear is hard and shiny. Gears are metal, so they stick!"
+       ],
+       [
+        "act",
+        "magtry",
+        "gear",
+        "yes"
+       ]
+      ],
+      "tries": 2
+     }
+    ],
+    [
+     "a",
+     "The magnet holds on to metal, but not mud. And the truck holds the magnet, so the truck stays put!"
+    ],
+    [
+     "a",
+     "Now the magnet pulls the blue gears out of the mud!"
+    ],
+    [
+     "act",
+     "bankpull"
+    ],
+    [
+     "act",
+     "magout"
+    ],
+    [
+     "m",
+     "The mud stayed behind. Mud is not metal! But my blue gears are all muddy, {name}."
+    ]
+   ],
+   "alt": 1
+  },
+  {
+   "id": "power",
+   "skill": null,
+   "scene": "tree",
+   "steps": [
+    [
+     "act",
+     "bankoff"
+    ],
+    [
+     "a",
+     "Dirty gears! Muddy gears can jam Tukku. Let's wash them!"
+    ],
+    [
+     "act",
+     "washgears"
+    ],
+    [
+     "act",
+     "gearget",
+     10
+    ],
+    [
+     "m",
+     "Clean and shiny! Now I can use them!"
+    ],
+    [
+     "act",
+     "bodygears",
+     "blue"
+    ],
+    [
+     "m",
+     "Full power! Watch this, {name}!"
+    ],
+    [
+     "transform",
+     "lux"
+    ],
+    [
+     "act",
+     "sparkle"
+    ],
+    [
+     "transform",
+     "robot"
+    ]
+   ]
+  },
+  {
+   "id": "tens",
+   "skill": "Counting by tens",
+   "scene": "tree",
+   "steps": [
+    [
+     "act",
+     "gearrows"
+    ],
+    [
+     "a",
+     "Ten red gears from town, ten blue gears from the mud. Count with me!"
+    ],
+    [
+     "countby",
+     20,
+     10
+    ],
+    [
+     "m",
+     "Ten plus ten makes twenty! All twenty gears are home!"
+    ],
+    [
+     "act",
+     "boardoff"
     ]
    ]
   },
   {
    "id": "dance",
    "skill": null,
-   "scene": "pond",
+   "scene": "tree",
    "steps": [
     [
      "m",
      [
-      "Mystery solved means... robot dance party!",
+      "Gears home means... robot dance party!",
       "Activate... dance mode! Dance with me, {name}!"
      ]
     ],
@@ -1332,27 +1074,35 @@
   {
    "id": "bye",
    "skill": null,
-   "scene": "pond",
+   "scene": "tree",
    "steps": [
     [
-     "a",
-     "Mystery magnet solved, twenty gears found, and the magnet is switched off. You did it, {name}!"
-    ],
-    [
-     "a",
-     "Here's something to try at home! Ask a parent for a fridge magnet. What sticks at your house?"
-    ],
-    [
-     "sfx",
-     "pop"
-    ],
-    [
      "m",
-     "Wait... my screen is showing something. A map... with a big X on it... and it says Treasure Road!"
+     "You saved my gears, {name}! Co-pilot {name}!"
+    ],
+    [
+     "act",
+     "badge"
     ],
     [
      "a",
-     "A treasure map! We'll follow it next time, {name}!"
+     "See you next time, {name}!"
+    ],
+    [
+     "act",
+     "badgeoff"
+    ],
+    [
+     "a",
+     "Parents, there are free coloring sheets on the next screen! At home, try a fridge magnet. What sticks, and what doesn't?"
+    ],
+    [
+     "act",
+     "fridge"
+    ],
+    [
+     "act",
+     "fridgeoff"
     ],
     [
      "move",
@@ -1370,5 +1120,5 @@
   }
  },
  "guest": "jumbo",
- "tip": "Ask a parent for a fridge magnet. What sticks at your house? Try a spoon, a key, a crayon and a sock."
+ "tip": "With a fridge magnet, test things around the house: a spoon, a key, a crayon and a sock. See which ones stick!"
 }
