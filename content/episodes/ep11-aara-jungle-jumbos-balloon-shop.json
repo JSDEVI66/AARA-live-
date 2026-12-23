@@ -17,7 +17,7 @@
   {
    "id": "hello",
    "type": "say",
-   "line": "Hi, {name}!",
+   "line": "Hi there, {name}!",
    "rects": [],
    "t": 0.55
   },
@@ -100,7 +100,7 @@
      0.7173
     ]
    ],
-   "t": 32.68,
+   "t": 31.48,
    "quiet": true
   },
   {
@@ -134,7 +134,7 @@
      0.2157
     ]
    ],
-   "t": 34.02
+   "t": 32.82
   },
   {
    "id": "q3",
@@ -215,7 +215,7 @@
      0.7173
     ]
    ],
-   "t": 41.35
+   "t": 40.15
   },
   {
    "id": "q4",
@@ -272,7 +272,7 @@
      0.7173
     ]
    ],
-   "t": 48.08,
+   "t": 46.88,
    "quiet": true
   },
   {
@@ -339,7 +339,7 @@
      0.7173
     ]
    ],
-   "t": 52.08,
+   "t": 50.88,
    "quiet": true
   },
   {
@@ -385,7 +385,7 @@
      0.7173
     ]
    ],
-   "t": 58.35,
+   "t": 57.15,
    "quiet": true
   },
   {
@@ -412,7 +412,7 @@
      0.7173
     ]
    ],
-   "t": 81.15
+   "t": 79.95
   },
   {
    "id": "q8",
@@ -443,7 +443,7 @@
      0.4364
     ]
    ],
-   "t": 94.53,
+   "t": 93.33,
    "help": "Now hold... One... Two... Three..."
   },
   {
@@ -477,14 +477,14 @@
      0.7173
     ]
    ],
-   "t": 135.95
+   "t": 134.75
   },
   {
    "id": "bye",
    "type": "say",
    "line": "See you soon, {name}!",
    "rects": [],
-   "t": 192.02
+   "t": 188.72
   }
  ],
  "summary": "Jumbo's balloon shop has red, yellow and blue balloons. Kalu's twig pops one, and everyone helps: Kalu says sorry, Jumbo forgives, and they fix it together.",
