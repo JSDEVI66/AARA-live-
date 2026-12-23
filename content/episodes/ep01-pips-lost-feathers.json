@@ -694,12 +694,6 @@
       "Quick! Flap your arms like wings, just like Pip, and we can fly over the fence!",
       "Quick! Flap your arms like wings, just like Pip, to fly over the fence!"
      ]
-    ],
-    [
-     "m",
-     [
-      "It worked! We flew over the fence! The rest of my feathers must be in the garden!"
-     ]
     ]
    ]
   },
@@ -710,6 +704,12 @@
    "scene": "pond",
    "board": "lock",
    "steps": [
+    [
+     "m",
+     [
+      "It worked! We flew over the fence! The rest of my feathers must be in the garden!"
+     ]
+    ],
     [
      "act",
      "shotgate"
