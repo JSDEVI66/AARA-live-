@@ -6,7 +6,7 @@
  const SER={
   games:{t:'Aara Games',img:'title-games.webp',sub:'Learn math, spelling, colors and shapes · Ages 4–7',pick:e=>!/ep08|ep09|ep10/.test(e.file),filter:1},
   missions:{t:'Number Town Missions',img:'title-town.webp',sub:'Hospital, road safety, post office, bank… · Ages 3–5',pick:e=>/ep08/.test(e.file)},
-  stories:{t:'Aara Jungle Stories',img:'title-jungle.webp',sub:"Grandma's bedtime stories · Ages 2–5",pick:e=>/ep09|ep10/.test(e.file)}};
+  stories:{t:'Aara Jungle Stories',img:'title-jungle.webp',sub:"Grandma's bedtime stories · Ages 2–7",pick:e=>/ep09|ep10/.test(e.file)}};
  const inSer=k=>EPS.filter(SER[k].pick);
  const label=e=>/ep08/.test(e.file)?'Mission 1':/ep09/.test(e.file)?'Story 1':/ep10/.test(e.file)?'Story 2':'Game '+epNo(e);
  let CUR='games',TF='';
@@ -34,12 +34,12 @@
 
  /* series page */
  const card=e=>{const mis=/ep08/.test(e.file),art=mis?'<img class="epimg nk" src="art/home/nums123.webp" alt="">':epArt(e);
-  return `<button data-e="${EPS.indexOf(e)}"><span class="ek">${art}</span><span class="epn">${label(e)}</span>${e.nu?'<span class="newb">✨ New this week</span>':''}<b>${esc(e.title)}</b><span class="who">${esc(epWho(e))}</span><span class="small">Ages ${e.lv.replace('-','–')}</span><span class="small">${esc(e.about)}</span><span class="tags">${epTags(e).map(t=>`<i>${esc(t)}</i>`).join('')}</span><span class="go">▶ Play</span></button>`};
+  return `<button data-e="${EPS.indexOf(e)}"><span class="ek">${art}</span><span class="epn">${label(e)}</span>${newTag(e)}<b>${esc(e.title)}</b><span class="who">${esc(epWho(e))}</span><span class="small">Ages ${(e.ag||e.lv).replace('-','–')}</span><span class="small">${startHere(e)?'<b>Meet all the friends.</b> ':''}${esc(e.about)}</span><span class="tags">${epTags(e).map(t=>`<i>${esc(t)}</i>`).join('')}</span><span class="go">▶ Play</span></button>`};
  function paintSeries(){const d=SER[CUR],list=inSer(CUR);
   $('#serBanner').src='art/home/'+d.img;$('#serBanner').alt=d.t;$('#serSub').textContent=d.sub;
   const tags=[...new Set(list.flatMap(epTags))].sort();
   $('#tagf').innerHTML=d.filter?['All',...tags].map(t=>`<button data-t="${t==='All'?'':t}" class="${(t==='All'?'':t)===TF?'on':''}">${t}</button>`).join(''):'';
-  $('#eps').innerHTML=list.filter(e=>!TF||epTags(e).includes(TF)).sort((a,b)=>epNo(b)-epNo(a)).map(card).join('')}
+  $('#eps').innerHTML=list.filter(e=>!TF||epTags(e).includes(TF)).sort((a,b)=>(startHere(b)?1:0)-(startHere(a)?1:0)||epNo(b)-epNo(a)).map(card).join('')}
  window.openSeries=function(k){CUR=k;TF='';stopPrev();paintSeries();show('series')};
  $('#serBack').onclick=()=>goHome();
  $('#series').addEventListener('click',e=>{
@@ -79,11 +79,11 @@
  $('#contBtn').onclick=()=>startEp(curEp());
 
  /* What's new */
- const NEWEP=()=>EPS.find(e=>/ep09/.test(e.file));
+ const NEWEP=()=>EPS.find(e=>/ep10/.test(e.file));
  const prev=$('#wnPrev'),vid=$('#wnVid');
  function stopPrev(){if(!vid)return;try{vid.pause()}catch(e){}vid.hidden=true;prev.classList.remove('playing')}
  function togglePrev(){if(!vid.hidden){stopPrev();return}
-  if(!vid.src)vid.src='art/home/preview-xmas.mp4';vid.hidden=false;prev.classList.add('playing');vid.currentTime=0;
+  if(!vid.src)vid.src='art/home/preview-ziggy.mp4';vid.hidden=false;prev.classList.add('playing');vid.currentTime=0;
   const p=vid.play();if(p&&p.catch)p.catch(()=>stopPrev())}
  vid.onended=stopPrev;
  prev.onclick=togglePrev;prev.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();togglePrev()}};

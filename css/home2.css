@@ -166,3 +166,6 @@ body:has(#home.h2.on),body:has(#series.on){background:linear-gradient(165deg,#2f
 /* the bow hangs over the card edge: never let it make the page scroll sideways */
 #home.h2.on{overflow-x:hidden}
 body:has(#home.h2.on){overflow-x:hidden}
+
+.newb.start{background:#2fb86b}
+#home.h2 .wn2 .dur{bottom:auto;top:8px}
