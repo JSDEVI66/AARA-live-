@@ -478,3 +478,25 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 #setMailBox{margin:.6em 0}#setMailIn{flex:1 1 220px;min-width:0;font:inherit;background:#fff;color:#1b1450;padding:10px 12px;border-radius:12px;border:2px solid #e0c36a}
 .epimg{display:block;width:120px;height:68px;object-fit:cover;border-radius:10px}.ek:has(.epimg){flex:0 0 120px}.eps.feat .epimg{width:300px;height:169px}.eps.feat .ek:has(.epimg){flex:0 0 auto}
 @media(min-width:900px){#eps.thumbs .epimg{width:64px;height:48px;border-radius:8px}#eps.thumbs .ek:has(.epimg){flex:none}}
+
+/* Ziggy and the One Donut (app version): video player with tap questions */
+#zs{position:absolute;inset:0;z-index:2;background:#0e0e12;display:flex;align-items:center;justify-content:center}
+#zsbox{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:#000}
+#zsbox video{width:100%;height:100%;display:block}
+#zsask{position:absolute;inset:0;pointer-events:none}
+.zsh{position:absolute;border:5px solid #fff;border-radius:50%;box-shadow:0 0 0 4px #ffa53c;animation:zspulse 1s ease-in-out infinite}
+.zsh.hint{box-shadow:0 0 0 8px #ffd54f,0 0 24px 10px #ffd54f88}
+@keyframes zspulse{50%{transform:scale(1.06)}}
+#stage.jg #zs~#cap,#stage.jg #cap{z-index:7}
+
+.zsn{position:absolute;left:24%;right:3%;bottom:16%;display:flex;gap:4%;justify-content:center;pointer-events:none}
+.zsb{pointer-events:auto;width:14%;aspect-ratio:1;border:5px solid #fff;border-radius:24px;background:#ffb347;box-shadow:0 0 0 4px #e0861e,0 8px 18px #0006;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2%;font-family:inherit;cursor:pointer;animation:zspulse 1.2s ease-in-out infinite}
+.zsb .zn{font-size:min(8vh,9vw);font-weight:800;color:#fff;line-height:1;text-shadow:0 2px 0 #c46d0e}
+.zsb .zd{display:flex;gap:6%;min-height:14%}
+.zsb .zd i{width:min(2.2vh,2.4vw);aspect-ratio:1;border-radius:50%;background:#fff;display:block}
+.zsb.hint{box-shadow:0 0 0 8px #ffd54f,0 0 24px 10px #ffd54f88}
+.zsb.yes{background:#7ed957;box-shadow:0 0 0 6px #fff,0 0 26px 8px #7ed957aa;animation:none}
+.zsb.no{opacity:.5;animation:none}
+.zsb:disabled{cursor:default}
+.zspop{position:absolute;transform:translate(-50%,-50%);width:min(14vh,12vw);height:min(14vh,12vw);border-radius:50%;background:#fff;border:6px solid #ffa53c;color:#e0861e;font-size:min(9vh,8vw);font-weight:800;display:flex;align-items:center;justify-content:center;animation:zspopin .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes zspopin{from{transform:translate(-50%,-50%) scale(0)}to{transform:translate(-50%,-50%) scale(1)}}

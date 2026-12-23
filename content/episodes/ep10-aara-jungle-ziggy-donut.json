@@ -1,0 +1,104 @@
+{
+ "id": "ep10",
+ "kind": "ziggystory",
+ "title": "Aara Jungle: Ziggy and the One Donut",
+ "ages": "3-4",
+ "sidekick": "ziggy",
+ "minutes": 4,
+ "theme": "jungle",
+ "level": {
+  "goal": 0,
+  "choices": 1,
+  "wait": 9000
+ },
+ "steps": [],
+ "video": "media/ziggy-one-donut-app.mp4",
+ "cues": [
+  {
+   "id": "hello",
+   "type": "say",
+   "line": "Hi, {name}!",
+   "t": 0.2
+  },
+  {
+   "id": "q1",
+   "type": "ask",
+   "line": "How many donuts?",
+   "help": "Tap the number!",
+   "t": 22.6,
+   "choices": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2
+    },
+    {
+     "n": 3
+    }
+   ],
+   "pop": [
+    0.555,
+    0.4
+   ],
+   "right": "Yes, one donut! Good job!",
+   "wrong": "Let's count together. One! One donut!",
+   "answer": "One donut!"
+  },
+  {
+   "id": "q2",
+   "type": "ask",
+   "line": "Which half is bigger? Tap it!",
+   "help": "Tap the bigger half!",
+   "rects": [
+    [
+     0.34,
+     0.38,
+     0.49,
+     0.7
+    ],
+    [
+     0.49,
+     0.38,
+     0.63,
+     0.7
+    ]
+   ],
+   "t": 61.36,
+   "ok": [
+    0
+   ],
+   "right": "Yes! This half is bigger. Good job!",
+   "wrong": "Look! This half is bigger.",
+   "answer": "This half is bigger."
+  },
+  {
+   "id": "q3",
+   "type": "ask",
+   "line": "Who ate the donut?",
+   "help": "Tap Ziggy!",
+   "rects": [
+    [
+     0.4,
+     0.1,
+     0.62,
+     0.62
+    ]
+   ],
+   "t": 81.44
+  },
+  {
+   "id": "sing",
+   "type": "say",
+   "line": "Great singing!",
+   "t": 201.36
+  },
+  {
+   "id": "bye",
+   "type": "say",
+   "line": "See you soon, {name}!",
+   "t": 221.62
+  }
+ ]
+}
