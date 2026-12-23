@@ -8,6 +8,7 @@ const ROOT=path.resolve(__dirname,'..'),OUT=process.argv[2]||'ziggy-qa-out';fs.m
 const EP=JSON.parse(fs.readFileSync(ROOT+'/content/episodes/'+(process.env.EPFILE||'ep10-aara-jungle-ziggy-donut.json'),'utf8'));
 const TESTVID=process.env.ZVID||'/tmp/ziggy-test.webm';
 const fnv=s=>{let h=0x811c9dc5;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
+const ln=c=>EP.noDeviceName&&/\{name\}/.test(c.line)?c.line.split('{name}')[0].trim():c.line;
 const problems=[],notes=[];const bad=(p,m)=>problems.push(`[${p}] ${m}`);
 /* 1. static: cue lines have clips, cues sorted, rectangles sane */
 for(const g of ['girl','boy']){let idx=[];try{idx=JSON.parse(fs.readFileSync(`${ROOT}/audio/aara-${g}-v2/index.json`))}catch(e){}
@@ -57,8 +58,8 @@ async function run(name,opt){
  }
  if(!done)bad(name,'story did not reach the end/summary in time');
  const said=await p.evaluate(()=>window.__say);
- if(!opt.quit){const want=EP.cues.map(c=>c.line.replace('{name}','').trim());const order=said.filter(s=>EP.cues.some(c=>c.line===s)).filter((s,i,a)=>a[i-1]!==s);
-  if(JSON.stringify(order.slice(0,EP.cues.length))!==JSON.stringify(EP.cues.map(c=>c.line)))bad(name,`cue lines said in the wrong order or missing: ${JSON.stringify(order)}`);
+ if(!opt.quit){const want=EP.cues.map(c=>c.line.replace('{name}','').trim());const order=said.filter(s=>EP.cues.some(c=>ln(c)===s)).filter((s,i,a)=>a[i-1]!==s);
+  if(JSON.stringify(order.slice(0,EP.cues.length))!==JSON.stringify(EP.cues.map(ln)))bad(name,`cue lines said in the wrong order or missing: ${JSON.stringify(order)}`);
   if(!opt.tap&&!EP.cues.some(c=>c.help&&said.filter(s=>s===c.help).length>(c.help===c.line?1:0)))bad(name,'no help line when nobody tapped');
   if(opt.tap&&EP.cues.some(c=>c.help&&c.help!==c.line&&said.includes(c.help)))bad(name,'help line said even though the child tapped');
   if(opt.tap)for(const id of (EP.cues.filter(x=>x.type==='ask'&&x.right&&x.id!=='q5').slice(0,1).map(x=>x.id))){const c=EP.cues.find(x=>x.id===id),w=!!opt.wrong,want=w?c.wrong:c.right;if(want&&!said.includes(want))bad(name,`no ${w?'wrong':'right'}-answer reply for ${id}: "${want}"`)}}
