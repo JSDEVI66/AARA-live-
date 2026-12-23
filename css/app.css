@@ -403,3 +403,4 @@ body[data-theme=ntpark] #cap{background:#1b1450cc;color:#fff;padding:.25em .9em;
 body[data-theme=ntpark] #move{background:#1b1450cc;padding:.1em .6em;border-radius:18px;width:fit-content;text-shadow:none}
 #stage:has(#vang) #choices{bottom:auto;top:12%}
 #stage:has(#kneelg) #choices{bottom:auto;top:12%}
+#stage:has(#kneelg) #choices,#stage:has(#vang) #choices{left:30%;top:9%}#stage:has(#kneelg) #choices button,#stage:has(#vang) #choices button{width:10vw!important;height:10vw!important}

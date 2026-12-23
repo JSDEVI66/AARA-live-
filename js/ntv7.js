@@ -9,11 +9,11 @@ async function actXCar(){inScene('tree','carsg','');const h=document.getElementB
  const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=`<image href="art/nt/car-red.webp" x="0" y="452" width="340" height="177"/>`;h.appendChild(g);
  const a=g.animate([{transform:'translateX(-380px)'},{transform:'translateX(1700px)'}],{duration:3800,easing:'linear',fill:'both'});await a.finished.catch(()=>{});g.remove()}
 async function actXCarShot(){const b=document.getElementById('board'),m=document.getElementById('mayil'),pb=document.getElementById('padB');
- [b,m,pb].forEach(e=>{if(e){e.style.transition='opacity .3s';e.style.opacity='0'}});await sleep(350);
+ [b,m,pb].forEach(e=>{if(e){e.style.transition='opacity .3s';e.style.opacity='0'}});if(pb)pb.style.visibility='hidden';await sleep(350);
  inScene('tree','carsg','');const h=document.getElementById('carsg');
  if(h){sfx('beep');const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=`<image href="art/nt/car-red.webp" x="0" y="372" width="470" height="245"/>`;h.appendChild(g);
   const a=g.animate([{transform:'translateX(-520px)'},{transform:'translateX(1700px)'}],{duration:2800,easing:'linear',fill:'both'});await a.finished.catch(()=>{});g.remove()}
- [b,m,pb].forEach(e=>{if(e)e.style.opacity=''});await sleep(400);[b,m,pb].forEach(e=>{if(e)e.style.transition=''})}
+ [b,m,pb].forEach(e=>{if(e)e.style.opacity=''});if(pb)pb.style.visibility='';await sleep(400);[b,m,pb].forEach(e=>{if(e)e.style.transition=''})}
 async function actWalkSign(){inScene('tree','wsigng','<g><rect x="1172" y="236" width="85" height="98" rx="10" fill="#0b130d"/><g fill="#38ff7a" stroke="#38ff7a" stroke-linecap="round" stroke-linejoin="round"><circle cx="1215" cy="262" r="8" stroke="none"/><path d="M1215 272 L1213 302 M1213 302 L1201 324 M1213 302 L1225 324 M1215 280 L1198 296 M1215 280 L1231 292" stroke-width="7" fill="none"/></g></g>');sfx('ding')}
 async function actRun(){NTX[2]='run';ntRepaint();const b=document.getElementById('board');if(b)b.animate([{translate:'-30% 0'},{translate:'0 0'}],{duration:1500,easing:'ease-out'});sfx('whoosh')}
 async function actTwoBand(){NTX[2]='bnd';ntRepaint()}
