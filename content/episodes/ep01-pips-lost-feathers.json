@@ -705,6 +705,10 @@
    "board": "lock",
    "steps": [
     [
+     "act",
+     "boardhide"
+    ],
+    [
      "m",
      [
       "It worked! We flew over the fence! The rest of my feathers must be in the garden!"
