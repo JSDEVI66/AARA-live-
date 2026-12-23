@@ -523,7 +523,7 @@ body:has(#patch22) #patch0{display:none}
 .epimg{display:block;width:120px;height:68px;object-fit:cover;border-radius:10px}.ek:has(.epimg){flex:0 0 120px}.eps.feat .epimg{width:300px;height:169px}.eps.feat .ek:has(.epimg){flex:0 0 auto}
 @media(min-width:900px){#eps.thumbs .epimg{width:64px;height:48px;border-radius:8px}#eps.thumbs .ek:has(.epimg){flex:none}}
 
-#board.onmix{left:24%!important;top:50%!important;width:52%!important;height:24%!important}
+#board.onmix{left:50%!important;top:50%!important;width:46%!important;height:24%!important}
 #stage.nochars22 .pad,#stage.atback22 .pad,#stage.nopad22 .pad{opacity:0!important;animation:none!important}
 /* v2 pictures (Dec 22): meadow + closed garden pond painted scenes */
 body.meadow22 #tree>*,body.meadow22 #gate,body.meadow22 .cloud,body.meadow22 #sun{display:none!important}
