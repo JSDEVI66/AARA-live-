@@ -10,7 +10,7 @@ export async function onRequestPost({ request, env }) {
   if (!env.STATS) return ok;
   let b;
   try { b = JSON.parse(await request.text()); } catch (e) { return ok; }
-  if (!b || !/^[a-f0-9]{16,32}$/.test(b.d || '') || !(b.e in EVENTS || b.e === 'open')) return ok;
+  if (!b || !/^[a-f0-9]{16,32}$/.test(b.d || '') || !(b.e in EVENTS || ['open', 'setup', 'first', 'mail'].includes(b.e))) return ok;
   const ep = /^ep\d\d$/.test(b.ep || '') ? b.ep : '';
   const cf = request.cf || {};
   const key = 'd:' + b.d;
@@ -26,9 +26,17 @@ export async function onRequestPost({ request, env }) {
   if (ep && b.e in EVENTS) { const c = r.e[ep] || [0, 0, 0, 0, 0, 0]; while (c.length < 6) c.push(0); c[EVENTS[b.e]]++; r.e[ep] = c;
     const sec = Math.min(7200, Math.max(0, parseInt(b.sec) || 0)), nid = /^[a-z0-9_]{1,24}$/i.test(b.nid || '') ? b.nid : '';
     if (['finish', 'stop', 'left', 'err'].includes(b.e)) {
+      // time to first answer: [sum of seconds, runs that answered, runs that ended with no answer]
+      r.q = r.q || {}; const q = r.q[ep] || [0, 0, 0];
+      if (b.fa !== undefined && isFinite(b.fa)) { q[0] += Math.min(7200, Math.max(0, parseInt(b.fa) || 0)); q[1]++; } else q[2]++;
+      r.q[ep] = q;
       r.m = r.m || {}; const m = r.m[ep] || [0, 0, 0, 0]; const k = b.e === 'finish' ? 0 : 2; m[k] += sec; m[k + 1]++; r.m[ep] = m;
       if (b.e !== 'finish' && nid) { r.w = r.w || {}; const w = r.w[ep] || {}; const key = b.e + ':' + nid; w[key] = (w[key] || 0) + 1; r.w[ep] = w; }
     } }
+  // setup -> first game: when setup finished, and seconds until the first game started (numbers only)
+  if (b.e === 'setup' && !r.su) r.su = Date.now();
+  if (b.e === 'first' && r.fg === undefined) { const t = parseInt(b.sec); if (isFinite(t) && t >= 0) r.fg = Math.min(t, 604800); }
+  if (b.e === 'mail') r.ml = 1;
   r.o = (r.o || 0) + (b.e === 'open' ? 1 : 0);
   await env.STATS.put(key, JSON.stringify(r));
   return ok;

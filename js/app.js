@@ -26,7 +26,7 @@ $('#wGo').onclick=()=>{paintSetup();show('setup')};
 $('#s1Next').onclick=()=>{if(S.g)show('kid')};
 $('#s2Next').onclick=()=>{readNames('#kid');if(!S.lv){S.lv='4-5';save()}show('consent')};
 $('#s3Next').onclick=()=>{if(!S.consent){S.consent='tap'}save();$('#watchStep').hidden=false;$('#s4Done').hidden=false;$('#watchBack').onclick=()=>show('consent');show('watch')};
-$('#s4Done').onclick=()=>{S.setupDone=1;save();goHome()};
+$('#s4Done').onclick=()=>{const first=!S.setupDone;S.setupDone=1;if(first&&!S.setupAt)S.setupAt=Date.now();save();if(first){try{track('setup')}catch(e){}show('ready')}else if(window.mailAsk&&mailAsk())show('ready');else goHome()};
 const tvHelp=(back,w)=>{$('#watchStep').hidden=true;$('#watchBack').onclick=back;$('#s4Done').hidden=true;
  if(w)$$('.how details').forEach(d=>d.open=d.id==='w-'+w);show('watch')};
 
@@ -36,7 +36,6 @@ $('#setDone').onclick=()=>{readNames('#settings');goHome()};
 $('#resetAll').onclick=function(){if(!this.dataset.sure){this.dataset.sure=1;this.textContent='Tap again to erase everything';return}
  S={g:'',name:'',ints:[],consent:'',last:null};save();location.reload()};
 function goHome(){
- $('#homeHero').innerHTML=`<svg viewBox="0 0 200 322" style="--g:.7">${aaraSVG(S.g||'girl')}</svg>`;
  $('#hello').textContent=S.name.trim()?`Hi ${S.name.trim()}!`:'Hi friend!';
  paintEps();
  const L=S.last;$('#lastSum').hidden=!L;if(L)$('#lastSum').innerHTML=`<b>Last time</b> (${esc(L.date)}): ${esc(L.got)} of ${esc(L.of)} questions, ${esc(L.mins)} min.`;
@@ -175,33 +174,34 @@ $('#homeBtn').onclick=goHome;
 const EPS=[
  {lv:'3-4',file:'ep02-bunnys-lost-carrots.json',title:"Bunny's Lost Carrots",sk:'bunny',about:'Counting to 5, colors, circles and squares, big and small, lots of hopping.'},
  {lv:'4-5',file:'ep01-pips-lost-feathers.json',title:"Pip's Lost Feathers",sk:'pip',about:'Counting to 10, what comes next, shapes, mixing colors, letter sounds.'},
- {lv:'3-4',nu:1,file:'ep08-number-town-park-day.json',title:'Number Town: Park Day',sk:'pip',about:'The numbers are people! Meet the number kids, go to the park, help a friend with a scrape, and sing the Number Town song.'},
+ {lv:'2-3',ag:'2-7',file:'ep09-aara-jungle-party.json',title:'Aara Jungle: Christmas Party',sk:'luna',about:'A Christmas dinner with all the friends and Santa! Say hi, share the food, get presents from Santa and dance. Just tap, no questions.'},
+ {lv:'3-4',nu:2,nd:'2026-12-23',file:'ep10-aara-jungle-ziggy-donut.json',title:'Aara Jungle: Ziggy and the One Donut',sk:'ziggy',about:'Peck and Pop have one donut. Help Ziggy share it fairly: tap the answers, say sorry, and swap halves so everyone is happy. Aara asks three questions: just tap.'},
+ {lv:'3-4',file:'ep08-number-town-park-day.json',title:'Number Town: Park Day',sk:'pip',about:'The numbers are people! Meet the number kids, go to the park, help a friend with a scrape, and sing the Number Town song.'},
  {lv:'5-6',file:'ep03-ziggys-banana-hunt.json',title:"Ziggy's Banana Hunt",sk:'ziggy',about:'Counting to 20, adding and taking away, patterns, rhymes. Jokes!'},
  {lv:'5-6',file:'ep05-lunas-lost-stars.json',title:"Luna's Lost Stars",sk:'luna',about:'Counting to 20, adding, patterns, rhymes, letter sounds. Magic!'},
  {lv:'6-7',file:'ep04-jumbos-balloon-party.json',title:"Jumbo and the Balloon Bandit",sk:'jumbo',about:'Adding to 20, ten frames, story problems, reading words, counting by twos.'},
  {lv:'6-7',file:'ep06-rustys-big-rescue.json',title:"Rusty and the Missing Badges",sk:'rusty',about:'Taking away, telling time, patterns, bigger numbers, reading words, counting by fives.'},
  {lv:'6-7',file:'ep07-tukkus-road-trip.json',title:"Tukku and the Lost Gears",sk:'tukku',about:'Adding, left and right, magnets (stick or no stick), counting by tens. Tukku transforms!'}];
+/* the New badge ends by itself 14 days after the game's nd date */
+/* the Christmas party introduces every friend: suggested first for any child who has not played it yet */
+const startHere=e=>/ep09/.test(e.file)&&!(S.hist||[]).some(h=>h.t===e.title||h.t==='Aara Jungle: Christmas Dinner');
+const newTag=e=>startHere(e)?'<span class="newb start">⭐ Start here</span>':e.nu?'<span class="newb">✨ New this week</span>':'';
+EPS.forEach(e=>{if(e.nu&&e.nd&&Date.now()-Date.parse(e.nd)>14*864e5)delete e.nu});
 const WAIT=()=>(EPD.level&&EPD.level.wait)||9000;
 function curEp(){return EPS.find(x=>x.file===S.ep)||EPS.find(x=>x.lv===S.lv)||EPS[1]}
 const isNT=e=>/number-town/.test(e.file);
 const epKey=e=>isNT(e)?'numtown':e.sk;
-const epArt=e=>isNT(e)&&typeof numChar==='function'?`<span class="ntrow">${[1,2,3].map(n=>numChar(n)).join('')}</span>`:sideSVG(e.sk);
-const epWho=e=>isNT(e)?'with Pip and the Number Town folks':'with '+WHO[e.sk];
+const epArt=e=>/ep10/.test(e.file)?'<img class="epimg" src="art/games/ep10-thumb.webp" alt="Aara Jungle Ziggy and the One Donut" loading="lazy">':/ep09/.test(e.file)?'<img class="epimg" src="art/games/ep09-thumb.webp" alt="Aara Jungle Christmas Party" loading="lazy">':isNT(e)&&typeof numChar==='function'?`<span class="ntrow">${[1,2,3].map(n=>numChar(n)).join('')}</span>`:sideSVG(e.sk);
+const epWho=e=>isNT(e)?'with Pip and the Number Town folks':/ep10/.test(e.file)?'with Ziggy, Peck and Pop':/jungle/.test(e.file)?'with all the Jungle friends':'with '+WHO[e.sk];
 let SEL=null;
 function featEp(){if(SEL)return SEL;const f=S.fav&&EPS.find(e=>epKey(e)===S.fav);return f||EPS.find(x=>x.lv===(S.lv||'4-5'))||EPS[1]}
 /* skill tags per show (parents can filter the list) */
-const TAGS={'ep02':['Counting','Colors','Shapes'],'ep01':['Counting','Shapes','Colors','Letters'],'ep08':['Counting','Numbers'],'ep03':['Counting','Adding','Patterns','Rhymes'],'ep05':['Counting','Adding','Patterns','Rhymes','Letters'],'ep04':['Adding','Shapes','Reading','Counting'],'ep06':['Adding','Time','Patterns','Reading'],'ep07':['Adding','Spelling','Reading','Counting']};
+const TAGS={'ep02':['Counting','Colors','Shapes'],'ep01':['Counting','Shapes','Colors','Letters'],'ep08':['Counting','Numbers'],'ep09':['Sharing','Music','Fun'],'ep03':['Counting','Adding','Patterns','Rhymes'],'ep05':['Counting','Adding','Patterns','Rhymes','Letters'],'ep04':['Adding','Shapes','Reading','Counting'],'ep06':['Adding','Time','Patterns','Reading'],'ep07':['Adding','Spelling','Reading','Counting']};
 const epTags=e=>TAGS[(e.file.match(/^(ep\d+)/)||[])[1]]||[];
 let TAGF='';
 const epNo=e=>{const m=/ep0*(\d+)/.exec(e.file);return m?+m[1]:0};
-const epCard=(e,big)=>`<button data-e="${EPS.indexOf(e)}"><span class="ek">${epArt(e)}</span><span class="epn">Episode ${epNo(e)}</span>${e.nu?'<span class="newb">✨ New this week</span>':''}<b>${esc(e.title)}</b><span class="who">${esc(epWho(e))}</span><span class="small">Ages ${e.lv.replace('-','–')}${e.lv===(S.lv||'4-5')?' · your child\'s age':''}</span>${big?`<span class="small">${esc(e.about)}</span>`:''}${big?`<span class="tags">${epTags(e).map(t=>`<i>${esc(t)}</i>`).join('')}</span>`:''}${big?`<span class="go">${SEL?'▶ Play':'▶ Play today\'s show'}</span>`:''}</button>`;
-function paintEps(){const f=featEp();
- $('#epFeat').innerHTML=epCard(f,1);
- const all=[...new Set(EPS.flatMap(epTags))].sort();
- $('#tagf').innerHTML=['All',...all].map(t=>`<button data-t="${t==='All'?'':t}" class="${(t==='All'?'':t)===TAGF?'on':''}">${t}</button>`).join('');
- const rest=EPS.filter(e=>e!==f&&(!TAGF||epTags(e).includes(TAGF))),fav=rest.filter(e=>S.fav&&epKey(e)===S.fav);
- $('#eps').innerHTML=[...fav,...rest.filter(e=>!fav.includes(e))].map(e=>epCard(e)).join('');
- loadEp(curEp())}
+const epCard=(e,big)=>`<button data-e="${EPS.indexOf(e)}"><span class="ek">${epArt(e)}</span><span class="epn">Game ${epNo(e)}</span>${newTag(e)}<b>${esc(e.title)}</b><span class="who">${esc(epWho(e))}</span><span class="small">Ages ${(e.ag||e.lv).replace('-','–')}${e.lv===(S.lv||'4-5')?' · your child\'s age':''}</span>${big?`<span class="small">${esc(e.about)}</span>`:''}${big?`<span class="tags">${epTags(e).map(t=>`<i>${esc(t)}</i>`).join('')}</span>`:''}${big?`<span class="go">${SEL?'▶ Play':'▶ Play today\'s game'}</span>`:''}</button>`;
+function paintEps(){loadEp(curEp());if(window.homePaint)homePaint()}
 function unlockAudio(){if(S.consent==='cloud'&&typeof dictReady!=='undefined'&&dictReady){dict=dictReady;startDict()}try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}window.speechSynthesis&&speechSynthesis.speak(new SpeechSynthesisUtterance(''))}
 $('#home').addEventListener('click',async e=>{const tf=e.target.closest('#tagf button');if(tf){TAGF=tf.dataset.t;paintEps();return}
  const t=e.target.closest('#eps button');if(t){SEL=EPS[+t.dataset.e];paintEps();const c=$('#epFeat');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');return}

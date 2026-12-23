@@ -1,0 +1,178 @@
+/* Aara Live: new home page (three series cards, What's new, grouped sidebar) and the series page.
+   Loaded after app.css; everything is scoped to #home.h2 / #series so the old rules cannot leak in. */
+@font-face{font-family:Fredoka;src:url(../fonts/fredoka-500.ttf) format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:Fredoka;src:url(../fonts/fredoka-700.ttf) format('truetype');font-weight:700;font-display:swap}
+body:has(#home.h2.on),body:has(#series.on){background:linear-gradient(165deg,#2f2a7a 0%,#2b4a96 60%,#2a6a88 100%) fixed}
+@keyframes h2tw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes h2bl{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.86)}}
+@keyframes h2wv{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+
+/* ---- top bar ---- */
+#home.h2 .col{max-width:1180px;margin:0 auto;padding:12px 18px}
+#home.h2 .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;position:static}
+#home.h2 .hi{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#home.h2 .hface{width:84px;height:72px;object-fit:contain;transform-origin:50% 100%;animation:h2bl 4s infinite}
+#home.h2 h1#hello{font:700 34px/1.1 Fredoka,Quicksand,sans-serif;margin:0;padding:0}
+#home.h2 .cont{font:700 15px Fredoka,Quicksand,sans-serif;color:#2b1d6e;background:linear-gradient(180deg,#ffe58a,#ffd357);border:0;border-radius:14px;padding:6px 16px;box-shadow:0 3px 0 #d2a53a;cursor:pointer;text-align:left;min-height:0}
+#home.h2 .cont small{display:block;font-weight:500;font-size:12px;opacity:.85}
+#home.h2 .tbtns{display:flex;gap:10px;flex-wrap:wrap}
+#home.h2 .tbtns button{font:700 17px Fredoka,Quicksand,sans-serif;border:0;border-radius:999px;padding:9px 22px;min-height:44px;color:#1b1450}
+#home.h2 #switchKid{background:linear-gradient(180deg,#ffe58a,#ffd357);box-shadow:0 4px 0 #d2a53a}
+#home.h2 #gear,#home.h2 #menuBtn{background:linear-gradient(180deg,#5cc8ff,#2a9be0);box-shadow:0 4px 0 #1b6aa8;color:#fff}
+
+/* ---- series cards ---- */
+#home.h2 .tiles{display:flex;flex-direction:column;gap:12px;margin-top:10px;max-width:640px;margin-left:auto;margin-right:auto}
+#home.h2 .tile{position:relative;cursor:pointer;border-radius:26px;border:3px solid var(--bc);background:var(--bg);display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 12px 14px;text-align:center;box-shadow:0 6px 0 #0005;transition:transform .15s;color:#fff;font-family:Fredoka,Quicksand,sans-serif}
+#home.h2 .tile:hover{transform:translateY(-3px)}#home.h2 .tile:active{transform:scale(.985)}
+#home.h2 .tile:focus-visible{outline:4px solid #ffe27a;outline-offset:3px}
+#home.h2 .t1{--bg:linear-gradient(180deg,#22707a,#175058);--bc:#7fe3d2}
+#home.h2 .t3{--bg:linear-gradient(180deg,#2a52b8,#1b3a8c);--bc:#9ab8ff}
+#home.h2 .t2{--bg:linear-gradient(180deg,#54408f,#3b2c6c);--bc:#b9a3f0}
+#home.h2 .tile .ttl{width:78%;max-width:300px;height:auto;object-fit:contain}
+#home.h2 .tile .mini{display:flex;justify-content:center;align-items:center;gap:0;width:100%}
+#home.h2 .t1 .mini img{width:84px;height:84px;object-fit:contain;margin:0 -2px;transform-origin:50% 100%;animation:h2bl 4s infinite}
+#home.h2 .t1 .mini img:nth-child(2){animation-delay:.9s}#home.h2 .t1 .mini img:nth-child(3){animation-delay:2s}
+#home.h2 .t3 .mini img.nkimg{width:62%;max-width:280px;height:auto;transform-origin:50% 100%;animation:h2wv 2.4s ease-in-out infinite}
+#home.h2 .t2 .mini img.t{width:210px;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;box-shadow:0 3px 0 #0003}
+#home.h2 .tile .cnt{font-weight:700;font-size:17px;color:#fff0a8}
+#home.h2 .tile .cnt i{font-style:normal;color:#ff9fc4}
+#home.h2 .tile .sub{font-weight:500;font-size:14px;line-height:1.3;color:#e9e4ff}
+#home.h2 .tile .sub b{color:#ffe27a;font-weight:700}
+#home.h2 .tile .open{font:700 18px Fredoka,Quicksand,sans-serif;color:#1b1450;background:linear-gradient(180deg,#ffe58a,#ffd357);border-radius:22px;padding:8px 22px;box-shadow:0 4px 0 #d2a53a;pointer-events:none;white-space:nowrap}
+#home.h2 .tile .st{position:absolute;color:#fff3a6;font-size:18px;animation:h2tw 2.6s ease-in-out infinite;pointer-events:none}
+#home.h2 .st.a{top:10px;left:12px}#home.h2 .st.b{top:16px;right:14px;animation-delay:.9s;font-size:14px}#home.h2 .st.c{top:44%;right:10px;animation-delay:1.7s;font-size:12px}
+
+/* ---- What's new ---- */
+#home.h2 .wn2{position:relative;display:block;padding:12px;margin:16px 6px 10px;border-radius:22px;background:radial-gradient(120% 140% at 20% 0%,#2c3f9a 0%,#1a2569 55%,#111849 100%);box-shadow:0 0 0 3px #ffd24d,0 0 0 6px #14194f,0 0 0 8px #ffe38a,0 0 26px 6px #ffd24d55;color:#fff;font-family:Fredoka,Quicksand,sans-serif;max-width:640px;margin-left:auto;margin-right:auto}
+#home.h2 .wn2 .prev{position:relative;border-radius:14px;overflow:hidden;border:3px solid #ffd24d;aspect-ratio:16/9;cursor:pointer;background:#000}
+#home.h2 .wn2 .prev img,#home.h2 .wn2 .prev video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#home.h2 .wn2 .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:#ffe27add;color:#1b1450;display:grid;place-items:center;font-size:34px;padding-left:5px;box-sizing:border-box}
+#home.h2 .wn2 .dur{position:absolute;right:8px;bottom:8px;background:#000a;color:#fff;font-size:12px;padding:2px 8px;border-radius:10px}
+#home.h2 .wn2 .prev.playing .pl,#home.h2 .wn2 .prev.playing .dur{display:none}
+#home.h2 .wn2 h2{font-size:20px;margin:10px 0 4px;color:#fff;text-shadow:0 2px 0 #0b1038}
+#home.h2 .wn2 .wt{font-weight:700;font-size:26px;line-height:1.1;color:#ffe27a;text-shadow:0 3px 0 #0b1038;margin-bottom:6px}
+#home.h2 .wn2 .wd{font-weight:500;font-size:16px;line-height:1.35;margin-bottom:10px}
+#home.h2 .wn2 .wrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#home.h2 .wn2 .open{font:700 20px Fredoka,Quicksand,sans-serif;color:#1b1450;background:linear-gradient(180deg,#ffe58a,#ffd357);border:0;border-radius:22px;padding:8px 26px;box-shadow:0 4px 0 #d2a53a;cursor:pointer}
+#home.h2 .wn2 .soon2{font-size:15px;color:#b9c6ff}
+#home.h2 .ribbon{position:absolute;right:6px;top:-14px;transform:rotate(28deg);z-index:5;filter:drop-shadow(0 3px 3px #0007);pointer-events:none}
+#home.h2 .ribbon img{width:70px;display:block}
+
+/* ---- sidebar (opens from the Menu button below 980px) ---- */
+#home.h2 .hmenu{background:linear-gradient(180deg,#2b2a7a,#1d2260);border:2px solid #ffffff33;border-radius:0 28px 28px 0;gap:7px;padding:10px 9px;font-family:Fredoka,Quicksand,sans-serif}
+#home.h2 .hmenu .brand{display:block;text-align:center;padding:2px 0 4px}
+#home.h2 .hmenu .bname{display:block;font:700 24px/1.1 Fredoka,sans-serif;color:#ffe27a;text-shadow:0 2px 0 #3a1a7a}
+#home.h2 .hmenu .bname .aa{color:#ffe27a;text-shadow:0 2px 0 #3a1a7a}
+#home.h2 .hmenu .btag{display:block;font:500 12px Fredoka,sans-serif;opacity:.9;margin-top:1px;letter-spacing:.02em}
+#home.h2 .grp{--c:#7fcfc2;border-radius:16px;padding:5px;background:color-mix(in srgb,var(--c) 11%,transparent);border:1px solid color-mix(in srgb,var(--c) 38%,transparent);display:flex;flex-direction:column;gap:2px;flex:0 0 auto}
+#home.h2 .grp.g1{--c:#7fcfc2}#home.h2 .grp.g2{--c:#7f9be8}#home.h2 .grp.g3{--c:#a99ae0}#home.h2 .grp.g4{--c:#e6c36a}
+#home.h2 .grp .mh{margin:2px 0 3px 7px;padding:0;font:700 11.5px Fredoka,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--c);display:flex;justify-content:space-between;align-items:center}
+#home.h2 .grp .mh .lock{font-size:11px;margin-left:4px;margin-right:auto}
+#home.h2 .grp .chev{display:none;margin-right:6px}
+#home.h2 .grp.g3 .mh{cursor:pointer}#home.h2 .grp.g3 .chev{display:inline}
+#home.h2 .grp.fold .chev{transform:rotate(-90deg)}#home.h2 .grp.fold button{display:none}
+#home.h2 .grp button{display:flex;align-items:center;gap:9px;height:30px;min-height:0;border:0;background:transparent;border-radius:11px;font:700 15px Fredoka,sans-serif;padding:0 8px;color:#fff;transform:none;text-align:left}
+#home.h2 .grp button:hover,#home.h2 .grp button:focus-visible{background:color-mix(in srgb,var(--c) 22%,transparent);transform:none}
+#home.h2 .grp .ic{width:24px;height:24px;border-radius:8px;background:color-mix(in srgb,var(--c) 30%,#1b2160)!important;display:grid;place-items:center;font-size:13px;flex:none;box-shadow:none;overflow:visible}
+#home.h2 .hmenu.open .grp button{height:40px;font-size:16px}
+
+/* ---- laptop and bigger: sidebar on the left, cards fill the height ---- */
+@media(min-width:980px){
+ #home.h2.on{display:grid;grid-template-columns:240px minmax(0,1fr);gap:14px;height:100vh;max-width:1400px;margin:0 auto;padding:8px 12px;box-sizing:border-box}
+ #home.h2 .hmenu{position:static;display:flex;flex-direction:column;width:auto;max-height:none;height:100%;margin:0;border-radius:28px;overflow:hidden;box-shadow:none;box-sizing:border-box}
+ #home.h2 .hmenu .mclose,#home.h2 #menuBtn{display:none}
+ #home.h2 .grp{flex:1 1 auto;justify-content:space-evenly}
+ #home.h2 .col{max-width:none;height:100%;margin:0;padding:6px 30px 0 6px;display:flex;flex-direction:column;overflow:visible;box-sizing:border-box}
+ #home.h2 .tiles{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:none;margin:10px 0 0}
+ #home.h2 .tile{display:grid;grid-template-rows:80px 128px 22px 36px 1fr;gap:2px;justify-items:center;align-items:center;padding:10px 12px 12px}
+ #home.h2 .tile .ttl{height:80px;width:auto;max-width:96%}
+ #home.h2 .tile .mini{height:128px;overflow:hidden}
+ #home.h2 .t1 .mini img{width:122px;height:122px;margin:0 -4px}
+ #home.h2 .t3 .mini img.nkimg{width:auto;height:104px;max-width:100%}
+ #home.h2 .t2 .mini img.t{width:176px}
+ #home.h2 .tile .open{align-self:end;font-size:18px;padding:7px 20px}
+ #home.h2 .wn2{display:grid;grid-template-columns:330px 1fr;gap:22px;align-items:center;padding:14px 22px 14px 14px;margin:14px 0 4px;max-width:none}
+ #home.h2 .wn2 .wt{font-size:28px}#home.h2 .wn2 .wd{font-size:17px}#home.h2 .wn2 h2{margin:0 0 6px}
+ #home.h2 .ribbon{right:-34px;top:-30px}#home.h2 .ribbon img{width:84px}
+ #home.h2 #lastSum{display:none}
+}
+@media(min-width:980px) and (min-height:800px){
+ #home.h2 .tile{grid-template-rows:100px 210px 26px 40px 1fr}
+ #home.h2 .tile .ttl{height:100px}#home.h2 .tile .mini{height:210px}
+ #home.h2 .t1 .mini img{width:140px;height:140px}
+ #home.h2 .t3 .mini img.nkimg{height:160px}
+ #home.h2 .t2 .mini img.t{width:260px}
+ #home.h2 .tile .cnt{font-size:19px}#home.h2 .tile .sub{font-size:15px}
+}
+@media(min-width:980px) and (max-height:760px){#home.h2 .hmenu{gap:5px}#home.h2 .grp{padding:4px 5px}}
+
+/* ---- phones and tablets ---- */
+@media(max-width:979px){#home.h2 .tbtns{width:100%}#home.h2 .tbtns button{flex:1}#home.h2 .wn2{margin-top:20px}}
+@media(max-width:600px){#home.h2 h1#hello{font-size:30px}#home.h2 .cont{margin-left:0}#home.h2 .t3 .mini img.nkimg{width:58%}#home.h2 .t1 .mini img{width:76px;height:76px}}
+
+/* ---- series page (all games / missions / stories) ---- */
+#series .col{max-width:900px;margin:0 auto;padding:12px 18px}
+#series .serTop{display:flex}#series #serBack{font:700 17px Fredoka,Quicksand,sans-serif;min-height:44px;padding:8px 20px;border-radius:999px}
+#series .serBanner{display:block;width:min(420px,86%);margin:6px auto 0;height:auto}
+#series #serSub{text-align:center;font:500 16px Fredoka,Quicksand,sans-serif;margin:4px 0 6px}
+#series .eps.serlist{grid-template-columns:1fr 1fr;gap:14px}
+#series .eps.serlist button{cursor:pointer;border-radius:22px;padding:14px;gap:6px;position:relative}
+#series .eps.serlist .go{font:700 18px Fredoka,Quicksand,sans-serif;padding:6px 26px}
+#series .eps.serlist .epimg{width:200px;height:113px;border-radius:12px}
+#series .eps.serlist .epimg.nk{object-fit:contain;height:100px;background:transparent}
+#series .eps.serlist .ek:has(.epimg){flex:none}
+@media(max-width:600px){#series .eps.serlist{grid-template-columns:1fr}}
+
+#home.h2 #today{flex-basis:100%;order:5;margin:0;font:500 14px Fredoka,Quicksand,sans-serif;opacity:.9}
+#home.h2 .t1 .open,#home.h2 .t2 .open,#home.h2 .t3 .open{font-size:15px;padding:8px 14px;max-width:100%;white-space:normal;line-height:1.15}
+@media(min-width:980px){#home.h2 .t1 .open,#home.h2 .t2 .open,#home.h2 .t3 .open{font-size:15.5px}}
+@media(max-width:600px){#home.h2 .tbtns{gap:8px;flex-wrap:nowrap}#home.h2 .tbtns button{font-size:14.5px;padding:8px 6px;white-space:nowrap;min-width:0}}
+
+/* no heading text inside the Jungle story (Synthia, Dec 19) */
+.jgbadge{display:none!important}
+
+/* The Paused card must sit above the story board (Number Town numbers covered the Keep playing / End game buttons) */
+#pausecard,#lidcard{z-index:1500}
+
+#home.h2 .tile .open .nw{white-space:nowrap}
+
+/* freeze looping animations while the Paused card is showing */
+#stage:has(#pausecard[style*="grid"]) *{animation-play-state:paused!important}
+
+/* card text above the button: description then ages, readable but quiet */
+#home.h2 .tile .sub{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.2}
+#home.h2 .tile .sub span{font-size:13.5px;font-weight:500;color:#e9e4ff}
+#home.h2 .tile .sub .age{font-size:13px;font-weight:700;color:#ffe27a;letter-spacing:.02em}
+@media(min-width:980px){#home.h2 .tile{grid-template-rows:80px 118px 22px 44px 1fr!important}#home.h2 .tile .mini{height:118px!important}}
+@media(min-width:980px) and (min-height:800px){#home.h2 .tile{grid-template-rows:100px 200px 26px 48px 1fr!important}#home.h2 .tile .mini{height:200px!important}}
+/* clear highlight for keyboard and TV remote */
+#home.h2 .tile:focus-visible,#home.h2 button:focus-visible,#home.h2 .mh:focus-visible,#home.h2 #wnPrev:focus-visible{outline:5px solid #fff3a6;outline-offset:3px;box-shadow:0 0 0 8px #ff9fc4aa,0 6px 0 #0005}
+#home.h2 .tile:focus-visible{transform:translateY(-3px) scale(1.015)}
+
+@media(max-width:600px){#home.h2 .tbtns{gap:6px}#home.h2 .tbtns button{flex:1 1 auto;font-size:13px;padding:8px 8px}}
+@media(max-width:400px){#home.h2 #switchKid .wv{display:none}}
+
+/* big screens and TVs: use the room, bigger pictures and words */
+@media(min-width:1500px) and (min-height:950px){
+ #home.h2 .tile{grid-template-rows:130px 330px 34px 68px 1fr!important}
+ #home.h2 .tile .ttl{height:130px!important}
+ #home.h2 .tile .mini{height:330px!important}
+ #home.h2 .tile .mini img{max-height:330px}
+ #home.h2 .tile .cnt{font-size:25px}
+ #home.h2 .tile .sub span{font-size:19px}#home.h2 .tile .sub .age{font-size:18px}
+ #home.h2 .tile .open{font-size:26px!important;padding:12px 34px!important}
+}
+
+/* the bow hangs over the card edge: never let it make the page scroll sideways */
+#home.h2.on{overflow-x:hidden}
+body:has(#home.h2.on){overflow-x:hidden}
+
+.newb.start{background:#2fb86b}
+#home.h2 .wn2 .dur{bottom:auto;top:8px}
+
+#home.h2 .wn2 .dur{right:auto;left:8px}
+@media(max-width:979px){
+ #home.h2 .col{display:flex;flex-direction:column}
+ #home.h2 .topbar{order:-2}#home.h2 .wn2{order:-1;margin:14px 0 6px}
+}
+@media(max-width:600px){#series #eps.serlist{grid-template-columns:1fr!important}#series .eps.serlist .epimg{width:100%;height:auto;aspect-ratio:16/9}}
