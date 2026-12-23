@@ -2,6 +2,9 @@
 
 Newest first. Every change gets a line here.
 
+## Dec 23 (name voice, test branch)
+- Aara says the child's name in her own voice in the Pip game: hello, well done and bye. Name clips are made ahead of time and packed in small bundle files (audio/names). 20 test names so far. If a name has no clip, the name only shows on screen (no device voice). sw v117.
+
 ## Dec 22 (home page refinements)
 - Card buttons now read "Play Games", "Explore Missions" and "Watch Stories". The description and ages sit above the button.
 - Removed the duplicate Settings item from the sidebar (the Settings button stays at the top right, also on phones).
