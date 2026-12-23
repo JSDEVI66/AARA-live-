@@ -540,3 +540,4 @@ body.pondon22 #move{top:60%!important;font-size:clamp(36px,6vw,84px)!important}
 #stage.atback22 #pf{display:none!important}
 #board.onpond{top:52.5%!important;height:8%!important;width:56%!important}
 #mayil.tframes #tail,#mayil.tframes #hfeather,#aara.tframes #hfeather{display:none!important}
+#board.intree svg{height:100%!important;width:auto!important}
