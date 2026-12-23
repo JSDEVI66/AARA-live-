@@ -166,3 +166,13 @@ body:has(#home.h2.on),body:has(#series.on){background:linear-gradient(165deg,#2f
 /* the bow hangs over the card edge: never let it make the page scroll sideways */
 #home.h2.on{overflow-x:hidden}
 body:has(#home.h2.on){overflow-x:hidden}
+
+.newb.start{background:#2fb86b}
+#home.h2 .wn2 .dur{bottom:auto;top:8px}
+
+#home.h2 .wn2 .dur{right:auto;left:8px}
+@media(max-width:979px){
+ #home.h2 .col{display:flex;flex-direction:column}
+ #home.h2 .topbar{order:-2}#home.h2 .wn2{order:-1;margin:14px 0 6px}
+}
+@media(max-width:600px){#series #eps.serlist{grid-template-columns:1fr!important}#series .eps.serlist .epimg{width:100%;height:auto;aspect-ratio:16/9}}
