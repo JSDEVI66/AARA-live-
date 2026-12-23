@@ -10,6 +10,6 @@ const INT={dance:"Dance party! Wiggle and jump!"};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const show=id=>{$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)};
 const nm=()=>S.name.trim()||'friend';
-const alt=t=>Array.isArray(t)?t[Math.floor(Math.random()*t.length)]:t;
+const alt=t=>Array.isArray(t)?t[(window.__alt?window.__alt(t):Math.floor(Math.random()*t.length))]:t;
 const PRAISE=['Wow!','Super!','Yay!','Hooray!','Amazing!','Fantastic!',"You're a star!",'Brilliant!'];
 const fill=t=>alt(t).replace(/\{praise\}/g,()=>alt(PRAISE)).replace(/(^|[.!?]\s+)\{name\}/g,(m,p)=>p+nm().charAt(0).toUpperCase()+nm().slice(1)).replace(/\{name\}/g,nm());

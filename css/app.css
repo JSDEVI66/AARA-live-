@@ -553,3 +553,7 @@ body.pondon22 #choices.hi5{left:6%!important;top:12%!important;bottom:auto!impor
 /* Dec 23: paint card = one solid teaching card on the grass, clear of tree and characters */
 #board.onmix{top:55%!important;width:46%!important;height:24%!important;background:#fffaf0;border:3px solid #e8c77a;border-radius:1.2em;box-shadow:0 .4em 1em rgba(60,50,20,.28);padding:.3em .8em;box-sizing:border-box}
 #board.onmix>div{height:100%!important}
+/* Dec 23: paint question - answer cards go below the sum card, caption panel hidden while they show */
+#stage.listen:has(#board.onmix) #choices,body:has(#board.onmix) #choices{bottom:2.5%!important;top:auto!important;left:50%!important;transform:translateX(-50%)!important;z-index:9}
+body:has(#board.onmix):has(#choices button) #cap{visibility:hidden!important}
+#board.onmix{top:52%!important}
