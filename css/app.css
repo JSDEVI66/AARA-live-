@@ -546,6 +546,6 @@ body.pondon22 #move{top:60%!important;font-size:clamp(36px,6vw,84px)!important}
 #move{background:rgba(20,18,50,.5);padding:.1em .5em .15em;border-radius:.5em}
 #board.onmix{top:32%!important}
 body:has(#board.onmix) #choices button{width:clamp(72px,9vw,124px);height:clamp(72px,9vw,124px)}
-body.pondon22 #choices{bottom:33%!important}
+body.pondon22 #choices{left:4%!important;top:9%!important;bottom:auto!important;transform:none!important}
 body.pondon22 #choices button{width:clamp(72px,9vw,124px);height:clamp(72px,9vw,124px)}
-body.pondon22 #choices.hi5{bottom:33%!important}
+body.pondon22 #choices.hi5{left:6%!important;top:12%!important;bottom:auto!important}
