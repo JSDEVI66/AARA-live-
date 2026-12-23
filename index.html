@@ -149,9 +149,14 @@
   <p class="small" style="margin:.3em 0">Leave your email and we'll send you a short note when a new Aara game or story is ready. That's the only thing we use it for. We never share it, and every note has a link to stop.</p>
   <div class="row"><input id="setMailIn" type="email" inputmode="email" autocomplete="email" placeholder="parent@email.com" aria-label="Parent email"><button id="setMailGo" class="ghost">Tell me about new stories</button></div>
   <p class="small" id="setMailMsg" aria-live="polite"></p></div>
+ <div class="box" id="setTeach" hidden><b>Teach Aara <span id="teachName"></span>'s name 💛</b>
+  <p class="small" style="margin:.3em 0">Aara doesn't know this name yet. A parent can send us only the first name so we can teach her to say it. Nothing else is sent. We delete the typed name once her voice clip is made, and after 7 days at the latest.</p>
+  <div class="row" id="teachAsk"><button class="ghost" id="teachGo">Teach Aara this name</button></div>
+  <div id="teachConfirm" hidden><p class="small">Send only this first name to Aara Live so we can teach Aara to say it?</p><div class="row"><button class="ghost" id="teachYes">Yes, send the first name</button><button class="ghost" id="teachNo">No</button></div></div>
+  <p class="small" id="teachMsg" aria-live="polite"></p></div>
  <div class="row"><button class="ghost" id="setTv">📺 How to watch: TV, projector, laptop, phone</button></div>
  <div class="row"><button id="setDone" class="big">Done</button><button class="ghost" id="resetAll">Start over</button></div>
- <p class="small">Everything stays on this device. Nothing is sent anywhere.</p>
+ <p class="small">Your child's name, stars and settings stay on this device unless you choose to send something above.</p>
 </div></section>
 <!-- STAGE -->
 <section id="stage" class="scr" aria-live="polite">

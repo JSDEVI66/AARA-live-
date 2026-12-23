@@ -5,24 +5,49 @@
    If the name has no clip (yet), Aara says the lead-in and the name only shows on screen: the child never hears the device voice say it.
    Classic script, loaded right after voices.js. */
 'use strict';
-const NAMEEPS=['ep01','ep02','ep03','ep04','ep05','ep06','ep07','ep08'];                       // games that use name clips (more are added once the clips are checked)
+const NAMEEPS=['ep01','ep02','ep03','ep04','ep05','ep06','ep07','ep08','ep10'];                       // games that use name clips (more are added once the clips are checked)
 const NC={key:'',u:null,p:null};              // NC.u = {h,p,b} blob URLs for the current child, or null
 const nameKey=n=>String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');
 function nameBundle(key){return (key+'___').slice(0,3)}
+function parseBundle(buf,key){
+  if(!buf||buf.byteLength<12||String.fromCharCode(...new Uint8Array(buf,0,4))!=='ANB1')return null;
+  const dv=new DataView(buf),hl=dv.getUint32(4,false),hd=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,8,hl))),base=8+hl,e=hd[key];
+  if(!e)return null;const u={};
+  ['h','p','b'].forEach((k,i)=>{if(e[i])u[k]=URL.createObjectURL(new Blob([buf.slice(base+e[i][0],base+e[i][0]+e[i][1])],{type:'audio/mpeg'}))});
+  return u}
+const getBuf=url=>fetch(url).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
 function loadNameClips(){
   const key=nameKey(typeof nm==='function'?nm():'');
   if(NC.p&&NC.key===key)return NC.p;
   NC.key=key;NC.u=null;
   if(!key||key==='friend')return NC.p=Promise.resolve(null);
-  return NC.p=fetch('audio/names/'+nameBundle(key)+'.bin').then(r=>r.ok?r.arrayBuffer():null).then(buf=>{
-    if(!buf||NC.key!==key)return null;
-    const dv=new DataView(buf);if(String.fromCharCode(...new Uint8Array(buf,0,4))!=='ANB1')return null;
-    const hl=dv.getUint32(4,false),hd=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,8,hl))),base=8+hl,e=hd[key];
-    if(!e)return null;
-    NC.u={};['h','p','b'].forEach((k,i)=>{if(e[i])NC.u[k]=URL.createObjectURL(new Blob([buf.slice(base+e[i][0],base+e[i][0]+e[i][1])],{type:'audio/mpeg'}))});
-    return NC.u}).catch(()=>null);
+  const b3=nameBundle(key);
+  // 1) the bundle that ships with the app, 2) the bundle of names taught later (only the 3 letters are asked for, never the name)
+  return NC.p=getBuf('audio/names/'+b3+'.bin').then(buf=>parseBundle(buf,key)||getBuf('/api/nb?p='+b3).then(b=>parseBundle(b,key))).then(u=>{if(NC.key===key)NC.u=u;return u}).catch(()=>null);
 }
 const nameReady=()=>Promise.race([loadNameClips(),sleep(3000)]);
 /* lead-in text before {name} -> which name moment it is. The clip says the same words ("Hi there, Mia!"). */
 const NAMELEAD={'Hi there,':'h','Hello hello,':'h','Good to see you,':'h','Hi,':'h','Hello,':'h','Hey,':'h','You did it,':'p','Thank you,':'b','Bye,':'b','Bye-bye,':'b','See you tomorrow,':'b','See you soon,':'b'};
 function nameOn(){return typeof EPD!=='undefined'&&EPD&&NAMEEPS.includes(EPD.id)}
+
+/* ---- "Teach Aara this name": optional, in Parents settings (already behind the parent check). Sends ONLY the first name, only after a clear yes. ---- */
+window.TEACH_ON=false;
+fetch('/api/teach').then(r=>r.ok?r.json():{}).then(j=>{window.TEACH_ON=!!j.on}).catch(()=>{});
+const teachFirst=()=>{const t=String((typeof S!=='undefined'&&S.name)||'').trim().split(/\s+/)[0]||'';return /^[\p{L}][\p{L}'\u2019-]{1,19}$/u.test(t)&&nameKey(t).length>=2?t:''};
+async function paintTeach(){
+  const box=document.getElementById('setTeach');if(!box)return;box.hidden=true;
+  const first=teachFirst();if(!window.TEACH_ON||!first)return;
+  await loadNameClips();if(NC.u)return;                                   // Aara already knows this name
+  const sent=(()=>{try{return localStorage.getItem('aara.taught')===nameKey(first)}catch(e){return false}})();
+  document.getElementById('teachName').textContent=first;
+  document.getElementById('teachAsk').hidden=sent;document.getElementById('teachConfirm').hidden=true;
+  document.getElementById('teachMsg').textContent=sent?'Thank you! It usually takes a day or two. Until then Aara says hello and the name shows on the screen.':'';
+  box.hidden=false}
+document.addEventListener('click',async e=>{const id=e.target&&e.target.id;
+  if(id==='teachGo'){document.getElementById('teachAsk').hidden=true;document.getElementById('teachConfirm').hidden=false}
+  else if(id==='teachNo'){document.getElementById('teachConfirm').hidden=true;document.getElementById('teachAsk').hidden=false}
+  else if(id==='teachYes'){const first=teachFirst(),m=document.getElementById('teachMsg');if(!first)return;
+   try{const r=await fetch('/api/teach',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:first,consent:true,website:''})});
+    if(!r.ok)throw 0;try{localStorage.setItem('aara.taught',nameKey(first))}catch(x){}
+    document.getElementById('teachConfirm').hidden=true;m.textContent='Thank you! It usually takes a day or two. Until then Aara says hello and the name shows on the screen.'}
+   catch(x){m.textContent='Could not send just now. Please try again later.'}}});

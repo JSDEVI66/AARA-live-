@@ -54,7 +54,7 @@
  $('#tiles').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const t=e.target.closest('.tile');if(t){e.preventDefault();pickTile(t)}});
  const paintNav=()=>$$('#navPick button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v==='on')===(S.navVoice!==false))));
  $('#navPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.navVoice=b.dataset.v==='on';save();paintNav()};
- {const _pp=paintParent;paintParent=function(){_pp();paintNav()}}
+ {const _pp=paintParent;paintParent=function(){_pp();paintNav();if(window.paintTeach)paintTeach()}}
 
  /* TV remote / keyboard: arrows move the highlight, Enter opens, Back/Escape goes back */
  const homeOn=()=>$('#home').classList.contains('on');
