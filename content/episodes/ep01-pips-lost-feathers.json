@@ -314,7 +314,7 @@
       "reveal": [
        [
         "a",
-        "It's {num}! {numcount}. Great counting together!"
+        "{numcount}. Great counting together!"
        ],
        [
         "get",
@@ -407,7 +407,7 @@
       "reveal": [
        [
         "a",
-        "It's {num}! {numcount}. Great counting together!"
+        "{numcount}. Great counting together!"
        ],
        [
         "get",

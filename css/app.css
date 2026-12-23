@@ -549,3 +549,7 @@ body:has(#board.onmix) #choices button{width:clamp(72px,9vw,124px);height:clamp(
 body.pondon22 #choices{left:4%!important;top:9%!important;bottom:auto!important;transform:none!important}
 body.pondon22 #choices button{width:clamp(72px,9vw,124px);height:clamp(72px,9vw,124px)}
 body.pondon22 #choices.hi5{left:6%!important;top:12%!important;bottom:auto!important}
+
+/* Dec 23: paint card = one solid teaching card on the grass, clear of tree and characters */
+#board.onmix{top:55%!important;width:46%!important;height:24%!important;background:#fffaf0;border:3px solid #e8c77a;border-radius:1.2em;box-shadow:0 .4em 1em rgba(60,50,20,.28);padding:.3em .8em;box-sizing:border-box}
+#board.onmix>div{height:100%!important}
