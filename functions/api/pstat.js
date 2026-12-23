@@ -1,6 +1,6 @@
 // Printables page counts (Cloudflare Pages Function). ONLY anonymous totals: page views, downloads and prints per sheet,
 // per day, and the ?s= source tag. No device code, no name, no IP, no location. Needs KV binding STATS (same as stat.js).
-const KEYS = ['01','02','03','04','05','06','07','08','09','10','11','12','all','x01','x02','x03','x04','x05','x06','x07','xall','dstk'];
+const KEYS = ['01','02','03','04','05','06','07','08','09','10','11','12','all','x01','x02','x03','x04','x05','x06','x07','xall','dstk','page'];
 const SRC = ['fb', 'ig', 'yt', 'li', 'press', 'wa', 'qr', 'printables'];
 export async function onRequestPost({ request, env }) {
   const ok = new Response(null, { status: 204 });

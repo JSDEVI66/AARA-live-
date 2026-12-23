@@ -168,3 +168,5 @@ Newest first. Every change gets a line here.
 
 ## Dec 17 (printables stats)
 - Printables page now counts visits, downloads and prints per sheet (anonymous totals, no device code, no name; respects the stats-off setting). New /api/pstat; /stats.html has a Printables section. Privacy text updated. sw v79.
+
+- Printables: every print is now counted (Print buttons, Ctrl+P, browser menu) via the beforeprint event; added "Print this page" buttons on number-town and Christmas sheets; new "page" counter; beacon falls back to fetch.
