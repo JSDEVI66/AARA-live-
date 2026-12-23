@@ -58,8 +58,8 @@
      {
       "key": "peek",
       "prompt": [
-       "{name}, tap the Number Town sign!",
-       "Tap the sign, {name}!"
+       "Tap the Number Town sign!",
+       "Tap the sign!"
       ],
       "opts": [
        {
@@ -126,8 +126,8 @@
      {
       "key": "one",
       "prompt": [
-       "{name}, tap One to wave hello!",
-       "Tap One, {name}!"
+       "Tap One to wave hello!",
+       "Tap One!"
       ],
       "opts": [
        {
@@ -196,10 +196,10 @@
      "choose",
      {
       "key": "cap",
-      "watch": "Watch! Which one does Two love best?",
+      "watch": "Watch, Buddy! Two's cap is blue!",
       "prompt": [
-       "{name}, which one is Two's? Tap it!",
-       "Tap Two's, {name}!"
+       "What does Two wear on his head? Tap it!",
+       "Which one is on Two's head?"
       ],
       "opts": [
        {
@@ -331,8 +331,8 @@
      {
       "key": "hat",
       "prompt": [
-       "{name}, tap Uncle Four's hat!",
-       "Tap the hat, {name}!"
+       "What does Uncle Four wear on his head? Tap it!",
+       "Which one is on his head?"
       ],
       "opts": [
        {
@@ -406,10 +406,10 @@
      "choose",
      {
       "key": "glasses",
-      "watch": "Watch! Which ones does Uncle Five wear?",
+      "watch": "Watch, Buddy! Uncle Five wears round glasses!",
       "prompt": [
-       "{name}, tap what Uncle Five wears on his face!",
-       "Tap Uncle Five's, {name}!"
+       "What does Uncle Five wear on his face? Tap it!",
+       "Which one is on his face?"
       ],
       "opts": [
        {
@@ -453,10 +453,11 @@
    "skill": null,
    "scene": "tree",
    "show": [
+    4,
     1,
     2,
     3,
-    4
+    5
    ],
    "steps": [
     [
@@ -469,13 +470,26 @@
      "Uncle Four takes the kids to the park!"
     ],
     [
-     "act",
-     "walk4"
-    ],
-    [
      "n",
      4,
      "Hold hands. We walk together."
+    ],
+    [
+     "n",
+     5,
+     "I am here too. Little ones in the middle."
+    ],
+    [
+     "act",
+     "holdh"
+    ],
+    [
+     "a",
+     "Everyone holds hands. The uncles walk on the outside, and the little ones stay in the middle."
+    ],
+    [
+     "act",
+     "holdoff"
     ],
     [
      "act",
@@ -489,16 +503,21 @@
    "skill": null,
    "scene": "tree",
    "show": [
+    4,
     1,
     2,
     3,
-    4
+    5
    ],
    "steps": [
     [
      "act",
      "bg",
      "xw0"
+    ],
+    [
+     "act",
+     "boardd"
     ],
     [
      "n",
@@ -510,8 +529,8 @@
      {
       "key": "stop",
       "prompt": [
-       "{name}, tap the STOP sign!",
-       "Tap STOP, {name}!"
+       "Tap the STOP sign!",
+       "Tap STOP!"
       ],
       "opts": [
        {
@@ -613,8 +632,8 @@
      {
       "key": "roadsafe",
       "prompt": [
-       "{name}, is it safe to cross now, or should we wait?",
-       "Safe to cross, {name}? Or wait?"
+       "Is it safe to cross now, or should we wait?",
+       "Safe to cross? Or wait?"
       ],
       "opts": [
        {
@@ -685,6 +704,10 @@
      "xw1"
     ],
     [
+     "act",
+     "boardu"
+    ],
+    [
      "n",
      4,
      "Hold hands. We cross now."
@@ -698,17 +721,18 @@
      "xoff"
     ]
    ],
-   "showh": 72
+   "showh": 66
   },
   {
    "id": "park",
    "skill": null,
    "scene": "tree",
    "show": [
+    4,
     1,
     2,
     3,
-    4
+    5
    ],
    "steps": [
     [
@@ -728,8 +752,8 @@
      {
       "key": "gate",
       "prompt": [
-       "{name}, tap the park gate!",
-       "Tap the gate, {name}!"
+       "Tap the park gate!",
+       "Tap the gate!"
       ],
       "opts": [
        {
@@ -798,6 +822,10 @@
      "twohurt"
     ],
     [
+     "act",
+     "aaraco"
+    ],
+    [
      "a",
      "Oh! Two was running fast... and he tripped. Bump! He scraped his knee."
     ],
@@ -805,7 +833,20 @@
      "n",
      2,
      "Ouch! My knee!"
-    ],
+    ]
+   ],
+   "showh": 84
+  },
+  {
+   "id": "trip",
+   "skill": null,
+   "scene": "tree",
+   "show": [
+    4,
+    2,
+    5
+   ],
+   "steps": [
     [
      "n",
      4,
@@ -816,8 +857,8 @@
      {
       "key": "hurt",
       "prompt": [
-       "{name}, what should Two do now? Ask for help, or hide it?",
-       "Ask for help, or hide it, {name}?"
+       "What should Two do now? Ask for help, or hide it?",
+       "Ask for help, or hide it?"
       ],
       "opts": [
        {
@@ -896,8 +937,8 @@
      {
       "key": "vanstop",
       "prompt": [
-       "{name}, tap the medical van!",
-       "Tap the van, {name}!"
+       "Tap the medical van!",
+       "Tap the van!"
       ],
       "opts": [
        {
@@ -973,8 +1014,8 @@
      {
       "key": "team",
       "prompt": [
-       "{name}, who looks at Two's knee first? The doctor, or the nurse?",
-       "Doctor or nurse, {name}? Who checks the hurt first?"
+       "Who looks at Two's knee first? The doctor, or the nurse?",
+       "Doctor or nurse? Who checks the hurt first?"
       ],
       "opts": [
        {
@@ -1028,8 +1069,8 @@
       "key": "wipe",
       "watch": "Watch! Nurse Ten uses a soft wipe.",
       "prompt": [
-       "{name}, what cleans the scrape? Tap the soft wipe!",
-       "Tap the soft wipe, {name}!"
+       "What cleans the scrape? Tap it!",
+       "Which one cleans the scrape?"
       ],
       "opts": [
        {
@@ -1075,8 +1116,8 @@
       "key": "band",
       "watch": "Watch! A star bandage goes on.",
       "prompt": [
-       "{name}, tap the star bandage!",
-       "Which one helps Two? Tap the star bandage, {name}!"
+       "What keeps the scrape safe? Tap it!",
+       "Which one helps Two?"
       ],
       "opts": [
        {
@@ -1118,6 +1159,10 @@
      "vanband"
     ],
     [
+     "act",
+     "aarare"
+    ],
+    [
      "n",
      9,
      "If a hurt is bigger, we tell a parent, and the medical team helps right away."
@@ -1151,6 +1196,10 @@
     [
      "act",
      "braveoff"
+    ],
+    [
+     "act",
+     "aaraoff"
     ],
     [
      "act",
@@ -1205,8 +1254,8 @@
      {
       "key": "cart",
       "prompt": [
-       "{name}, tap the ice pops!",
-       "Tap the ice pops, {name}!"
+       "Tap the ice pops!",
+       "Tap the ice pops!"
       ],
       "opts": [
        {

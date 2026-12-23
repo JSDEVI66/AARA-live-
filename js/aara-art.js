@@ -6,8 +6,8 @@ const POSES=['neutral','talk','blink','wave','think','explain','cheer','dance','
 const aaraPlaceholder=aaraSVG;
 // The art is 525x760; the stage frame is 200x322. Draw it a little wider than the frame and let it overflow.
 // Poses each Aara has. A missing pose borrows a close one.
-const ART={girl:{x:-11,w:222,poses:[...POSES,'brave','lookL','lookR']},boy:{x:-6,w:212,poses:POSES}};
-const POSE_ALT={wave:'explain',cheer:'happy',brave:'happy'};
+const ART={girl:{x:-11,w:222,poses:[...POSES,'brave','lookL','lookR','concern','relief']},boy:{x:-6,w:212,poses:POSES}};
+const POSE_ALT={wave:'explain',cheer:'happy',brave:'happy',concern:'think',relief:'happy'};
 let artG='girl';
 aaraSVG=function(g){
  const A=ART[g];if(!A)return aaraPlaceholder(g);artG=g;

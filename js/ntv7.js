@@ -13,16 +13,24 @@ async function actTwoBand(){NTX[2]='bnd';ntRepaint()}
 async function actUnc4Phone(){NTX[4]='p';ntRepaint();sfx('ding')}
 async function actUnc4Off(){delete NTX[4];ntRepaint()}
 async function actMomWave(){NTX[7]='v';ntRepaint()}
-async function actWalk4(){ntSetX('w',[1,2,3,4]);const b=document.getElementById('board');if(b)b.animate([{translate:'-24% 0'},{translate:'0 0'}],{duration:3400,easing:'ease-out'});sfx('pop')}
-const VANI=(two)=>`${BG('van')}${NTI('9',400,330,190,352)}${two}${NTI('10',1050,345,230,340)}`;
+async function actHoldH(){const b=document.getElementById('board');if(b)b.style.opacity='0';const g=inScene('tree','holdg',`<image href="art/nt/hold5.webp" x="407" y="350" width="786" height="337"/>`);if(g)g.animate([{opacity:0},{opacity:1}],{duration:400,fill:'backwards'});sfx('pop')}
+async function actHoldOff(){const g=document.getElementById('holdg');if(g)g.remove();const b=document.getElementById('board');if(b)b.style.opacity=''}
+async function actWalk4(){ntSetX('w',[1,2,3,4,5]);const b=document.getElementById('board');if(b)b.animate([{translate:'-24% 0'},{translate:'0 0'}],{duration:3400,easing:'ease-out'});sfx('pop')}
+const VANI=(two)=>`${BG('van')}${NTI('9',370,350,235,425)}${two}${NTI('10',900,365,280,410)}`;
+const TWOV=n=>NTI(n,610,235,256,380);
 async function actVanOn(){const b=document.getElementById('board');if(b)b.style.opacity='0';const v=document.getElementById('vang');if(v)v.remove();
- const g=inScene('tree','kneelg',VANI(NTI('2h',590,160,243,330)));if(g)g.animate([{opacity:0},{opacity:1}],{duration:450,fill:'backwards'});sfx('pop')}
-async function actVanBand(){const g=document.getElementById('kneelg');if(!g)return;g.innerHTML=VANI(NTI('2sit',610,180,183,330));sfx('pop')}
+ const g=inScene('tree','kneelg',VANI(TWOV('twoh')));if(g)g.animate([{opacity:0},{opacity:1}],{duration:450,fill:'backwards'});sfx('pop')}
+async function actVanBand(){const g=document.getElementById('kneelg');if(!g)return;g.innerHTML=VANI(TWOV('twob'));sfx('pop')}
+async function actAaraCo(){NTLOOK='concern';setPose('concern')}
+async function actBoardD(){const b=document.getElementById('board');if(b)b.style.translate='0 27vh';document.body.classList.add('ntup')}
+async function actBoardU(){const b=document.getElementById('board');if(b)b.style.translate='';document.body.classList.remove('ntup')}
+async function actAaraOff(){NTLOOK='';setPose('neutral')}
+async function actAaraRe(){NTLOOK='relief';setPose('relief')}
 async function actBoardR(){const b=document.getElementById('board');if(b)b.style.translate='20% 0'}
 async function actHi(){await say('a',window.NTWATCH?'Hi Buddy! I am Aara. Nice to meet you! Today we visit Number Town!':'Hi {name}! I am Aara. Nice to meet you! Today we visit Number Town!')}
-Object.assign(STAGE_ACTS,{hi:actHi,boardr:actBoardR,bg:actBg,bgoff:actBgOff,zoomin:actZoomIn,xcar:actXCar,xcarstart:()=>{actXCar();},tworun:actRun,twoband:actTwoBand,unc4phone:actUnc4Phone,unc4off:actUnc4Off,momwave:actMomWave,walk4:actWalk4,vanon:actVanOn,vanband:actVanBand});
+Object.assign(STAGE_ACTS,{boardd:actBoardD,boardu:actBoardU,aaraoff:actAaraOff,aaraco:actAaraCo,aarare:actAaraRe,holdh:actHoldH,holdoff:actHoldOff,hi:actHi,boardr:actBoardR,bg:actBg,bgoff:actBgOff,zoomin:actZoomIn,xcar:actXCar,xcarstart:()=>{actXCar();},tworun:actRun,twoband:actTwoBand,unc4phone:actUnc4Phone,unc4off:actUnc4Off,momwave:actMomWave,walk4:actWalk4,vanon:actVanOn,vanband:actVanBand});
 /* cleanup: backgrounds and cars go away with the other scene props */
-const _rb=ntBoardReset;ntBoardReset=function(){_rb();const g=document.getElementById('bgg');if(g)g.remove();const c=document.getElementById('carsg');if(c)c.remove()};
+const _rb=ntBoardReset;ntBoardReset=function(){_rb();const g=document.getElementById('bgg');if(g)g.remove();const c=document.getElementById('carsg');if(c)c.remove();const hg=document.getElementById('holdg');if(hg)hg.remove();document.body.classList.remove('ntup')};
 /* pictures for the new tap cards */
 Object.assign(PIC,{
  psign:svgw('<rect x="8" y="30" width="84" height="40" rx="12" fill="#f4dcb0" stroke="#e8a33d" stroke-width="5"/><path d="M14 30 Q50 -4 86 30" stroke="#e8a33d" stroke-width="6" fill="none"/><text x="50" y="57" text-anchor="middle" font-size="17" font-weight="800" fill="#6a1b9a" font-family="Quicksand,sans-serif">TOWN</text>'),

@@ -391,8 +391,10 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 
 /* new 3D number art */.ntbl{display:none}.ntc:not(.speaking) .ntbl,.ntc8:not(.speaking) .ntbl{display:inline;animation:ntblink 4.6s infinite;opacity:0}@keyframes ntblink{0%,94%,100%{opacity:0}95%,98%{opacity:1}}.ntc.speaking .ntbl{display:none}
 .ntc.speaking image.ntmo,.ntc8.speaking image.ntmo{animation:none!important;display:inline}
-body[data-theme=ntpark] #tray{left:auto;right:6.5%;bottom:auto;top:22%;transform:none;background:linear-gradient(#fff4b8,#ffd257);border:3px solid #f4a300;box-shadow:0 4px 10px #0003}
+body[data-theme=ntpark] #tray{left:auto;right:6.5%;bottom:auto;top:6%;transform:none;background:linear-gradient(#fff4b8,#ffd257);border:3px solid #f4a300;box-shadow:0 4px 10px #0003}
 
 body[data-theme=ntpark] #move{top:2%;font-size:clamp(24px,4vw,56px)}body[data-theme=ntpark] #move small{font-size:.5em}
 #stage:has(#kneelg) #ntspk{display:none!important}
 #stage:has(#vang) #ntspk{display:none!important}
+
+body.ntup #choices{bottom:56%}
