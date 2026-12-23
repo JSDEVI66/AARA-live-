@@ -19,21 +19,24 @@ function speakName(t,who){return new Promise(res=>{if(!('speechSynthesis' in win
  let d=false;const f=()=>{if(!d){d=true;res()}};u.onend=f;u.onerror=f;setTimeout(f,1500+t.length*90);speechSynthesis.cancel();speechSynthesis.speak(u)})}
 const _say9=say;
 say=async function(who,text){
- let k=who==='g'?(($('#guest')||{dataset:{}}).dataset.k||''):who==='m'?skKey():who==='a'?`aara-${S.g==='boy'?'boy':'girl'}`:'';k=v2(k);const C=CLIPS[k];await clipsReady(k);
+ if(who!=='a'&&nameOn()&&typeof text==='string'){const m=/^\s*([A-Za-z -]+?),\s*\{name\}\s*[!.?]*\s*$/.exec(text),mom=m&&NAMELEAD[m[1]+','];
+  if(mom){await nameReady();if(NC.u&&NC.u[mom]){do{await gate();interrupted=false;$('#cap').innerHTML=`<span class="who">${esc(who==='g'?((SIDE[($('#guest')||{dataset:{}}).dataset.k]||{}).name||'Friend'):SK.name)}:</span> ${esc(text.replace('{name}',nm()))}`;
+    await playClip(NC.u[mom]);if(mom==='b'&&/^(Bye|See you)/.test(m[1])&&!interrupted)await playClip(`audio/${v2('aara-'+(S.g==='boy'?'boy':'girl'))}/${fnv('Bye-bye!')}.mp3`)}while(interrupted);await sleep(250);return}}}
+ let k=who==='g'?(($('#guest')||{dataset:{}}).dataset.k||''):who==='m'?skKey():who==='a'?`aara-${S.g==='boy'?'boy':'girl'}`:'';k=v2(k);await clipsReady(k);const C=CLIPS[k];
  if(!C||!Object.keys(C).length)return _say9(who,text);
  const raw=alt(text),parts=raw.split(/(\{name\}|\{praise\})/).map(p=>p==='{praise}'?{praise:alt(PRAISE)}:p==='{name}'?{name:1}:{t:p.trim()}).filter(p=>p.name||p.praise||(p.t&&/[A-Za-z0-9]/.test(p.t)));
  // a piece may be recorded whole, or sentence by sentence (Aara's lines are recorded per sentence)
  const chop=x=>(/, or /.test(x)||(x.match(/,/g)||[]).length>=3)?x.split(/(?<=,)\s+/).map(c=>c.trim()):[x];
  const sents=t=>t.split(/(?<=[.!?])\s+/).map(x=>x.trim()).flatMap(chop).filter(x=>/[A-Za-z0-9]/.test(x));
  for(const p of parts){const t=p.t||p.praise;if(!t)continue;p.clips=C[fnv(t)]?[t]:sents(t).every(x=>C[fnv(x)])?sents(t):null}
- const NM=who==='a'&&nameOn();if(NM){await nameReady();parts.forEach((p,i)=>{if(p.name&&i&&parts[i-1].t&&NAMELEAD[parts[i-1].t]){p.mom=NAMELEAD[parts[i-1].t];if(NC.u&&NC.u[p.mom])parts[i-1].skip=1}})}
+ const NM=who==='a'&&nameOn();if(NM){await nameReady();parts.forEach((p,i)=>{if(p.name&&i&&parts[i-1].t&&NAMELEAD[parts[i-1].t]){p.mom=NAMELEAD[parts[i-1].t];p.bye=/^(Bye|See you)/.test(parts[i-1].t);if(NC.u&&NC.u[p.mom])parts[i-1].skip=1}})}
  if(parts.some(p=>(p.t||p.praise)&&!p.clips&&!p.skip))return _say9(who,raw);
  const pr=parts.filter(p=>p.praise).map(p=>p.praise);let pi=0;const full=raw.replace(/\{praise\}/g,()=>pr[pi++]||'').replace(/(^|[.!?]\s+)\{name\}/g,(m,p)=>p+nm().charAt(0).toUpperCase()+nm().slice(1)).replace(/\{name\}/g,nm()).replace(/(^|[.!?]\s+)([a-z])/g,(m,p,c)=>p+c.toUpperCase());
  do{await gate();interrupted=false;
   $('#cap').innerHTML=`<span class="who">${(who==='g'?((SIDE[($('#guest')||{dataset:{}}).dataset.k]||{}).name||'Friend'):who==='m'?SK.name:'Aara')}:</span> ${esc(full)}`;
   const el=(who==='g'?$('#guest'):who==='m'?$('#mayil'):$('#aara'));el.classList.add('talk');if(who==='g')gPose('talk');
   for(const p of parts){if(interrupted||quit)break;
-   if(p.name){const fk=C[fnv('friend')];if(fk&&nm()==='friend')await playClip(`audio/${k}/${fnv('friend')}.mp3`);else if(NM){if(p.mom&&NC.u&&NC.u[p.mom])await playClip(NC.u[p.mom])}else await speakName(nm(),who)}else if(p.skip){}else for(const c of p.clips){if(interrupted||quit)break;await playClip(`audio/${k}/${fnv(c)}.mp3`)}}
+   if(p.name){const fk=C[fnv('friend')];if(fk&&nm()==='friend')await playClip(`audio/${k}/${fnv('friend')}.mp3`);else if(NM){if(p.mom&&NC.u&&NC.u[p.mom]){await playClip(NC.u[p.mom]);if(p.bye&&!interrupted)await playClip(`audio/${k}/${fnv('Bye-bye!')}.mp3`)}}else await speakName(nm(),who)}else if(p.skip){}else for(const c of p.clips){if(interrupted||quit)break;await playClip(`audio/${k}/${fnv(c)}.mp3`)}}
   el.classList.remove('talk');if(who==='g')gPose('happy');
  }while(interrupted);
  await sleep(250);
