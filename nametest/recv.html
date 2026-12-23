@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset="utf-8"><title>recv</title><body style="font-family:sans-serif"><p id="s">waiting...</p><script>
+const T=(()=>{let t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function zip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+ for(const f of files){const nm=enc.encode(f.name),c=crc(f.data),h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint32(14,c,true);h.setUint32(18,f.data.length,true);h.setUint32(22,f.data.length,true);h.setUint16(26,nm.length,true);parts.push(h.buffer,nm,f.data);
+  const d=new DataView(new ArrayBuffer(46));d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint32(16,c,true);d.setUint32(20,f.data.length,true);d.setUint32(24,f.data.length,true);d.setUint16(28,nm.length,true);d.setUint32(42,off,true);cd.push(d.buffer,nm);off+=30+nm.length+f.data.length}
+ let cds=0;cd.forEach(x=>cds+=x.byteLength||x.length);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cds,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cd,e.buffer],{type:'application/zip'})}
+const got=[];addEventListener('message',e=>{if(!e.data||!e.data.files)return;const files=e.data.files.map(f=>({name:f.name,data:new Uint8Array(f.buf)}));const z=zip(files);const a=document.createElement('a');a.href=URL.createObjectURL(z);a.download=e.data.zipName||'pictures.zip';document.body.appendChild(a);a.click();document.getElementById('s').textContent='zip sent '+z.size;e.source.postMessage('done',e.origin)});
+if(window.opener)window.opener.postMessage('ready','*');
+</script>
