@@ -113,6 +113,10 @@
      "h1"
     ],
     [
+     "act",
+     "boardh"
+    ],
+    [
      "a",
      "This is One!"
     ],
@@ -466,6 +470,10 @@
      "walk"
     ],
     [
+     "act",
+     "boardd"
+    ],
+    [
      "a",
      "Uncle Four takes the kids to the park!"
     ],
@@ -490,6 +498,10 @@
     [
      "act",
      "holdoff"
+    ],
+    [
+     "act",
+     "boardu"
     ],
     [
      "act",
@@ -619,13 +631,13 @@
      "lookoff"
     ],
     [
-     "act",
-     "xcarstart"
-    ],
-    [
      "n",
      4,
      "Here comes a car. We wait."
+    ],
+    [
+     "act",
+     "xcarshot"
     ],
     [
      "choose",
@@ -691,6 +703,10 @@
      "I will check up high!"
     ],
     [
+     "act",
+     "walksign"
+    ],
+    [
      "m",
      "All clear! The walk sign says go."
     ],
@@ -721,7 +737,7 @@
      "xoff"
     ]
    ],
-   "showh": 66
+   "showh": 60
   },
   {
    "id": "park",
@@ -742,6 +758,10 @@
     [
      "act",
      "xoff"
+    ],
+    [
+     "act",
+     "boardl"
     ],
     [
      "a",
@@ -798,7 +818,7 @@
      }
     ]
    ],
-   "showh": 72
+   "showh": 62
   },
   {
    "id": "run",
@@ -808,6 +828,10 @@
     2
    ],
    "steps": [
+    [
+     "act",
+     "boardu"
+    ],
     [
      "act",
      "tworun"
@@ -1424,6 +1448,10 @@
     2
    ],
    "steps": [
+    [
+     "act",
+     "boardl"
+    ],
     [
      "act",
      "danceoff"

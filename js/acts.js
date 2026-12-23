@@ -91,7 +91,8 @@ const NTI=(n,x,y,w,h,extra='')=>`<image href="art/nt/${n}.webp" x="${x}" y="${y}
 const BENCH=`<g id="ntbench"><ellipse cx="640" cy="842" rx="300" ry="20" fill="#0003"/><rect x="380" y="690" width="520" height="16" rx="6" fill="#8d5a2b"/><rect x="380" y="716" width="520" height="14" rx="5" fill="#a56a33"/><rect x="380" y="742" width="520" height="14" rx="5" fill="#8d5a2b"/><rect x="396" y="756" width="14" height="86" fill="#2e5d34"/><rect x="870" y="756" width="14" height="86" fill="#2e5d34"/><rect x="370" y="706" width="14" height="140" fill="#2e5d34"/><rect x="896" y="706" width="14" height="140" fill="#2e5d34"/></g>`;
 async function actVanIn(){const g=inScene('tree','vang',`<g id="vanbody">${NTI('van-eight',330,520,560,309)}</g>`);if(g){const v=g.querySelector('#vanbody');v.animate([{transform:'translateX(-900px)'},{transform:'translateX(0)'}],{duration:1600,easing:'ease-out',fill:'both'})}sfx('pop')}
 async function actVanOff(){const g=document.getElementById('vang');if(g)g.remove();NTX={};ntBoardReset()}
-function benchOn(inner){const g=inScene('tree','benchg','<g transform="translate(0 -135)">'+BENCH+inner+'</g>');return g}
+const BSEAT='<ellipse cx="650" cy="745" rx="320" ry="34" fill="#1d4d1a" opacity=".25"/>'+NTI('bench',390,402,490,343);
+function benchOn(inner){const g=inScene('tree','benchg',BSEAT+'<g transform="translate(0 -135)">'+inner+'</g>');return g}
 
 /* ---- Number Town road safety (US/Canada): cars drive on the RIGHT. Near lane = traffic coming from the LEFT, so we look left first, then right, then left again ---- */
 const CAR=(c,flip)=>`<g transform="${flip?'translate(170 0) scale(-1 1)':''}"><ellipse cx="80" cy="76" rx="70" ry="7" fill="#0003"/><rect x="4" y="30" width="152" height="42" rx="16" fill="${c}"/><path d="M34 32 Q48 6 80 6 H112 Q132 6 144 32Z" fill="${c}"/><path d="M44 30 Q54 12 80 12 H92 V30Z M98 12 H110 Q124 12 132 30 H98Z" fill="#cfeaff"/><circle cx="42" cy="72" r="14" fill="#333"/><circle cx="42" cy="72" r="6" fill="#bbb"/><circle cx="122" cy="72" r="14" fill="#333"/><circle cx="122" cy="72" r="6" fill="#bbb"/><rect x="146" y="44" width="10" height="8" rx="3" fill="#fff59d"/></g>`;
@@ -132,7 +133,7 @@ async function actPhone(){inScene('tree','phoneg',`<g transform="translate(700 2
 async function actPipFly(){const m=document.getElementById('mayil');if(!m)return;const r=m.getBoundingClientRect(),st=document.getElementById('stage').getBoundingClientRect();
  const im=document.createElement('img');im.id='pipfly';im.src='art/nt/pip-fly.webp';im.style.cssText=`position:absolute;z-index:4;left:${r.left-st.left-r.width*.1}px;top:${r.top-st.top}px;width:${r.width*1.25}px;pointer-events:none`;document.getElementById('stage').appendChild(im);m.style.visibility='hidden';sfx('whoosh');
  const sv=document.getElementById('tree'),svg=sv&&(sv.ownerSVGElement||sv);
- im.animate([{transform:'translateY(0)'},{transform:`translateY(-${r.top-st.top-st.height*.06}px) scale(1.15)`}],{duration:1300,easing:'ease-out',fill:'forwards'});
+ const dx=st.width*.4-(r.left-st.left+.525*r.width);im.animate([{transform:'translate(0,0)'},{transform:`translate(${dx}px,-${r.top-st.top+st.height*.02}px) scale(.8)`}],{duration:1300,easing:'ease-out',fill:'forwards'});
  if(svg)svg.animate([{transform:'scale(1)'},{transform:'scale(1.22) translateY(2%)'}],{duration:1500,delay:600,easing:'ease-in-out',fill:'forwards',direction:'normal'}).id='pz';
  await sleep(2400)}
 async function actPipLand(){const im=document.getElementById('pipfly'),m=document.getElementById('mayil');const sv=document.getElementById('tree'),svg=sv&&(sv.ownerSVGElement||sv);

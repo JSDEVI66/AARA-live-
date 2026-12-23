@@ -195,7 +195,7 @@ image.fpose{display:none}image.fpose.on{display:inline}#mayil:has(image.fpose){o
 .ntc8.speaking{animation:nttalk8 .32s infinite alternate}@keyframes nttalk8{to{transform:translateY(-4px)}}
 .ntmo{display:none}.ntc.speaking .ntmo,.ntc8.speaking .ntmo{display:inline;animation:ntjaw .16s infinite alternate;transform-box:fill-box;transform-origin:50% 0}.ntc.speaking .ntsm,.ntc8.speaking .ntsm{display:none}
 @keyframes ntjaw{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
-#ntspk{position:absolute;left:3%;bottom:6%;height:30%;z-index:6;opacity:0;transform:translateY(30%);transition:.25s}#ntspk.on{opacity:1;transform:none}
+#ntspk{position:absolute;left:58%;bottom:12%;height:32%;z-index:6;opacity:0;transform:translateY(30%);transition:.25s}#ntspk.on{opacity:1;transform:none}
 /* Number Town: when a big cue (Sing!/Dance!) is up, the numbers step down so the words never cover them */
 #board{transition:transform .35s ease}
 #stage:has(#move[style*="block"]) #board:has(.ntc){transform:translateX(-50%) translateY(70%)}
@@ -391,10 +391,15 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 
 /* new 3D number art */.ntbl{display:none}.ntc:not(.speaking) .ntbl,.ntc8:not(.speaking) .ntbl{display:inline;animation:ntblink 4.6s infinite;opacity:0}@keyframes ntblink{0%,94%,100%{opacity:0}95%,98%{opacity:1}}.ntc.speaking .ntbl{display:none}
 .ntc.speaking image.ntmo,.ntc8.speaking image.ntmo{animation:none!important;display:inline}
-body[data-theme=ntpark] #tray{left:auto;right:6.5%;bottom:auto;top:6%;transform:none;background:linear-gradient(#fff4b8,#ffd257);border:3px solid #f4a300;box-shadow:0 4px 10px #0003}
+body[data-theme=ntpark] #tray{left:auto;right:6.5%;bottom:auto;top:6%;transform:none;background:#1b1450e6;border:3px solid #ffd257;box-shadow:0 4px 10px #0005}
 
-body[data-theme=ntpark] #move{top:2%;font-size:clamp(24px,4vw,56px)}body[data-theme=ntpark] #move small{font-size:.5em}
+body[data-theme=ntpark] #move{top:10%;font-size:clamp(24px,4vw,56px)}body[data-theme=ntpark] #move small{font-size:.5em}
 #stage:has(#kneelg) #ntspk{display:none!important}
 #stage:has(#vang) #ntspk{display:none!important}
 
 body.ntup #choices{bottom:56%}
+
+body[data-theme=ntpark] #cap{background:#1b1450cc;color:#fff;padding:.25em .9em;border-radius:16px;width:fit-content;max-width:min(92%,1500px);text-shadow:none;box-shadow:0 3px 12px #0006;min-height:0}body[data-theme=ntpark] #cap:empty{display:none}body[data-theme=ntpark] #cap .who{color:#ffd257}
+body[data-theme=ntpark] #move{background:#1b1450cc;padding:.1em .6em;border-radius:18px;width:fit-content;text-shadow:none}
+#stage:has(#vang) #choices{bottom:auto;top:12%}
+#stage:has(#kneelg) #choices{bottom:auto;top:12%}

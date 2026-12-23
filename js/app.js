@@ -37,7 +37,7 @@ $('#resetAll').onclick=function(){if(!this.dataset.sure){this.dataset.sure=1;thi
  S={g:'',name:'',ints:[],consent:'',last:null};save();location.reload()};
 function goHome(){
  $('#homeHero').innerHTML=`<svg viewBox="0 0 200 322" style="--g:.7">${aaraSVG(S.g||'girl')}</svg>`;
- $('#hello').textContent=S.name.trim()?`Hi ${S.name.trim()}!`:'Hi friend!';
+ $('#hello').textContent=S.name.trim()?`Hi ${S.name.trim()}!`:'Hi there!';
  paintEps();
  const L=S.last;$('#lastSum').hidden=!L;if(L)$('#lastSum').innerHTML=`<b>Last time</b> (${esc(L.date)}): ${esc(L.got)} of ${esc(L.of)} questions, ${esc(L.mins)} min.`;
  const r=$('#resetAll');r.textContent='Start over';delete r.dataset.sure;
