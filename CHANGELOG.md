@@ -175,3 +175,4 @@ Newest first. Every change gets a line here.
 - Removed: stolen-metal mystery, giant tunnel magnet, Jumbo visit, reading sign, spelling map, sing-along, ferry/ramp, toaster joke, M sticker. About 7 to 8 minutes now.
 - Second magnet set (leaf and sock) plays on about every other run and always on a repeat.
 - New Aara and Tukku voice clips for the whole show.
+- Tukku v10b: gears are big and drawn (hook, shed/car wash piles, mud, wash, tens board), blue gears ride the magnet to the Gear Box, car wash stands on the road, Aara really jumps when counting by tens, answer buttons sit above the caption, the high-five hand sits at the right.

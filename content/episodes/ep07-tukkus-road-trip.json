@@ -247,7 +247,7 @@
        [
         "act",
         "gearfind",
-        760,
+        450,
         640,
         10
        ],
@@ -297,7 +297,7 @@
        [
         "act",
         "gearfind",
-        760,
+        450,
         640,
         10
        ],
@@ -381,7 +381,7 @@
        [
         "act",
         "gearfind",
-        840,
+        450,
         640,
         10
        ],
@@ -431,7 +431,7 @@
        [
         "act",
         "gearfind",
-        840,
+        450,
         640,
         10
        ],
@@ -1020,6 +1020,10 @@
    "scene": "tree",
    "steps": [
     [
+     "act",
+     "gearrows"
+    ],
+    [
      "a",
      "Ten red gears from town, ten blue gears from the mud. Count with me!"
     ],
@@ -1031,6 +1035,10 @@
     [
      "m",
      "Ten plus ten makes twenty! All twenty gears are home!"
+    ],
+    [
+     "act",
+     "boardoff"
     ]
    ]
   },

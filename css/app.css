@@ -508,7 +508,9 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 @media(min-width:900px){#summary .col{display:block;column-count:2;column-gap:18px;max-width:1120px}#summary .col>*{break-inside:avoid;margin-top:0}#summary .col>h1{margin:.2em 0 .4em}#summary .col>p.small,#summary .col>.row{column-span:all}#summary #parentCard .pcRow{flex-wrap:nowrap;gap:12px}#summary #parentCard .pcQr img{width:130px;height:130px}#summary #parentCard .pcLinks{min-width:0}#cbImg{max-width:120px}}
 #board.sumtop{top:11%;height:28%}
 /* Tukku: the answer buttons sit below the open repair shed or car wash, never over it */
-#stage.b-shed #choices,#stage.b-wash #choices{bottom:5.5%;gap:2vw}
-#stage.b-shed #choices button,#stage.b-wash #choices button{width:clamp(70px,10.5vw,140px);height:clamp(70px,10.5vw,140px);padding:5px}
+#stage.b-shed #choices,#stage.b-wash #choices{bottom:12.5%;gap:2vw}
+#stage.b-shed #choices button,#stage.b-wash #choices button{width:clamp(56px,7.4vw,100px);height:clamp(56px,7.4vw,100px);padding:5px}
 #stage.ep7s #shedg,#stage.ep7s #washg{display:none!important}
 #stage.ep7s.dancing #aara:has(image.pose){animation:aHop .5s ease-in-out infinite alternate!important}@keyframes aHop{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-7%) rotate(4deg)}}
+
+#stage.ep7s #choices.hi5{left:auto;right:5%;transform:none;bottom:15%}

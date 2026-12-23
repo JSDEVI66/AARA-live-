@@ -71,7 +71,7 @@ runSteps=async function(steps,node){
  for(const s of steps){
   if(s[0]==='countby'){await gate();const to=s[1],by=s[2],act=s[3]||'Jump',n=to/by;
    await say('a',`Let's count by ${numW(by)}s, all the way to ${numW(to)}! ${act} every time!`);
-   for(let i=1;i<=n;i++){await gate();const want=Math.round(GOAL*i/n);while(feathers<Math.min(GOAL,want))fly();await say('a',cap(numW(i*by))+'! '+act+'!')}
+   for(let i=1;i<=n;i++){await gate();const want=Math.round(GOAL*i/n);while(feathers<Math.min(GOAL,want))fly();try{const ar=$('#aara');if(ar&&/jump/i.test(act))ar.animate([{translate:'0 0'},{translate:'0 -130px'},{translate:'0 0'}],{duration:420,iterations:3,easing:'ease-out',delay:350})}catch(e){}await say('a',cap(numW(i*by))+'! '+act+'!')}
    getF(GOAL)}
   else if(s[0]==='transform'){await gate();const st=$('#stage');sfx('whoosh');st.classList.add('xform');burst();await sleep(1800);st.classList.remove('xform');sfx('ding')}
   else await _runSteps7([s],node);
