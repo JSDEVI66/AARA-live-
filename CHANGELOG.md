@@ -2,6 +2,10 @@
 
 Newest first. Every change gets a line here.
 
+## Dec 23 (Jumbo's Balloon Shop, draft, not live)
+- New story (ages 3-4): Aara Jungle: Jumbo's Balloon Shop. Picture-book video with nine tap steps (find red, count red, give Bunny two, how many red / yellow / blue are left, breathe with three taps, count the new balloons). Taps on the wrong colour get Jumbo's kind correction.
+- Story player (ziggystory.js): new tap type 'count' (tap balloons one by one, each says its number), per-balloon wrong lines, summary text now comes from the episode file.
+
 ## Dec 22 (home page refinements)
 - Card buttons now read "Play Games", "Explore Missions" and "Watch Stories". The description and ages sit above the button.
 - Removed the duplicate Settings item from the sidebar (the Settings button stays at the top right, also on phones).

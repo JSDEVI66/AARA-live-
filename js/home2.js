@@ -4,11 +4,11 @@
 'use strict';
 (function(){
  const SER={
-  games:{t:'Aara Games',img:'title-games.webp',sub:'Learn math, spelling, colors and shapes · Ages 4–7',pick:e=>!/ep08|ep09|ep10/.test(e.file),filter:1},
+  games:{t:'Aara Games',img:'title-games.webp',sub:'Learn math, spelling, colors and shapes · Ages 4–7',pick:e=>!/ep08|ep09|ep10|ep11/.test(e.file),filter:1},
   missions:{t:'Number Town Missions',img:'title-town.webp',sub:'Hospital, road safety, post office, bank… · Ages 3–5',pick:e=>/ep08/.test(e.file)},
-  stories:{t:'Aara Jungle Stories',img:'title-jungle.webp',sub:"Grandma's bedtime stories · Ages 2–7",pick:e=>/ep09|ep10/.test(e.file)}};
+  stories:{t:'Aara Jungle Stories',img:'title-jungle.webp',sub:"Grandma's bedtime stories · Ages 2–7",pick:e=>/ep09|ep10|ep11/.test(e.file)}};
  const inSer=k=>EPS.filter(SER[k].pick);
- const label=e=>/ep08/.test(e.file)?'Mission 1':/ep09/.test(e.file)?'Story 1':/ep10/.test(e.file)?'Story 2':'Game '+epNo(e);
+ const label=e=>/ep08/.test(e.file)?'Mission 1':/ep09/.test(e.file)?'Story 1':/ep10/.test(e.file)?'Story 2':/ep11/.test(e.file)?'Story 3':'Game '+epNo(e);
  let CUR='games',TF='';
 
  /* start a game (used by the series page, Continue, What's new and the setup "Let's play" button) */
