@@ -7,7 +7,7 @@ const SITE='https://aaralive.pages.dev/';
 const FEEDBACK_URL='https://docs.google.com/forms/d/e/1FAIpQLSeDp9OADTsHT1L6wRDotRADDtRK3Y2-059R38IvneFX5jx1BA/formResponse';const FEEDBACK_FIELD='entry.1796157429'; /* the family's Google Form "Aara Live feedback" */
 const SHARE_TXT=`My little ones are hooked on Aara Live! 🌟 Free story time, songs, dancing and learning games for kids 3–7. Your child talks back and Aara listens! No ads. Try it: ${SITE}`;
 const INFO={
- follow:()=>`<h1>💌 Follow Aara</h1><p>New games, songs and printables:</p><div class="pcLinks"><a class="pcb" href="https://youtu.be/pfhT3HTAIYU" target="_blank" rel="noopener">▶ YouTube</a><a class="pcb" href="https://www.facebook.com/profile.php?id=61597148356058" target="_blank" rel="noopener">Facebook</a><a class="pcb" href="https://www.instagram.com/aaralive.kids" target="_blank" rel="noopener">Instagram @aaralive.kids</a><a class="pcb" href="press.html">Press kit and all links</a></div><div class="pcQr"><img src="art/qr-links.svg" alt="QR code: all Aara links"></div>`,
+ follow:()=>`<h1>💌 Follow Aara</h1><p>New games, songs and printables:</p><div class="pcLinks"><a class="pcb" href="https://www.youtube.com/@AaraLiveKids" target="_blank" rel="noopener">▶ YouTube</a><a class="pcb" href="https://www.facebook.com/profile.php?id=61597148356058" target="_blank" rel="noopener">Facebook</a><a class="pcb" href="https://www.instagram.com/aaralive.kids" target="_blank" rel="noopener">Instagram @aaralive.kids</a><a class="pcb" href="press.html">Press kit and all links</a></div><div class="pcQr"><img src="art/qr-links.svg" alt="QR code: all Aara links"></div>`,
  about:()=>`<h1>💛 About Aara</h1>
   <p class="lead">Made with love by a grandma, for our kids.</p>
   <p>It all started at bedtime. A grandma made up stories for our kids: a peacock who lost his feathers, a town where the numbers are people with jobs... Every night the kids begged for <b>one more!</b></p>
@@ -18,7 +18,7 @@ const INFO={
   <li>Names, settings and reports stay <b>only on this device</b>.</li>
   <li>No ads, no accounts, and no AI chat: every word Aara says is pre-written.</li>
   <li><b>Anonymous usage counts.</b> To learn which games help, the app sends a random device code (not linked to you or your child), your child's age range, which game was started, finished or stopped, and where you came from (for example a link tag). The server also notes the country and region. <b>No names, no voice, no IP address kept, no exact location.</b> Once, it also notes how many minutes passed between finishing setup and starting the first game (just a number). <button class="ghost" id="statsToggle" type="button"></button></li>
-  <li><b>Optional parent email.</b> If you type your email on the last setup screen (and tap "I'm the parent, sign me up"), we keep your email, the date and your OK in our own private list, only to tell you when a new game comes out. We never share or sell it, and nothing public can read the list. Every note has an unsubscribe link that deletes your email. To stop spam, a one-way code made from your connection is kept for one hour and then disappears.</li>
+  <li><b>Optional parent email.</b> If you type your email on the last setup screen (and tap "Tell me about new stories"), we keep your email, the date and your OK in our own private list, only to send you a short note when a new Aara game or story is ready. That is the only thing we use it for. We never share or sell it, and nothing public can read the list. Every note has a link to stop, and it deletes your email. To stop spam, a one-way code made from your connection is kept for one hour and then disappears.</li>
   <li>Feedback you send contains only the line you type.</li>
   <li>We count visits with Cloudflare Web Analytics: no cookies and nothing that identifies you or your child.</li>
   <li>Like most websites, the page loads its font from Google Fonts.</li>
@@ -47,7 +47,7 @@ $('#infoBack').onclick=()=>goHome();
 (function(){const m=$('#hmenu');
  /* friend faces as menu bullets */
  const FACE={addkid:'bunny',tv:'pip',wall:'luna',laptop:'ziggy',phone:'bunny',reports:'jumbo',settings:'tukku',feedback:'rusty',share:'pip',install:'bunny',about:'luna',privacy:'jumbo',follow:'ziggy',teachers:'rusty',printables:'pip'};
- $$('#hmenu button[data-w],#hmenu button[data-lock],#hmenu button[data-i]').forEach(b=>{const k=b.dataset.w||b.dataset.lock||b.dataset.i,f=FACE[k],ic=b.querySelector('.ic');if(f&&ic)ic.innerHTML=`<img src="art/friends/${f}-happy.webp" alt="">`});if(FEEDBACK_URL)$('#fbItem').hidden=false;
+ if(FEEDBACK_URL)$('#fbItem').hidden=false;
  const close=()=>m.classList.remove('open');
  $('#menuBtn').onclick=()=>m.classList.add('open');$('#menuClose').onclick=close;
  m.onclick=e=>{const b=e.target.closest('button');if(!b||b.id==='menuClose')return;close();

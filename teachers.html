@@ -20,5 +20,5 @@
 document.getElementById('f').onsubmit=async e=>{e.preventDefault();const g=i=>document.getElementById(i).value,m=document.getElementById('msg');m.textContent='Sending…';
  try{const r=await fetch('/api/teacher',{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify({name:g('n'),email:g('e'),place:g('p'),grade:g('g'),note:g('m'),website:g('w')})});
   if(r.ok){m.textContent='Thank you! We will be in touch. 💛';e.target.reset()}else throw 0}
- catch(x){m.innerHTML='Could not send just now. Please email <a href="mailto:synthia.srinivasan@gmail.com?subject=Aara%20Live%20for%20teachers">synthia.srinivasan@gmail.com</a> instead.'}};
+ catch(x){m.innerHTML='Could not send just now. Please email <a href="mailto:aaralive.kids@gmail.com?subject=Aara%20Live%20for%20teachers">aaralive.kids@gmail.com</a> instead.'}};
 </script></body></html>
