@@ -11,3 +11,11 @@
 #turncard p{margin:0;font-size:clamp(14px,4vw,16px);line-height:1.35;color:#7a5a24;max-width:28em}
 #turncard button{margin-top:1.5vh;padding:10px 22px;border-radius:22px;border:2px solid #d9a85a;background:rgba(255,255,255,.65);color:#7a5a24;font:700 15px Quicksand,system-ui,sans-serif;cursor:pointer}
 @media (prefers-reduced-motion:reduce){#turncard .tcPhone{animation:none;transform:rotate(-45deg)}}
+
+/* Sideways phone (short landscape screen): smaller answer cards, low on the screen, so they do not cover what the child is counting */
+@media (orientation:landscape) and (max-height:520px){
+ #choices{bottom:19%;gap:2vw}
+ #choices button{width:clamp(58px,9.5vw,92px);height:clamp(58px,9.5vw,92px);padding:4px;border-radius:18px;box-shadow:0 4px 0 #0004}
+ #choices button svg{width:84%;height:70%}
+ #choices .lab{font-size:clamp(12px,1.9vw,17px)}
+}
