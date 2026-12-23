@@ -485,6 +485,8 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 #zsbox video{width:100%;height:100%;display:block}
 #zsask{position:absolute;inset:0;pointer-events:none}
 .zsh{position:absolute;border:5px solid #fff;border-radius:50%;box-shadow:0 0 0 4px #ffa53c;animation:zspulse 1s ease-in-out infinite}
+.zsh.q{opacity:0;animation:none}
+.zsh.q.hint{opacity:1}
 .zsh.hint{box-shadow:0 0 0 8px #ffd54f,0 0 24px 10px #ffd54f88}
 @keyframes zspulse{50%{transform:scale(1.06)}}
 #stage.jg #zs~#cap,#stage.jg #cap{z-index:7}

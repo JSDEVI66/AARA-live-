@@ -1,0 +1,492 @@
+{
+ "id": "ep11",
+ "kind": "ziggystory",
+ "title": "Aara Jungle: Jumbo's Balloon Shop",
+ "ages": "3-4",
+ "sidekick": "jumbo",
+ "minutes": 4,
+ "theme": "jungle",
+ "level": {
+  "goal": 0,
+  "choices": 1,
+  "wait": 9000
+ },
+ "steps": [],
+ "video": "media/jumbo-balloon-shop-app.mp4",
+ "cues": [
+  {
+   "id": "hello",
+   "type": "say",
+   "line": "Hi, {name}!",
+   "rects": [],
+   "t": 0.55
+  },
+  {
+   "id": "q1",
+   "type": "ask",
+   "line": "Where is the red one? Tap the red one!",
+   "help": "Where is the red one? Tap the red one!",
+   "ok": [
+    0,
+    1,
+    2
+   ],
+   "right": "Red!",
+   "wrongs": [
+    null,
+    null,
+    null,
+    "That one is yellow. Red is this one.",
+    "That one is yellow. Red is this one.",
+    "That one is yellow. Red is this one.",
+    "That one is blue. Red is this one.",
+    "That one is blue. Red is this one.",
+    "That one is blue. Red is this one."
+   ],
+   "wrongWho": "m",
+   "rects": [
+    [
+     0.1746,
+     0.0351,
+     0.2644,
+     0.2157
+    ],
+    [
+     0.4551,
+     0.0351,
+     0.5449,
+     0.2157
+    ],
+    [
+     0.7368,
+     0.0351,
+     0.8266,
+     0.2157
+    ],
+    [
+     0.1746,
+     0.2869,
+     0.2644,
+     0.4676
+    ],
+    [
+     0.4551,
+     0.2869,
+     0.5449,
+     0.4676
+    ],
+    [
+     0.7368,
+     0.2869,
+     0.8266,
+     0.4676
+    ],
+    [
+     0.1746,
+     0.5367,
+     0.2644,
+     0.7173
+    ],
+    [
+     0.4551,
+     0.5367,
+     0.5449,
+     0.7173
+    ],
+    [
+     0.7368,
+     0.5367,
+     0.8266,
+     0.7173
+    ]
+   ],
+   "t": 32.68,
+   "quiet": true
+  },
+  {
+   "id": "q2",
+   "type": "count",
+   "line": "Let's count the red balloons! Tap each one!",
+   "help": "Let's count the red balloons! Tap each one!",
+   "nums": [
+    "One!",
+    "Two!",
+    "Three!"
+   ],
+   "done": "Three red balloons!",
+   "rects": [
+    [
+     0.1746,
+     0.0351,
+     0.2644,
+     0.2157
+    ],
+    [
+     0.4551,
+     0.0351,
+     0.5449,
+     0.2157
+    ],
+    [
+     0.7368,
+     0.0351,
+     0.8266,
+     0.2157
+    ]
+   ],
+   "t": 34.02
+  },
+  {
+   "id": "q3",
+   "type": "count",
+   "line": "Can you give Bunny two red balloons? Tap the red ones!",
+   "help": "Can you give Bunny two red balloons? Tap the red ones!",
+   "ok": [
+    0,
+    1,
+    2
+   ],
+   "need": 2,
+   "wrongs": [
+    null,
+    null,
+    null,
+    "That one is yellow. Red is this one.",
+    "That one is yellow. Red is this one.",
+    "That one is yellow. Red is this one.",
+    "That one is blue. Red is this one.",
+    "That one is blue. Red is this one.",
+    "That one is blue. Red is this one."
+   ],
+   "wrongWho": "m",
+   "rects": [
+    [
+     0.1746,
+     0.0351,
+     0.2644,
+     0.2157
+    ],
+    [
+     0.4551,
+     0.0351,
+     0.5449,
+     0.2157
+    ],
+    [
+     0.7368,
+     0.0351,
+     0.8266,
+     0.2157
+    ],
+    [
+     0.1746,
+     0.2869,
+     0.2644,
+     0.4676
+    ],
+    [
+     0.4551,
+     0.2869,
+     0.5449,
+     0.4676
+    ],
+    [
+     0.7368,
+     0.2869,
+     0.8266,
+     0.4676
+    ],
+    [
+     0.1746,
+     0.5367,
+     0.2644,
+     0.7173
+    ],
+    [
+     0.4551,
+     0.5367,
+     0.5449,
+     0.7173
+    ],
+    [
+     0.7368,
+     0.5367,
+     0.8266,
+     0.7173
+    ]
+   ],
+   "t": 41.35
+  },
+  {
+   "id": "q4",
+   "type": "ask",
+   "line": "Bunny took two red. How many red are left? Tap the red balloon that is left!",
+   "help": "Bunny took two red. How many red are left? Tap the red balloon that is left!",
+   "ok": [
+    0
+   ],
+   "right": "One!",
+   "wrong": "Let's count: one red balloon is left.",
+   "answer": "Let's count: one red balloon is left.",
+   "rects": [
+    [
+     0.1746,
+     0.0351,
+     0.2644,
+     0.2157
+    ],
+    [
+     0.1746,
+     0.2869,
+     0.2644,
+     0.4676
+    ],
+    [
+     0.4551,
+     0.2869,
+     0.5449,
+     0.4676
+    ],
+    [
+     0.7368,
+     0.2869,
+     0.8266,
+     0.4676
+    ],
+    [
+     0.1746,
+     0.5367,
+     0.2644,
+     0.7173
+    ],
+    [
+     0.4551,
+     0.5367,
+     0.5449,
+     0.7173
+    ],
+    [
+     0.7368,
+     0.5367,
+     0.8266,
+     0.7173
+    ]
+   ],
+   "t": 48.08,
+   "quiet": true
+  },
+  {
+   "id": "q5",
+   "type": "ask",
+   "line": "Where is yellow? Tap the yellow ones!",
+   "help": "Where is yellow? Tap the yellow ones!",
+   "ok": [
+    1,
+    2,
+    3
+   ],
+   "wrongs": [
+    "That one is red. Yellow is this one.",
+    null,
+    null,
+    null,
+    "That one is blue. Yellow is this one.",
+    "That one is blue. Yellow is this one.",
+    "That one is blue. Yellow is this one."
+   ],
+   "wrongWho": "m",
+   "rects": [
+    [
+     0.1746,
+     0.0351,
+     0.2644,
+     0.2157
+    ],
+    [
+     0.1746,
+     0.2869,
+     0.2644,
+     0.4676
+    ],
+    [
+     0.4551,
+     0.2869,
+     0.5449,
+     0.4676
+    ],
+    [
+     0.7368,
+     0.2869,
+     0.8266,
+     0.4676
+    ],
+    [
+     0.1746,
+     0.5367,
+     0.2644,
+     0.7173
+    ],
+    [
+     0.4551,
+     0.5367,
+     0.5449,
+     0.7173
+    ],
+    [
+     0.7368,
+     0.5367,
+     0.8266,
+     0.7173
+    ]
+   ],
+   "t": 52.08,
+   "quiet": true
+  },
+  {
+   "id": "q6",
+   "type": "ask",
+   "line": "How many yellow are left? Tap the yellow balloon that is left!",
+   "help": "How many yellow are left? Tap the yellow balloon that is left!",
+   "ok": [
+    1
+   ],
+   "right": "One!",
+   "wrong": "Let's count: one yellow balloon is left.",
+   "answer": "Let's count: one yellow balloon is left.",
+   "rects": [
+    [
+     0.1746,
+     0.0351,
+     0.2644,
+     0.2157
+    ],
+    [
+     0.1746,
+     0.2869,
+     0.2644,
+     0.4676
+    ],
+    [
+     0.1746,
+     0.5367,
+     0.2644,
+     0.7173
+    ],
+    [
+     0.4551,
+     0.5367,
+     0.5449,
+     0.7173
+    ],
+    [
+     0.7368,
+     0.5367,
+     0.8266,
+     0.7173
+    ]
+   ],
+   "t": 58.35,
+   "quiet": true
+  },
+  {
+   "id": "q7",
+   "type": "count",
+   "line": "One blue balloon popped. There were three. How many blue are left? Tap each blue balloon that is left!",
+   "help": "One blue balloon popped. There were three. How many blue are left? Tap each blue balloon that is left!",
+   "nums": [
+    "One!",
+    "Two!"
+   ],
+   "done": "Let's count the blue ones: one, two. Two blue are left.",
+   "rects": [
+    [
+     0.1746,
+     0.5367,
+     0.2644,
+     0.7173
+    ],
+    [
+     0.4551,
+     0.5367,
+     0.5449,
+     0.7173
+    ]
+   ],
+   "t": 81.15
+  },
+  {
+   "id": "q8",
+   "type": "count",
+   "line": "Now hold... One... Two... Three...",
+   "nums": [
+    "One!",
+    "Two!",
+    "Three!"
+   ],
+   "rects": [
+    [
+     0.1985,
+     0.3899,
+     0.2246,
+     0.4364
+    ],
+    [
+     0.2408,
+     0.3899,
+     0.2669,
+     0.4364
+    ],
+    [
+     0.2831,
+     0.3899,
+     0.3092,
+     0.4364
+    ]
+   ],
+   "t": 94.53,
+   "help": "Now hold... One... Two... Three..."
+  },
+  {
+   "id": "q9",
+   "type": "count",
+   "line": "Let's count new balloons! Tap!",
+   "help": "Let's count new balloons! Tap!",
+   "nums": [
+    "One!",
+    "Two!",
+    "Three!"
+   ],
+   "done": "Three new balloons!",
+   "rects": [
+    [
+     0.4551,
+     0.0351,
+     0.5449,
+     0.2157
+    ],
+    [
+     0.4551,
+     0.2869,
+     0.5449,
+     0.4676
+    ],
+    [
+     0.7368,
+     0.5367,
+     0.8266,
+     0.7173
+    ]
+   ],
+   "t": 135.95
+  },
+  {
+   "id": "bye",
+   "type": "say",
+   "line": "See you soon, {name}!",
+   "rects": [],
+   "t": 192.02
+  }
+ ],
+ "summary": "Jumbo's balloon shop has red, yellow and blue balloons. Kalu's twig pops one, and everyone helps: Kalu says sorry, Jumbo forgives, and they fix it together.",
+ "sumNote": "Nine tap steps: find red, count red, give Bunny two, how many red and yellow are left, how many blue are left, breathe with three taps, count the three new balloons."
+}

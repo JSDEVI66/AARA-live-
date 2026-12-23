@@ -22,6 +22,7 @@ const inRect=(e,r)=>{const b=$('#zsbox').getBoundingClientRect();const x=(e.clie
 async function waitTap(c){
  const ask=$('#zsask');ask.innerHTML='';
  const rects=c.rects||[],hs=rects.map(r=>{const d=document.createElement('div');d.className='zsh';d.style.cssText=`left:${r[0]*100}%;top:${r[1]*100}%;width:${(r[2]-r[0])*100}%;height:${(r[3]-r[1])*100}%`;ask.appendChild(d);return d});
+ if(c.quiet)hs.forEach(d=>d.classList.add('q'));
  let got=null;
  let btns=[];
  if(c.choices){const row=document.createElement('div');row.className='zsn';ask.appendChild(row);
@@ -40,13 +41,35 @@ async function waitTap(c){
   if(c.pop&&(c.choices.find(x=>x.ok)||{}).n){const p=document.createElement('div');p.className='zspop';p.textContent=c.choices.find(x=>x.ok).n;p.style.left=c.pop[0]*100+'%';p.style.top=c.pop[1]*100+'%';ask.appendChild(p)}}
  else if(okList&&got!==null&&!right){hs.forEach((d,i)=>{if(okList.includes(i))d.classList.add('hint')})}
  if(got!==null){if(right){sfx('ding');try{burst()}catch(e){}}
-  const fb=right?c.right:c.wrong;if(fb)await say('a',fb)}
+  const wl=(!right&&c.wrongs&&got!==null&&c.wrongs[got])||null;
+  const fb=right?c.right:(wl||c.wrong);if(fb)await say(wl&&c.wrongWho?c.wrongWho:'a',fb)}
  else{if(c.choices&&c.pop)await sl(400);if(c.answer)await say('a',c.answer)}
+ ask.innerHTML=''
+}
+/* count: tap the balloons one by one; each right tap says the next number (c.nums), c.need taps are needed (default: every rectangle), then c.done is said.
+   Taps on a rectangle listed in c.wrongs get that kind line (spoken by c.wrongWho). No tap for 6 s: help; 14 s without a tap: the numbers are said for the child. */
+async function waitCount(c){
+ const ask=$('#zsask');ask.innerHTML='';const rects=c.rects||[],need=c.need||(c.ok?c.ok.length:rects.length),okSet=c.ok||rects.map((r,i)=>i);
+ const hs=rects.map(r=>{const d=document.createElement('div');d.className='zsh';d.style.cssText=`left:${r[0]*100}%;top:${r[1]*100}%;width:${(r[2]-r[0])*100}%;height:${(r[3]-r[1])*100}%`;ask.appendChild(d);return d});
+ hs.forEach((d,i)=>{if(!okSet.includes(i))d.style.display='none'});
+ let got=[],pend=null;
+ const h=e=>{if(e.target.closest('#hud,#pausecard,#lidcard'))return;const k=rects.findIndex(r=>inRect(e,r));if(k>=0&&pend===null)pend=k};
+ document.addEventListener('pointerdown',h,true);let idle=0,said=0;
+ try{while(got.length<need){await chk();await sl(100);if(paused)continue;idle+=100;
+   if(pend!==null){const k=pend;pend=null;idle=0;
+    if(okSet.includes(k)&&!got.includes(k)){got.push(k);hs[k].classList.add('hint');hs[k].style.animation='none';sfx('ding');try{burst()}catch(e){}const n=c.nums&&c.nums[got.length-1];if(n)await say('a',n)}
+    else if(!okSet.includes(k)){const wl=c.wrongs&&c.wrongs[k];if(wl)await say(c.wrongWho||'a',wl)}}
+   else if(idle>=6000&&!said){said=1;hs.forEach(d=>d.classList.add('hint'));if(c.help)await say('a',c.help);idle=0}
+   else if(said&&idle>=8000)break}}
+ finally{document.removeEventListener('pointerdown',h,true)}
+ if(got.length<need&&c.nums){for(let i=got.length;i<need;i++)await say('a',c.nums[i])}
+ if(c.done)await say('a',c.done);
  ask.innerHTML=''
 }
 async function doCue(c){
  await say('a',c.line);
  if(c.type==='ask')await waitTap(c);
+ else if(c.type==='count')await waitCount(c);
  $('#cap').innerHTML='';
 }
 async function runZ(){
@@ -87,6 +110,6 @@ finish=async function(done){const zz=EPD&&EPD.kind==='ziggystory';
  if(zz){$('#stage').classList.remove('jg');if(zs){zs.remove();zs=null}
   try{$('#summary').classList.add('sumJ')}catch(e){}
   const old=$('#sumBody').innerHTML,mins=Math.max(1,Math.round((Date.now()-t0)/60000));
-  $('#sumBody').innerHTML=`<p><b>${esc(nm())}</b> ${done?'watched':'watched part of'} <b>${esc(EPD.title)}</b> in about ${mins} min: Peck and Pop have one donut, and Ziggy learns that same size is fair, to use kind words and to say sorry.</p><p class="small">Ages ${esc(EPD.ages)}. Three tap questions (how many, which half is bigger, what is on the plate).</p>`+((/<p class="small">High fives[\s\S]*$/.exec(old)||[''])[0])}
+  $('#sumBody').innerHTML=`<p><b>${esc(nm())}</b> ${done?'watched':'watched part of'} <b>${esc(EPD.title)}</b> in about ${mins} min: ${esc(EPD.summary||'Peck and Pop have one donut, and Ziggy learns that same size is fair, to use kind words and to say sorry.')}</p><p class="small">Ages ${esc(EPD.ages)}. ${esc(EPD.sumNote||'Three tap questions (how many, which half is bigger, what is on the plate).')}</p>`+((/<p class="small">High fives[\s\S]*$/.exec(old)||[''])[0])}
  return r};
 })();
