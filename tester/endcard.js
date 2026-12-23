@@ -1,0 +1,19 @@
+// End-card fit check: the Parents card / summary screen must fit one screen with no scrolling.
+// usage: node tester/endcard.js [repo-root]   (run from anywhere; serves the repo itself)
+const path=require('path'),fs=require('fs'),http=require('http');
+const ROOT=path.resolve(process.argv[2]||path.join(__dirname,'..'));
+const {chromium}=require('/opt/node-tools/node_modules/playwright');
+const EPF=process.env.EP||'ep01-pips-lost-feathers.json';let ROWS=+process.env.ROWS||8;const FIXED=!!process.env.ROWS;try{if(!FIXED)ROWS=Math.min(10,Math.max(1,(fs.readFileSync(path.join(ROOT,'content/episodes',EPF),'utf8').match(/"skill"/g)||[]).length))}catch(e){}
+const MIME={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.mp3':'audio/mpeg'};
+const VIEWS=[['1280x720',1280,720],['1366x768',1366,768],['1920x1080',1920,1080],['phone portrait 390x844',390,844],['phone landscape 844x390',844,390]];
+(async()=>{const srv=http.createServer((q,r)=>{let f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]));if(f.endsWith('/'))f+='index.html';fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':MIME[path.extname(f)]||'application/octet-stream'});r.end(d)})}).listen(0);
+ const port=srv.address().port,b=await chromium.launch();let bad=0;const out=[];
+ for(const [name,w,h] of VIEWS){const ctx=await b.newContext({viewport:{width:w,height:h},hasTouch:w<500||h<500,isMobile:w<500||h<500});const p=await ctx.newPage();
+  await p.addInitScript(()=>{localStorage.setItem('aara.v1',JSON.stringify({g:'girl',name:'Mia',consent:'tap',setupDone:1,ints:[],lv:'4-5',ep:'ep01-pips-lost-feathers.json',noStats:1}))});
+  await p.goto('http://localhost:'+port+'/');await p.waitForTimeout(2500);
+  const r=await p.evaluate(ROWS=>{try{for(let i=0;i<8;i++)log.push({skill:['Counting to 10','What comes next','Shapes','Mixing colors','Letter sounds','Counting feathers','Colors','Shapes'][i],result:i%3?'first':'helped'});finish(true)}catch(e){return {err:String(e)}}const sb=document.getElementById('sumBody');if(sb&&sb.children.length<3){sb.innerHTML='<p><b>Mia</b> finished <b>Pip\'s Lost Feathers</b> in about 10 min and found 10 of 10 feathers.</p><p class="small">Ages 4-5. Numbers, colors, shapes and letters.</p>'+Array.from({length:ROWS},(_,i)=>'<div class="box" style="display:flex;justify-content:space-between;gap:12px;margin:8px 0"><b>Skill '+(i+1)+'</b><span>Got it first try</span></div>').join('')+'<p class="small">Voice: taps only.</p>'}document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='summary'));const s=document.getElementById('summary'),c=s.querySelector('.col'),pc=document.getElementById('parentCard');
+   const cs=getComputedStyle(s),box=x=>x?x.getBoundingClientRect():null;const sc=s.scrollHeight>s.clientHeight+2,cc=c&&c.scrollHeight>c.clientHeight+2,pr=box(pc),bt=document.getElementById('againBtn').getBoundingClientRect();
+   return {vh:innerHeight,vw:innerWidth,scrolls:sc||cc||document.documentElement.scrollHeight>innerHeight+2,sH:s.scrollHeight,cH:s.clientHeight,colH:c?c.scrollHeight:0,colC:c?c.clientHeight:0,parentBottom:pr?Math.round(pr.bottom):null,btnBottom:Math.round(bt.bottom),overflowY:cs.overflowY}},ROWS);
+  const ok=!r.err&&!r.scrolls&&r.btnBottom<=r.vh;if(!ok)bad++;out.push(`${ok?'FITS':'SCROLLS'}  ${name}: ${r.err||`screen ${r.vw}x${r.vh}, content ${Math.max(r.sH,r.colH)}px tall vs ${r.vh}px, Play-again button bottom at ${r.btnBottom}px`}`);
+  await p.screenshot({path:path.join(process.env.OUT||'/tmp','endcard-'+name.replace(/\W+/g,'_')+'.png')});await ctx.close()}
+ console.log(out.join('\n')+'\n'+(bad?bad+' viewport(s) need scrolling':'End card fits all viewports'));await b.close();srv.close()})();

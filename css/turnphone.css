@@ -1,0 +1,13 @@
+/* "Turn your phone sideways" screen. Shows only on an upright phone while a game is open. */
+#turncard{position:absolute;inset:0;z-index:1600;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;padding:4vh 7vw;text-align:center;
+ background:linear-gradient(180deg,#fff4c9 0%,#ffe3a6 55%,#ffd08a 100%);color:#5a3d12;font-family:Quicksand,Fredoka,system-ui,sans-serif}
+#turncard.on{display:flex}
+#turncard .tcA{height:34vh;max-height:300px;width:auto;filter:drop-shadow(0 6px 10px rgba(120,80,10,.25))}
+#turncard .tcPhone{width:64px;height:104px;border-radius:14px;border:5px solid #5b9bd5;background:#fffdf4;position:relative;box-shadow:0 4px 10px rgba(60,100,150,.25);animation:tcTurn 4.4s ease-in-out infinite}
+#turncard .tcPhone::before{content:"";position:absolute;left:50%;top:7px;width:18px;height:4px;margin-left:-9px;border-radius:2px;background:#9cc3e6}
+#turncard .tcPhone::after{content:"";position:absolute;inset:18px 8px 10px;border-radius:7px;background:linear-gradient(135deg,#bfe3ff,#ffe9a8)}
+@keyframes tcTurn{0%,18%{transform:rotate(0)}52%,86%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+#turncard h1{margin:0;font-size:clamp(24px,7.4vw,32px);line-height:1.15;color:#4a3410}
+#turncard p{margin:0;font-size:clamp(14px,4vw,16px);line-height:1.35;color:#7a5a24;max-width:28em}
+#turncard button{margin-top:1.5vh;padding:10px 22px;border-radius:22px;border:2px solid #d9a85a;background:rgba(255,255,255,.65);color:#7a5a24;font:700 15px Quicksand,system-ui,sans-serif;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#turncard .tcPhone{animation:none;transform:rotate(-45deg)}}
