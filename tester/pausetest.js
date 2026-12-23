@@ -21,7 +21,7 @@ const INIT=()=>{ /* runs inside the page after load: phase + progress tracking *
  try{const r=runSteps;runSteps=async function(steps,node){for(const s of steps){const k=s[0];const ph=(k==='sing'||k==='dance'||k==='countby'||k==='count')?'song':(k==='move'||k==='act'||k==='transform'||k==='clap')?'move':'';
     window.__prog++;if(ph){window.__seen[ph]=(window.__seen[ph]||0)+1;const o=window.__ph;window.__ph=ph;try{await r([s],node)}finally{if(window.__ph===ph)window.__ph=''}}else await r([s],node)}}}catch(e){}
  /* jungle story has its own engine: count its steps by watching audio / lines */
- setInterval(()=>{try{if(curAudio&&!curAudio.paused){window.__prog++}}catch(e){}},400);
+ setInterval(()=>{try{if(curAudio&&!curAudio.paused){window.__prog++}const zv=document.querySelector('#zsvid');if(zv&&!zv.paused&&!zv.ended){window.__prog++}}catch(e){}},400);
 };
 async function game(b,U,idx,file,log){
  const id=file.slice(0,4);const R=[];const rec=(ph,what,ok,note)=>{R.push({game:id,moment:ph,what,ok,note:note||''});log(`${ok?'PASS':'FAIL'} ${id} [${ph}] ${what}${note?' - '+note:''}`)};
@@ -36,7 +36,7 @@ async function game(b,U,idx,file,log){
   await pg.waitForTimeout(3000);return pg};
  const on=pg=>pg.evaluate(()=>[...document.querySelectorAll('.scr.on')].map(s=>s.id).join(','));
  const waitPh=async(pg,ph,ms)=>{const t0=Date.now();
-  if(/^ep09/.test(file)){/* story engine has no steps: pause at fixed times in the story */const at={speech:8000,question:45000,song:100000,move:160000}[ph];await sleep(at);return (await on(pg))==='stage'}while(Date.now()-t0<ms){const r=await pg.evaluate(p=>window.__ph===p||(p==='speech'&&window.__ph==='speech'),ph).catch(()=>false);if(r)return true;if(await on(pg)!=='stage')return false;await sleep(250)}return false};
+  if(/^ep(09|10)/.test(file)){/* story engine has no steps: pause at fixed times in the story */const at={speech:8000,question:45000,song:100000,move:160000}[ph];await sleep(at);return (await on(pg))==='stage'}while(Date.now()-t0<ms){const r=await pg.evaluate(p=>window.__ph===p||(p==='speech'&&window.__ph==='speech'),ph).catch(()=>false);if(r)return true;if(await on(pg)!=='stage')return false;await sleep(250)}return false};
  const click=async(pg,sel)=>pg.click(sel,{timeout:3000}).then(()=>({ok:1}),e=>({ok:0,why:(String(e.message).match(/<([^>]+)>[^<]*intercepts/)||[])[1]||'not clickable'}));
  const prog=pg=>pg.evaluate(()=>window.__prog);
  const progresses=async(pg,ms)=>{const p0=await prog(pg);const t0=Date.now();while(Date.now()-t0<ms){await sleep(500);if(await on(pg)!=='stage')return true;if(await prog(pg)>p0+1)return true}return false};

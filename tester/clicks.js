@@ -15,7 +15,7 @@ const on=pg=>pg.evaluate(()=>[...document.querySelectorAll('.scr.on')].map(s=>s.
   await pg.evaluate(()=>{const s=document.querySelector('#readySkip');s&&s.click()});await pg.waitForTimeout(1000);return pg};
  const gate=async pg=>{await pg.waitForSelector('#pgate p',{timeout:3000});const q=await pg.evaluate(()=>document.querySelector('#pgate p').textContent);const [a,c]=q.match(/\d+/g).map(Number);await pg.click(`#pgate [data-v="${a+c}"]`);await pg.waitForTimeout(500)};
  const games=await (async()=>{const pg=await b.newPage();await pg.goto(U);const l=await pg.evaluate(()=>EPS.map((e,i)=>[i,e.file]));await pg.close();return l})();
- const ser=f=>/ep08/.test(f)?'missions':/ep09/.test(f)?'stories':'games';
+ const ser=f=>/ep08/.test(f)?'missions':/ep09|ep10/.test(f)?"stories":'games';
  /* 1. home + menu + series */
  {const pg=await fresh();ok(await on(pg)==='home','home shows after setup');
   for(const k of ['games','missions','stories']){await pg.click(`#tiles .tile[data-ser=${k}]`);await pg.waitForTimeout(300);ok(await on(pg)==='series',`series card "${k}" opens its page`);

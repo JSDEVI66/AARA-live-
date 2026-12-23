@@ -44,3 +44,9 @@ with real clicks (so a button hidden under another layer fails). Exit code 1 on 
 - Known flake in pausetest.js: Game 8 [song] "game keeps going after Continue (try 1)" fails because the Number Town dance is ONE long step and the progress counter only ticks at step starts. A direct check (pause during the dance, Continue) showed music running and the picture moving again, so it is a test artefact, not an app bug.
 - Dec 22 evening (Pip app preview feedback): `pausestress.js <repo>` = 60 random rapid Pause/Continue presses (single, double-click, tab away) per game, then Pause/Continue/End must still work. qa.js: a device-voice line is now BAD (was "check"); new check "OLD voice clip played in a new-voice game" (V2EPS in js/voices.js); new check "Empty standing base" (padA/padB visible with nobody on it, seen on the Pip patch/squirrel/shape/cross scenes).
 - Blurry-picture check (type "blur"): every visible stage picture whose on-screen width is over 1.3x its real width (camera zoom included, measured at 1280x720; over 2x = bad). Natural width is read from the file header (webp/png). Question-says-its-answer ("giveaway", prompt itself names the answer and is not an options list) is now BAD.
+
+## Dec 22-23 additions
+- `home110.js [repo]`: home page checks at phone 360/390, laptop, 1080p: card words, ages, Settings button visible and clickable, no sidebar Settings, card voice On/Off, keyboard/TV remote arrows + Enter/Escape/Backspace, phone menu, Reports parent gate, no sideways scroll.
+- `mouth.js [repo]` (ONLY=ep01 DUR=120): mouth moves (pose changes) on every spoken line over 1.5 s; no art/home picture visible inside a running game (SELFTEST=1 plants one).
+- `ziggytaps.js [repo]` (MODE=wrong|right|none): Ziggy story questions answered wrong / right / not at all; story must go on, show the kind line, and reach the end.
+- pausetest/pausestress count Ziggy's video playing as progress; clicks.js and pausetest treat ep10 as a story.
