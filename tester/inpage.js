@@ -15,6 +15,8 @@ Q.snap=()=>{
  const tr=document.getElementById('tray');if(tr&&tr.children.length&&vis(tr)){const b=box(tr);if(b[2]>4)o.tray=b}
  const bd=document.getElementById('board');if(bd&&bd.children.length&&vis(bd)){o.board=box(bd)}
  o.cards=[];{const ch=document.getElementById('choices');if(ch&&vis(ch))for(const e of ch.children){if(!vis(e))continue;const b=box(e);if(b[2]>20&&b[3]>16)o.cards.push({n:(e.innerText||e.className||e.tagName).toString().trim().slice(0,24),b})}}
+ for(const id of['move','cd','cdl']){const e=document.getElementById(id);if(e&&vis(e)&&(e.innerText||'').trim()||(e&&id==='cd'&&vis(e)&&e.getBoundingClientRect().width>10)){const b=box(e);if(b[2]>20&&b[3]>16)o.cards.push({n:id==='move'?'move label':id==='cd'?'countdown circle':'countdown label',b})}}
+ o.nopanel=[];for(const id of['move','cdl']){const e=document.getElementById(id);if(!e||!vis(e)||!(e.innerText||'').trim())continue;const cs=getComputedStyle(e),m=/rgba?\((\d+), (\d+), (\d+)/.exec(cs.color);if(!m)continue;const lum=(.2126*m[1]+.7152*m[2]+.0722*m[3])/255;let panel=false;for(let x=e;x&&x!==document.documentElement;x=x.parentElement){const bg=getComputedStyle(x).backgroundColor,a=/rgba\(\d+, \d+, \d+, ([\d.]+)\)/.exec(bg);const al=bg.startsWith('rgba')?(a?+a[1]:1):(bg==='transparent'?0:1);if(al>=.35){const n=/rgba?\((\d+), (\d+), (\d+)/.exec(bg);if(n&&(.2126*n[1]+.7152*n[2]+.0722*n[3])/255<.45){panel=true;break}}}if(lum>.8&&!panel)o.nopanel.push({n:id,b:box(e)})}
  o.sig={};for(const e of document.querySelectorAll('#scene [id]')){if(!vis(e)||initIds.has(e.id)&&!e.classList.contains('actg'))continue;const im=e.querySelector('img,image');const sg=(e.getAttribute('class')||'')+'|'+(im?(im.getAttribute('src')||im.getAttribute('href')||'').split('/').pop():'')+'|'+e.querySelectorAll('*').length;const b=box(e);if(b[2]>6&&b[3]>6)o.sig[e.id]=sg}
  o.bits=[];for(const e of document.querySelectorAll('#board img,#board svg,#board canvas,.ov21 img,.ov21 svg,.ov21 canvas,#board [class*=pot],.ov21 [class*=pot]')){if(!vis(e))continue;const b=box(e);if(b[2]>6&&b[3]>6&&b[2]*b[3]<innerWidth*innerHeight*.5&&b[2]*b[3]>=1200){const front={};for(const id of['aara','mayil']){const ce=document.getElementById(id);const cb=o.chars[id];if(!ce||!cb)continue;const x0=Math.max(b[0],cb[0]),y0=Math.max(b[1],cb[1]),x1=Math.min(b[0]+b[2],cb[0]+cb[2]),y1=Math.min(b[1]+b[3],cb[1]+cb[3]);if(x1<=x0||y1<=y0)continue;const L=document.elementsFromPoint((x0+x1)/2,(y0+y1)/2);const ib=L.findIndex(z=>z===e||e.contains(z)||z.contains(e)&&z!==document.body&&z.id!=='stage'&&z.id!=='board'&&z.id!=='scene'),ic=L.findIndex(z=>z===ce||ce.contains(z));front[id]=ib>=0&&(ic<0||ib<ic)}o.bits.push({front,n:(e.id||e.getAttribute('class')||e.tagName).toString().slice(0,30)+(e.getAttribute&&e.getAttribute('src')?' '+e.getAttribute('src').split('/').pop().slice(0,24):''),b})}}
  const sc=document.getElementById('scene');
@@ -33,13 +35,14 @@ const _mb=moveBreak;moveBreak=function(b,s,secs,l){const e={k:'move',big:b,secs,
 const _listen=listen;listen=function(q,ms){
  const key=q.choices.map(c=>c.lab).join('|');Q.ev.push({k:'listen',labels:q.choices.map(c=>c.lab),ok:(q.choices.find(c=>c.ok)||{}).lab||'',right:(q.right||[]).slice(0,8),ms,t:T()});
  const pol=Q.policy,p=_listen(q,ms),first=!Q.seen.has(key);Q.seen.add(key);
- setTimeout(()=>{const bs=[...document.querySelectorAll('#choices button')];if(!bs.length||pol==='silent')return;
+ setTimeout(async()=>{const bs=[...document.querySelectorAll('#choices button')];if(!bs.length||pol==='silent')return;try{await window.qaStep({k:'step',n:Q.node||'question',top:false,i:-1,of:0,kind:'question',arg:'',t:T(),snap:Q.snap()})}catch(e){}
   const ok=q.choices.findIndex(c=>c.ok);let i=ok;if(ok<0&&Q.pick&&Q.pick.length){i=Q.pick[(Q.ci=(Q.ci||0)+1)-1]%q.choices.length;}if(pol==='wrong'){const w=q.choices.findIndex(c=>!c.ok);if(w>=0)i=w}
   Q.ev.push({k:'tap',ok:i===ok,t:T()});bs[i].click()},Q.tapDelay);
  return p};
 const _rs=runSteps;
 runSteps=async function(steps,node){
  const top=!!node&&steps===node.steps;
+ if(top&&node)Q.node=node.id;
  for(let i=0;i<steps.length;i++){const s=steps[i];
   const e={k:'step',n:node&&node.id,top,i,of:steps.length,kind:s[0],arg:typeof s[1]==='string'?s[1]:'',num:typeof s[1]==='number'?s[1]:undefined,txt:typeof s[2]==='string'?s[2]:'',t:T()};Q.ev.push(e);
   await _rs([s],node);
