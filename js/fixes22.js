@@ -151,3 +151,7 @@ STAGE_ACTS.gateopen=async function(){const p=document.getElementById('plate'),b=
  STAGE_ACTS.shotoff=async function(){const sc=Q('#scene');if(sc&&sc.style.transform){sc.style.transition='transform .8s ease-in-out';sc.style.transform='';setTimeout(()=>{sc.style.transition='';sc.style.transformOrigin='';sc.style.filter=''},900)}
   const st=Q('#stage');st&&st.classList.remove('nochars22');['#aara','#mayil'].forEach(s=>{const e=Q(s);if(e)e.style.visibility=''});if(so)await so();await slp(600)};
 })();
+
+/* no gate any more: the shape card only hides the characters while it is shown; no fence, no gate group */
+STAGE_ACTS.shotgate=async function(){['#aara','#mayil'].forEach(s=>{const e=document.querySelector(s);if(e)e.style.visibility='hidden'});const st=document.querySelector('#stage');st&&st.classList.add('nochars22');const c=document.querySelector('#cap');if(c)c.style.zIndex='9'};
+STAGE_ACTS.fence=async function(){};STAGE_ACTS.fpath=async function(){};
