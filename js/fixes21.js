@@ -16,7 +16,7 @@ boardFor=function(node){
    </div></div>`}
  if(node.board==='mix'&&typeof V!=='undefined'&&V.mix){
   const pots=V.mix[2]==='orange'?'pots-red-yellow':'pots-blue-yellow';
-  return `<div style="display:flex;align-items:center;justify-content:center;gap:3%;height:62%;width:100%"><img id="mixfeather" src="art/friends/feather-${V.msrc}.webp" alt="" style="height:100%"><img src="art/props/${pots}.webp" alt="" style="height:62%">${sign('=')}${sign('?')}</div>`}
+  return `<div style="display:flex;align-items:center;justify-content:center;gap:3%;height:62%;width:100%"><img id="mixfeather" src="art/friends/feather-${V.msrc}.webp" alt="" style="height:100%"><img src="art/props/${pots}.webp" alt="" style="height:62%">${[sign('='),sign('?')].map(x=>x.replace('color:#fff','color:#1b1450').replace('text-shadow:0 4px 0 #0f8b8d','text-shadow:none')).join('')}</div>`}
  return _bf(node)};
 /* ---------- helpers ---------- */
 function ov(html,css){const d=document.createElement('div');d.className='ov21';d.style.cssText='position:absolute;z-index:6;pointer-events:none;'+css;d.innerHTML=html;$('#stage').appendChild(d);return d}
