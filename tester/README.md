@@ -50,3 +50,8 @@ with real clicks (so a button hidden under another layer fails). Exit code 1 on 
 - `mouth.js [repo]` (ONLY=ep01 DUR=120): mouth moves (pose changes) on every spoken line over 1.5 s; no art/home picture visible inside a running game (SELFTEST=1 plants one).
 - `ziggytaps.js [repo]` (MODE=wrong|right|none): Ziggy story questions answered wrong / right / not at all; story must go on, show the kind line, and reach the end.
 - pausetest/pausestress count Ziggy's video playing as progress; clicks.js and pausetest treat ep10 as a story.
+
+## Dec 23 layout checks
+- qa.js now reports: Picture on a host (board/overlay pictures drawn in front of Aara or the friend), Answer card covers a character, Characters overlap, Floats above base, Picture cut by an edge, Changed prop went back. Window size: `QA_VP=390x844 node tester/qa.js out ep02` (also 360x740, 1024x768, 1920x1080); `QA_QUICK=1` = two routes.
+- turnphone.js tests the "Turn your phone sideways" screen (real window resizes).
+- Balloon strings: use /mnt/project-files/aara-qa/frame-checks/check2.py on keyframe logs (the app draws no strings, so the robot cannot see them).
