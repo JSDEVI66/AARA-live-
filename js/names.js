@@ -5,7 +5,7 @@
    If the name has no clip (yet), Aara says the lead-in and the name only shows on screen: the child never hears the device voice say it.
    Classic script, loaded right after voices.js. */
 'use strict';
-const NAMEEPS=['ep01'];                       // games that use name clips (more are added once the clips are checked)
+const NAMEEPS=['ep01','ep02','ep03','ep04','ep05','ep06','ep07','ep08'];                       // games that use name clips (more are added once the clips are checked)
 const NC={key:'',u:null,p:null};              // NC.u = {h,p,b} blob URLs for the current child, or null
 const nameKey=n=>String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');
 function nameBundle(key){return (key+'___').slice(0,3)}
@@ -24,5 +24,5 @@ function loadNameClips(){
 }
 const nameReady=()=>Promise.race([loadNameClips(),sleep(3000)]);
 /* lead-in text before {name} -> which name moment it is. The clip says the same words ("Hi there, Mia!"). */
-const NAMELEAD={'Hi there,':'h','Hello hello,':'h','Good to see you,':'h','You did it,':'p','Thank you,':'b'};
+const NAMELEAD={'Hi there,':'h','Hello hello,':'h','Good to see you,':'h','Hi,':'h','Hello,':'h','Hey,':'h','You did it,':'p','Thank you,':'b','Bye,':'b','Bye-bye,':'b','See you tomorrow,':'b','See you soon,':'b'};
 function nameOn(){return typeof EPD!=='undefined'&&EPD&&NAMEEPS.includes(EPD.id)}
