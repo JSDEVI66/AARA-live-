@@ -74,8 +74,8 @@ A.glideon=async function(){const a=Q('#aara'),m=Q('#mayil');if(!a||!m)return;Q('
  /* glide over the pond and land on the far (back) bank: smaller as it gets farther away, soft touchdown */
  const dx=st.width*.085,dy=-st.height*.135,k=(x,y,s)=>`translate(${dx*x}px,${dy*y}px) scale(${s})`;
  d.animate([{transform:k(0,0,1)},{transform:k(.3,.7,.82),offset:.3},{transform:k(.7,.95,.62),offset:.65},{transform:k(.92,1,.53),offset:.88},{transform:k(1,1,.5)}],{duration:5400,easing:'ease-in-out',fill:'forwards'});
- A._g22={d,a,m,k}};
-A.glideoff=async function(){const g=A._g22;if(!g)return;g.d.animate([{transform:g.k(1,1,.5)},{transform:g.k(1,.97,.5),offset:.4},{transform:g.k(1,1,.5)}],{duration:600,fill:'forwards'});await slp(700);g.d.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'});await slp(500);A.placeback();await A.zoomback();g.d.remove();g.a.style.visibility='';g.m.style.visibility='';A._g22=null};
+ A._g22={d,a,m,k};const fl=d.getAnimations().pop();if(fl&&fl.finished)fl.finished.then(()=>{if(A._g22&&A._g22.d===d)A._g22.bob=d.animate([{transform:k(1,1,.5)},{transform:k(1.02,.93,.5),offset:.35},{transform:k(.98,.96,.5),offset:.7},{transform:k(1,1,.5)}],{duration:2600,iterations:Infinity,easing:'ease-in-out'})}).catch(()=>{})};
+A.glideoff=async function(){const g=A._g22;if(!g)return;if(g.bob)g.bob.cancel();g.d.animate([{transform:g.k(1,1,.5)},{transform:g.k(1,.97,.5),offset:.4},{transform:g.k(1,1,.5)}],{duration:600,fill:'forwards'});await slp(700);g.d.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'});await slp(500);A.placeback();await A.zoomback();g.d.remove();g.a.style.visibility='';g.m.style.visibility='';A._g22=null};
 setInterval(()=>{try{const on=typeof EPD!=='undefined'&&EPD&&/pips?-lost|ep01|missing feathers/i.test(String(EPD.id||EPD.slug||EPD.file||EPD.title||''))&&Q('#stage').classList.contains('on');document.body.classList.toggle('meadow22',!!on);const pn=Q('#pond');document.body.classList.toggle('pondon22',!!(on&&pn&&parseFloat(getComputedStyle(pn).opacity)>.5));document.body.classList.toggle('counting22',!!document.querySelector('#board.onpond .fl'))}catch(e){}},400);
 Object.assign(STAGE_ACTS,A);
 
