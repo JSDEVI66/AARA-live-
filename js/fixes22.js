@@ -119,3 +119,35 @@ Object.assign(STAGE_ACTS,{backoff:A.backoff,zoomback:A.zoomback,placeback:A.plac
  for(let i=0;i<9;i++){const gx=cx+(i/8-.5)*dw*1.0+((i*37)%7-3),gh=9+((i*53)%6);s+=`<path d="M${gx-4} ${b+1}Q${gx-5} ${b-gh*.6} ${gx-8} ${b-gh}M${gx} ${b+1}Q${gx} ${b-gh*.8} ${gx+1} ${b-gh-3}M${gx+4} ${b+1}Q${gx+5} ${b-gh*.6} ${gx+8} ${b-gh}" stroke="#4e9a4a" stroke-width="2.6" stroke-linecap="round" fill="none"/>`}
  g.innerHTML=s;im.after(g)})}
  if(document.readyState==='loading')addEventListener('DOMContentLoaded',root);else root();setTimeout(root,500)})();
+
+/* headtake: Aara puts a hand on her head and takes the feather out. mixtopip: the mixed-colour feather flies to Pip's tail. */
+(function(){const Q=s=>document.querySelector(s),slp=ms=>new Promise(r=>setTimeout(r,ms));
+ STAGE_ACTS.headtake=async function(){const a=Q('#aara');if(!a)return;const h=a.querySelector('#hfeather');
+  if(typeof setPose==='function')setPose('wave');await slp(700);if(typeof sfx==='function')sfx('pop');
+  if(h)h.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-14px) rotate(-12deg)',opacity:1}],{duration:500,fill:'forwards',easing:'ease-out'});
+  await slp(600);if(typeof setPose==='function')setPose('happy');await slp(300)};
+ STAGE_ACTS.mixtopip=async function(){const f=Q('#mixfeather'),m=Q('#mayil');if(!f||!m)return;const r=f.getBoundingClientRect(),p=m.getBoundingClientRect(),s=Q('#stage').getBoundingClientRect();
+  const c=document.createElement('img');c.src=f.src;c.style.cssText=`position:absolute;z-index:7;pointer-events:none;left:${r.left-s.left}px;top:${r.top-s.top}px;width:${r.width}px;height:${r.height}px;transition:transform .9s cubic-bezier(.4,0,.3,1),opacity .9s`;Q('#stage').appendChild(c);
+  const dx=(p.left+p.width*.5)-(r.left+r.width/2),dy=(p.top+p.height*.55)-(r.top+r.height/2);
+  f.style.opacity=0;if(typeof sfx==='function')sfx('whoosh');requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transform=`translate(${dx}px,${dy}px) scale(.45) rotate(-25deg)`;c.style.opacity=.15}));
+  await slp(950);c.remove()};
+})();
+
+/* shape card (no gate): the magic stone sparkles and fades */
+STAGE_ACTS.gateopen=async function(){const p=document.getElementById('plate'),b=document.getElementById('gatebox');if(!b)return;if(typeof sfx==='function')sfx('pop');
+ const s=b.querySelector('.gfull');if(s)s.animate([{filter:'brightness(1)'},{filter:'brightness(1.5)'},{filter:'brightness(1)'}],{duration:900});
+ await new Promise(r=>setTimeout(r,500));if(typeof sfx==='function')sfx('chime');
+ [s,p].forEach(e=>e&&e.animate([{opacity:1},{opacity:0}],{duration:700,fill:'forwards'}));await new Promise(r=>setTimeout(r,800))};
+
+/* carrot patch: camera zooms into the patch at the back of the meadow (no picture brought to the front) */
+(function(){const Q=s=>document.querySelector(s),slp=ms=>new Promise(r=>setTimeout(r,ms));const O='56% 47%',Z=2.4;
+ STAGE_ACTS.shotpatch=async function(){const sc=Q('#scene');['#aara','#mayil'].forEach(s=>{const e=Q(s);if(e)e.style.visibility='hidden'});const st=Q('#stage');st&&st.classList.add('nochars22');const cp=Q('#cap');if(cp)cp.style.zIndex='9';
+  if(sc){sc.style.filter='none';sc.style.transformOrigin=O;sc.style.transition='transform 1.1s ease-in-out';requestAnimationFrame(()=>{sc.style.transform=`scale(${Z})`})}
+  if(typeof sfx==='function')sfx('whoosh');await slp(1200);
+  const d=document.createElement('div');d.id='patch22';d.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;z-index:6;pointer-events:none';
+  d.innerHTML='<img src="art/friends/feather-white.webp" style="position:absolute;left:41%;top:36%;height:17%;transform:rotate(18deg);filter:drop-shadow(0 3px 4px #0006)"><img src="art/friends/feather-green.webp" style="position:absolute;left:60%;top:40%;height:17%;transform:rotate(-14deg);filter:drop-shadow(0 3px 4px #0006)">';
+  st.appendChild(d);d.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1)'}],{duration:500,fill:'forwards'});if(typeof sfx==='function')sfx('pop');await slp(500)};
+ const so=STAGE_ACTS.shotoff;
+ STAGE_ACTS.shotoff=async function(){const sc=Q('#scene');if(sc&&sc.style.transform){sc.style.transition='transform .8s ease-in-out';sc.style.transform='';setTimeout(()=>{sc.style.transition='';sc.style.transformOrigin='';sc.style.filter=''},900)}
+  const st=Q('#stage');st&&st.classList.remove('nochars22');['#aara','#mayil'].forEach(s=>{const e=Q(s);if(e)e.style.visibility=''});if(so)await so();await slp(600)};
+})();

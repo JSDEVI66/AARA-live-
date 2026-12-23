@@ -110,7 +110,7 @@
      "ask",
      {
       "prompt": [
-       "{name*}, will you help us find all ten feathers? Say yes!"
+       "Will you help us find all ten feathers? Say yes!"
       ],
       "right": [
        "yes",
@@ -174,7 +174,7 @@
        ]
       ],
       "tries": 1,
-      "watch": "{name*}, will you help us find all ten feathers? Say yes!"
+      "watch": "Will you help us find all ten feathers? Say yes!"
      }
     ]
    ]
@@ -189,7 +189,7 @@
      {
       "key": "hunt",
       "prompt": [
-       "Where should we look first, {name*}? In the big tree, or in the bushes? Choose one!",
+       "Where should we look first? In the big tree, or in the bushes? Choose one!",
        "Where are the feathers hiding? Up in the big tree, or down in the bushes? Choose one!"
       ],
       "opts": [
@@ -272,8 +272,8 @@
      "ask",
      {
       "prompt": [
-       "{name}, how many feathers can you see?",
-       "Ready, {name}? How many feathers?"
+       "How many feathers can you see?",
+       "Ready? How many feathers?"
       ],
       "right": [],
       "wrongw": [],
@@ -331,7 +331,8 @@
       ]
      }
     ]
-   ]
+   ],
+   "pos": "intree"
   },
   {
    "id": "count_bush",
@@ -364,8 +365,8 @@
      "ask",
      {
       "prompt": [
-       "{name}, how many feathers can you see?",
-       "Ready, {name}? How many feathers?"
+       "How many feathers can you see?",
+       "Ready? How many feathers?"
       ],
       "right": [],
       "wrongw": [],
@@ -436,7 +437,7 @@
     ],
     [
      "a",
-     "Wait... look up in the tree, {name}! Is that a squirrel... wearing one of Pip's feathers as a hat?"
+     "Wait... look up in the tree! Is that a squirrel... wearing one of Pip's feathers as a hat?"
     ],
     [
      "act",
@@ -502,7 +503,7 @@
      "ask",
      {
       "prompt": [
-       "{name*}, what color is the other feather? Tap it, or say its color!"
+       "What color is the other feather? Tap it, or say its color!"
       ],
       "right": [
        "white",
@@ -535,7 +536,7 @@
        ],
        [
         "m",
-        "Thank you, {name*}! One more for my tail!"
+        "Thank you! One more for my tail!"
        ],
        [
         "get",
@@ -602,8 +603,8 @@
      "ask",
      {
       "prompt": [
-       "{name*}, if we mix {mixA} and {mixB}, what color do we get?",
-       "What color do {mixA} and {mixB} make, {name}?"
+       "If we mix {mixA} and {mixB}, what color do we get?",
+       "What color do {mixA} and {mixB} make?"
       ],
       "right": [],
       "wrongw": [],
@@ -620,6 +621,10 @@
        [
         "m",
         "{MixC} feather! So pretty!"
+       ],
+       [
+        "act",
+        "mixtopip"
        ],
        [
         "get",
@@ -648,6 +653,10 @@
         "{mixA} and {mixB} make {mixC}! {mixLike}."
        ],
        [
+        "act",
+        "mixtopip"
+       ],
+       [
         "get",
         1
        ],
@@ -657,7 +666,7 @@
        ]
       ],
       "tries": 2,
-      "watch": "Buddy, what color do {mixA} and {mixB} make? Let's mix and see!"
+      "watch": "What color do {mixA} and {mixB} make? Let's mix and see!"
      }
     ]
    ],
@@ -682,14 +691,14 @@
      "Flap your arms like wings",
      8,
      [
-      "Quick! Flap your arms like wings, just like Pip, to reach the garden gate!",
-      "Quick! Flap your arms like wings, just like Pip, and we can reach the garden gate!"
+      "Quick! Flap your arms like wings, just like Pip, and we can fly over the fence!",
+      "Quick! Flap your arms like wings, just like Pip, to fly over the fence!"
      ]
     ],
     [
      "m",
      [
-      "It worked! I see the garden gate! The rest of my feathers must be on the other side!"
+      "It worked! We flew over the fence! The rest of my feathers must be in the garden!"
      ]
     ]
    ]
@@ -698,7 +707,7 @@
    "id": "shape",
    "kind": "shape",
    "skill": "Shape: {shape}",
-   "scene": "gate",
+   "scene": "pond",
    "board": "lock",
    "steps": [
     [
@@ -708,8 +717,8 @@
     [
      "a",
      [
-      "Oh no, the garden gate is locked! The magic lock opens only if we say its shape.",
-      "A big gate, locked tight! To open it, we must name the shape on the lock."
+      "We are in the garden! Look, a magic stone with a shape on it! To light the way, we must say its shape.",
+      "A magic stone in the garden! To light the way, we must name the shape on it."
      ]
     ],
     [
@@ -719,7 +728,7 @@
     [
      "ask",
      {
-      "prompt": "Good clue, Pip! {name}, what shape is it?",
+      "prompt": "Good clue, Pip! What shape is it?",
       "right": [],
       "wrongw": [],
       "choices": [],
@@ -730,7 +739,7 @@
        ],
        [
         "a",
-        "Now, all together. Three, two, one... open!"
+        "Now, all together. Three, two, one... sparkle!"
        ],
        [
         "act",
@@ -756,7 +765,7 @@
       "reveal": [
        [
         "a",
-        "It's {aShape}! {shapeHint} Three, two, one... open!"
+        "It's {aShape}! {shapeHint} Three, two, one... sparkle!"
        ],
        [
         "act",
@@ -785,7 +794,7 @@
     [
      "a",
      [
-      "Behind the gate is a pond! The rest of Pip's feathers are floating on it!"
+      "Look, a pond! The rest of Pip's feathers are floating on it!"
      ]
     ],
     [
@@ -933,7 +942,7 @@
     [
      "a",
      [
-      "Look, {name}! The rest of the feathers are floating in the pond.",
+      "Look! The rest of the feathers are floating in the pond.",
       "Look! The rest of the feathers are floating in the pond!"
      ]
     ],
@@ -989,21 +998,7 @@
     ],
     [
      "act",
-     "tenon"
-    ],
-    [
-     "a",
-     [
-      "Oh! Something sparkly? Let me check!"
-     ]
-    ],
-    [
-     "act",
-     "tenoff"
-    ],
-    [
-     "act",
-     "pathead"
+     "headtake"
     ],
     [
      "act",
@@ -1060,7 +1055,7 @@
     [
      "m",
      [
-      "Now I can do my rainbow dance again! Will you dance with me, {name}?"
+      "Now I can do my rainbow dance again! Will you dance with me?"
      ]
     ],
     [
@@ -1116,7 +1111,7 @@
     [
      "a",
      [
-      "We mixed paint and opened the gate."
+      "We mixed paint and named the shape."
      ]
     ],
     [
@@ -1130,10 +1125,6 @@
      [
       "High five!"
      ]
-    ],
-    [
-     "a",
-     "Parents, try this at home: count your fingers and toes together, up to twenty!"
     ]
    ]
   }
