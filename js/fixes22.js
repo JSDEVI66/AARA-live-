@@ -155,3 +155,6 @@ STAGE_ACTS.gateopen=async function(){const p=document.getElementById('plate'),b=
 /* no gate any more: the shape card only hides the characters while it is shown; no fence, no gate group */
 STAGE_ACTS.shotgate=async function(){['#aara','#mayil'].forEach(s=>{const e=document.querySelector(s);if(e)e.style.visibility='hidden'});const st=document.querySelector('#stage');st&&st.classList.add('nochars22');const c=document.querySelector('#cap');if(c)c.style.zIndex='9'};
 STAGE_ACTS.fence=async function(){};STAGE_ACTS.fpath=async function(){};
+
+/* pond feathers on the far shore = feathers still missing (goal 10 minus collected), so picture matches the words */
+setInterval(()=>{try{const pf=document.querySelector('#pf');if(!pf||typeof feathers==='undefined')return;const n=Math.max(0,10-feathers);[...pf.children].forEach((c,i)=>{c.style.display=i<n?'':'none'})}catch(e){}},300);
