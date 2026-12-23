@@ -1359,8 +1359,7 @@
      "m",
      "Yum! Cold and sweet! Gold star!"
     ]
-   ],
-   "showh": 58
+   ]
   },
   {
    "id": "singalong",
@@ -1450,7 +1449,7 @@
    "steps": [
     [
      "act",
-     "boardl"
+     "boardm"
     ],
     [
      "act",
@@ -1528,7 +1527,7 @@
      "Come on, kids. Time to go home. Wave goodbye!"
     ]
    ],
-   "showh": 62
+   "showh": 56
   },
   {
    "id": "bye",

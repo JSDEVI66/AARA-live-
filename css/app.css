@@ -195,7 +195,7 @@ image.fpose{display:none}image.fpose.on{display:inline}#mayil:has(image.fpose){o
 .ntc8.speaking{animation:nttalk8 .32s infinite alternate}@keyframes nttalk8{to{transform:translateY(-4px)}}
 .ntmo{display:none}.ntc.speaking .ntmo,.ntc8.speaking .ntmo{display:inline;animation:ntjaw .16s infinite alternate;transform-box:fill-box;transform-origin:50% 0}.ntc.speaking .ntsm,.ntc8.speaking .ntsm{display:none}
 @keyframes ntjaw{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
-#ntspk{position:absolute;left:58%;bottom:12%;height:32%;z-index:6;opacity:0;transform:translateY(30%);transition:.25s}#ntspk.on{opacity:1;transform:none}
+#ntspk{position:absolute;left:60%;bottom:15%;height:40%;z-index:6;opacity:0;transform:translateY(30%);transition:.25s}#ntspk.on{opacity:1;transform:none}
 /* Number Town: when a big cue (Sing!/Dance!) is up, the numbers step down so the words never cover them */
 #board{transition:transform .35s ease}
 #stage:has(#move[style*="block"]) #board:has(.ntc){transform:translateX(-50%) translateY(70%)}

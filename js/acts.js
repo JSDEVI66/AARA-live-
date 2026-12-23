@@ -131,14 +131,13 @@ async function actWaveV(){ntSetX('v',[1,3,4])}
 async function actTwoHurt(){NTX[2]='h';ntRepaint();sfx('bonk')}
 async function actPhone(){inScene('tree','phoneg',`<g transform="translate(700 250)"><rect x="0" y="0" width="90" height="150" rx="16" fill="#263238" stroke="#fff" stroke-width="5"/><rect x="9" y="16" width="72" height="104" rx="6" fill="#4fc3f7"/><circle cx="45" cy="134" r="7" fill="#fff"/><g stroke="#ffd257" stroke-width="6" fill="none" stroke-linecap="round"><path d="M110 40 q22 18 0 36"/><path d="M128 28 q36 30 0 60"/><path d="M-20 40 q-22 18 0 36"/><path d="M-38 28 q-36 30 0 60"/></g></g>`);sfx('ding');await sleep(1800);const g=document.getElementById('phoneg');if(g)g.remove()}
 async function actPipFly(){const m=document.getElementById('mayil');if(!m)return;const r=m.getBoundingClientRect(),st=document.getElementById('stage').getBoundingClientRect();
- const im=document.createElement('img');im.id='pipfly';im.src='art/nt/pip-fly.webp';im.style.cssText=`position:absolute;z-index:4;left:${r.left-st.left-r.width*.1}px;top:${r.top-st.top}px;width:${r.width*1.25}px;pointer-events:none`;document.getElementById('stage').appendChild(im);m.style.visibility='hidden';sfx('whoosh');
+ const im=document.createElement('img');im.id='pipfly';im.src='art/nt/pip-fly.webp';im.style.cssText=`position:absolute;z-index:4;left:${r.left-st.left-r.width*.1}px;top:${r.top-st.top}px;width:${r.width*1.25}px;pointer-events:none`;document.getElementById('stage').appendChild(im);m.style.visibility='hidden';const _pb=document.getElementById('padB');if(_pb)_pb.style.visibility='hidden';sfx('whoosh');
  const sv=document.getElementById('tree'),svg=sv&&(sv.ownerSVGElement||sv);
  const dx=st.width*.4-(r.left-st.left+.525*r.width);im.animate([{transform:'translate(0,0)'},{transform:`translate(${dx}px,-${r.top-st.top+st.height*.02}px) scale(.8)`}],{duration:1300,easing:'ease-out',fill:'forwards'});
- if(svg)svg.animate([{transform:'scale(1)'},{transform:'scale(1.22) translateY(2%)'}],{duration:1500,delay:600,easing:'ease-in-out',fill:'forwards',direction:'normal'}).id='pz';
  await sleep(2400)}
 async function actPipLand(){const im=document.getElementById('pipfly'),m=document.getElementById('mayil');const sv=document.getElementById('tree'),svg=sv&&(sv.ownerSVGElement||sv);
  if(svg)svg.getAnimations().forEach(a=>a.cancel());
- if(im){await im.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'}).finished;im.remove()}if(m)m.style.visibility=''}
+ if(im){await im.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'}).finished;im.remove()}if(m)m.style.visibility='';const _pb=document.getElementById('padB');if(_pb)_pb.style.visibility=''}
 function ntBoardReset(){const b=document.getElementById('board');if(b){b.style.opacity='';b.style.translate='';b.style.visibility=''}const k=document.getElementById('kneelg');if(k)k.remove()}
 async function actKneelOn(){const b=document.getElementById('board');if(b){b.style.opacity='0'}const v=document.getElementById('vang');if(v)v.remove();inScene('tree','kneelg',NTI('van-in-a',290,470,660,360));sfx('pop')}
 async function actKneelBand(){const g=document.getElementById('kneelg');if(!g)return;g.innerHTML=NTI('van-in-b',290,470,660,360);sfx('pop')}
