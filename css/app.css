@@ -441,6 +441,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 /* jungle: readable subtitle pill + badge clear of the Taps-only tag */
 #stage.jg #cap{background:#2b1b5acc;border-radius:22px;padding:.25em .9em;width:auto;max-width:90%;min-height:0;text-shadow:none;bottom:2.5%}
 #stage.jg #cap:empty{display:none}
+#stage.jg #zs~#cap.zcap,#stage.jg.zq #cap{bottom:2.5%}
 #stage.jg #cap .who{color:#ffe27a}
 .jgbadge{left:14%!important}
 /* Dec 17: high five card sits above the subtitle */

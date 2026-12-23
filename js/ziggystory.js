@@ -67,7 +67,9 @@ async function waitCount(c){
  ask.innerHTML=''
 }
 async function doCue(c){
- await say('a',c.line);
+ /* stories flagged noDeviceName never let the device voice say the child's name: without a recorded name clip only the lead-in ("Hi there,") is said */
+ let line=c.line;if(EPD.noDeviceName&&/\{name\}/.test(line)&&typeof nameOn!=='function')line=line.split('{name}')[0].trim();
+ await say('a',line);
  if(c.type==='ask')await waitTap(c);
  else if(c.type==='count')await waitCount(c);
  $('#cap').innerHTML='';
