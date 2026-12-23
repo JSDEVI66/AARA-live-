@@ -153,8 +153,10 @@ STAGE_ACTS.gateopen=async function(){const p=document.getElementById('plate'),b=
 })();
 
 /* no gate any more: the shape card only hides the characters while it is shown; no fence, no gate group */
-STAGE_ACTS.shotgate=async function(){['#aara','#mayil'].forEach(s=>{const e=document.querySelector(s);if(e)e.style.visibility='hidden'});const st=document.querySelector('#stage');st&&st.classList.add('nochars22');const c=document.querySelector('#cap');if(c)c.style.zIndex='9'};
+STAGE_ACTS.shotgate=async function(){const b0=document.querySelector('#board');if(b0){b0.style.transform='';b0.style.transformOrigin='';delete b0.dataset.t22;b0.style.top='';b0.style.bottom='';b0.style.height='';b0.style.width='';b0.style.left=''}['#aara','#mayil'].forEach(s=>{const e=document.querySelector(s);if(e)e.style.visibility='hidden'});const st=document.querySelector('#stage');st&&st.classList.add('nochars22');const c=document.querySelector('#cap');if(c)c.style.zIndex='9'};
 STAGE_ACTS.fence=async function(){};STAGE_ACTS.fpath=async function(){};
 
 /* pond feathers on the far shore = feathers still missing (goal 10 minus collected), so picture matches the words */
 setInterval(()=>{try{const pf=document.querySelector('#pf');if(!pf||typeof feathers==='undefined')return;const n=Math.max(0,10-feathers);[...pf.children].forEach((c,i)=>{c.style.display=i<n?'':'none'})}catch(e){}},300);
+/* replay: once we are back in the meadow, drop the "at the back of the garden" state left from the last play */
+setInterval(()=>{try{const st=document.querySelector('#stage'),pn=document.querySelector('#pond');if(!st||!pn)return;if(parseFloat(getComputedStyle(pn).opacity)<.1&&st.classList.contains('atback22')){st.classList.remove('atback22','nopad22');if(window.A&&A._bk)clearInterval(A._bk)}}catch(e){}},500);
