@@ -9,10 +9,10 @@ const _bf=boardFor;
 boardFor=function(node){
  if(node.board==='lock'&&typeof V!=='undefined'&&V.shape&&SHAPES[V.shape]){
   return `<div id="gatebox" style="position:relative;height:96%;aspect-ratio:1000/646;perspective:2200px">
-   <div class="gfull" style="position:absolute;inset:4% 20%;border-radius:40% 40% 32% 32%/46% 46% 32% 32%;background:radial-gradient(circle at 38% 28%,#f0ebdc,#bdb5a2 72%);box-shadow:0 10px 0 #8d856f,0 0 46px #fff6b8cc;border:7px solid #a39c88"></div>
-   <div id="plate" style="position:absolute;left:30%;top:24%;width:40%;height:52%;display:flex;align-items:center;justify-content:center">
+   <img class="gfull" src="art/props/gate.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%">
+   <div id="plate" style="position:absolute;left:30%;top:50%;width:40%;height:28%;display:flex;align-items:center;justify-content:center">
     <svg viewBox="0 0 100 100" style="height:150%;overflow:visible;filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 0 3px #fff)">${SHAPES[V.shape].svg}</svg>
-    
+    <svg viewBox="0 0 60 70" style="position:absolute;top:-34%;left:50%;width:15%;transform:translateX(-50%)"><path d="M14 30 V20 Q14 4 30 4 Q46 4 46 20 V30" fill="none" stroke="#8d96a0" stroke-width="7"/><rect x="6" y="28" width="48" height="36" rx="8" fill="#ffca28" stroke="#b8860b" stroke-width="3"/><circle cx="30" cy="44" r="5" fill="#8a5a1a"/><rect x="28" y="46" width="4" height="10" fill="#8a5a1a"/></svg>
    </div></div>`}
  if(node.board==='mix'&&typeof V!=='undefined'&&V.mix){
   const pots=V.mix[2]==='orange'?'pots-red-yellow':'pots-blue-yellow';

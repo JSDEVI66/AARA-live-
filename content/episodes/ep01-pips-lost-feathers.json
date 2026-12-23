@@ -593,7 +593,7 @@
    "steps": [
     [
      "m",
-     "Oh! This feather is {mixSrc}. I want a brand new color!"
+     "Oh! This feather is {mixSrc}. Let's paint it to match my other feathers!"
     ],
     [
      "a",
@@ -691,8 +691,14 @@
      "Flap your arms like wings",
      8,
      [
-      "Quick! Flap your arms like wings, just like Pip, and we can fly over the fence!",
-      "Quick! Flap your arms like wings, just like Pip, to fly over the fence!"
+      "Quick! Flap your arms like wings, just like Pip, to reach the garden gate!",
+      "Quick! Flap your arms like wings, just like Pip, and we can reach the garden gate!"
+     ]
+    ],
+    [
+     "m",
+     [
+      "It worked! I see the garden gate! The rest of my feathers must be on the other side!"
      ]
     ]
    ]
@@ -701,19 +707,9 @@
    "id": "shape",
    "kind": "shape",
    "skill": "Shape: {shape}",
-   "scene": "pond",
+   "scene": "gate",
    "board": "lock",
    "steps": [
-    [
-     "act",
-     "boardhide"
-    ],
-    [
-     "m",
-     [
-      "It worked! We flew over the fence! The rest of my feathers must be in the garden!"
-     ]
-    ],
     [
      "act",
      "shotgate"
@@ -721,8 +717,8 @@
     [
      "a",
      [
-      "We are in the garden! Look, a magic stone with a shape on it! To light the way, we must say its shape.",
-      "A magic stone in the garden! To light the way, we must name the shape on it."
+      "Oh no, the garden gate is locked! The magic lock opens only if we say its shape.",
+      "A big gate, locked tight! To open it, we must name the shape on the lock."
      ]
     ],
     [
@@ -743,7 +739,7 @@
        ],
        [
         "a",
-        "Now, all together. Three, two, one... sparkle!"
+        "Now, all together. Three, two, one... open!"
        ],
        [
         "act",
@@ -769,7 +765,7 @@
       "reveal": [
        [
         "a",
-        "It's {aShape}! {shapeHint} Three, two, one... sparkle!"
+        "It's {aShape}! {shapeHint} Three, two, one... open!"
        ],
        [
         "act",
@@ -798,7 +794,7 @@
     [
      "a",
      [
-      "Look, a pond! The rest of Pip's feathers are floating on it!"
+      "Behind the gate is a pond! The rest of Pip's feathers are floating on it!"
      ]
     ],
     [
@@ -1034,7 +1030,7 @@
     [
      "a",
      [
-      "This is the famous rainbow dance from Pip!"
+      "Sing-along time! Pip sings a line, then you sing it back. Ready?"
      ]
     ],
     [
@@ -1098,8 +1094,8 @@
     [
      "m",
      [
-      "Thank you, {name*}! You're a great friend. Come back tomorrow?",
-      "You're the best feather finder ever! See you tomorrow?"
+      "Thank you, {name*}! You're a great friend.",
+      "You're the best feather finder ever!"
      ]
     ],
     [

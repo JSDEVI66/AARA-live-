@@ -541,4 +541,11 @@ body.pondon22 #move{top:60%!important;font-size:clamp(36px,6vw,84px)!important}
 #board.onpond{top:52.5%!important;height:8%!important;width:56%!important}
 #mayil.tframes #tail,#mayil.tframes #hfeather,#aara.tframes #hfeather{display:none!important}
 #board.intree svg{height:100%!important;width:auto!important}
-@media (max-aspect-ratio:3/2){#stage:has(#pond[opacity="1"]) #aara:not(.out){left:19%!important}#stage:has(#pond[opacity="1"]) #mayil:not(.out){right:19%!important}}
+@media (max-aspect-ratio:3/2){#stage:has(#pond[opacity="1"]) #aara:not(.out){left:14%!important}#stage:has(#pond[opacity="1"]) #mayil:not(.out){right:14%!important}}
+/* v28: soft dark panels behind helper text; cards sit clear of the characters */
+#move{background:rgba(20,18,50,.5);padding:.1em .5em .15em;border-radius:.5em}
+#board.onmix{top:32%!important}
+body:has(#board.onmix) #choices button{width:clamp(72px,9vw,124px);height:clamp(72px,9vw,124px)}
+body.pondon22 #choices{bottom:33%!important}
+body.pondon22 #choices button{width:clamp(72px,9vw,124px);height:clamp(72px,9vw,124px)}
+body.pondon22 #choices.hi5{bottom:33%!important}

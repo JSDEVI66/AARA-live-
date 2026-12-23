@@ -5,7 +5,7 @@
 (()=>{
 const slp=ms=>new Promise(r=>setTimeout(r,ms));
 const Q=s=>document.querySelector(s);
-const CAMS={sq:{o:'50% 40%',z:2}};
+const CAMS={sq:{o:'50% 25%',z:2}};
 const camEls=()=>['#scene','#aara','#mayil','#board','.ov21'].flatMap(s=>Array.from(document.querySelectorAll(s)));
 const A={};
 A.cam=async function(k){const c=CAMS[k||'sq'];if(!c)return;{const sc=Q('#scene');if(sc)sc.style.filter='none'}document.querySelectorAll('#squirrel image').forEach(i=>{i.style.filter='none'});hideChars(true);camEls().forEach(e=>{e.style.transformOrigin=c.o;e.dataset.t22=e.style.transform||'';e.style.transform=(e.style.transform||'')+` scale(${c.z})`});await slp(250)};
@@ -67,13 +67,13 @@ A.giftpip=async function(){const a=Q('#aara'),m=Q('#mayil');if(!a||!m)return;con
 ['girl','boy'].forEach(g=>{const i=new Image();i.src=`art/props/glider-whole-${g}.webp`});
 A.glideon=async function(){const a=Q('#aara'),m=Q('#mayil');if(!a||!m)return;Q('#stage').classList.add('nopad22');const st=Q('#stage').getBoundingClientRect();
  const d=document.createElement('div');d.id='glider22';d.className='ov21';const w=st.width*.34;
- d.style.cssText=`position:absolute;z-index:6;left:${st.width*.14}px;top:${st.height*.06}px;width:${w}px;pointer-events:none;transform-origin:0 0`;
+ d.style.cssText=`position:absolute;z-index:6;left:${st.width*.33}px;top:${st.height*.22}px;width:${w}px;pointer-events:none;transform-origin:0 0`;
  d.innerHTML=`<img src="art/props/glider-whole-${G()}.webp" style="width:100%;display:block">`;Q('#stage').appendChild(d);
  a.style.visibility='hidden';m.style.visibility='hidden';
  d.animate([{opacity:0,transform:'translateY(-30px)'},{opacity:1,transform:'translateY(0)'}],{duration:500,fill:'forwards'});await slp(500);
  /* glide over the pond and land on the far (back) bank: smaller as it gets farther away, soft touchdown */
- const dx=st.width*.335,dy=st.height*.265,k=(x,y,s)=>`translate(${dx*x}px,${dy*y}px) scale(${s})`;
- d.animate([{transform:k(0,0,1)},{transform:k(.3,-.1,.9),offset:.3},{transform:k(.65,.45,.72),offset:.65},{transform:k(.92,.9,.56),offset:.88},{transform:k(1,1,.5)}],{duration:5400,easing:'ease-in-out',fill:'forwards'});
+ const dx=st.width*.085,dy=-st.height*.135,k=(x,y,s)=>`translate(${dx*x}px,${dy*y}px) scale(${s})`;
+ d.animate([{transform:k(0,0,1)},{transform:k(.3,.7,.82),offset:.3},{transform:k(.7,.95,.62),offset:.65},{transform:k(.92,1,.53),offset:.88},{transform:k(1,1,.5)}],{duration:5400,easing:'ease-in-out',fill:'forwards'});
  A._g22={d,a,m,k}};
 A.glideoff=async function(){const g=A._g22;if(!g)return;g.d.animate([{transform:g.k(1,1,.5)},{transform:g.k(1,.97,.5),offset:.4},{transform:g.k(1,1,.5)}],{duration:600,fill:'forwards'});await slp(700);g.d.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'});await slp(500);A.placeback();await A.zoomback();g.d.remove();g.a.style.visibility='';g.m.style.visibility='';A._g22=null};
 setInterval(()=>{try{const on=typeof EPD!=='undefined'&&EPD&&/pips?-lost|ep01|missing feathers/i.test(String(EPD.id||EPD.slug||EPD.file||EPD.title||''))&&Q('#stage').classList.contains('on');document.body.classList.toggle('meadow22',!!on);const pn=Q('#pond');document.body.classList.toggle('pondon22',!!(on&&pn&&parseFloat(getComputedStyle(pn).opacity)>.5));document.body.classList.toggle('counting22',!!document.querySelector('#board.onpond .fl'))}catch(e){}},400);
@@ -133,11 +133,6 @@ Object.assign(STAGE_ACTS,{backoff:A.backoff,zoomback:A.zoomback,placeback:A.plac
   await slp(950);c.remove()};
 })();
 
-/* shape card (no gate): the magic stone sparkles and fades */
-STAGE_ACTS.gateopen=async function(){const p=document.getElementById('plate'),b=document.getElementById('gatebox');if(!b)return;if(typeof sfx==='function')sfx('pop');
- const s=b.querySelector('.gfull');if(s)s.animate([{filter:'brightness(1)'},{filter:'brightness(1.5)'},{filter:'brightness(1)'}],{duration:900});
- await new Promise(r=>setTimeout(r,500));if(typeof sfx==='function')sfx('chime');
- [s,p].forEach(e=>e&&e.animate([{opacity:1},{opacity:0}],{duration:700,fill:'forwards'}));await new Promise(r=>setTimeout(r,800))};
 
 /* carrot patch: camera zooms into the patch at the back of the meadow (no picture brought to the front) */
 (function(){const Q=s=>document.querySelector(s),slp=ms=>new Promise(r=>setTimeout(r,ms));const O='56% 47%',Z=2.4;
@@ -152,9 +147,7 @@ STAGE_ACTS.gateopen=async function(){const p=document.getElementById('plate'),b=
   const st=Q('#stage');st&&st.classList.remove('nochars22');['#aara','#mayil'].forEach(s=>{const e=Q(s);if(e)e.style.visibility=''});if(so)await so();await slp(600)};
 })();
 
-/* no gate any more: the shape card only hides the characters while it is shown; no fence, no gate group */
 STAGE_ACTS.boardhide=async function(){const b=document.querySelector('#board');if(b)b.style.visibility='hidden'};
-STAGE_ACTS.shotgate=async function(){{const bb=document.querySelector('#board');if(bb)bb.style.visibility=''}const b0=document.querySelector('#board');if(b0){b0.style.transform='';b0.style.transformOrigin='';delete b0.dataset.t22;b0.style.top='';b0.style.bottom='';b0.style.height='';b0.style.width='';b0.style.left=''}['#aara','#mayil'].forEach(s=>{const e=document.querySelector(s);if(e)e.style.visibility='hidden'});const st=document.querySelector('#stage');st&&st.classList.add('nochars22');const c=document.querySelector('#cap');if(c)c.style.zIndex='9'};
 STAGE_ACTS.fence=async function(){};STAGE_ACTS.fpath=async function(){};
 
 /* pond feathers on the far shore = feathers still missing (goal 10 minus collected), so picture matches the words */
