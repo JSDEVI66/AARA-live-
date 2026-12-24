@@ -60,6 +60,10 @@
      "halo"
     ],
     [
+     "act",
+     "halostars"
+    ],
+    [
      "a",
      [
       "It sparkles every time you answer!"
@@ -68,6 +72,10 @@
     [
      "act",
      "halo"
+    ],
+    [
+     "act",
+     "halostars"
     ],
     [
      "a",
@@ -289,6 +297,10 @@
        [
         "get",
         "{n}"
+       ],
+       [
+        "act",
+        "boardoff"
        ]
       ],
       "onWrong": [
@@ -311,6 +323,10 @@
        [
         "get",
         "{n}"
+       ],
+       [
+        "act",
+        "boardoff"
        ],
        [
         "a",
@@ -386,6 +402,10 @@
        [
         "get",
         "{n}"
+       ],
+       [
+        "act",
+        "boardoff"
        ]
       ],
       "onWrong": [
@@ -408,6 +428,10 @@
        [
         "get",
         "{n}"
+       ],
+       [
+        "act",
+        "boardoff"
        ],
        [
         "a",
@@ -853,7 +877,7 @@
           "Hop!",
           "",
           6,
-          "Lily pads! Hold my hand, Pip. Hop slow and careful. Hop, hop, hop!"
+          "Lily pads! Let's hop, slow and careful. Hop, hop, hop!"
          ],
          [
           "act",
@@ -916,6 +940,10 @@
     [
      "act",
      "spinoff"
+    ],
+    [
+     "a",
+     "Whoa! Are you a little dizzy?"
     ],
     [
      "m",

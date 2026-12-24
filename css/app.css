@@ -583,3 +583,6 @@ body.meadow22.pondon22 #stage:not(.atback22) #aara,body.meadow22.pondon22 #stage
 /* Pip: progress bar is a seek bar (tap to jump) */
 body.pipseek #prog{pointer-events:auto;cursor:pointer;height:12px}
 body.pipseek #prog::before{content:"";position:absolute;left:0;right:0;top:-14px;bottom:-14px}
+/* Dec 24: counted feathers must be big enough to see and sit on the bush / in the tree */
+#board.atbush2{left:73%!important;top:33%!important;width:16%!important;height:18%!important;scale:1.9;transform-origin:50% 60%}
+#board.intree{scale:1.9;transform-origin:50% 60%;top:21%!important}

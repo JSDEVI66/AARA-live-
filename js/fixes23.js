@@ -42,11 +42,11 @@
  /* ---- feather tally: ten, then eleven ---- */
  {const mk=n=>{let d=Q('#tally23');if(d)d.remove();d=document.createElement('div');d.id='tally23';
    d.style.cssText='position:absolute;left:50%;top:3%;transform:translateX(-50%);z-index:5;display:flex;gap:.6%;align-items:flex-end;pointer-events:none;padding:.5% 1.4%;background:rgba(255,250,240,.86);border:3px solid #e8c77a;border-radius:1em';
-   d.innerHTML=Array.from({length:n},()=>`<img src="art/friends/feather-green.webp" alt="" style="height:min(9vh,6vw);opacity:0">`).join('');Q('#stage').appendChild(d);return d};
+   d.innerHTML=Array.from({length:n},(_,i)=>`<img src="art/friends/feather-${(i===window.__mixIdx&&window.__mixcol)||'green'}.webp" alt="" style="height:min(9vh,6vw);opacity:0">`).join('');Q('#stage').appendChild(d);return d};
   const tailon=A.tailon;
   A.tailon=async function(){const r=tailon&&await tailon.apply(this,arguments);if(isPip()){const d=mk(10);[...d.children].forEach((im,i)=>im.animate([{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'scale(1.2)',offset:.6},{opacity:1,transform:'scale(1)'}],{duration:380,delay:i*110,fill:'forwards'}))}return r};
   const gp=A.giftpip;
-  A.giftpip=async function(){const r=gp&&await gp.apply(this,arguments);const d=Q('#tally23');if(d&&isPip()){const im=document.createElement('img');im.src='art/friends/feather-orange.webp';im.alt='';im.style.cssText='height:min(9vh,6vw);opacity:0';d.appendChild(im);im.animate([{opacity:0,transform:'scale(.2) rotate(-40deg)'},{opacity:1,transform:'scale(1.5) rotate(10deg)',offset:.6},{opacity:1,transform:'scale(1)'}],{duration:700,fill:'forwards'});if(typeof sfx==='function')sfx('chime')}return r};
+  A.giftpip=async function(){const r=gp&&await gp.apply(this,arguments);const d=Q('#tally23');if(d&&isPip()){const im=document.createElement('img');im.src='art/friends/feather-'+(window.__mixcol||'green')+'.webp';im.alt='';im.style.cssText='height:min(9vh,6vw);opacity:0';d.appendChild(im);im.animate([{opacity:0,transform:'scale(.2) rotate(-40deg)'},{opacity:1,transform:'scale(1.5) rotate(10deg)',offset:.6},{opacity:1,transform:'scale(1)'}],{duration:700,fill:'forwards'});if(typeof sfx==='function')sfx('chime')}return r};
   const rm=()=>{const d=Q('#tally23');if(d)d.remove()};
   const rs=window.sing;if(typeof rs==='function'){window.sing=async function(){rm();return rs.apply(this,arguments)}}
   setInterval(()=>{if(Q('#tally23')&&!(Q('#stage')&&Q('#stage').classList.contains('on')))rm()},1000);
@@ -75,3 +75,16 @@
  },true);
 })();
 setInterval(()=>{try{document.body.classList.toggle('pipseek',isPip()&&!!document.querySelector('#stage.on,#stage.active,#stage[style*="block"]')||isPip()&&typeof RUNLIST!=='undefined'&&RUNLIST.length>0)}catch(e){}},500);
+
+/* a painted feather keeps its colour to the end (orange stays orange in the tail) */
+(function(){const t0=tail;tail=function(n){t0.apply(this,arguments);try{
+ if(typeof EPD==='undefined'||!/ep01/.test(String(EPD.id||''))||!window.__mixcol)return;
+ if(window.__mixIdx===undefined&&n>0)window.__mixIdx=n-1;
+ const g=document.querySelector('#mayil #tail');if(!g)return;const im=g.querySelectorAll('image')[window.__mixIdx];
+ if(im&&window.__mixcol!=='green')im.setAttribute('href','art/friends/feather-'+window.__mixcol+'.webp')}catch(e){}}})();
+/* preview only: small build number so we can tell which copy is open */
+(function(){if(location.hostname==='aaralive.pages.dev')return;const d=document.createElement('div');d.textContent='build v33 · sw 193';d.style.cssText='position:fixed;left:6px;bottom:4px;z-index:99999;font:11px/1 sans-serif;color:#000a;background:#fff9;padding:2px 6px;border-radius:6px;pointer-events:none';document.body.appendChild(d)})();
+
+/* music must never stay silent: wake the audio engine before every beat, and let a counted board go away */
+(function(){const b0=beat;beat=function(){try{if(actx&&actx.state!=='running')actx.resume()}catch(e){}return b0.apply(this,arguments)}})();
+STAGE_ACTS.boardoff=async function(){const b=document.getElementById('board');if(!b)return;b.style.transition='opacity .5s';b.style.opacity='0';await new Promise(r=>setTimeout(r,550));b.innerHTML='';b.style.opacity='';b.style.transition=''};

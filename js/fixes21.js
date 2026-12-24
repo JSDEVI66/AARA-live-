@@ -28,7 +28,7 @@ A.patch=async function(){const d=ov('<img src="art/props/carrot-patch.webp" styl
 A.patchoff=async function(){const d=document.getElementById('patch21');if(!d)return;d.animate([{opacity:1},{opacity:0}],{duration:600,fill:'forwards'}).onfinish=()=>d.remove()};
 /* ---------- paint: the white feather turns the mixed colour ---------- */
 A.paintfeather=async function(){const f=document.getElementById('mixfeather');if(!f||typeof V==='undefined')return;
- sfx('whoosh');const c=V.mix[2];f.animate([{transform:'rotate(-6deg)'},{transform:'rotate(6deg)'},{transform:'rotate(-4deg)'},{transform:'rotate(0)'}],{duration:900});
+ sfx('whoosh');const c=V.mix[2];window.__mixcol=c;window.__mixIdx=undefined;f.animate([{transform:'rotate(-6deg)'},{transform:'rotate(6deg)'},{transform:'rotate(-4deg)'},{transform:'rotate(0)'}],{duration:900});
  await slp(500);const row=f.parentElement,q=row&&row.lastElementChild;
  if(q&&q!==f){const g=document.createElement('img');g.src=`art/friends/feather-${c}.webp`;g.alt='';g.style.cssText='height:100%;display:block';q.replaceWith(g);f.removeAttribute('id');g.id='mixfeather';
   f.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'});g.animate([{transform:'scale(.2)',opacity:0},{transform:'scale(1.25)',opacity:1,offset:.6},{transform:'scale(1)',opacity:1}],{duration:700,easing:'ease-out'})}
