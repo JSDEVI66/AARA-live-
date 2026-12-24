@@ -425,3 +425,7 @@ body[data-theme=ntpark] #dots{display:none}
 body[data-theme=ntpark] #stage #choices button{width:clamp(84px,9vw,120px);height:clamp(84px,9vw,120px)}
 body[data-theme=ntpark][data-cp=br] #stage #choices{left:auto;right:4%;top:auto;bottom:18%;transform:none}
 body[data-theme=ntpark][data-cp=tr] #stage #choices{left:auto!important;right:3%!important;top:3%!important;bottom:auto!important;transform:none}
+body.nthid5 #board .ntc[data-n="5"]{opacity:0}
+body[data-theme=ntpark] #board .ntc{transition:opacity .7s}
+body[data-theme=ntpark] #board:has(.ntc[data-n="4"]):has(.ntc[data-n="13"]):has(.ntc[data-n="5"])>div{gap:0!important;translate:0 5.5vh}
+body[data-theme=ntpark] #board:has(.ntc[data-n="4"]):has(.ntc[data-n="13"]):has(.ntc[data-n="5"]) .ntc{margin:0 -1.6%}

@@ -301,6 +301,10 @@
     [
      "act",
      "xoff"
+    ],
+    [
+     "act",
+     "hid5"
     ]
    ],
    "showh": 84
@@ -310,8 +314,9 @@
    "skill": null,
    "scene": "tree",
    "show": [
+    4,
     13,
-    4
+    5
    ],
    "steps": [
     [
@@ -381,17 +386,22 @@
      }
     ]
    ],
-   "showh": 84
+   "showh": 66
   },
   {
    "id": "unc5",
    "skill": null,
    "scene": "tree",
    "show": [
+    4,
     13,
     5
    ],
    "steps": [
+    [
+     "act",
+     "vis5"
+    ],
     [
      "a",
      "And this is Uncle Five. He loves to laugh."
@@ -455,7 +465,7 @@
      }
     ]
    ],
-   "showh": 84
+   "showh": 66
   },
   {
    "id": "walk",
