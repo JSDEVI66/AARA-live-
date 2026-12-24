@@ -2,6 +2,16 @@
 
 Newest first. Every change gets a line here.
 
+## Dec 23 (Christmas colouring sheets)
+- Printables page: two new free Christmas colouring sheets, "Christmas night with Aara" (the stable with the holy family, camel, Aara, Pip, Jumbo) and "Aara's Christmas sleigh ride" (both Aaras and Jumbo). One PDF each. Downloads are counted anonymously (stats show Xmas 6 and Xmas 7). They sit at the top of the Christmas section, above the Pip pack.
+
+## Dec 22 (home page refinements)
+- Card buttons now read "Play Games", "Explore Missions" and "Watch Stories". The description and ages sit above the button.
+- Removed the duplicate Settings item from the sidebar (the Settings button stays at the top right, also on phones).
+- New: Aara says the card name in her recorded voice when a card is tapped. On/off switch in Settings.
+- Keyboard and TV remote: arrow keys move a bright highlight between cards, buttons and menu items, Enter opens, Back or Escape goes back.
+- Phone: the top buttons no longer cut off "Who's watching?".
+
 ## Dec 22 (links)
 - Pause now also freezes looping animations (Number Town dance). Press page: last old YouTube link fixed.
 - Every YouTube button now goes to the Aara Live YouTube channel, so it never goes stale. Press and teachers pages show the brand email aaralive.kids@gmail.com. Pause card z-index also set in app.css.
