@@ -1250,11 +1250,7 @@
    "steps": [
     [
      "act",
-     "big"
-    ],
-    [
-     "act",
-     "boardrr"
+     "bigr"
     ],
     [
      "sfx",
@@ -1324,7 +1320,7 @@
    "steps": [
     [
      "act",
-     "boardrr"
+     "boardrg"
     ],
     [
      "act",
@@ -1374,6 +1370,10 @@
       ],
       "repeat": 1
      }
+    ],
+    [
+     "act",
+     "capoff"
     ],
     [
      "a",

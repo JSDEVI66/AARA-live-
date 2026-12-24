@@ -11,7 +11,7 @@ const oldAct={};['boardl','boardm','boardr','boardu'].forEach(k=>oldAct[k]=STAGE
 const bx=(k,v)=>async()=>{if(document.body.classList.contains('ntbig')){const b=board();if(b){b.style.opacity='';b.style.setProperty('--bx',v)}}else return oldAct[k]&&oldAct[k]()};
 async function A_big(){document.body.classList.add('ntbig')}
 async function A_boardon(){const b=board();if(b)b.style.opacity=''}
-async function A_boardrr(){const b=board();if(b){b.style.opacity='';b.style.setProperty('--bx','47% 0')}}
+async function A_boardrr(){const b=board();if(b){b.style.opacity='';b.style.setProperty('--bx','30% 0')}}
 /* bench scenes */
 const A_twosit=async()=>{await scn('btwo');sfx('pop')};
 const A_pops=async()=>{await scn('bpops',false);sfx('pop')};
@@ -47,7 +47,7 @@ function zoom(k){const z=document.getElementById('vzoom');if(!z)return;z.style.t
 async function A_vanwipe(){const z=document.getElementById('vzoom');if(!z)return;z.innerHTML=vanPic('van-in-w');sfx('pop');zoom(2.1)}
 async function A_vanband(){const z=document.getElementById('vzoom');if(!z)return;z.innerHTML=vanPic('van-in-b');sfx('pop');zoom(2.1)}
 async function A_vanout(){zoom(1)}
-Object.assign(STAGE_ACTS,{boardn:async()=>{const b=board();if(b){b.style.opacity='';b.style.translate='-5vw 0'}},xcarbg:A_xcarbg,boardl:bx('boardl','0 0'),boardm:bx('boardm','3vw 0'),boardr:bx('boardr','0 0'),boardu:bx('boardu','0 0'),boardl2:async()=>{const b=board();if(b){document.body.classList.add('ntvan');b.style.setProperty('--bx','-15vw 0')}},big:A_big,boardon:A_boardon,boardrr:A_boardrr,twosit:A_twosit,twobench:A_twosit,popson:A_pops,popsoff:scnOff,scnsing:A_sing,dancepose:A_dance,danceoff:scnOff,scnoff:scnOff,scnswing:A_swings,runbg:A_runbg,xwalk:A_xwalk,xcarshot:A_xcarshot,vanin:A_vanin,vanon:A_vanon,vanwipe:A_vanwipe,vanband:A_vanband,vanout:A_vanout});
+Object.assign(STAGE_ACTS,{capoff:async()=>{const c=document.getElementById('cap');if(c){c.textContent='';c.innerHTML=''}},bigr:async()=>{document.body.classList.add('ntbig');const b=board();if(b){b.style.opacity='';b.style.setProperty('--bx','30% 0')}},boardrg:async()=>{const b=board();if(b){b.style.opacity='';b.style.setProperty('--bx','43% 0')}},boardn:async()=>{const b=board();if(b){b.style.opacity='';b.style.translate='-5vw 0'}},xcarbg:A_xcarbg,boardl:bx('boardl','0 0'),boardm:bx('boardm','3vw 0'),boardr:bx('boardr','0 0'),boardu:bx('boardu','0 0'),boardl2:async()=>{const b=board();if(b){document.body.classList.add('ntvan');b.style.setProperty('--bx','-15vw 0')}},big:A_big,boardon:A_boardon,boardrr:A_boardrr,twosit:A_twosit,twobench:A_twosit,popson:A_pops,popsoff:scnOff,scnsing:A_sing,dancepose:A_dance,danceoff:scnOff,scnoff:scnOff,scnswing:A_swings,runbg:A_runbg,xwalk:A_xwalk,xcarshot:A_xcarshot,vanin:A_vanin,vanon:A_vanon,vanwipe:A_vanwipe,vanband:A_vanband,vanout:A_vanout});
 if(typeof NTH!=='undefined')NTH[1]=0.84;
 const _rb2=ntBoardReset;ntBoardReset=function(){_rb2();document.body.classList.remove('ntvan');rm('dancers');rm('vzoom');document.body.classList.remove('ntscn');const b=board();if(b)b.style.removeProperty('--bx')};
 const _pl=play;play=async function(...a){document.body.classList.remove('ntbig','ntscn','ntvan');return _pl.apply(this,a)};

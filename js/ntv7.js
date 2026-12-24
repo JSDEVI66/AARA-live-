@@ -48,6 +48,6 @@ Object.assign(PIC,{
  psign:svgw('<rect x="8" y="30" width="84" height="40" rx="12" fill="#f4dcb0" stroke="#e8a33d" stroke-width="5"/><path d="M14 30 Q50 -4 86 30" stroke="#e8a33d" stroke-width="6" fill="none"/><text x="50" y="57" text-anchor="middle" font-size="17" font-weight="800" fill="#6a1b9a" font-family="Quicksand,sans-serif">TOWN</text>'),
  phouse:svgw('<path d="M12 48 L50 14 L88 48Z" fill="#ec407a"/><rect x="22" y="48" width="56" height="42" fill="#fff3d6"/><rect x="42" y="60" width="16" height="30" rx="8" fill="#ec407a"/>'),
  pgate:svgw('<path d="M14 92 V46 Q14 12 50 12 Q86 12 86 46 V92" fill="none" stroke="#e8a33d" stroke-width="12"/><circle cx="50" cy="12" r="7" fill="#ec407a"/>'),
- pvan:svgw('<rect x="6" y="30" width="80" height="44" rx="10" fill="#fff" stroke="#26a69a" stroke-width="5"/><rect x="52" y="38" width="28" height="18" rx="4" fill="#bfe9f7"/><rect x="18" y="42" width="8" height="20" fill="#e53935"/><rect x="12" y="48" width="20" height="8" fill="#e53935"/><circle cx="26" cy="76" r="9" fill="#333"/><circle cx="68" cy="76" r="9" fill="#333"/>')
+ pvan:svgw('<rect x="6" y="30" width="80" height="44" rx="10" fill="#fff" stroke="#26a69a" stroke-width="5"/><rect x="52" y="38" width="28" height="18" rx="4" fill="#bfe9f7"/><rect x="18" y="42" width="8" height="20" fill="#26a69a"/><rect x="12" y="48" width="20" height="8" fill="#26a69a"/><circle cx="26" cy="76" r="9" fill="#333"/><circle cx="68" cy="76" r="9" fill="#333"/>')
 });
 })();

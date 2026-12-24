@@ -417,3 +417,8 @@ body.ntbig #board>div:has(.ntc:nth-child(4)){height:64%!important}
 body.ntvan #board>div{height:66%!important}
 #stage:has(#move[style*="block"]) body.ntbig #board,body.ntbig #stage:has(#move[style*="block"]) #board:has(.ntc){transform:translateX(-50%)!important}
 body.ntvan #board>div{width:46%!important}
+body[data-theme=ntpark] #stage #choices{left:auto;right:20%;transform:none;bottom:auto;top:3%}
+body[data-theme=ntpark] #stage:has(#kneelg) #choices{left:auto;right:2%;top:auto;bottom:17%}
+body[data-theme=ntpark] #stage #choices.hi5{right:20%;top:3%;bottom:auto}
+body[data-theme=ntpark] #stage #choices.hi5 button{transform:scale(1)}
+body[data-theme=ntpark] #dots{display:none}
