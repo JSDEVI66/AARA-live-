@@ -55,14 +55,14 @@ function makeRun(){
  Object.keys(LETS).forEach(x=>PIC['L'+x]=tileTxt(x));
  const nums=LV.nums||[3,4,5,6],cols=LV.cols||Object.keys(COLS),shapes=LV.shapes||['circle','square','triangle','star'],lets=LV.lets||Object.keys(LETS),pics=LV.pics||['ball','sun','fish','tree','boat','pizza'];
  const n=pick(nums,L.n),col=pick(cols,L.col),shape=pick(shapes,L.shape),let_=pick(lets,L.let_),LT=LETS[let_],pname=pick(pics,L.pname);
- const aftA=rnd(LV.afterMin||2,LV.afterMax||8),AM=LV.addMax||9,addA=LV.oneMore?rnd(2,3):rnd(2,Math.min(5,AM-1)),addB=LV.oneMore?1:rnd(1,Math.max(1,Math.min(4,AM-addA))),sum=addA+addB;
+ const aftA=rnd(Math.min(LV.afterMin||2,19),Math.min(LV.afterMax||8,19)),AM=LV.addMax||9,addA=LV.oneMore?rnd(2,3):rnd(2,Math.min(5,AM-1)),addB=LV.oneMore?1:rnd(1,Math.max(1,Math.min(4,AM-addA))),sum=addA+addB;
  const mix=pick(MIX,MIX.find(m=>m[2]===L.mix)),sideShape=pick(['triangle','square','pentagon','hexagon'],L.side),sideN=SHAPES[sideShape].sides;
  const fLet=pick(lets,let_),fw=LETS[fLet].pic;
  const idPool=lets.filter(x=>x!==let_),idLet=idPool.length?pick(idPool):let_; // letter quiz (letterid) uses a different letter from the letter-sound game, so no letter shows twice
  LA[EPD.id]={n,col,shape,let_,pname,mix:mix[2],side:sideShape};S.lastRun=LA;save();
  const nOpts=optsOf(n,[n-2,n-1,n+1,n+2,n+3].filter(x=>x>0&&x<=12),K);
  const cOpts=optsOf(col,cols,K),sOpts=optsOf(shape,shapes,K),idOpts=optsOf(idLet,lets,K),lOpts=optsOf(LT.pic,lets.map(x=>LETS[x].pic),K),pOpts=optsOf(pname,pics,K);
- const aOpts=optsOf(aftA+1,[aftA-1,aftA,aftA+2,aftA+3].filter(x=>x>0),K),addOpts=optsOf(sum,[sum-2,sum-1,sum+1,sum+2].filter(x=>x>0),K);
+ const aOpts=optsOf(aftA+1,[aftA-1,aftA,aftA+2,aftA+3,aftA-2,aftA-3].filter(x=>x>0&&x<=20),K),addOpts=optsOf(sum,[sum-2,sum-1,sum+1,sum+2].filter(x=>x>0),K);
  const mixOpts=optsOf(mix[2],['green','orange','purple','pink','red','blue','yellow'].filter(x=>x!==mix[0]&&x!==mix[1]),K),sideOpts=optsOf(sideN,[3,4,5,6,7],K),fOpts=optsOf(fLet,lets,K);
  const guessPool=Object.keys(COLS).filter(x=>!cOpts.includes(x)&&!(CLASH[x]&&CLASH[x]===col)),Sk=SK;
  V={n,col,shape,let_,idLet,lOpts,pname,fw,addA,addB,mix,sideShape,aft:aftA};
