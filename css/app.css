@@ -422,3 +422,6 @@ body[data-theme=ntpark] #stage:has(#kneelg) #choices{left:auto;right:2%;top:auto
 body[data-theme=ntpark] #stage #choices.hi5{right:20%;top:3%;bottom:auto}
 body[data-theme=ntpark] #stage #choices.hi5 button{transform:scale(1)}
 body[data-theme=ntpark] #dots{display:none}
+body[data-theme=ntpark] #stage #choices button{width:clamp(84px,9vw,120px);height:clamp(84px,9vw,120px)}
+body[data-theme=ntpark][data-cp=br] #stage #choices{left:auto;right:4%;top:auto;bottom:18%;transform:none}
+body[data-theme=ntpark][data-cp=tr] #stage #choices{left:auto!important;right:3%!important;top:3%!important;bottom:auto!important;transform:none}

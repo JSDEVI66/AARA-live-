@@ -50,6 +50,11 @@
      "enter"
     ],
     [
+     "act",
+     "cpos",
+     "br"
+    ],
+    [
      "choose",
      {
       "key": "peek",
@@ -122,6 +127,11 @@
      "Hi! I'm One, the littlest!"
     ],
     [
+     "act",
+     "cpos",
+     "br"
+    ],
+    [
      "choose",
      {
       "key": "one",
@@ -183,6 +193,11 @@
      "n",
      2,
      "Hello! I'm Two. Do you like my blue cap? It's my favorite!"
+    ],
+    [
+     "act",
+     "cpos",
+     "br"
     ],
     [
      "choose",
@@ -319,6 +334,11 @@
      "Of course! We would love to!"
     ],
     [
+     "act",
+     "cpos",
+     "br"
+    ],
+    [
      "choose",
      {
       "key": "hat",
@@ -387,6 +407,11 @@
      "Hello, hello! I love the park. Let's have so much fun!"
     ],
     [
+     "act",
+     "cpos",
+     "br"
+    ],
+    [
      "choose",
      {
       "key": "glasses",
@@ -444,6 +469,11 @@
     5
    ],
    "steps": [
+    [
+     "act",
+     "cpos",
+     ""
+    ],
     [
      "act",
      "bg",
@@ -515,6 +545,11 @@
      "n",
      4,
      "Stop. This is a crosswalk."
+    ],
+    [
+     "act",
+     "cpos",
+     "tr"
     ],
     [
      "choose",
@@ -610,6 +645,11 @@
     [
      "act",
      "xcarbg"
+    ],
+    [
+     "act",
+     "cpos",
+     "tr"
     ],
     [
      "choose",
@@ -718,6 +758,11 @@
     [
      "a",
      "We are at the park!"
+    ],
+    [
+     "act",
+     "cpos",
+     ""
     ],
     [
      "choose",
@@ -945,6 +990,11 @@
      "Hello! I am Eight. I drive this van."
     ],
     [
+     "act",
+     "cpos",
+     "tr"
+    ],
+    [
      "choose",
      {
       "key": "vanstop",
@@ -999,6 +1049,11 @@
    "scene": "tree",
    "show": [],
    "steps": [
+    [
+     "act",
+     "cpos",
+     ""
+    ],
     [
      "act",
      "bgoff"
@@ -1248,6 +1303,11 @@
     11
    ],
    "steps": [
+    [
+     "act",
+     "cpos",
+     ""
+    ],
     [
      "act",
      "bigr"
