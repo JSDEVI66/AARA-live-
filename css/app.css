@@ -406,3 +406,10 @@ body[data-theme=ntpark] #move{background:#1b1450cc;padding:.1em .6em;border-radi
 #stage:has(#kneelg) #choices,#stage:has(#vang) #choices{left:30%;top:9%}#stage:has(#kneelg) #choices button,#stage:has(#vang) #choices button{width:10vw!important;height:10vw!important}
 /* v11: no Pip and no star collecting in Number Town */
 body[data-theme=ntpark] #mayil,body[data-theme=ntpark] #padB,body[data-theme=ntpark] #tray,body[data-theme=ntpark] #pipfly{display:none!important}
+body.ntscn #aara{left:0%!important;height:54%!important}
+body.ntbig #board{top:20%;height:60%;width:70%;align-items:flex-end}
+body.ntbig #board svg{height:62%}
+body.ntbig #board{left:58%;top:20%;height:63%;translate:var(--bx,0 0)!important}
+body.ntscn #ntspk{display:none!important}
+body.ntbig #board{left:60%;height:63%!important}
+body.ntbig #board>div{height:84%!important}

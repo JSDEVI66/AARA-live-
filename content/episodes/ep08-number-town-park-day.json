@@ -672,17 +672,13 @@
      "xw1"
     ],
     [
-     "act",
-     "boardu"
-    ],
-    [
      "n",
      4,
      "Hold hands. We cross now."
     ],
     [
      "act",
-     "walk4"
+     "xwalk"
     ],
     [
      "act",
@@ -706,6 +702,10 @@
     [
      "act",
      "bgoff"
+    ],
+    [
+     "act",
+     "big"
     ],
     [
      "act",
@@ -765,6 +765,38 @@
    "showh": 62
   },
   {
+   "id": "swings",
+   "skill": null,
+   "scene": "tree",
+   "show": [
+    2
+   ],
+   "steps": [
+    [
+     "act",
+     "scnswing"
+    ],
+    [
+     "a",
+     "Look! One and Three are playing on the swings. Uncle Four stays close to keep them safe."
+    ],
+    [
+     "n",
+     4,
+     "Hold on tight, little ones. Swing nice and slow."
+    ],
+    [
+     "act",
+     "scnoff"
+    ],
+    [
+     "a",
+     "Two wants to play too!"
+    ]
+   ],
+   "showh": 62
+  },
+  {
    "id": "run",
    "skill": null,
    "scene": "tree",
@@ -772,6 +804,10 @@
     2
    ],
    "steps": [
+    [
+     "act",
+     "runbg"
+    ],
     [
      "act",
      "boardu"
@@ -885,8 +921,16 @@
    "id": "vanarr",
    "skill": null,
    "scene": "tree",
-   "show": [],
+   "show": [
+    4,
+    2,
+    5
+   ],
    "steps": [
+    [
+     "act",
+     "boardl2"
+    ],
     [
      "act",
      "vanin"
@@ -957,6 +1001,10 @@
    "steps": [
     [
      "act",
+     "bgoff"
+    ],
+    [
+     "act",
      "vanon"
     ],
     [
@@ -1019,6 +1067,10 @@
      "The nurse helps too."
     ],
     [
+     "act",
+     "vanwipe"
+    ],
+    [
      "n",
      10,
      "I'll clean it, Two."
@@ -1064,6 +1116,10 @@
        }
       ]
      }
+    ],
+    [
+     "act",
+     "vanband"
     ],
     [
      "n",
@@ -1116,7 +1172,7 @@
     ],
     [
      "act",
-     "vanband"
+     "vanout"
     ],
     [
      "act",
@@ -1194,7 +1250,11 @@
    "steps": [
     [
      "act",
-     "boardr"
+     "big"
+    ],
+    [
+     "act",
+     "boardrr"
     ],
     [
      "sfx",
@@ -1264,7 +1324,7 @@
    "steps": [
     [
      "act",
-     "boardr"
+     "boardrr"
     ],
     [
      "act",
@@ -1296,6 +1356,10 @@
    "scene": "tree",
    "show": [],
    "steps": [
+    [
+     "act",
+     "scnsing"
+    ],
     [
      "sing",
      {
@@ -1333,10 +1397,6 @@
     [
      "act",
      "dancepose"
-    ],
-    [
-     "act",
-     "twobench"
     ],
     [
      "a",
