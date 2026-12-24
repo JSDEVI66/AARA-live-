@@ -61,7 +61,7 @@ async function actSqBow(){
 async function actSqOut(){const g=$('#squirrel');if(!g)return;const b=g.querySelector('.sqb');
  b.animate([{transform:'translateY(0) scale(1)',opacity:1},{transform:'translateY(-30px) scale(1)',opacity:1,offset:.3},{transform:'translateY(30px) scale(.2)',opacity:0}],{duration:700,fill:'forwards'}).onfinish=()=>g.remove()}
 function actHeadFeather(){const a=$('#aara');let h=a.querySelector('#hfeather');if(h)h.remove();
- h=document.createElementNS(SVGNS,'g');h.id='hfeather';h.innerHTML=`<g transform="translate(108 58) rotate(30) scale(1.6)">${FEATHER_SVG(64)}</g>`;a.insertBefore(h,a.firstChild);
+ h=document.createElementNS(SVGNS,'g');h.id='hfeather';h.innerHTML=`<g transform="translate(132 86) rotate(30) scale(.8)">${FEATHER_SVG(64)}</g>`;a.appendChild(h);
  h.animate([{opacity:0,transform:'translateY(-30px)'},{opacity:1,transform:'translateY(0)'}],{duration:500,easing:'ease-out'});
  h.animate([{transform:'rotate(0deg)'},{transform:'rotate(4deg)'},{transform:'rotate(-3deg)'},{transform:'rotate(0deg)'}],{duration:1400,delay:500,iterations:3});
  h.style.transformBox='fill-box';h.style.transformOrigin='50% 100%'}

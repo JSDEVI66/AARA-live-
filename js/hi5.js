@@ -12,6 +12,7 @@ finish=async function(done){
   const r=await listen({right:['high five','highfive','high 5','hi five','five','yes','yay'],wrongw:[],choices:[{pic:'hi5',lab:'High five!',ok:true}]},12000);
   $('#choices').classList.remove('hi5');
   if(r.kind==='right'){S.hi5=S.hi5||{};S.hi5[EPD.id]=(S.hi5[EPD.id]||0)+1;save();burst();sfx('ding');await say('a',['Hooray! High five! You made my halo sparkle!','What a high five! The best one ever!'])}
+  if(EPD.id==='ep01')await say('m','See you in the next story!');
  }catch(e){}finally{finish.busy=0}
  _finish11(done);
  const n=(S.hi5||{})[EPD.id]||0;$('#sumBody').insertAdjacentHTML('beforeend',`<p class="small">High fives for this game on this device: <b>${n}</b></p>`);
