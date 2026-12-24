@@ -50,10 +50,6 @@
      "enter"
     ],
     [
-     "m",
-     "Hi! I'm Pip, the gold star keeper. Let's collect lots of stars!"
-    ],
-    [
      "choose",
      {
       "key": "peek",
@@ -146,10 +142,6 @@
          [
           "a",
           "Yes! Hi, One!"
-         ],
-         [
-          "get",
-          1
          ]
         ]
        },
@@ -165,10 +157,6 @@
          [
           "a",
           "That's Three. One is the little pink one!"
-         ],
-         [
-          "get",
-          1
          ]
         ]
        }
@@ -218,7 +206,7 @@
         "then": [
          [
           "a",
-          "Yes! That one is Two's!"
+          "Yes! Two wears a blue cap!"
          ]
         ]
        },
@@ -351,10 +339,6 @@
          [
           "a",
           "Yes! That's his hat!"
-         ],
-         [
-          "get",
-          1
          ]
         ]
        },
@@ -369,10 +353,6 @@
          [
           "a",
           "Those are glasses. Uncle Five wears them. Uncle Four has the hat!"
-         ],
-         [
-          "get",
-          1
          ]
         ]
        }
@@ -557,10 +537,6 @@
          [
           "a",
           "Yes! At the corner, we stop first."
-         ],
-         [
-          "get",
-          1
          ]
         ]
        },
@@ -575,10 +551,6 @@
          [
           "a",
           "That's the go sign. At the corner, we stop first!"
-         ],
-         [
-          "get",
-          1
          ]
         ]
        }
@@ -662,10 +634,6 @@
          [
           "a",
           "That's right! We wait for the car to go by."
-         ],
-         [
-          "get",
-          1
          ]
         ]
        },
@@ -683,10 +651,6 @@
          [
           "a",
           "Oh no, wait! We never cross when a car is coming. We stop, and we look left, then right, then left again."
-         ],
-         [
-          "get",
-          1
          ]
         ]
        }
@@ -696,23 +660,11 @@
     ],
     [
      "act",
-     "pipfly"
-    ],
-    [
-     "m",
-     "I will check up high!"
-    ],
-    [
-     "act",
      "walksign"
     ],
     [
-     "m",
-     "All clear! The walk sign says go."
-    ],
-    [
-     "act",
-     "pipland"
+     "a",
+     "The walk sign says go! Now we walk, slowly."
     ],
     [
      "act",
@@ -788,10 +740,6 @@
          [
           "a",
           "Yes! The park gate is open. Let's play!"
-         ],
-         [
-          "get",
-          1
          ]
         ]
        },
@@ -806,10 +754,6 @@
          [
           "a",
           "That's a house. The park gate is the big arch!"
-         ],
-         [
-          "get",
-          1
          ]
         ]
        }
@@ -977,10 +921,6 @@
          [
           "a",
           "Yes! Eight is here to help!"
-         ],
-         [
-          "get",
-          1
          ]
         ]
        },
@@ -995,10 +935,6 @@
          [
           "a",
           "That's a house. The van came to help Two!"
-         ],
-         [
-          "get",
-          1
          ]
         ]
        }
@@ -1295,10 +1231,6 @@
          [
           "a",
           "Yes! The ice pops!"
-         ],
-         [
-          "get",
-          1
          ]
         ]
        },
@@ -1313,10 +1245,6 @@
          [
           "a",
           "That's the van. The ice pops are in Eleven's bag!"
-         ],
-         [
-          "get",
-          1
          ]
         ]
        }
@@ -1356,8 +1284,9 @@
      "Everyone sits on the bench under the big tree and eats ice pops."
     ],
     [
-     "m",
-     "Yum! Cold and sweet! Gold star!"
+     "n",
+     11,
+     "Yum! Cold and sweet!"
     ]
    ]
   },
@@ -1383,7 +1312,7 @@
      }
     ],
     [
-     "m",
+     "a",
      "Great singing, Number Town!"
     ]
    ]
@@ -1414,8 +1343,8 @@
      "Time for a Number Town dance party! Two rests on the bench and cheers us on."
     ],
     [
-     "m",
-     "Dance with us! One and Three are dancing too!"
+     "a",
+     "Dance with us! One and Three are dancing, and Two cheers from the bench."
     ],
     [
      "dance",
@@ -1429,10 +1358,6 @@
     [
      "a",
      "Wow, what great dancing! My halo is shining so bright!"
-    ],
-    [
-     "get",
-     1
     ]
    ],
    "showh": 62
@@ -1557,8 +1482,8 @@
      "Bye! Come play with us again!"
     ],
     [
-     "m",
-     "Hey, listen... tomorrow, Postmaster Six has a mystery letter for the kids! Who sent it? Come back and see!"
+     "a",
+     "See you in the next story!"
     ],
     [
      "a",
