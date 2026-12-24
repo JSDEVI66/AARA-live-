@@ -354,6 +354,10 @@
      ]
     ],
     [
+     "act",
+     "countfirst"
+    ],
+    [
      "ask",
      {
       "prompt": [
@@ -674,14 +678,6 @@
      "I see the garden gate! The rest of my feathers must be on the other side!"
     ],
     [
-     "sfx",
-     "whoosh"
-    ],
-    [
-     "act",
-     "pipflap"
-    ],
-    [
      "move",
      "Flap!",
      "Flap your arms like wings",
@@ -889,11 +885,7 @@
    "steps": [
     [
      "m",
-     "Before we get the rest, let's play my favorite game. Freeze dance! Move, and when Aara says freeze, be a statue!"
-    ],
-    [
-     "dance",
-     4
+     "Before we get the rest, let's play my favorite game. Statue game! When Aara says freeze, be a statue!"
     ],
     [
      "a",

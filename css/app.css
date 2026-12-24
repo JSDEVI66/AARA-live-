@@ -545,9 +545,7 @@ body.pondon22 #move{top:60%!important;font-size:clamp(36px,6vw,84px)!important}
 #move{background:rgba(20,18,50,.5);padding:.1em .5em .15em;border-radius:.5em}
 #board.onmix{top:32%!important}
 body:has(#board.onmix) #choices button{width:clamp(72px,9vw,124px);height:clamp(72px,9vw,124px)}
-body.pondon22 #choices{left:4%!important;top:9%!important;bottom:auto!important;transform:none!important}
 body.pondon22 #choices button{width:clamp(72px,9vw,124px);height:clamp(72px,9vw,124px)}
-body.pondon22 #choices.hi5{left:6%!important;top:12%!important;bottom:auto!important}
 
 /* Dec 23: paint card = one solid teaching card on the grass, clear of tree and characters */
 #board.onmix{top:55%!important;width:46%!important;height:24%!important;background:#fffaf0;border:3px solid #e8c77a;border-radius:1.2em;box-shadow:0 .4em 1em rgba(60,50,20,.28);padding:.3em .8em;box-sizing:border-box}
@@ -582,3 +580,6 @@ body:has(#board.onmix):has(#choices button) #cap{visibility:hidden!important}
 #choices button:has(.pfcard){container-type:size}
 #stage:has(#choices img[src*="feather-white"]) #cap{visibility:hidden!important}
 body.meadow22.pondon22 #stage:not(.atback22) #aara,body.meadow22.pondon22 #stage:not(.atback22) #mayil{translate:0 -8vh}
+/* Pip: progress bar is a seek bar (tap to jump) */
+body.pipseek #prog{pointer-events:auto;cursor:pointer;height:12px}
+body.pipseek #prog::before{content:"";position:absolute;left:0;right:0;top:-14px;bottom:-14px}

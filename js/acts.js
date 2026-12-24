@@ -5,7 +5,7 @@
      headfeather  a feather appears on Aara's head, next to her halo   (nohead: it pops off)
    Classic script, loaded after ladder.js; wraps runSteps like games7.js. */
 'use strict';
-const FEATHER_SVG=(w)=>`<g><image href="art/friends/feather.webp" x="${-w*0.28}" y="${-w}" width="${w*0.56}" height="${w}" preserveAspectRatio="xMidYMax meet"/></g>`;
+const FEATHER_SVG=(w,c)=>`<g><image href="art/friends/feather${c?'-'+c:''}.webp" x="${-w*0.28}" y="${-w}" width="${w*0.56}" height="${w}" preserveAspectRatio="xMidYMax meet"/></g>`;
 const SVGNS='http://www.w3.org/2000/svg';
 function sceneG(id,html){const sc=$('#scene');let g=sc.querySelector('#'+id);if(g)g.remove();g=document.createElementNS(SVGNS,'g');g.id=id;g.innerHTML=html;sc.appendChild(g);return g}
 function leaves(n){const cols=['#9be07a','#ffd54f','#ff8a65','#6cc785'];
@@ -61,7 +61,7 @@ async function actSqBow(){
 async function actSqOut(){const g=$('#squirrel');if(!g)return;const b=g.querySelector('.sqb');
  b.animate([{transform:'translateY(0) scale(1)',opacity:1},{transform:'translateY(-30px) scale(1)',opacity:1,offset:.3},{transform:'translateY(30px) scale(.2)',opacity:0}],{duration:700,fill:'forwards'}).onfinish=()=>g.remove()}
 function actHeadFeather(){const a=$('#aara');let h=a.querySelector('#hfeather');if(h)h.remove();
- h=document.createElementNS(SVGNS,'g');h.id='hfeather';h.innerHTML=`<g transform="translate(132 86) rotate(30) scale(.8)">${FEATHER_SVG(64)}</g>`;a.appendChild(h);
+ h=document.createElementNS(SVGNS,'g');h.id='hfeather';h.innerHTML=`<g transform="translate(132 86) rotate(30) scale(.8)">${FEATHER_SVG(64,'orange')}</g>`;a.appendChild(h);
  h.animate([{opacity:0,transform:'translateY(-30px)'},{opacity:1,transform:'translateY(0)'}],{duration:500,easing:'ease-out'});
  h.animate([{transform:'rotate(0deg)'},{transform:'rotate(4deg)'},{transform:'rotate(-3deg)'},{transform:'rotate(0deg)'}],{duration:1400,delay:500,iterations:3});
  h.style.transformBox='fill-box';h.style.transformOrigin='50% 100%'}
@@ -77,7 +77,7 @@ async function actHeadToPip(){const a=$('#aara'),h=a&&a.querySelector('#hfeather
  const hb=h.getBoundingClientRect(),m=$('#mayil').getBoundingClientRect(),sc=$('#scene').getBoundingClientRect(),k=1600/sc.width;
  const x0=(hb.left+hb.width/2-sc.left)*k,y0=(hb.top+hb.height/2-sc.top)*k,x1=(m.left+m.width*.5-sc.left)*k,y1=(m.top+m.height*.3-sc.top)*k;
  h.remove();
- const fg=sceneG('hfly',`<g class="hf" transform="translate(0 0)"><g transform="scale(1.8)">${FEATHER_SVG(58)}</g></g>`);
+ const fg=sceneG('hfly',`<g class="hf" transform="translate(0 0)"><g transform="scale(1.8)">${FEATHER_SVG(58,'orange')}</g></g>`);
  const g=fg.firstChild;
  await new Promise(r=>{g.animate([{transform:`translate(${x0}px,${y0}px) rotate(30deg)`},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-90}px) rotate(-20deg)`,offset:.5},{transform:`translate(${x1}px,${y1}px) rotate(10deg)`}],{duration:1300,easing:'ease-in-out',fill:'forwards'}).onfinish=r});
  sfx('pop');fg.remove();if(typeof setFPose==='function')setFPose('cheer')}

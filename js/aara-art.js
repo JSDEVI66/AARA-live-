@@ -35,7 +35,7 @@ function poseTick(){
   return}
  if(a.classList.contains('talk')){
   const line=cap.replace(/^\s*Aara:\s*/,'');
-  if(/^(hi|hello|bye|good to see|thank you)|bye-bye|high five/i.test(line)){setPose(flap%4<2?'wave':'talk');return}
+  if(/^(hi|hello|bye|good to see|thank you)|bye-bye|high five/i.test(line)&&line.length<24){setPose(flap%4<2?'wave':'talk');return}
   if(/look again|count with|let's count|slowly|starts with|is it |it's the|it has |listen carefully|try counting|think about/i.test(line)){setPose(flap%4<2?'explain':'talk');return}
   setPose(flap%2&&Math.random()<.8?'talk':'neutral');return}
  if(st.classList.contains('listen')){setPose('think');return}

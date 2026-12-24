@@ -148,11 +148,19 @@ async function play(){
  $('#micmode').textContent=ears==='native'?(local?'Mic: on-device':'Mic: Chrome online'):ears==='dict'?'Mic: dictation (tap the mic button)':(S.consent==='tap'?'Mic: off (taps only)':'Mic: not available here (taps only)');
  try{
   ROUTE={};
-  for(const node of makeRun()){
-   if(node.route){const [rk,rv]=node.route.split(':');if(ROUTE[rk]!==rv)continue}
-   $$('#scene .sc').forEach(g=>g.setAttribute('opacity',g.id===node.scene?1:0));
-   $('#board').innerHTML=boardFor(node);$('#board').className=node.pos||(node.board==='fcol'?'atbush':node.board==='f10'?'onpond':'');
-   await runSteps(node.steps,node);
+  const RL=makeRun();let ni=0;window.__jump=null;
+  for(;;){
+   try{
+    for(;ni<RL.length;ni++){const node=RL[ni];
+     if(node.route){const [rk,rv]=node.route.split(':');if(ROUTE[rk]!==rv)continue}
+     $$('#scene .sc').forEach(g=>g.setAttribute('opacity',g.id===node.scene?1:0));
+     $('#board').innerHTML=boardFor(node);$('#board').className=node.pos||(node.board==='fcol'?'atbush':node.board==='f10'?'onpond':'');
+     await runSteps(node.steps,node);
+    }
+    break;
+   }catch(e){
+    if(e==='quit'&&window.__jump!=null){ni=window.__jump;window.__jump=null;quit=false;interrupted=false;paused=false;if(window.seekReset)window.seekReset();continue}
+    throw e}
   }
   finish(true);
  }catch(e){if(e!=='quit')console.error(e);finish(false)}

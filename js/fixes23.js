@@ -14,9 +14,9 @@
 
  /* ---- watch cut: count first, cards after ---- */
  let counted=false;
- A.countfirst=async function(){if(!self.__watch||!isPip())return;counted=false;
+ A.countfirst=async function(){if(!isPip())return;counted=false;self.__cf=1;
   await say('a',"How many feathers can we see? Let's count them together!");
-  if(typeof A.countalong==='function')await A.countalong();counted=true};
+  if(typeof A.countalong==='function')await A.countalong();self.__cf=0;counted=true};
  {const ca=A.countalong;if(ca)A.countalong=async function(){if(counted){counted=false;return}return ca.apply(this,arguments)}}
 
  /* ---- glide: shrink onto the feather, push in; grow back at the far bank ---- */
@@ -46,10 +46,32 @@
   const tailon=A.tailon;
   A.tailon=async function(){const r=tailon&&await tailon.apply(this,arguments);if(isPip()){const d=mk(10);[...d.children].forEach((im,i)=>im.animate([{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'scale(1.2)',offset:.6},{opacity:1,transform:'scale(1)'}],{duration:380,delay:i*110,fill:'forwards'}))}return r};
   const gp=A.giftpip;
-  A.giftpip=async function(){const r=gp&&await gp.apply(this,arguments);const d=Q('#tally23');if(d&&isPip()){const im=document.createElement('img');im.src='art/friends/feather-blue.webp';im.alt='';im.style.cssText='height:min(9vh,6vw);opacity:0';d.appendChild(im);im.animate([{opacity:0,transform:'scale(.2) rotate(-40deg)'},{opacity:1,transform:'scale(1.5) rotate(10deg)',offset:.6},{opacity:1,transform:'scale(1)'}],{duration:700,fill:'forwards'});if(typeof sfx==='function')sfx('chime')}return r};
+  A.giftpip=async function(){const r=gp&&await gp.apply(this,arguments);const d=Q('#tally23');if(d&&isPip()){const im=document.createElement('img');im.src='art/friends/feather-orange.webp';im.alt='';im.style.cssText='height:min(9vh,6vw);opacity:0';d.appendChild(im);im.animate([{opacity:0,transform:'scale(.2) rotate(-40deg)'},{opacity:1,transform:'scale(1.5) rotate(10deg)',offset:.6},{opacity:1,transform:'scale(1)'}],{duration:700,fill:'forwards'});if(typeof sfx==='function')sfx('chime')}return r};
   const rm=()=>{const d=Q('#tally23');if(d)d.remove()};
   const rs=window.sing;if(typeof rs==='function'){window.sing=async function(){rm();return rs.apply(this,arguments)}}
   setInterval(()=>{if(Q('#tally23')&&!(Q('#stage')&&Q('#stage').classList.contains('on')))rm()},1000);
  }
  Object.assign(STAGE_ACTS,A);
 })();
+
+/* ---- Pip only: tap the progress bar to jump to that part of the story (go back and play again, or skip ahead) ---- */
+(function(){
+ const Qs=s=>document.querySelector(s);
+ window.seekReset=function(){try{
+  if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}
+  const A=STAGE_ACTS;if(A.backoff)try{A.backoff()}catch(e){}
+  ['#glider22','#tally23','#gatepond','#mixfeather','#pf'].forEach(s=>{const e=Qs(s);if(e&&s!=='#pf'&&s!=='#mixfeather')e.remove()});
+  const ch=Qs('#choices');if(ch)ch.innerHTML='';
+  const sc=Qs('#scene');if(sc)sc.style.scale='';
+  document.body.classList.remove('pondon22');
+  [Qs('#aara'),Qs('#mayil')].forEach(e=>{if(e){e.style.translate='';e.style.scale='';e.style.opacity='';e.classList.remove('out')}});
+ }catch(e){}};
+ document.addEventListener('click',ev=>{
+  const b=ev.target.closest&&ev.target.closest('#prog');if(!b||!isPip()||typeof RUNLIST==='undefined'||!RUNLIST.length)return;
+  const r=b.getBoundingClientRect(),f=Math.max(0,Math.min(.999,(ev.clientX-r.left)/r.width));
+  window.__jump=Math.floor(f*RUNLIST.length);
+  window.speechSynthesis&&speechSynthesis.cancel();
+  quit=true;curEnd&&curEnd({kind:'silence'});paused=false;resumeR&&resumeR();
+ },true);
+})();
+setInterval(()=>{try{document.body.classList.toggle('pipseek',isPip()&&!!document.querySelector('#stage.on,#stage.active,#stage[style*="block"]')||isPip()&&typeof RUNLIST!=='undefined'&&RUNLIST.length>0)}catch(e){}},500);
