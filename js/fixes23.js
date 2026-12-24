@@ -1,0 +1,55 @@
+/* Pip v33 fixes (Dec 24):
+   - countfirst: in the watch cut Aara counts the tree feathers first, then the number cards show
+   - PIC.pf1..pf12: answer cards with a big numeral and that many small feathers (Pip tree count only)
+   - glide: the friends shrink onto the feather glider, the camera pushes in; at the far bank they grow back big
+   - tally: a row of feathers above Pip shows ten, then eleven, when the bonus feather joins */
+'use strict';
+(()=>{const Q=s=>document.querySelector(s),slp=ms=>new Promise(r=>setTimeout(r,ms));
+ const isPip=()=>typeof EPD!=='undefined'&&EPD&&/ep01/i.test(String(EPD.id||''));
+ const A=(typeof STAGE_ACTS!=='undefined')?STAGE_ACTS:{};
+
+ /* ---- number cards: big numeral + that many feathers ---- */
+ try{for(let n=1;n<=12;n++){const row=Array.from({length:n},()=>`<img src="art/friends/feather-green.webp" alt="" style="width:${Math.min(19,(88/n+1.6)).toFixed(1)}cqw;height:auto;margin:0 -1cqw;transform:rotate(${(Math.random()*16-8)|0}deg)">`).join('');
+  PIC['pf'+n]=`<div class="pfcard" style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqh"><b style="font:800 44cqh/1 'Baloo 2',Quicksand,sans-serif;color:#1b1450">${n}</b><div style="display:flex;flex-wrap:wrap;justify-content:center;width:92%">${row}</div></div>`}}catch(e){}
+
+ /* ---- watch cut: count first, cards after ---- */
+ let counted=false;
+ A.countfirst=async function(){if(!self.__watch||!isPip())return;counted=false;
+  await say('a',"How many feathers can we see? Let's count them together!");
+  if(typeof A.countalong==='function')await A.countalong();counted=true};
+ {const ca=A.countalong;if(ca)A.countalong=async function(){if(counted){counted=false;return}return ca.apply(this,arguments)}}
+
+ /* ---- glide: shrink onto the feather, push in; grow back at the far bank ---- */
+ {const go=A.glideon,gf=A.glideoff;
+  A.glideon=async function(){const a=Q('#aara'),m=Q('#mayil'),st=Q('#stage');if(!a||!m||!st||!go)return go&&go.apply(this,arguments);
+   const s=st.getBoundingClientRect(),tx=s.left+s.width*.5,ty=s.top+s.height*.4;
+   [a,m].forEach(e=>{const r=e.getBoundingClientRect();e.animate([{translate:'0 0',scale:'1',opacity:1},{translate:`${tx-(r.left+r.width/2)}px ${ty-(r.top+r.height/2)}px`,scale:'.18',opacity:.15}],{duration:700,easing:'ease-in',fill:'forwards'})});
+   await slp(720);const p=go.apply(this,arguments);[a,m].forEach(e=>e.getAnimations().forEach(x=>x.cancel()));
+   const sc=Q('#scene');if(sc){sc.style.transition='scale 1.4s ease';sc.style.transformOrigin='55% 40%';sc.style.scale='1.14'}
+   return p};
+  A.glideoff=async function(){const gd=Q('#glider22'),a0=Q('#aara'),m0=Q('#mayil');if(!gd||!gf||!a0||!m0)return gf&&gf.apply(this,arguments);
+   const g={d:gd,a:a0,m:m0};gd.getAnimations().forEach(x=>{if(x.effect&&x.effect.getKeyframes&&x.iterations===Infinity)x.cancel()});const sc=Q('#scene');if(sc){sc.style.transition='scale .9s ease';sc.style.scale=''}
+   const gr=g.d.getBoundingClientRect(),gx=gr.left+gr.width/2,gy=gr.top+gr.height/2;
+   g.d.animate([{opacity:1},{opacity:0}],{duration:900,fill:'forwards'});
+   A.placeback();const zb=A.zoomback();
+   [g.a,g.m].forEach(e=>{e.style.visibility='';const t=e.style.translate||'0px 0px',sc2=e.style.scale||'1',r=e.getBoundingClientRect(),
+     o=t.split(/\s+/).map(parseFloat),dx=gx-(r.left+r.width/2),dy=gy-(r.top+r.height/2);
+    e.animate([{translate:`${(o[0]||0)+dx}px ${(o[1]||0)+dy}px`,scale:'.15',opacity:0},{translate:t,scale:sc2,opacity:1}],{duration:950,easing:'ease-out'})});
+   await zb;await slp(150);g.d.remove();if(sc){sc.style.transition='';sc.style.transformOrigin=''}};
+  A.glideon&&(A.glideon.__v33=1);
+ }
+
+ /* ---- feather tally: ten, then eleven ---- */
+ {const mk=n=>{let d=Q('#tally23');if(d)d.remove();d=document.createElement('div');d.id='tally23';
+   d.style.cssText='position:absolute;left:50%;top:3%;transform:translateX(-50%);z-index:5;display:flex;gap:.6%;align-items:flex-end;pointer-events:none;padding:.5% 1.4%;background:rgba(255,250,240,.86);border:3px solid #e8c77a;border-radius:1em';
+   d.innerHTML=Array.from({length:n},()=>`<img src="art/friends/feather-green.webp" alt="" style="height:min(9vh,6vw);opacity:0">`).join('');Q('#stage').appendChild(d);return d};
+  const tailon=A.tailon;
+  A.tailon=async function(){const r=tailon&&await tailon.apply(this,arguments);if(isPip()){const d=mk(10);[...d.children].forEach((im,i)=>im.animate([{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'scale(1.2)',offset:.6},{opacity:1,transform:'scale(1)'}],{duration:380,delay:i*110,fill:'forwards'}))}return r};
+  const gp=A.giftpip;
+  A.giftpip=async function(){const r=gp&&await gp.apply(this,arguments);const d=Q('#tally23');if(d&&isPip()){const im=document.createElement('img');im.src='art/friends/feather-blue.webp';im.alt='';im.style.cssText='height:min(9vh,6vw);opacity:0';d.appendChild(im);im.animate([{opacity:0,transform:'scale(.2) rotate(-40deg)'},{opacity:1,transform:'scale(1.5) rotate(10deg)',offset:.6},{opacity:1,transform:'scale(1)'}],{duration:700,fill:'forwards'});if(typeof sfx==='function')sfx('chime')}return r};
+  const rm=()=>{const d=Q('#tally23');if(d)d.remove()};
+  const rs=window.sing;if(typeof rs==='function'){window.sing=async function(){rm();return rs.apply(this,arguments)}}
+  setInterval(()=>{if(Q('#tally23')&&!(Q('#stage')&&Q('#stage').classList.contains('on')))rm()},1000);
+ }
+ Object.assign(STAGE_ACTS,A);
+})();

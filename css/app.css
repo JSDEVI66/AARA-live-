@@ -537,7 +537,6 @@ body.meadow22 #scene{filter:blur(.5px) saturate(.96)}
 body.pondon22 #move{top:60%!important;font-size:clamp(36px,6vw,84px)!important}
 #stage:has(#pond[opacity="1"]) #aara:not(.out){left:27%!important}
 #stage:has(#pond[opacity="1"]) #mayil:not(.out){right:27%!important}
-#stage.atback22 #pf{display:none!important}
 #board.onpond{top:52.5%!important;height:8%!important;width:56%!important}
 #mayil.tframes #tail,#mayil.tframes #hfeather,#aara.tframes #hfeather{display:none!important}
 #board.intree svg{height:100%!important;width:auto!important}
@@ -578,3 +577,8 @@ body:has(#board.onmix):has(#choices button) #cap{visibility:hidden!important}
 .zsb:disabled{cursor:default}
 .zspop{position:absolute;transform:translate(-50%,-50%);width:min(14vh,12vw);height:min(14vh,12vw);border-radius:50%;background:#fff;border:6px solid #ffa53c;color:#e0861e;font-size:min(9vh,8vw);font-weight:800;display:flex;align-items:center;justify-content:center;animation:zspopin .5s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes zspopin{from{transform:translate(-50%,-50%) scale(0)}to{transform:translate(-50%,-50%) scale(1)}}
+
+/* v33 (Dec 24) */
+#choices button:has(.pfcard){container-type:size}
+#stage:has(#choices img[src*="feather-white"]) #cap{visibility:hidden!important}
+body.meadow22.pondon22 #stage:not(.atback22) #aara,body.meadow22.pondon22 #stage:not(.atback22) #mayil{translate:0 -8vh}

@@ -29,13 +29,18 @@ A.patchoff=async function(){const d=document.getElementById('patch21');if(!d)ret
 /* ---------- paint: the white feather turns the mixed colour ---------- */
 A.paintfeather=async function(){const f=document.getElementById('mixfeather');if(!f||typeof V==='undefined')return;
  sfx('whoosh');const c=V.mix[2];f.animate([{transform:'rotate(-6deg)'},{transform:'rotate(6deg)'},{transform:'rotate(-4deg)'},{transform:'rotate(0)'}],{duration:900});
- await slp(500);f.src=`art/friends/feather-${c}.webp`;sfx('chime');await slp(500)};
+ await slp(500);const row=f.parentElement,q=row&&row.lastElementChild;
+ if(q&&q!==f){const g=document.createElement('img');g.src=`art/friends/feather-${c}.webp`;g.alt='';g.style.cssText='height:100%;display:block';q.replaceWith(g);f.removeAttribute('id');g.id='mixfeather';
+  f.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'});g.animate([{transform:'scale(.2)',opacity:0},{transform:'scale(1.25)',opacity:1,offset:.6},{transform:'scale(1)',opacity:1}],{duration:700,easing:'ease-out'})}
+ else f.src=`art/friends/feather-${c}.webp`;
+ sfx('chime');await slp(600)};
 /* ---------- gate: plate fades with a click, doors swing open ---------- */
 A.gateopen=async function(){const b=document.getElementById('gatebox'),p=document.getElementById('plate');if(!b)return;
  sfx('pop');try{STAGE_ACTS.fpath&&STAGE_ACTS.fpath()}catch(e){}if(p)p.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'});await slp(600);
  const full=b.querySelector('.gfull');const mkH=(c,cp,o)=>{const i=document.createElement('img');i.src='art/props/gate.webp';i.alt='';i.className=c;i.style.cssText='position:absolute;inset:0;width:100%;height:100%;clip-path:'+cp+(o?';transform-origin:'+o:'');b.insertBefore(i,b.firstChild);return i};
  mkH('gpost gpl','inset(0 78% 0 0)');mkH('gpost gpr','inset(0 0 0 78%)');
  const l=mkH('gdoor gl','inset(0 50% 0 22%)','22% 50%'),r=mkH('gdoor gr','inset(0 22% 0 50%)','78% 50%');if(full)full.remove();
+ {const gd=document.createElement('img');gd.src='art/scene/garden-v2.webp';gd.alt='';gd.id='gatepond';gd.style.cssText='position:absolute;left:22.5%;width:55%;top:9%;bottom:3%;height:88%;object-fit:cover;object-position:50% 48%;border-radius:45% 45% 0 0 / 14% 14% 0 0;opacity:0';b.insertBefore(gd,b.firstChild);gd.animate([{opacity:0},{opacity:1}],{duration:900,delay:200,fill:'forwards'})}
  sfx('whoosh');l.animate([{transform:'rotateY(0)'},{transform:'rotateY(60deg)'}],{duration:1100,easing:'ease-in-out',fill:'forwards'});
  r.animate([{transform:'rotateY(0)'},{transform:'rotateY(-60deg)'}],{duration:1100,easing:'ease-in-out',fill:'forwards'});await slp(1300);
  await slp(300)};

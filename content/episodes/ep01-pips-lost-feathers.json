@@ -11,16 +11,6 @@
    "scene": "tree",
    "steps": [
     [
-     "sfx",
-     "whoosh"
-    ],
-    [
-     "a",
-     [
-      "Hi, {name*}! I am Aara. Nice to meet you! Today we are going to play Pip and the Missing Feathers! Let's help Pip, the peacock."
-     ]
-    ],
-    [
      "aout"
     ],
     [
@@ -33,12 +23,6 @@
     [
      "act",
      "sneezea"
-    ],
-    [
-     "m",
-     [
-      "Ah... ah... Achoo!"
-     ]
     ],
     [
      "sfx",
@@ -55,14 +39,12 @@
     [
      "m",
      [
-      "Excuse me!"
+      "Achoo! Oh no, my feathers!"
      ]
     ],
     [
-     "m",
-     [
-      "Oh no! My sneeze blew away all my feathers!"
-     ]
+     "sfx",
+     "whoosh"
     ],
     [
      "ain"
@@ -70,22 +52,28 @@
     [
      "a",
      [
-      "Bless you, Pip!"
-     ]
-    ],
-    [
-     "act",
-     "pause"
-    ],
-    [
-     "a",
-     [
-      "See my halo? It glows when you play!"
+      "Hi, {name*}! I am Aara. See my halo sparkle?"
      ]
     ],
     [
      "act",
      "halo"
+    ],
+    [
+     "a",
+     [
+      "It sparkles every time you answer!"
+     ]
+    ],
+    [
+     "act",
+     "halo"
+    ],
+    [
+     "a",
+     [
+      "Pip lost ten feathers. Will you help us find them?"
+     ]
     ]
    ]
   },
@@ -269,6 +257,10 @@
      ]
     ],
     [
+     "act",
+     "countfirst"
+    ],
+    [
      "ask",
      {
       "prompt": [
@@ -327,7 +319,7 @@
       ],
       "tries": 2,
       "watch": [
-       "How many feathers can we see? Let's count them together!"
+       "What number did we count? Say it with me!"
       ]
      }
     ]
@@ -678,6 +670,10 @@
    "scene": "tree",
    "steps": [
     [
+     "m",
+     "I see the garden gate! The rest of my feathers must be on the other side!"
+    ],
+    [
      "sfx",
      "whoosh"
     ],
@@ -697,9 +693,7 @@
     ],
     [
      "m",
-     [
-      "It worked! I see the garden gate! The rest of my feathers must be on the other side!"
-     ]
+     "It worked!"
     ]
    ]
   },
@@ -833,7 +827,7 @@
           "Glide!",
           "Arms out wide like wings",
           6,
-          "A feather glider! Hold tight! Arms out wide... we're flying! Wohoo!"
+          "A feather glider! Hold tight! We're flying! Wohoo!"
          ],
          [
           "act",
@@ -896,6 +890,10 @@
     [
      "m",
      "Before we get the rest, let's play my favorite game. Freeze dance! Move, and when Aara says freeze, be a statue!"
+    ],
+    [
+     "dance",
+     4
     ],
     [
      "a",
@@ -1030,7 +1028,7 @@
     [
      "sing",
      {
-      "audio": "audio/song/pip-turns-around.mp3",
+      "audio": "audio/song/pip-chant.mp3",
       "lines": [
        "Feathers blue and feathers green,",
        "the brightest tail you've ever seen!",

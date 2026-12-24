@@ -79,7 +79,7 @@ function makeRun(){
   fw,Fw:cap(fw),fLet,fOpts:optsTxt(fOpts)};
  const run=JSON.parse(JSON.stringify(EPD.nodes).replace(/\{(\w+)\}/g,(m,k)=>k in V.tok?String(V.tok[k]).replace(/"/g,''):m));
  for(const node of run){for(const s of node.steps){if(s[0]!=='ask')continue;const q=s[1],kd=node.kind||node.id;
-  if(kd==='count5')numQ(q,n,nOpts,'n');
+  if(kd==='count5')numQ(q,n,nOpts,(typeof EPD!=="undefined"&&EPD&&/ep01/.test(String(EPD.id||"")))?"pf":"n");
   if(kd==='after')numQ(q,aftA+1,aOpts,'d');
   if(kd==='add')numQ(q,sum,addOpts,'d');
   if(kd==='sides')numQ(q,sideN,sideOpts,'d');

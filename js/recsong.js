@@ -11,7 +11,7 @@
  {const pm0=$('#mayil');if(pm0)pm0.classList.add('sway22')}
  for(let i=0;i<n;i++){
   if(i===2){const pm=$('#mayil');if(pm){pm.classList.add('spin');if(STAGE_ACTS.spinon)STAGE_ACTS.spinon('pip')}}
-  {const pm=$('#mayil');if(pm)pm.classList.add('talk')}m.style.display='block';m.innerHTML=`${esc(SK.name)} sings!`;{const c=$('#cap');if(c)c.textContent='♪ '+o.lines[i]+' ♪'}await sleep(half);
+  {const pm=$('#mayil');if(pm)pm.classList.add('talk')}m.style.display='block';m.innerHTML=`${esc(SK.name)} sings!`;{const c=$('#cap');if(c)c.textContent='♪\u00a0'+o.lines[i].replace(/ (\S+)$/,'\u00a0$1')+'\u00a0♪'}await sleep(half);
   {const pm=$('#mayil');if(pm){pm.classList.remove('talk');if(typeof setFPose==='function')setFPose('neutral')}}m.innerHTML=`Your turn!`;$('#aara').classList.add('moving');await sleep(half);$('#aara').classList.remove('moving');
  }
  {const pm=$('#mayil');if(pm){pm.classList.remove('sway22');pm.classList.remove('talk');pm.classList.remove('spin');if(STAGE_ACTS.spinoff)STAGE_ACTS.spinoff()}}{const c=$('#cap');if(c)c.textContent=''}
