@@ -3,7 +3,7 @@
 const BGI=n=>`<image href="art/nt/bg-${n}.webp" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>`;
 const board=()=>document.getElementById('board');
 const rm=id=>{const g=document.getElementById(id);if(g)g.remove()};
-async function scn(n,hideBoard=true){const b=board();if(b&&hideBoard)b.style.opacity='0';document.body.classList.add('ntscn');
+async function scn(n,hideBoard=true){rm('wsigng');const b=board();if(b&&hideBoard)b.style.opacity='0';document.body.classList.add('ntscn');
  const old=document.getElementById('bgg');if(old)old.id='bggold';
  const g=inScene('tree','bgg',BGI(n));if(g){const a=g.animate([{opacity:0},{opacity:1}],{duration:1,fill:'backwards'});if(old)a.finished.then(()=>old.remove(),()=>old.remove())}}
 async function scnOff(){rm('dancers');rm('bgg');rm('bggold');const b=board();if(b)b.style.opacity='';document.body.classList.remove('ntscn')}
@@ -11,7 +11,7 @@ const oldAct={};['boardl','boardm','boardr','boardu'].forEach(k=>oldAct[k]=STAGE
 const bx=(k,v)=>async()=>{if(document.body.classList.contains('ntbig')){const b=board();if(b){b.style.opacity='';b.style.setProperty('--bx',v)}}else return oldAct[k]&&oldAct[k]()};
 async function A_big(){document.body.classList.add('ntbig')}
 async function A_boardon(){const b=board();if(b)b.style.opacity=''}
-async function A_boardrr(){const b=board();if(b){b.style.opacity='';b.style.setProperty('--bx','40% 0')}}
+async function A_boardrr(){const b=board();if(b){b.style.opacity='';b.style.setProperty('--bx','47% 0')}}
 /* bench scenes */
 const A_twosit=async()=>{await scn('btwo');sfx('pop')};
 const A_pops=async()=>{await scn('bpops',false);sfx('pop')};
@@ -36,7 +36,7 @@ async function A_xcarbg(){inScene('tree','carsg','');const h=document.getElement
  if(h){sfx('beep');const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=`<image href="art/nt/car-red.webp" x="0" y="372" width="470" height="245"/>`;h.appendChild(g);
   g.animate([{transform:'translateX(-520px)'},{transform:'translateX(1700px)'}],{duration:6500,easing:'linear',fill:'both'}).finished.then(()=>g.remove(),()=>g.remove())}}
 /* van: comes in from the RIGHT and stops clear of Aara and the group */
-async function A_vanin(){const g=inScene('tree','vang',`<g id="vanbody">${NTI('van-eight',1100,545,500,276)}</g>`);if(g){const v=g.querySelector('#vanbody');v.animate([{transform:'translateX(900px)'},{transform:'translateX(0)'}],{duration:2000,easing:'ease-out',fill:'both'})}sfx('pop')}
+async function A_vanin(){rm('wsigng');const g=inScene('tree','vang',`<g id="vanbody">${NTI('van-eight',1100,545,500,276)}</g>`);if(g){const v=g.querySelector('#vanbody');v.animate([{transform:'translateX(900px)'},{transform:'translateX(0)'}],{duration:2000,easing:'ease-out',fill:'both'})}sfx('pop')}
 /* van interior pictures on the park, zoom on the knee for wipe and bandage */
 const VX=170,VY=150,VW=1260,VH=688;
 function vanPic(n){return `<image href="art/nt/${n}.webp" x="${VX}" y="${VY}" width="${VW}" height="${VH}"/>`}

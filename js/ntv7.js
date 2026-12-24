@@ -2,7 +2,7 @@
 (()=>{
 const BG=n=>`<image href="art/nt/bg-${n}.webp" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>`;
 async function actBg(n){const _w=document.getElementById('wsigng');if(_w&&n!=='xw1')_w.remove();const old=document.getElementById('bgg');if(old)old.id='bggold';const g=inScene('tree','bgg',BG(n));if(g){const a=g.animate([{opacity:0},{opacity:1}],{duration:450,fill:'backwards'});if(old)a.finished.then(()=>old.remove(),()=>old.remove())}}
-async function actBgOff(){['bgg','bggold'].forEach(i=>{const g=document.getElementById(i);if(g)g.remove()})}
+async function actBgOff(){const _w=document.getElementById('wsigng');if(_w)_w.remove();['bgg','bggold'].forEach(i=>{const g=document.getElementById(i);if(g)g.remove()})}
 async function actZoomIn(){const g=document.getElementById('bgg');if(!g)return;g.style.transformOrigin='50% 60%';
  const a=g.animate([{transform:'scale(1)'},{transform:'scale(2.6)'}],{duration:2600,easing:'ease-in',fill:'forwards'});await a.finished;await actBg('entr')}
 async function actXCar(){inScene('tree','carsg','');const h=document.getElementById('carsg');if(!h)return;sfx('beep');
