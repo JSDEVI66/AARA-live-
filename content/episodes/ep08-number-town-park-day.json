@@ -609,7 +609,7 @@
     ],
     [
      "act",
-     "xcarshot"
+     "xcarbg"
     ],
     [
      "choose",
@@ -1341,7 +1341,7 @@
     ],
     [
      "a",
-     "Everyone sits on the bench under the big tree and eats ice pops."
+     "The kids sit on the bench and eat ice pops."
     ],
     [
      "n",
@@ -1477,6 +1477,10 @@
    ],
    "steps": [
     [
+     "act",
+     "boardn"
+    ],
+    [
      "n",
      4,
      "Two tripped and scraped his knee. But Eight brought the medical van."
@@ -1506,6 +1510,10 @@
     3
    ],
    "steps": [
+    [
+     "act",
+     "boardn"
+    ],
     [
      "n",
      13,
@@ -1543,10 +1551,6 @@
     ],
     [
      "a",
-     "See you in the next story!"
-    ],
-    [
-     "a",
      "Parents, practice looking left, right, left at your door!"
     ],
     [
@@ -1559,6 +1563,10 @@
      "Give the screen a high five",
      3,
      "Bye-bye! High five!"
+    ],
+    [
+     "a",
+     "See you in the next story!"
     ]
    ],
    "showh": 62

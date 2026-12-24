@@ -413,3 +413,7 @@ body.ntbig #board{left:58%;top:20%;height:63%;translate:var(--bx,0 0)!important}
 body.ntscn #ntspk{display:none!important}
 body.ntbig #board{left:60%;height:63%!important}
 body.ntbig #board>div{height:84%!important}
+body.ntbig #board>div:has(.ntc:nth-child(4)){height:64%!important}
+body.ntvan #board>div{height:66%!important}
+#stage:has(#move[style*="block"]) body.ntbig #board,body.ntbig #stage:has(#move[style*="block"]) #board:has(.ntc){transform:translateX(-50%)!important}
+body.ntvan #board>div{width:46%!important}

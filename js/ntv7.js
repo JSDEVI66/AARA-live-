@@ -1,7 +1,7 @@
 /* Number Town v7: town opening, scene backgrounds, crosswalk with one red car, Two run/walk/bandage poses, van interior, Uncle Four on the phone */
 (()=>{
 const BG=n=>`<image href="art/nt/bg-${n}.webp" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>`;
-async function actBg(n){const _w=document.getElementById('wsigng');if(_w)_w.remove();const old=document.getElementById('bgg');if(old)old.id='bggold';const g=inScene('tree','bgg',BG(n));if(g){const a=g.animate([{opacity:0},{opacity:1}],{duration:450,fill:'backwards'});if(old)a.finished.then(()=>old.remove(),()=>old.remove())}}
+async function actBg(n){const _w=document.getElementById('wsigng');if(_w&&n!=='xw1')_w.remove();const old=document.getElementById('bgg');if(old)old.id='bggold';const g=inScene('tree','bgg',BG(n));if(g){const a=g.animate([{opacity:0},{opacity:1}],{duration:450,fill:'backwards'});if(old)a.finished.then(()=>old.remove(),()=>old.remove())}}
 async function actBgOff(){['bgg','bggold'].forEach(i=>{const g=document.getElementById(i);if(g)g.remove()})}
 async function actZoomIn(){const g=document.getElementById('bgg');if(!g)return;g.style.transformOrigin='50% 60%';
  const a=g.animate([{transform:'scale(1)'},{transform:'scale(2.6)'}],{duration:2600,easing:'ease-in',fill:'forwards'});await a.finished;await actBg('entr')}
@@ -14,7 +14,7 @@ async function actXCarShot(){const b=document.getElementById('board'),m=document
  if(h){sfx('beep');const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=`<image href="art/nt/car-red.webp" x="0" y="372" width="470" height="245"/>`;h.appendChild(g);
   const a=g.animate([{transform:'translateX(-520px)'},{transform:'translateX(1700px)'}],{duration:2800,easing:'linear',fill:'both'});await a.finished.catch(()=>{});g.remove()}
  [b,m,pb].forEach(e=>{if(e)e.style.opacity=''});if(pb)pb.style.visibility='';await sleep(400);[b,m,pb].forEach(e=>{if(e)e.style.transition=''})}
-async function actWalkSign(){inScene('tree','wsigng','<g><rect x="1172" y="236" width="85" height="98" rx="10" fill="#0b130d"/><g fill="#38ff7a" stroke="#38ff7a" stroke-linecap="round" stroke-linejoin="round"><circle cx="1215" cy="262" r="8" stroke="none"/><path d="M1215 272 L1213 302 M1213 302 L1201 324 M1213 302 L1225 324 M1215 280 L1198 296 M1215 280 L1231 292" stroke-width="7" fill="none"/></g></g>');sfx('ding')}
+async function actWalkSign(){inScene('tree','wsigng','<g><rect x="1172" y="236" width="85" height="98" rx="10" fill="#0b130d"/><g fill="#f2f2f2" stroke="#f2f2f2" stroke-linecap="round" stroke-linejoin="round"><circle cx="1215" cy="262" r="8" stroke="none"/><path d="M1215 272 L1213 302 M1213 302 L1201 324 M1213 302 L1225 324 M1215 280 L1198 296 M1215 280 L1231 292" stroke-width="7" fill="none"/></g></g>');sfx('ding')}
 async function actRun(){NTX[2]='run';ntRepaint();const b=document.getElementById('board');if(b)b.animate([{translate:'-30% 0'},{translate:'0 0'}],{duration:1500,easing:'ease-out'});sfx('whoosh')}
 async function actTwoBand(){NTX[2]='bnd';ntRepaint()}
 async function actUnc4Phone(){NTX[4]='p';ntRepaint();sfx('ding')}
