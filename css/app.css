@@ -595,3 +595,9 @@ body.pondon22:has(#choices button) #cap{opacity:0!important}
 #board.intree{scale:2.2;left:45.5%!important}
 /* v34: if a view change ever shows the edge of the picture, show grass, never the dark page colour */
 body.meadow22 #stage,body.meadow22 #scene{background-color:#7db04d}
+/* v38: after the count, the pond feathers are gone for good; tree count feathers sit among the leaves, spread a little */
+body.pfgone23 #pf{display:none!important}
+#board.intree{left:55%!important;top:19%!important;width:23%!important;gap:5%!important;scale:2.3}
+#board.intree .fl:nth-child(1){translate:0 1.1em}#board.intree .fl:nth-child(2){translate:0 -.5em}#board.intree .fl:nth-child(3){translate:0 .9em}#board.intree .fl:nth-child(4){translate:0 -.7em}#board.intree .fl:nth-child(5){translate:0 .6em}
+
+body:has(#tally23) #board,body:has(#tally23) #pf,body.pfgone23 #board.onpond,body.pfgone23 #pf{display:none!important}
