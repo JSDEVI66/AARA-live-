@@ -42,11 +42,11 @@
 
  /* ---- feather tally: ten, then eleven ---- */
  {const H='min(17vh,10vw)';
-  const item=(i,col,anim)=>{const w=document.createElement('div');w.className='t23';w.style.cssText='position:relative;display:flex;align-items:center;justify-content:center;opacity:0;flex:0 0 auto';
+  const item=(i,col,anim)=>{const w=document.createElement('div');w.className='t23';w.style.cssText='position:relative;display:flex;align-items:center;justify-content:center;opacity:0;flex:0 0 10%';
    w.innerHTML=`<img src="art/friends/feather-${col||'green'}.webp" alt="" style="height:${H};display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))"><b style="position:absolute;top:24%;left:0;right:0;text-align:center;font:800 min(8vh,4.8vw)/1 'Baloo 2',Quicksand,sans-serif;color:#fff;-webkit-text-stroke:min(.7vh,.4vw) #1b1450;paint-order:stroke fill;text-shadow:0 2px 0 #1b1450">${i}</b>`;
    w.animate([{opacity:0,transform:'scale(.2) rotate(-30deg)'},{opacity:1,transform:'scale(1.35)',offset:.6},{opacity:1,transform:'scale(1)'}],{duration:anim||450,fill:'forwards'});return w};
   const mk=()=>{let d=Q('#tally23');if(d)d.remove();d=document.createElement('div');d.id='tally23';
-   d.style.cssText='position:absolute;left:4%;right:4%;top:50%;z-index:5;display:flex;justify-content:space-between;align-items:center;pointer-events:none';Q('#stage').appendChild(d);return d};
+   d.style.cssText='position:absolute;left:5%;right:5%;top:50%;z-index:5;display:flex;justify-content:flex-start;align-items:center;pointer-events:none';Q('#stage').appendChild(d);return d};
   /* the 1-to-10 count: feather i comes in WITH the spoken number i, earlier ones stay; the two real pond feathers ARE 9 and 10 */
   window.__tallyAdd=function(i,to){if(!isPip()||to!==10)return false;let d=Q('#tally23');if(i===1)document.body.classList.remove('pfgone23');if(i===1||!d)d=mk();const col=(i-1===window.__mixIdx&&window.__mixcol)||'green';
    if(i>=9){const pf=Q('#pf');if(pf){const vis=[...pf.children].filter(c=>c.style.display!=='none'&&c.style.visibility!=='hidden');if(vis[0])vis[0].style.visibility='hidden'}}
@@ -100,7 +100,7 @@ setInterval(()=>{try{document.body.classList.toggle('pipseek',isPip()&&!!documen
  const g=document.querySelector('#mayil #tail');if(!g)return;const im=g.querySelectorAll('image')[window.__mixIdx];
  if(im&&window.__mixcol!=='green')im.setAttribute('href','art/friends/feather-'+window.__mixcol+'.webp')}catch(e){}}})();
 /* preview only: small build number so we can tell which copy is open */
-(function(){if(/^(aaralive\.pages\.dev|localhost|127\.0\.0\.1)$/.test(location.hostname))return;const d=document.createElement('div');d.textContent='build v33 · sw 200';d.style.cssText='position:fixed;left:6px;bottom:4px;z-index:99999;font:11px/1 sans-serif;color:#000a;background:#fff9;padding:2px 6px;border-radius:6px;pointer-events:none';document.body.appendChild(d)})();
+(function(){if(/^(aaralive\.pages\.dev|localhost|127\.0\.0\.1)$/.test(location.hostname))return;const d=document.createElement('div');d.textContent='build v33 · sw 201';d.style.cssText='position:fixed;left:6px;bottom:4px;z-index:99999;font:11px/1 sans-serif;color:#000a;background:#fff9;padding:2px 6px;border-radius:6px;pointer-events:none';document.body.appendChild(d)})();
 
 /* music must never stay silent: wake the audio engine before every beat, and let a counted board go away */
 (function(){const b0=beat;beat=function(){try{if(actx&&actx.state!=='running')actx.resume()}catch(e){}return b0.apply(this,arguments)}})();
