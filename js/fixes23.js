@@ -32,8 +32,8 @@
    /* v34: no ghosts, no doubles: glider fades out alone, view changes while the meadow is empty, friends fade in once at their spots */
    gd.animate([{opacity:1},{opacity:0}],{duration:450,fill:'forwards'});await slp(470);
    a0.style.visibility='hidden';m0.style.visibility='hidden';
-   const sc=Q('#scene');if(sc){sc.style.transition='none';sc.style.scale='';sc.style.transformOrigin=''}
-   A.placeback();await A.zoomback();await slp(120);
+   const sc=Q('#scene');if(sc){sc.style.transition='scale .9s ease';sc.style.scale=''}
+   A.placeback();await A.zoomback();await slp(120);if(sc)sc.style.transformOrigin='';
    gd.remove();[a0,m0].forEach(e=>{e.style.visibility='';e.animate([{opacity:0},{opacity:1}],{duration:500,easing:'ease-out'})});
    A._g22=null;if(sc)sc.style.transition='';await slp(560)};
   A.glideon&&(A.glideon.__v33=1);
@@ -88,7 +88,7 @@ setInterval(()=>{try{document.body.classList.toggle('pipseek',isPip()&&!!documen
  const g=document.querySelector('#mayil #tail');if(!g)return;const im=g.querySelectorAll('image')[window.__mixIdx];
  if(im&&window.__mixcol!=='green')im.setAttribute('href','art/friends/feather-'+window.__mixcol+'.webp')}catch(e){}}})();
 /* preview only: small build number so we can tell which copy is open */
-(function(){if(/^(aaralive\.pages\.dev|localhost|127\.0\.0\.1)$/.test(location.hostname))return;const d=document.createElement('div');d.textContent='build v33 · sw 196';d.style.cssText='position:fixed;left:6px;bottom:4px;z-index:99999;font:11px/1 sans-serif;color:#000a;background:#fff9;padding:2px 6px;border-radius:6px;pointer-events:none';document.body.appendChild(d)})();
+(function(){if(/^(aaralive\.pages\.dev|localhost|127\.0\.0\.1)$/.test(location.hostname))return;const d=document.createElement('div');d.textContent='build v33 · sw 197';d.style.cssText='position:fixed;left:6px;bottom:4px;z-index:99999;font:11px/1 sans-serif;color:#000a;background:#fff9;padding:2px 6px;border-radius:6px;pointer-events:none';document.body.appendChild(d)})();
 
 /* music must never stay silent: wake the audio engine before every beat, and let a counted board go away */
 (function(){const b0=beat;beat=function(){try{if(actx&&actx.state!=='running')actx.resume()}catch(e){}return b0.apply(this,arguments)}})();
