@@ -592,4 +592,4 @@ body.pondon22 #choices{bottom:13%!important}
 #stage.atback22 #choices.hi5 button{transform:none!important;animation:none!important}
 /* Dec 25 (not yet recorded): pond choice cards hide the caption (question is spoken + cards are the prompt); bigger tree-count feathers */
 body.pondon22:has(#choices button) #cap{opacity:0!important}
-#board.intree{scale:2.4}
+#board.intree{scale:2.2;left:45.5%!important}

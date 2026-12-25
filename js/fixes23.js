@@ -28,25 +28,30 @@
    const sc=Q('#scene');if(sc){sc.style.transition='scale 1.4s ease';sc.style.transformOrigin='55% 40%';sc.style.scale='1.14'}
    return p};
   A.glideoff=async function(){const gd=Q('#glider22'),a0=Q('#aara'),m0=Q('#mayil');if(!gd||!gf||!a0||!m0)return gf&&gf.apply(this,arguments);
-   const g={d:gd,a:a0,m:m0};gd.getAnimations().forEach(x=>{if(x.effect&&x.effect.getKeyframes&&x.iterations===Infinity)x.cancel()});const sc=Q('#scene');if(sc){sc.style.transition='scale .9s ease';sc.style.scale=''}
-   const gr=g.d.getBoundingClientRect(),gx=gr.left+gr.width/2,gy=gr.top+gr.height/2;
-   g.d.animate([{opacity:1},{opacity:0}],{duration:900,fill:'forwards'});
-   A.placeback();const zb=A.zoomback();
-   [g.a,g.m].forEach(e=>{e.style.visibility='';const t=e.style.translate||'0px 0px',sc2=e.style.scale||'1',r=e.getBoundingClientRect(),
-     o=t.split(/\s+/).map(parseFloat),dx=gx-(r.left+r.width/2),dy=gy-(r.top+r.height/2);
-    e.animate([{translate:`${(o[0]||0)+dx}px ${(o[1]||0)+dy}px`,scale:'.15',opacity:0},{translate:t,scale:sc2,opacity:1}],{duration:950,easing:'ease-out'})});
-   await zb;await slp(150);g.d.remove();if(sc){sc.style.transition='';sc.style.transformOrigin=''}};
+   const g=A._g22;if(g&&g.bob)g.bob.cancel();gd.getAnimations().forEach(x=>{if(x.effect&&x.iterations===Infinity)x.cancel()});
+   /* v34: no ghosts, no doubles: glider fades out alone, view changes while the meadow is empty, friends fade in once at their spots */
+   gd.animate([{opacity:1},{opacity:0}],{duration:450,fill:'forwards'});await slp(470);
+   a0.style.visibility='hidden';m0.style.visibility='hidden';
+   const sc=Q('#scene');if(sc){sc.style.transition='none';sc.style.scale='';sc.style.transformOrigin=''}
+   A.placeback();await A.zoomback();await slp(120);
+   gd.remove();[a0,m0].forEach(e=>{e.style.visibility='';e.animate([{opacity:0},{opacity:1}],{duration:500,easing:'ease-out'})});
+   A._g22=null;if(sc)sc.style.transition='';await slp(560)};
   A.glideon&&(A.glideon.__v33=1);
  }
 
  /* ---- feather tally: ten, then eleven ---- */
- {const mk=n=>{let d=Q('#tally23');if(d)d.remove();d=document.createElement('div');d.id='tally23';
-   d.style.cssText='position:absolute;left:50%;top:3%;transform:translateX(-50%);z-index:5;display:flex;gap:.6%;align-items:flex-end;pointer-events:none;padding:.5% 1.4%;background:rgba(255,250,240,.86);border:3px solid #e8c77a;border-radius:1em';
-   d.innerHTML=Array.from({length:n},(_,i)=>`<img src="art/friends/feather-${(i===window.__mixIdx&&window.__mixcol)||'green'}.webp" alt="" style="height:min(9vh,6vw);opacity:0">`).join('');Q('#stage').appendChild(d);return d};
+ {const H='min(5.6vh,3.7vw)';
+  const item=(i,col,anim)=>{const w=document.createElement('div');w.className='t23';w.style.cssText='position:relative;display:flex;align-items:center;justify-content:center;opacity:0';
+   w.innerHTML=`<img src="art/friends/feather-${col||'green'}.webp" alt="" style="height:${H};display:block"><b style="position:absolute;top:30%;left:0;right:0;text-align:center;font:800 min(2.7vh,1.8vw)/1 'Baloo 2',Quicksand,sans-serif;color:#fff;text-shadow:0 1px 0 #1b1450,0 0 4px #1b1450,1px 0 0 #1b1450,-1px 0 0 #1b1450">${i}</b>`;
+   w.animate([{opacity:0,transform:'scale(.2) rotate(-30deg)'},{opacity:1,transform:'scale(1.35)',offset:.6},{opacity:1,transform:'scale(1)'}],{duration:anim||450,fill:'forwards'});return w};
+  const mk=()=>{let d=Q('#tally23');if(d)d.remove();d=document.createElement('div');d.id='tally23';
+   d.style.cssText='position:absolute;left:50%;top:.8%;transform:translateX(-50%);z-index:5;display:flex;gap:.4%;align-items:center;pointer-events:none;padding:.3% 1.2%;background:rgba(255,250,240,.86);border:3px solid #e8c77a;border-radius:.8em';Q('#stage').appendChild(d);return d};
+  /* the 1-to-10 count: feather i comes in WITH the spoken number i, earlier ones stay */
+  window.__tallyAdd=function(i,to){if(!isPip()||to!==10)return false;let d=Q('#tally23');if(i===1||!d)d=mk();const col=(i-1===window.__mixIdx&&window.__mixcol)||'green';d.appendChild(item(i,col,450));if(typeof sfx==='function')sfx('chime');return true};
   const tailon=A.tailon;
-  A.tailon=async function(){const r=tailon&&await tailon.apply(this,arguments);if(isPip()){const d=mk(10);[...d.children].forEach((im,i)=>im.animate([{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'scale(1.2)',offset:.6},{opacity:1,transform:'scale(1)'}],{duration:380,delay:i*110,fill:'forwards'}))}return r};
+  A.tailon=async function(){const r=tailon&&await tailon.apply(this,arguments);if(isPip()&&!(Q('#tally23')&&Q('#tally23').children.length>=10)){const d=mk();for(let i=1;i<=10;i++){const col=(i-1===window.__mixIdx&&window.__mixcol)||'green';const w=item(i,col,380);w.style.animationDelay=i*110+'ms';d.appendChild(w)}}return r};
   const gp=A.giftpip;
-  A.giftpip=async function(){const r=gp&&await gp.apply(this,arguments);const d=Q('#tally23');if(d&&isPip()){const im=document.createElement('img');im.src='art/friends/feather-'+(window.__mixcol||'green')+'.webp';im.alt='';im.style.cssText='height:min(9vh,6vw);opacity:0';d.appendChild(im);im.animate([{opacity:0,transform:'scale(.2) rotate(-40deg)'},{opacity:1,transform:'scale(1.5) rotate(10deg)',offset:.6},{opacity:1,transform:'scale(1)'}],{duration:700,fill:'forwards'});if(typeof sfx==='function')sfx('chime')}return r};
+  A.giftpip=async function(){const r=gp&&await gp.apply(this,arguments);const d=Q('#tally23');if(d&&isPip()){d.appendChild(item(11,window.__mixcol||'green',700));if(typeof sfx==='function')sfx('chime')}return r};
   const rm=()=>{const d=Q('#tally23');if(d)d.remove()};
   const rs=window.sing;if(typeof rs==='function'){window.sing=async function(){rm();return rs.apply(this,arguments)}}
   setInterval(()=>{if(Q('#tally23')&&!(Q('#stage')&&Q('#stage').classList.contains('on')))rm()},1000);
@@ -83,7 +88,7 @@ setInterval(()=>{try{document.body.classList.toggle('pipseek',isPip()&&!!documen
  const g=document.querySelector('#mayil #tail');if(!g)return;const im=g.querySelectorAll('image')[window.__mixIdx];
  if(im&&window.__mixcol!=='green')im.setAttribute('href','art/friends/feather-'+window.__mixcol+'.webp')}catch(e){}}})();
 /* preview only: small build number so we can tell which copy is open */
-(function(){if(/^(aaralive\.pages\.dev|localhost|127\.0\.0\.1)$/.test(location.hostname))return;const d=document.createElement('div');d.textContent='build v33 · sw 194';d.style.cssText='position:fixed;left:6px;bottom:4px;z-index:99999;font:11px/1 sans-serif;color:#000a;background:#fff9;padding:2px 6px;border-radius:6px;pointer-events:none';document.body.appendChild(d)})();
+(function(){if(/^(aaralive\.pages\.dev|localhost|127\.0\.0\.1)$/.test(location.hostname))return;const d=document.createElement('div');d.textContent='build v33 · sw 196';d.style.cssText='position:fixed;left:6px;bottom:4px;z-index:99999;font:11px/1 sans-serif;color:#000a;background:#fff9;padding:2px 6px;border-radius:6px;pointer-events:none';document.body.appendChild(d)})();
 
 /* music must never stay silent: wake the audio engine before every beat, and let a counted board go away */
 (function(){const b0=beat;beat=function(){try{if(actx&&actx.state!=='running')actx.resume()}catch(e){}return b0.apply(this,arguments)}})();
