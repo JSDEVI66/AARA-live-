@@ -601,3 +601,8 @@ body.pfgone23 #pf{display:none!important}
 #board.intree .fl:nth-child(1){translate:0 1.1em}#board.intree .fl:nth-child(2){translate:0 -.5em}#board.intree .fl:nth-child(3){translate:0 .9em}#board.intree .fl:nth-child(4){translate:0 -.7em}#board.intree .fl:nth-child(5){translate:0 .6em}
 
 body:has(#tally23) #board,body:has(#tally23) #pf,body.pfgone23 #board.onpond,body.pfgone23 #pf{display:none!important}
+/* v39b: bush count sits ON the bush (right of the tree), bigger; near-view pond cards and the Hop prompt stay off the characters */
+#board.atbush2{left:81%!important;top:33%!important;width:16%!important;height:18%!important;scale:2.3;transform-origin:50% 60%}
+#board.atbush2 .fl:nth-child(1){translate:0 .5em}#board.atbush2 .fl:nth-child(2){translate:0 -.4em}#board.atbush2 .fl:nth-child(3){translate:0 .4em}#board.atbush2 .fl:nth-child(4){translate:0 -.5em}#board.atbush2 .fl:nth-child(5){translate:0 .3em}
+body.pondon22 #choices,#stage.atback22 #choices{bottom:3%!important}
+body.pondon22 #stage:not(.atback22) #move{top:3%!important}
