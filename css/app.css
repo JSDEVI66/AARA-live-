@@ -586,3 +586,7 @@ body.pipseek #prog::before{content:"";position:absolute;left:0;right:0;top:-14px
 /* Dec 24: counted feathers must be big enough to see and sit on the bush / in the tree */
 #board.atbush2{left:73%!important;top:33%!important;width:16%!important;height:18%!important;scale:1.9;transform-origin:50% 60%}
 #board.intree{scale:1.9;transform-origin:50% 60%;top:21%!important}
+/* Dec 25: answer cards must not cover the friends' feet (pond view, far bank, high five) */
+body.pondon22 #choices{bottom:13%!important}
+#stage.atback22 #choices,#stage.atback22 #choices.hi5{bottom:13%!important}
+#stage.atback22 #choices.hi5 button{transform:none!important;animation:none!important}
