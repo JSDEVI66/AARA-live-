@@ -32,13 +32,13 @@ async function doSneeze(){const w=Q('#op26w'),st=Q('#stage');if(!w||!st)return;w
   const s=st.getBoundingClientRect(),r=w.getBoundingClientRect();
   /* eye-spot positions of the ten tail feathers (fractions of the picture) and where each one drifts: tree, bushes, carrot patch, gate */
   const P=[[.10,.33],[.09,.43],[.10,.53],[.14,.62],[.19,.70],[.90,.33],[.91,.43],[.90,.53],[.86,.62],[.81,.70]];
-  const T=[[.19,.17],[.38,.08],[.19,.51],[.07,.38],[.13,.28],[.56,.12],[.62,.22],[.58,.46],[.80,.24],[.93,.50]];
+  const T=[[.32,.12],[.42,.07],[.19,.50],[.07,.31],[.37,.26],[.60,.10],[.52,.18],[.60,.43],[.80,.22],[.93,.48]];
   const H=s.height*.27,Wd=H*.5;
   P.forEach(([fx,fy],i)=>{const f=document.createElement('img');f.src='art/friends/feather.webp';f.alt='';
    const sx=r.left-s.left+r.width*fx,sy=r.top-s.top+r.height*fy,tx=s.width*T[i][0]-sx,ty=s.height*T[i][1]-sy,left=i<5,rot=(left?-1:1)*(100+(i%5)*35);
    f.style.cssText=`position:absolute;z-index:29;height:${H}px;width:auto;left:${sx-Wd/2}px;top:${sy-H/2}px;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))`;
    st.appendChild(f);
-   f.animate([{transform:'translate(0,0) rotate(0) scale(.5)',opacity:1},{transform:`translate(${tx*.5}px,${ty*.5-s.height*.06}px) rotate(${rot*.5}deg) scale(1)`,opacity:1,offset:.4},{transform:`translate(${tx}px,${ty}px) rotate(${rot}deg) scale(.95)`,opacity:1,offset:.88},{transform:`translate(${tx}px,${ty+10}px) rotate(${rot*1.03}deg) scale(.55)`,opacity:0}],{duration:5200,delay:i*70,easing:'ease-out',fill:'both'}).onfinish=()=>f.remove()});
+   f.animate([{transform:'translate(0,0) rotate(0) scale(.5)',opacity:1},{transform:`translate(${tx*.5}px,${ty*.5-s.height*.06}px) rotate(${rot*.5}deg) scale(1)`,opacity:1,offset:.4},{transform:`translate(${tx}px,${ty}px) rotate(${rot}deg) scale(.95)`,opacity:1,offset:.78},{transform:`translate(${tx}px,${ty}px) rotate(${rot}deg) scale(.42)`,opacity:1}],{duration:5200,delay:i*70,easing:'ease-out',fill:'forwards'});f.className='op26f'});
   await slp(350);show('shiver')};
 A.open26c=async function(){if(window.__sn26)await window.__sn26};
 A.open26d=async function(){const w=Q('#op26w'),m=Q('#mayil'),st=Q('#stage');if(!w||!m||!st){if(m)m.style.visibility='';return}
@@ -50,7 +50,7 @@ A.open26d=async function(){const w=Q('#op26w'),m=Q('#mayil'),st=Q('#stage');if(!
   const dx=(t.left+t.width/2)-(r.left+r.width/2),dy=(t.bottom)-(r.bottom);
   const a=w.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx}px,${dy}px) scale(${sc})`}],{duration:900,easing:'ease-in-out',fill:'forwards'});
   a.finished.then(()=>{if(window.__poseOn){const im=window.__poseOn('#mayil',D+'shiver.webp');if(im)im.setAttribute('data-sad26','1')}m.style.visibility='';setTimeout(()=>{if(op){op.remove();op=null;ims={}}},60)})};
- A.far26=async function(){window.__sad26=0;if(window.__poseOff)window.__poseOff('#mayil');const a=Q('#aara'),m=Q('#mayil');
+ A.far26=async function(){window.__sad26=0;document.querySelectorAll('img.op26f').forEach(f=>{f.animate([{opacity:1},{opacity:0}],{duration:600,fill:'forwards'}).onfinish=()=>f.remove()});if(window.__poseOff)window.__poseOff('#mayil');const a=Q('#aara'),m=Q('#mayil');
   [a,m].forEach(e=>{if(!e)return;const cur=getComputedStyle(e);e.style.transition='translate .6s ease,scale .6s ease';e.style.translate='';e.style.scale=''});await slp(650);[a,m].forEach(e=>{if(e)e.style.transition=''});if(m)m.style.transformOrigin='';['#bfly1','#bfly2'].forEach(x=>{const b=Q(x);if(b)b.style.display=''})};
  A.proud26=async function(){if(window.__poseOn)window.__poseOn('#mayil',D+'proud.webp');await slp(200)};
  A.proudoff=async function(){if(window.__poseOff)window.__poseOff('#mayil')};
