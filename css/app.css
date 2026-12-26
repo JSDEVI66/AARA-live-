@@ -626,3 +626,6 @@ body.pondon22:has(#glider22) #stage:not(.atback22) #move,body:has(#glider22) #st
 #phone24 img{transition:transform 1.4s ease-in-out}#phone24 img.zoomf{transform:scale(1.7);transform-origin:27% 21%}
 /* pond feathers: big enough to read as feathers */
 body.meadow22.pondon22 #pf image{scale:2.3}
+
+body.pondon22 #stage.atback22 #move{top:2%!important;bottom:auto!important}
+#phone24 .pcap{background:rgba(20,18,50,.6);padding:.2em .7em;border-radius:1em}
