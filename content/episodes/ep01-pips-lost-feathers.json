@@ -992,16 +992,9 @@
    "board": "f10",
    "steps": [
     [
-     "a",
-     [
-      "Look! The rest of the feathers are floating in the pond.",
-      "Look! The rest of the feathers are floating in the pond!"
-     ]
-    ],
-    [
-     "count",
-     10,
-     ""
+     "countfrom",
+     9,
+     10
     ],
     [
      "act",
@@ -1009,6 +1002,14 @@
     ],
     [
      "totalpond"
+    ],
+    [
+     "get",
+     2
+    ],
+    [
+     "act",
+     "badge26"
     ],
     [
      "m",
@@ -1050,7 +1051,7 @@
        "Spread it wide and turn around,",
        "Pip is dancing round and round!"
       ],
-      "intro": "Sing-along time! Pip sings a line, then you sing it back. Ready?"
+      "intro": "Let us sing along with Pip!"
      }
     ]
    ]

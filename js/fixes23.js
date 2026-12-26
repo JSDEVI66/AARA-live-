@@ -116,8 +116,8 @@ STAGE_ACTS.boardoff=async function(){const b=document.getElementById('board');if
  function show(d){requestAnimationFrame(()=>d.classList.add('in'))}
  async function hide(d){d.classList.remove('in');await slp(520);d.remove()}
  window.__phoneDemo=async function(mode){const st=Q('#stage');if(!st)return;
-  if(mode==='badge'){const b=document.createElement('div');b.id='badge24';b.innerHTML='<span class="ic"><i></i></span><b>Play and tap in the app</b>';st.appendChild(b);requestAnimationFrame(()=>b.classList.add('in'));await slp(2200);b.classList.remove('in');await slp(450);b.remove();return}
-  if(mode==='demo2'){document.body.classList.add('blur24');ph=mkPhone(IMG.tree,'');show(ph);(async()=>{const d=ph;await slp(900);tapAt(d,27,21);d.querySelector('img').classList.add('wig');await slp(1300);tapAt(d,27,21);await slp(900);})();return}
+  if(mode==='badge'){const b=document.createElement('div');b.id='badge24';b.innerHTML='<span class="ic"><i></i></span><b>Play and tap in the app</b>';st.appendChild(b);requestAnimationFrame(()=>b.classList.add('in'));await slp(3200);b.classList.remove('in');await slp(450);b.remove();return}
+  if(mode==='demo2'){document.body.classList.add('blur24');ph=mkPhone(IMG.tree,'');show(ph);(async()=>{const d=ph;await slp(700);d.querySelector('img').classList.add('zoomf');await slp(1500);tapAt(d,27,21);d.querySelector('img').classList.add('wig');await slp(1800);tapAt(d,27,21);await slp(1500);})();return}
   if(mode==='demo2end'){const d=ph;ph=null;if(d)await hide(d);document.body.classList.remove('blur24');return}
   if(mode==='demo3'){const d=mkPhone(IMG.tree,'Tap, find, hear Pip');ph=d;show(d);window.__d3=(async()=>{const im=d.querySelector('img');await slp(700);tapAt(d,27,21);await slp(2300);im.src=IMG.patch;tapAt(d,61,46);await slp(2800);im.src=IMG.pip;im.style.transformOrigin='50% 8%';im.style.transition='transform .6s';im.style.transform='scale(1.5)';await slp(700);tapAt(d,59,32);await slp(2100)})();return}
   if(mode==='demo3end'){try{await window.__d3}catch(e){}const d=ph;ph=null;if(d)await hide(d);return}

@@ -611,14 +611,16 @@ body.pondon22 #stage:not(.atback22) #move{top:3%!important}
 #tally23 .pulse23{animation:pulse23 .9s ease-in-out 3}
 body.meadow22 .pad svg{opacity:.22;filter:blur(4px)}
 body.pondon22:not(:has(#choices button)) #cap{bottom:1.5%!important}
-#phone24{position:absolute;z-index:30;right:3%;top:3%;width:36%;transform:translateX(130%);transition:transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none;background:#1b1b24;border-radius:3.2vw;padding:1.1vw 2.2vw;box-shadow:0 .8vw 3vw #0008}
+#phone24{position:absolute;z-index:30;right:2%;top:4%;width:54%;transform:translateX(130%);transition:transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none;background:#1b1b24;border-radius:3.2vw;padding:1.1vw 2.2vw;box-shadow:0 .8vw 3vw #0008}
 #phone24.in{transform:none}#phone24 .pscr{position:relative;width:100%;aspect-ratio:16/9;border-radius:1.6vw;overflow:hidden}#phone24 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-#phone24 .pcap{position:absolute;left:50%;bottom:-3.4vw;transform:translateX(-50%);color:#fff;font:700 1.9vw 'Quicksand',sans-serif;white-space:nowrap;text-shadow:0 2px 6px #000}
-#phone24 .tap{position:absolute;width:7%;aspect-ratio:1;margin:-3.5% 0 0 -3.5%;border-radius:50%;border:.5vw solid #fff;background:#ffffff55;opacity:0}
-#phone24 .tap.go{animation:tap24 .7s ease-out}@keyframes tap24{0%{opacity:1;scale:.5}70%{opacity:.9;scale:1.1}100%{opacity:0;scale:1.5}}
+#phone24 .pcap{position:absolute;left:50%;bottom:-4.2vw;transform:translateX(-50%);color:#fff;font:700 2.7vw 'Quicksand',sans-serif;white-space:nowrap;text-shadow:0 2px 6px #000}
+#phone24 .tap{position:absolute;width:15%;aspect-ratio:1;margin:-7.5% 0 0 -7.5%;border-radius:50%;border:.7vw solid #fff;background:#ffffff66;opacity:0}
+#phone24 .tap.go{animation:tap24 1.4s ease-out}@keyframes tap24{0%{opacity:1;scale:.5}70%{opacity:.9;scale:1.1}100%{opacity:0;scale:1.5}}
 #phone24 img.wig{animation:wig24 .5s ease-in-out 2}@keyframes wig24{0%,100%{rotate:0deg}30%{rotate:.7deg}70%{rotate:-.7deg}}
 body.blur24 #aara,body.blur24 #mayil,body.blur24 #cap{filter:blur(3px) brightness(.9)}
-#badge24{position:absolute;z-index:30;right:2.5%;bottom:5%;display:flex;align-items:center;gap:.8vw;background:#1b1b24d9;color:#fff;padding:.7vw 1.4vw .7vw .8vw;border-radius:99px;opacity:0;transform:translateY(20px);transition:.4s}
-#badge24.in{opacity:1;transform:none}#badge24 b{font:700 1.7vw 'Quicksand',sans-serif}#badge24 .ic{width:3vw;height:4.4vw;border:.3vw solid #fff;border-radius:.7vw;position:relative}#badge24 .ic i{position:absolute;left:50%;top:50%;width:1.2vw;height:1.2vw;margin:-.6vw;border-radius:50%;background:#fff;animation:tap24 1.1s infinite}
+#badge24{position:absolute;z-index:30;right:2.5%;bottom:14%;display:flex;align-items:center;gap:1.2vw;background:#1b1b24e6;color:#fff;padding:1vw 2.2vw 1vw 1.2vw;border-radius:99px;opacity:0;transform:translateY(20px);transition:.4s}
+#badge24.in{opacity:1;transform:none}#badge24 b{font:700 2.8vw 'Quicksand',sans-serif}#badge24 .ic{width:4.2vw;height:6.2vw;border:.4vw solid #fff;border-radius:1vw;position:relative}#badge24 .ic i{position:absolute;left:50%;top:50%;width:1.2vw;height:1.2vw;margin:-.6vw;border-radius:50%;background:#fff;animation:tap24 1.1s infinite}
 body:has(#glider22) #move{top:auto!important;bottom:26%!important;height:fit-content!important;min-height:0!important}
 body.pondon22:has(#glider22) #stage:not(.atback22) #move,body:has(#glider22) #stage #move{top:auto!important;bottom:26%!important;height:fit-content!important}
+
+#phone24 img{transition:transform 1.4s ease-in-out}#phone24 img.zoomf{transform:scale(1.7);transform-origin:27% 21%}
