@@ -43,8 +43,8 @@ async function doSneeze(){const w=Q('#op26w'),st=Q('#stage');if(!w||!st)return;w
 A.open26c=async function(){if(window.__sn26)await window.__sn26};
 A.open26d=async function(){const w=Q('#op26w'),m=Q('#mayil'),st=Q('#stage');if(!w||!m||!st){if(m)m.style.visibility='';return}
   /* shiver alone, then glide into his normal spot */
-  w.animate([{transform:'translateX(0)'},{transform:'translateX(-.8%)',offset:.15},{transform:'translateX(.8%)',offset:.3},{transform:'translateX(-.8%)',offset:.45},{transform:'translateX(.8%)',offset:.6},{transform:'translateX(0)'}],{duration:1000,iterations:1});
-  await slp(1000);
+  w.animate([{transform:'translateX(0)'},{transform:'translateX(-.8%)',offset:.15},{transform:'translateX(.8%)',offset:.3},{transform:'translateX(-.8%)',offset:.45},{transform:'translateX(.8%)',offset:.6},{transform:'translateX(0)'}],{duration:600,iterations:1});
+  await slp(250);
   {const W=st.getBoundingClientRect().width;m.style.transformOrigin='50% 100%';m.style.translate=(-W*.1)+'px 0';m.style.scale='1.2'}
   const r=w.getBoundingClientRect(),t=m.getBoundingClientRect();const sc=Math.min(t.width/r.width,t.height/r.height);
   const dx=(t.left+t.width/2)-(r.left+r.width/2),dy=(t.bottom)-(r.bottom);
@@ -52,6 +52,7 @@ A.open26d=async function(){const w=Q('#op26w'),m=Q('#mayil'),st=Q('#stage');if(!
   a.finished.then(()=>{if(window.__poseOn){const im=window.__poseOn('#mayil',D+'shiver.webp');if(im)im.setAttribute('data-sad26','1')}m.style.visibility='';setTimeout(()=>{if(op){op.remove();op=null;ims={}}},60)})};
  A.far26=async function(){window.__sad26=0;document.querySelectorAll('img.op26f').forEach(f=>{f.animate([{opacity:1},{opacity:0}],{duration:600,fill:'forwards'}).onfinish=()=>f.remove()});if(window.__poseOff)window.__poseOff('#mayil');const a=Q('#aara'),m=Q('#mayil');
   [a,m].forEach(e=>{if(!e)return;const cur=getComputedStyle(e);e.style.transition='translate .6s ease,scale .6s ease';e.style.translate='';e.style.scale=''});await slp(650);[a,m].forEach(e=>{if(e)e.style.transition=''});if(m)m.style.transformOrigin='';['#bfly1','#bfly2'].forEach(x=>{const b=Q(x);if(b)b.style.display=''})};
+ A.ain26=async function(){const a=Q('#aara');if(a)a.classList.remove('out');await slp(850)};
  A.proud26=async function(){if(window.__poseOn)window.__poseOn('#mayil',D+'proud.webp');await slp(200)};
  A.proudoff=async function(){if(window.__poseOff)window.__poseOff('#mayil')};
  /* ---- badge "N of 10" ---- */
