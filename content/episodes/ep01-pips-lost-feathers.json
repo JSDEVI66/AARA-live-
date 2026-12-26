@@ -15,36 +15,37 @@
     ],
     [
      "act",
-     "tailfull"
-    ],
-    [
-     "enter"
-    ],
-    [
-     "act",
-     "sneezea"
-    ],
-    [
-     "sfx",
-     "sneeze"
-    ],
-    [
-     "act",
-     "sneeze"
-    ],
-    [
-     "act",
-     "sneezeoff"
+     "open26a"
     ],
     [
      "m",
      [
-      "Achoo! Oh no, my feathers!"
+      "Look at my beautiful feathers!"
      ]
     ],
     [
-     "sfx",
-     "whoosh"
+     "act",
+     "open26b"
+    ],
+    [
+     "m",
+     [
+      "Ah, ah, ah-choo!"
+     ]
+    ],
+    [
+     "act",
+     "open26c"
+    ],
+    [
+     "m",
+     [
+      "Oh no, my feathers!"
+     ]
+    ],
+    [
+     "act",
+     "open26d"
     ],
     [
      "ain"
@@ -52,35 +53,19 @@
     [
      "a",
      [
-      "Hi, {name*}! I am Aara. See my halo sparkle?"
+      "Hi, {name*}!"
      ]
-    ],
-    [
-     "act",
-     "halo"
-    ],
-    [
-     "act",
-     "halostars"
     ],
     [
      "a",
      [
-      "It sparkles every time you answer!"
+      "I am Aara."
      ]
-    ],
-    [
-     "act",
-     "halo"
-    ],
-    [
-     "act",
-     "halostars"
     ],
     [
      "a",
      [
-      "Pip lost ten feathers. Will you help us find them?"
+      "Pip lost ten feathers."
      ]
     ]
    ]
@@ -146,6 +131,18 @@
        [
         "m",
         "Feather hunt! Hooray!"
+       ],
+       [
+        "act",
+        "halo"
+       ],
+       [
+        "act",
+        "halostars"
+       ],
+       [
+        "a",
+        "See my halo sparkle? It sparkles every time you answer!"
        ]
       ],
       "onWrong": [],
@@ -167,6 +164,18 @@
        [
         "a",
         "That's okay! You're doing great. Let's keep going!"
+       ],
+       [
+        "act",
+        "halo"
+       ],
+       [
+        "act",
+        "halostars"
+       ],
+       [
+        "a",
+        "See my halo sparkle? It sparkles every time you answer!"
        ]
       ],
       "tries": 1,
@@ -239,7 +248,7 @@
        }
       ],
       "watch": "Where should we look first, Buddy? Up in the big tree, or down in the bushes? Let's see!",
-      "watchLine": "Let's check the big tree!"
+      "watchLine": "We can look in the big tree and in the bushes. Let's start with the big tree!"
      }
     ]
    ]
@@ -306,6 +315,10 @@
        ],
        [
         "act",
+        "badge26"
+       ],
+       [
+        "act",
         "boardoff"
        ]
       ],
@@ -332,6 +345,10 @@
        ],
        [
         "act",
+        "badge26"
+       ],
+       [
+        "act",
         "boardoff"
        ],
        [
@@ -355,7 +372,7 @@
     ],
     [
      "wp",
-     "You found my feather! Thank you!"
+     "You found my feathers! Thank you!"
     ],
     [
      "wd",
@@ -523,6 +540,10 @@
     ],
     [
      "act",
+     "badge26"
+    ],
+    [
+     "act",
      "slowbeat"
     ]
    ]
@@ -542,7 +563,7 @@
     ],
     [
      "a",
-     "One is green, and one is hiding in the shade."
+     "One is green."
     ],
     [
      "ask",
@@ -581,11 +602,22 @@
        ],
        [
         "m",
-        "Thank you! One more for my tail!"
+        "Thank you for finding them! One more for my tail!"
        ],
        [
         "get",
         1
+       ],
+       [
+        "total"
+       ],
+       [
+        "act",
+        "badge26"
+       ],
+       [
+        "a",
+        "But this feather is white. Let's paint it to match Pip's tail!"
        ]
       ],
       "onWrong": [
@@ -607,11 +639,22 @@
        ],
        [
         "m",
-        "Thank you! One more for my tail!"
+        "Thank you for finding them! One more for my tail!"
        ],
        [
         "get",
         1
+       ],
+       [
+        "total"
+       ],
+       [
+        "act",
+        "badge26"
+       ],
+       [
+        "a",
+        "But this feather is white. Let's paint it to match Pip's tail!"
        ],
        [
         "a",
@@ -638,11 +681,11 @@
    "steps": [
     [
      "m",
-     "Oh! This feather is {mixSrc}. Let's paint it to match my other feathers!"
+     "Look at the paint pots!"
     ],
     [
      "a",
-     "Let's paint it! We have {mixA} paint and {mixB} paint."
+     "We have {mixA} paint and {mixB} paint."
     ],
     [
      "ask",
@@ -677,6 +720,10 @@
        ],
        [
         "total"
+       ],
+       [
+        "act",
+        "badge26"
        ]
       ],
       "onWrong": [
@@ -710,6 +757,10 @@
        ],
        [
         "total"
+       ],
+       [
+        "act",
+        "badge26"
        ],
        [
         "a",
@@ -845,7 +896,7 @@
     [
      "m",
      [
-      "I can't fly that far with a short tail!"
+      "They're too far away for me to reach!"
      ]
     ],
     [
@@ -1029,10 +1080,7 @@
     ],
     [
      "a",
-     [
-      "Wow! My halo is shining as bright as the sun!",
-      "What moves! My halo is super bright!"
-     ]
+     "You danced with us! Look, my halo is shining as bright as the sun!"
     ]
    ]
   },
@@ -1043,10 +1091,7 @@
    "steps": [
     [
      "a",
-     [
-      "We found all ten feathers, {name*}! Pip can dance again, because you helped.",
-      "You did it, {name*}! All ten feathers, one happy peacock!"
-     ]
+     "We found all ten feathers, {name*}! Pip danced again, because you helped."
     ],
     [
      "m",
@@ -1058,19 +1103,13 @@
     [
      "a",
      [
-      "We looked in the meadow and the carrot patch."
+      "We counted five in the tree, met a silly squirrel, and checked the carrot patch."
      ]
     ],
     [
      "a",
      [
-      "We mixed paint and named the shape."
-     ]
-    ],
-    [
-     "a",
-     [
-      "We crossed the pond, and Pip's tail is back!"
+      "We mixed paint, opened the gate, and found two more in the pond!"
      ]
     ],
     [
