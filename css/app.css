@@ -611,7 +611,7 @@ body.pondon22 #stage:not(.atback22) #move{top:3%!important}
 #tally23 .pulse23{animation:pulse23 .9s ease-in-out 3}
 body.meadow22 .pad svg{opacity:.22;filter:blur(4px)}
 body.pondon22:not(:has(#choices button)) #cap{bottom:1.5%!important}
-#phone24{position:absolute;z-index:30;right:2%;top:4%;width:54%;transform:translateX(130%);transition:transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none;background:#1b1b24;border-radius:3.2vw;padding:1.1vw 2.2vw;box-shadow:0 .8vw 3vw #0008}
+#phone24{position:absolute;z-index:30;right:2%;top:1.5%;width:42%;transform:translateX(130%);transition:transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none;background:#1b1b24;border-radius:3.2vw;padding:1.1vw 2.2vw;box-shadow:0 .8vw 3vw #0008}
 #phone24.in{transform:none}#phone24 .pscr{position:relative;width:100%;aspect-ratio:16/9;border-radius:1.6vw;overflow:hidden}#phone24 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 #phone24 .pcap{position:absolute;left:50%;bottom:-4.2vw;transform:translateX(-50%);color:#fff;font:700 2.7vw 'Quicksand',sans-serif;white-space:nowrap;text-shadow:0 2px 6px #000}
 #phone24 .tap{position:absolute;width:15%;aspect-ratio:1;margin:-7.5% 0 0 -7.5%;border-radius:50%;border:.7vw solid #fff;background:#ffffff66;opacity:0}
@@ -624,3 +624,5 @@ body:has(#glider22) #move{top:auto!important;bottom:26%!important;height:fit-con
 body.pondon22:has(#glider22) #stage:not(.atback22) #move,body:has(#glider22) #stage #move{top:auto!important;bottom:26%!important;height:fit-content!important}
 
 #phone24 img{transition:transform 1.4s ease-in-out}#phone24 img.zoomf{transform:scale(1.7);transform-origin:27% 21%}
+/* pond feathers: big enough to read as feathers */
+body.meadow22.pondon22 #pf image{scale:2.3}

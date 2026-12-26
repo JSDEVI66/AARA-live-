@@ -32,13 +32,13 @@ async function doSneeze(){const w=Q('#op26w'),st=Q('#stage');if(!w||!st)return;w
   const s=st.getBoundingClientRect(),r=w.getBoundingClientRect();
   /* eye-spot positions of the ten tail feathers (fractions of the picture) and where each one drifts: tree, bushes, carrot patch, gate */
   const P=[[.10,.33],[.09,.43],[.10,.53],[.14,.62],[.19,.70],[.90,.33],[.91,.43],[.90,.53],[.86,.62],[.81,.70]];
-  const T=[[.32,.12],[.42,.07],[.19,.50],[.07,.31],[.37,.26],[.60,.10],[.52,.18],[.60,.43],[.80,.22],[.93,.48]];
+  const T=[[.32,.12],[.42,.07],[.19,.50],[.07,.31],[.37,.26],[.56,.15],[.52,.20],[.61,.47],[.84,.31],[.50,.56]];
   const H=s.height*.27,Wd=H*.5;
   P.forEach(([fx,fy],i)=>{const f=document.createElement('img');f.src='art/friends/feather.webp';f.alt='';
    const sx=r.left-s.left+r.width*fx,sy=r.top-s.top+r.height*fy,tx=s.width*T[i][0]-sx,ty=s.height*T[i][1]-sy,left=i<5,rot=(left?-1:1)*(100+(i%5)*35);
    f.style.cssText=`position:absolute;z-index:29;height:${H}px;width:auto;left:${sx-Wd/2}px;top:${sy-H/2}px;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))`;
    st.appendChild(f);
-   f.animate([{transform:'translate(0,0) rotate(0) scale(.5)',opacity:1},{transform:`translate(${tx*.5}px,${ty*.5-s.height*.06}px) rotate(${rot*.5}deg) scale(1)`,opacity:1,offset:.4},{transform:`translate(${tx}px,${ty}px) rotate(${rot}deg) scale(.95)`,opacity:1,offset:.78},{transform:`translate(${tx}px,${ty}px) rotate(${rot}deg) scale(.42)`,opacity:1}],{duration:5200,delay:i*70,easing:'ease-out',fill:'forwards'});f.className='op26f'});
+   f.animate([{transform:'translate(0,0) rotate(0) scale(.5)',opacity:1},{transform:`translate(${tx*.5}px,${ty*.5-s.height*.06}px) rotate(${rot*.5}deg) scale(1)`,opacity:1,offset:.4},{transform:`translate(${tx}px,${ty}px) rotate(${rot}deg) scale(.7)`,opacity:1,clipPath:'inset(0 0 0 0)',offset:.76},{transform:`translate(${tx}px,${ty+s.height*.03}px) rotate(${rot}deg) scale(.5)`,opacity:1,clipPath:'inset(0 0 100% 0)'}],{duration:4400,delay:i*70,easing:'ease-out',fill:'forwards'});f.className='op26f';f.animations=0;setTimeout(()=>f.remove(),4400+i*70+200)});
   await slp(350);show('shiver')};
 A.open26c=async function(){if(window.__sn26)await window.__sn26};
 A.open26d=async function(){const w=Q('#op26w'),m=Q('#mayil'),st=Q('#stage');if(!w||!m||!st){if(m)m.style.visibility='';return}
