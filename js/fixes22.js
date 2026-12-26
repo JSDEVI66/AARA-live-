@@ -45,6 +45,7 @@ const SVN='http://www.w3.org/2000/svg';
 function poseOn(sel,url){poseOff(sel);const el=Q(sel);if(!el)return null;const base=el.querySelector('image.pose.on,image.fpose.on')||el.querySelector('image.pose,image.fpose');if(!base)return null;
  const im=document.createElementNS(SVN,'image');['x','y','width','height'].forEach(k=>im.setAttribute(k,base.getAttribute(k)));im.setAttribute('href',url);im.setAttribute('class','tframe p22');base.parentNode.appendChild(im);el.classList.add('tframes');return im}
 function poseOff(sel){const el=Q(sel);if(!el)return;el.querySelectorAll('image.p22').forEach(i=>i.remove());if(!el.querySelector('image.tframe'))el.classList.remove('tframes')}
+window.__poseOn=poseOn;window.__poseOff=poseOff;
 const G=()=>((typeof artG!=='undefined'&&artG)||'girl');
 ['pip-sneeze-a','pip-sneeze-b'].forEach(n=>{const i=new Image();i.src='art/friends/'+n+'.webp'});
 ['girl','boy'].forEach(g=>{const i=new Image();i.src=`art/props/holdhands-${g}.webp`});

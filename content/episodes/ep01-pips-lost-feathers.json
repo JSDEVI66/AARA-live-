@@ -1012,6 +1012,10 @@
      "badge26"
     ],
     [
+     "act",
+     "proud26"
+    ],
+    [
      "m",
      [
       "Ten feathers! My tail is all back! Thank you for counting with me!",
@@ -1061,6 +1065,10 @@
    "skill": null,
    "scene": "pond",
    "steps": [
+    [
+     "act",
+     "proudoff"
+    ],
     [
      "m",
      [

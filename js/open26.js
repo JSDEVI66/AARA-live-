@@ -43,6 +43,8 @@
   const dx=(t.left+t.width/2)-(r.left+r.width/2),dy=(t.bottom)-(r.bottom);
   const a=w.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx}px,${dy}px) scale(${sc})`}],{duration:900,easing:'ease-in-out',fill:'forwards'});
   await a.finished;m.style.visibility='';await slp(60);if(op){op.remove();op=null;ims={}}};
+ A.proud26=async function(){if(window.__poseOn)window.__poseOn('#mayil',D+'proud.webp');await slp(200)};
+ A.proudoff=async function(){if(window.__poseOff)window.__poseOff('#mayil')};
  /* ---- badge "N of 10" ---- */
  A.badge26=async function(){const st=Q('#stage');if(!st||typeof feathers==='undefined')return;const n=Math.min(feathers,10),W=st.getBoundingClientRect().width;
   let b=Q('#bdg26');if(b)b.remove();b=document.createElement('div');b.id='bdg26';
