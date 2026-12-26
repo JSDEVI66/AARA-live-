@@ -599,8 +599,8 @@
         "ok": true
        },
        {
-        "pic": "fgreen",
-        "lab": "Green",
+        "pic": "fyellow",
+        "lab": "Yellow",
         "ok": false
        }
       ],
@@ -638,7 +638,7 @@
       "onSilence": [
        [
         "a",
-        "Is it white or green? Say it, or tap it."
+        "Is it white or yellow? Say it, or tap it."
        ]
       ],
       "reveal": [
@@ -937,7 +937,7 @@
           "move",
           "Glide!",
           "Arms out wide like wings",
-          6,
+          5,
           "A feather glider! Hold tight! We're flying! Wohoo!"
          ],
          [
@@ -1002,15 +1002,20 @@
    "steps": [
     [
      "countfrom",
-     9,
+     1,
      10
+    ],
+    [
+     "a",
+     "Now it's ten!"
+    ],
+    [
+     "m",
+     "Yes! Ten feathers!"
     ],
     [
      "act",
      "tailon"
-    ],
-    [
-     "totalpond"
     ],
     [
      "get",
@@ -1027,8 +1032,8 @@
     [
      "m",
      [
-      "Ten feathers! My tail is all back! Thank you for counting with me!",
-      "My tail! My beautiful tail! All ten feathers!"
+      "My tail is all back! Thank you for counting with me!",
+      "My tail! My beautiful tail! All back!"
      ]
     ],
     [

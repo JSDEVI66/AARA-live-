@@ -23,11 +23,14 @@
  {const go=A.glideon,gf=A.glideoff;
   A.glideon=async function(){const a=Q('#aara'),m=Q('#mayil'),st=Q('#stage');if(!a||!m||!st||!go)return go&&go.apply(this,arguments);
    const s=st.getBoundingClientRect(),tx=s.left+s.width*.5,ty=s.top+s.height*.4;
-   [a,m].forEach(e=>{const r=e.getBoundingClientRect();e.animate([{translate:'0 0',scale:'1',opacity:1},{translate:`${tx-(r.left+r.width/2)}px ${ty-(r.top+r.height/2)}px`,scale:'.18',opacity:.15}],{duration:700,easing:'ease-in',fill:'forwards'})});
-   await slp(720);const p=go.apply(this,arguments);[a,m].forEach(e=>e.getAnimations().forEach(x=>x.cancel()));
+   /* v73: the glide starts at once with the glide line (shrink .45 s + glide 4.5 s = 5 s); this act returns right away so the caption shows with it */
+   A._gp=(async()=>{[a,m].forEach(e=>{const r=e.getBoundingClientRect();e.animate([{translate:'0 0',scale:'1',opacity:1},{translate:`${tx-(r.left+r.width/2)}px ${ty-(r.top+r.height/2)}px`,scale:'.18',opacity:.15}],{duration:450,easing:'ease-in',fill:'forwards'})});
+   await slp(460);const p0=go.apply(this,arguments);[a,m].forEach(e=>e.getAnimations().forEach(x=>x.cancel()));
    const sc=Q('#scene');if(sc){sc.style.transition='scale 1.4s ease';sc.style.transformOrigin='55% 40%';sc.style.scale='1.14'}
+   return p0})();
+   const p=undefined;
    return p};
-  A.glideoff=async function(){const gd=Q('#glider22'),a0=Q('#aara'),m0=Q('#mayil');if(!gd||!gf||!a0||!m0)return gf&&gf.apply(this,arguments);
+  A.glideoff=async function(){try{await A._gp}catch(e){}const gd=Q('#glider22'),a0=Q('#aara'),m0=Q('#mayil');if(!gd||!gf||!a0||!m0)return gf&&gf.apply(this,arguments);
    const g=A._g22;if(g&&g.bob)g.bob.cancel();gd.getAnimations().forEach(x=>{if(x.effect&&x.iterations===Infinity)x.cancel()});
    /* v34: no ghosts, no doubles: glider fades out alone, view changes while the meadow is empty, friends fade in once at their spots */
    /* v67: one continuous shot: the glider touches down, friends take its place in the same spot (short soft swap), then the view moves in */
@@ -49,7 +52,11 @@
    d.style.cssText='position:absolute;left:5%;right:5%;top:50%;z-index:5;display:flex;justify-content:flex-start;align-items:center;pointer-events:none';Q('#stage').appendChild(d);return d};
   /* the 1-to-10 count: feather i comes in WITH the spoken number i, earlier ones stay; the two real pond feathers ARE 9 and 10 */
   window.__tallyAdd=function(i,to){if(!isPip()||to!==10)return false;let d=Q('#tally23');if(i===1)document.body.classList.remove('pfgone23');if(i===1||!d)d=mk();const col=(i-1===window.__mixIdx&&window.__mixcol)||'green';
-   if(i>=9){const pf=Q('#pf');if(pf){const vis=[...pf.children].filter(c=>c.style.display!=='none'&&c.style.visibility!=='hidden');if(vis[0])vis[0].style.visibility='hidden'}}
+   if(i>=9){const pf=Q('#pf');if(pf){const vis=[...pf.children].filter(c=>c.style.display!=='none'&&c.style.visibility!=='hidden');if(vis[0]){const c0=vis[0],r=c0.getBoundingClientRect(),m=Q('#mayil');c0.style.visibility='hidden';
+     /* v73: the real pond feather flies to Pip's tail while its number is said */
+     if(m&&r.width){const pr=m.getBoundingClientRect(),fx=document.createElement('img');fx.src='art/friends/feather-green.webp';fx.style.cssText=`position:fixed;z-index:30;pointer-events:none;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;object-fit:contain`;document.body.appendChild(fx);
+      const dx=pr.left+pr.width*.5-(r.left+r.width/2),dy=pr.top+pr.height*.7-(r.top+r.height/2);if(typeof sfx==='function')sfx('whoosh');
+      fx.animate([{transform:'translate(0,0) scale(1) rotate(0)',opacity:1},{transform:`translate(${dx*.5}px,${dy*.5-60}px) scale(.8) rotate(-20deg)`,opacity:1,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.3) rotate(10deg)`,opacity:0}],{duration:1100,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>fx.remove()}}}}
    const it=item(i,col,450);if(i>=9)it.classList.add('pulse23');d.appendChild(it);if(typeof sfx==='function')sfx('chime');return true};
   const tailon=A.tailon;
   A.tailon=async function(){const r=tailon&&await tailon.apply(this,arguments);document.body.classList.add('pfgone23');return r};
