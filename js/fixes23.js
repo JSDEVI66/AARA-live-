@@ -30,12 +30,12 @@
   A.glideoff=async function(){const gd=Q('#glider22'),a0=Q('#aara'),m0=Q('#mayil');if(!gd||!gf||!a0||!m0)return gf&&gf.apply(this,arguments);
    const g=A._g22;if(g&&g.bob)g.bob.cancel();gd.getAnimations().forEach(x=>{if(x.effect&&x.iterations===Infinity)x.cancel()});
    /* v34: no ghosts, no doubles: glider fades out alone, view changes while the meadow is empty, friends fade in once at their spots */
-   const stg=Q('#stage'),vl=document.createElement('div');vl.style.cssText='position:absolute;inset:0;z-index:60;background:#f3f8e6;opacity:0;pointer-events:none';stg.appendChild(vl);
-   gd.animate([{opacity:1},{opacity:0}],{duration:450,fill:'forwards'});vl.animate([{opacity:0},{opacity:1}],{duration:380,fill:'forwards'});await slp(420);
-   a0.style.visibility='hidden';m0.style.visibility='hidden';
+   /* v67: one continuous shot: the glider touches down, friends take its place in the same spot (short soft swap), then the view moves in */
    const sc=Q('#scene');if(sc){sc.style.transition='none';sc.style.scale=''}
-   A.placeback();const zb=A.zoomback();await slp(250);vl.animate([{opacity:1},{opacity:0}],{duration:450,fill:'forwards'});await zb;await slp(80);if(sc)sc.style.transformOrigin='';
-   vl.remove();gd.remove();[a0,m0].forEach(e=>{e.style.visibility='';e.animate([{opacity:0},{opacity:1}],{duration:500,easing:'ease-out'})});
+   A.placeback();[a0,m0].forEach(e=>{e.style.visibility='';e.animate([{opacity:0},{opacity:1}],{duration:160,easing:'linear'})});
+   gd.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'});await slp(170);
+   const zb=A.zoomback();await zb;await slp(80);if(sc)sc.style.transformOrigin='';
+   gd.remove();
    A._g22=null;if(sc)sc.style.transition='';await slp(560)};
   A.glideon&&(A.glideon.__v33=1);
  }
