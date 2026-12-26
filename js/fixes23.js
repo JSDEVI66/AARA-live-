@@ -50,7 +50,7 @@
   /* the 1-to-10 count: feather i comes in WITH the spoken number i, earlier ones stay; the two real pond feathers ARE 9 and 10 */
   window.__tallyAdd=function(i,to){if(!isPip()||to!==10)return false;let d=Q('#tally23');if(i===1)document.body.classList.remove('pfgone23');if(i===1||!d)d=mk();const col=(i-1===window.__mixIdx&&window.__mixcol)||'green';
    if(i>=9){const pf=Q('#pf');if(pf){const vis=[...pf.children].filter(c=>c.style.display!=='none'&&c.style.visibility!=='hidden');if(vis[0])vis[0].style.visibility='hidden'}}
-   d.appendChild(item(i,col,450));if(typeof sfx==='function')sfx('chime');return true};
+   const it=item(i,col,450);if(i>=9)it.classList.add('pulse23');d.appendChild(it);if(typeof sfx==='function')sfx('chime');return true};
   const tailon=A.tailon;
   A.tailon=async function(){const r=tailon&&await tailon.apply(this,arguments);document.body.classList.add('pfgone23');return r};
   /* after "All ten feathers!" the row flies to Pip's tail and is gone */
@@ -100,8 +100,26 @@ setInterval(()=>{try{document.body.classList.toggle('pipseek',isPip()&&!!documen
  const g=document.querySelector('#mayil #tail');if(!g)return;const im=g.querySelectorAll('image')[window.__mixIdx];
  if(im&&window.__mixcol!=='green')im.setAttribute('href','art/friends/feather-'+window.__mixcol+'.webp')}catch(e){}}})();
 /* preview only: small build number so we can tell which copy is open */
-(function(){if(/^(aaralive\.pages\.dev|localhost|127\.0\.0\.1)$/.test(location.hostname))return;const d=document.createElement('div');d.textContent='build v33 · sw 203';d.style.cssText='position:fixed;left:6px;bottom:4px;z-index:99999;font:11px/1 sans-serif;color:#000a;background:#fff9;padding:2px 6px;border-radius:6px;pointer-events:none';document.body.appendChild(d)})();
+(function(){if(/^(aaralive\.pages\.dev|localhost|127\.0\.0\.1)$/.test(location.hostname))return;const d=document.createElement('div');d.textContent='build v33 · sw 204';d.style.cssText='position:fixed;left:6px;bottom:4px;z-index:99999;font:11px/1 sans-serif;color:#000a;background:#fff9;padding:2px 6px;border-radius:6px;pointer-events:none';document.body.appendChild(d)})();
 
 /* music must never stay silent: wake the audio engine before every beat, and let a counted board go away */
 (function(){const b0=beat;beat=function(){try{if(actx&&actx.state!=='running')actx.resume()}catch(e){}return b0.apply(this,arguments)}})();
 STAGE_ACTS.boardoff=async function(){const b=document.getElementById('board');if(!b)return;b.style.transition='opacity .5s';b.style.opacity='0';await new Promise(r=>setTimeout(r,550));b.innerHTML='';b.style.opacity='';b.style.transition=''};
+
+/* v204: parent app-demo moments, YouTube (watch) version only */
+(function(){'use strict';
+ const Q=s=>document.querySelector(s),slp=ms=>new Promise(r=>setTimeout(r,ms));let ph=null;
+ const IMG={tree:'art/demo/app-tree.jpg',patch:'art/demo/app-patch.jpg',pip:'art/demo/app-pip.jpg'};
+ function mkPhone(src,cap){const st=Q('#stage');if(!st)return null;const d=document.createElement('div');d.id='phone24';
+  d.innerHTML='<div class="scr"><img src="'+src+'" alt=""><i class="tap"></i></div><b class="pcap">'+(cap||'')+'</b>';st.appendChild(d);return d}
+ function tapAt(d,x,y){const t=d.querySelector('.tap');t.style.left=x+'%';t.style.top=y+'%';t.classList.remove('go');void t.offsetWidth;t.classList.add('go')}
+ function show(d){requestAnimationFrame(()=>d.classList.add('in'))}
+ async function hide(d){d.classList.remove('in');await slp(520);d.remove()}
+ window.__phoneDemo=async function(mode){const st=Q('#stage');if(!st)return;
+  if(mode==='badge'){const b=document.createElement('div');b.id='badge24';b.innerHTML='<span class="ic"><i></i></span><b>Play and tap in the app</b>';st.appendChild(b);requestAnimationFrame(()=>b.classList.add('in'));await slp(2200);b.classList.remove('in');await slp(450);b.remove();return}
+  if(mode==='demo2'){document.body.classList.add('blur24');ph=mkPhone(IMG.tree,'The app');show(ph);(async()=>{const d=ph;await slp(900);tapAt(d,52,22);d.querySelector('img').classList.add('wig');await slp(1300);tapAt(d,52,22);await slp(900);})();return}
+  if(mode==='demo2end'){const d=ph;ph=null;if(d)await hide(d);document.body.classList.remove('blur24');return}
+  if(mode==='demo3'){const d=mkPhone(IMG.tree,'Tap, find, hear Pip');ph=d;show(d);window.__d3=(async()=>{const im=d.querySelector('img');await slp(700);tapAt(d,26,24);await slp(2300);im.src=IMG.patch;tapAt(d,46,52);await slp(2800);im.src=IMG.pip;tapAt(d,66,58);await slp(2800)})();return}
+  if(mode==='demo3end'){try{await window.__d3}catch(e){}const d=ph;ph=null;if(d)await hide(d);return}
+ };
+})();

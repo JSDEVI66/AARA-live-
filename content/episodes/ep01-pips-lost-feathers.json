@@ -172,6 +172,10 @@
       "tries": 1,
       "watch": "Will you help us find all ten feathers? Say yes!"
      }
+    ],
+    [
+     "wd",
+     "badge"
     ]
    ]
   },
@@ -208,7 +212,8 @@
            "Up in the tree! Let's look!"
           ]
          ]
-        ]
+        ],
+        "watchThen": []
        },
        {
         "id": "bush",
@@ -233,7 +238,8 @@
         ]
        }
       ],
-      "watch": "Where should we look first, Buddy? Up in the big tree, or down in the bushes? Let's see!"
+      "watch": "Where should we look first, Buddy? Up in the big tree, or down in the bushes? Let's see!",
+      "watchLine": "Let's check the big tree!"
      }
     ]
    ]
@@ -338,6 +344,22 @@
        "What number did we count? Say it with me!"
       ]
      }
+    ],
+    [
+     "wd",
+     "demo2"
+    ],
+    [
+     "wa",
+     "On YouTube, we watch together. In the app, your child taps, and Pip talks back."
+    ],
+    [
+     "wp",
+     "You found my feather! Thank you!"
+    ],
+    [
+     "wd",
+     "demo2end"
     ]
    ],
    "pos": "intree"
@@ -497,6 +519,9 @@
      "sqout"
     ],
     [
+     "total"
+    ],
+    [
      "act",
      "slowbeat"
     ]
@@ -649,6 +674,9 @@
        [
         "get",
         1
+       ],
+       [
+        "total"
        ]
       ],
       "onWrong": [
@@ -679,6 +707,9 @@
        [
         "get",
         1
+       ],
+       [
+        "total"
        ],
        [
         "a",
@@ -890,7 +921,8 @@
         ]
        }
       ],
-      "watch": "How should we cross the pond, Buddy? Feather glider, or lily pads? Let's see!"
+      "watch": "How should we cross the pond, Buddy? Feather glider, or lily pads? Let's see!",
+      "watchLine": "Let's glide through!"
      }
     ],
     [
@@ -899,55 +931,6 @@
       "We made it! {praise}",
       "Phew! We're across! That was fun!"
      ]
-    ]
-   ]
-  },
-  {
-   "id": "freeze",
-   "skill": null,
-   "scene": "pond",
-   "steps": [
-    [
-     "m",
-     "Before we get the rest, let's play my favorite game. Statue game! When Aara says freeze, be a statue!"
-    ],
-    [
-     "a",
-     "Freeze! Be a statue!"
-    ],
-    [
-     "act",
-     "statue"
-    ],
-    [
-     "move",
-     "Freeze!",
-     "Stand still like a statue",
-     3,
-     ""
-    ],
-    [
-     "act",
-     "spinon"
-    ],
-    [
-     "move",
-     "Spin!",
-     "Spin around slowly",
-     4,
-     "Now spin around, slowly!"
-    ],
-    [
-     "act",
-     "spinoff"
-    ],
-    [
-     "a",
-     "Whoa! Are you a little dizzy?"
-    ],
-    [
-     "m",
-     "You're the best statue! Ha ha!"
     ]
    ]
   },
@@ -974,6 +957,9 @@
      "tailon"
     ],
     [
+     "totalpond"
+    ],
+    [
      "m",
      [
       "Ten feathers! My tail is all back! Thank you for counting with me!",
@@ -997,48 +983,6 @@
     ]
    ],
    "where": "in the pond"
-  },
-  {
-   "id": "surprise",
-   "skill": null,
-   "scene": "pond",
-   "steps": [
-    [
-     "act",
-     "headfeather"
-    ],
-    [
-     "m",
-     [
-      "Wait, Aara! What's that shiny thing in your hair?",
-      "Aara, look! There is something sparkly in your hair!"
-     ]
-    ],
-    [
-     "act",
-     "headtake"
-    ],
-    [
-     "act",
-     "gifton"
-    ],
-    [
-     "a",
-     "Oh! A feather! One more feather! Here, Pip, take it as a gift!"
-    ],
-    [
-     "act",
-     "giftpip"
-    ],
-    [
-     "m",
-     "A bonus feather! Thank you, Aara! Now I have eleven!"
-    ],
-    [
-     "sfx",
-     "pop"
-    ]
-   ]
   },
   {
    "id": "singalong",
@@ -1100,8 +1044,8 @@
     [
      "a",
      [
-      "We found all ten feathers and a bonus one, {name*}! Pip can dance again, because you helped.",
-      "You did it, {name*}! Ten feathers and a bonus, one happy peacock!"
+      "We found all ten feathers, {name*}! Pip can dance again, because you helped.",
+      "You did it, {name*}! All ten feathers, one happy peacock!"
      ]
     ],
     [
@@ -1134,6 +1078,18 @@
      [
       "High five!"
      ]
+    ],
+    [
+     "wd",
+     "demo3"
+    ],
+    [
+     "wa",
+     "Parents, Pip's feather game is in the app. Tap, find, and hear Pip say thank you."
+    ],
+    [
+     "wd",
+     "demo3end"
     ]
    ]
   }

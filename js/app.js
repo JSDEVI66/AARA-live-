@@ -65,6 +65,7 @@ async function moveBreak(big,small,secs,line){
 }
 async function choose(c,node){
  const q={right:c.opts[0].words,wrongw:c.opts[1].words,choices:c.opts.map((o,i)=>({pic:o.pic,lab:o.lab,ok:i===0}))};
+ if(self.__watch&&c.watchLine){const o0=c.opts[0];await say('a',c.watchLine);ROUTE[c.key]=o0.id;sfx('ding');await runSteps(o0.watchThen||o0.then,node);return}
  await say('a',(self.__watch&&c.watch)||c.prompt);let r,tries=0;
  for(;;){r=await listen(q,WAIT());if(r.kind==='right'||r.kind==='wrong')break;
   if(++tries>=2){r={kind:Math.random()<.5?'right':'wrong'};await say('a',"That's okay! Let's look here first.");break}
@@ -113,6 +114,11 @@ async function runSteps(steps,node){
  for(const s of steps){
   await gate();const k=s[0];
   if(k==='a'||k==='m')await say(k,s[1]);
+  else if(k==='wa'){if(self.__watch)await say('a',s[1])}
+  else if(k==='wp'){if(self.__watch)await say('m',s[1])}
+  else if(k==='wd'){if(self.__watch&&window.__phoneDemo)await window.__phoneDemo(s[1])}
+  else if(k==='total'){await say('a','Now we have '+NUMW[Math.min(feathers,10)]+'!')}
+  else if(k==='totalpond'){const f=Math.min(feathers,10);await say('a',cap(NUMW[f])+' and '+NUMW[10-f]+' more makes ten!')}
   else if(k==='move')await moveBreak(s[1],s[2],s[3],s[4]);
   else if(k==='get')getF(+s[1]);
   else if(k==='sfx')sfx(s[1]);
