@@ -13,6 +13,7 @@ finish=async function(done){
   $('#choices').classList.remove('hi5');
   if(r.kind==='right'){S.hi5=S.hi5||{};S.hi5[EPD.id]=(S.hi5[EPD.id]||0)+1;save();burst();sfx('ding');if(EPD.id==='ep01'&&STAGE_ACTS.halostars)STAGE_ACTS.halostars();await say('a',['Hooray! High five! You made my halo sparkle!','What a high five! The best one ever!'])}
   if(EPD.id==='ep01')await say('m','See you in the next story!');
+  if(EPD.id==='ep01'&&self.__watch&&window.__phoneDemo){await window.__phoneDemo('demo3');await say('a',"Parents, Pip's feather game is in the app. Tap, find, and hear Pip say thank you.");await window.__phoneDemo('demo3end')}
  }catch(e){}finally{finish.busy=0}
  _finish11(done);
  const n=(S.hi5||{})[EPD.id]||0;$('#sumBody').insertAdjacentHTML('beforeend',`<p class="small">High fives for this game on this device: <b>${n}</b></p>`);

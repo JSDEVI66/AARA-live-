@@ -111,15 +111,15 @@ STAGE_ACTS.boardoff=async function(){const b=document.getElementById('board');if
  const Q=s=>document.querySelector(s),slp=ms=>new Promise(r=>setTimeout(r,ms));let ph=null;
  const IMG={tree:'art/demo/app-tree.jpg',patch:'art/demo/app-patch.jpg',pip:'art/demo/app-pip.jpg'};
  function mkPhone(src,cap){const st=Q('#stage');if(!st)return null;const d=document.createElement('div');d.id='phone24';
-  d.innerHTML='<div class="scr"><img src="'+src+'" alt=""><i class="tap"></i></div><b class="pcap">'+(cap||'')+'</b>';st.appendChild(d);return d}
+  d.innerHTML='<div class="pscr"><img src="'+src+'" alt=""><i class="tap"></i></div><b class="pcap">'+(cap||'')+'</b>';st.appendChild(d);return d}
  function tapAt(d,x,y){const t=d.querySelector('.tap');t.style.left=x+'%';t.style.top=y+'%';t.classList.remove('go');void t.offsetWidth;t.classList.add('go')}
  function show(d){requestAnimationFrame(()=>d.classList.add('in'))}
  async function hide(d){d.classList.remove('in');await slp(520);d.remove()}
  window.__phoneDemo=async function(mode){const st=Q('#stage');if(!st)return;
   if(mode==='badge'){const b=document.createElement('div');b.id='badge24';b.innerHTML='<span class="ic"><i></i></span><b>Play and tap in the app</b>';st.appendChild(b);requestAnimationFrame(()=>b.classList.add('in'));await slp(2200);b.classList.remove('in');await slp(450);b.remove();return}
-  if(mode==='demo2'){document.body.classList.add('blur24');ph=mkPhone(IMG.tree,'The app');show(ph);(async()=>{const d=ph;await slp(900);tapAt(d,52,22);d.querySelector('img').classList.add('wig');await slp(1300);tapAt(d,52,22);await slp(900);})();return}
+  if(mode==='demo2'){document.body.classList.add('blur24');ph=mkPhone(IMG.tree,'The app');show(ph);(async()=>{const d=ph;await slp(900);tapAt(d,27,21);d.querySelector('img').classList.add('wig');await slp(1300);tapAt(d,27,21);await slp(900);})();return}
   if(mode==='demo2end'){const d=ph;ph=null;if(d)await hide(d);document.body.classList.remove('blur24');return}
-  if(mode==='demo3'){const d=mkPhone(IMG.tree,'Tap, find, hear Pip');ph=d;show(d);window.__d3=(async()=>{const im=d.querySelector('img');await slp(700);tapAt(d,26,24);await slp(2300);im.src=IMG.patch;tapAt(d,46,52);await slp(2800);im.src=IMG.pip;tapAt(d,66,58);await slp(2800)})();return}
+  if(mode==='demo3'){const d=mkPhone(IMG.tree,'Tap, find, hear Pip');ph=d;show(d);window.__d3=(async()=>{const im=d.querySelector('img');await slp(700);tapAt(d,27,21);await slp(2300);im.src=IMG.patch;tapAt(d,61,46);await slp(2800);im.src=IMG.pip;tapAt(d,56,36);await slp(2800)})();return}
   if(mode==='demo3end'){try{await window.__d3}catch(e){}const d=ph;ph=null;if(d)await hide(d);return}
  };
 })();
