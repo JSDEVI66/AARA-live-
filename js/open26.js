@@ -37,12 +37,12 @@
   await slp(350);show('shiver')};
  A.open26d=async function(){const w=Q('#op26w'),m=Q('#mayil'),st=Q('#stage');if(!w||!m||!st){if(m)m.style.visibility='';return}
   /* shiver alone, then glide into his normal spot */
-  w.animate([{transform:'translateX(0)'},{transform:'translateX(-.8%)',offset:.15},{transform:'translateX(.8%)',offset:.3},{transform:'translateX(-.8%)',offset:.45},{transform:'translateX(.8%)',offset:.6},{transform:'translateX(0)'}],{duration:1100,iterations:2});
-  await slp(2200);
+  w.animate([{transform:'translateX(0)'},{transform:'translateX(-.8%)',offset:.15},{transform:'translateX(.8%)',offset:.3},{transform:'translateX(-.8%)',offset:.45},{transform:'translateX(.8%)',offset:.6},{transform:'translateX(0)'}],{duration:1000,iterations:1});
+  await slp(1000);
   const r=w.getBoundingClientRect(),t=m.getBoundingClientRect();const sc=Math.min(t.width/r.width,t.height/r.height);
   const dx=(t.left+t.width/2)-(r.left+r.width/2),dy=(t.bottom)-(r.bottom);
   const a=w.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx}px,${dy}px) scale(${sc})`}],{duration:900,easing:'ease-in-out',fill:'forwards'});
-  await a.finished;m.style.visibility='';await slp(60);if(op){op.remove();op=null;ims={}}};
+  a.finished.then(()=>{m.style.visibility='';setTimeout(()=>{if(op){op.remove();op=null;ims={}}},60)})};
  A.proud26=async function(){if(window.__poseOn)window.__poseOn('#mayil',D+'proud.webp');await slp(200)};
  A.proudoff=async function(){if(window.__poseOff)window.__poseOff('#mayil')};
  /* ---- badge "N of 10" ---- */
