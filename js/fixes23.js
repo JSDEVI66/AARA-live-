@@ -100,7 +100,7 @@ setInterval(()=>{try{document.body.classList.toggle('pipseek',isPip()&&!!documen
  const g=document.querySelector('#mayil #tail');if(!g)return;const im=g.querySelectorAll('image')[window.__mixIdx];
  if(im&&window.__mixcol!=='green')im.setAttribute('href','art/friends/feather-'+window.__mixcol+'.webp')}catch(e){}}})();
 /* preview only: small build number so we can tell which copy is open */
-(function(){if(/^(aaralive\.pages\.dev|localhost|127\.0\.0\.1)$/.test(location.hostname))return;const d=document.createElement('div');d.textContent='build v33 · sw 206';d.style.cssText='position:fixed;left:6px;bottom:4px;z-index:99999;font:11px/1 sans-serif;color:#000a;background:#fff9;padding:2px 6px;border-radius:6px;pointer-events:none';document.body.appendChild(d)})();
+(function(){if(/^(aaralive\.pages\.dev|localhost|127\.0\.0\.1)$/.test(location.hostname))return;const d=document.createElement('div');d.textContent='build v33 · sw 207';d.style.cssText='position:fixed;left:6px;bottom:4px;z-index:99999;font:11px/1 sans-serif;color:#000a;background:#fff9;padding:2px 6px;border-radius:6px;pointer-events:none';document.body.appendChild(d)})();
 
 /* music must never stay silent: wake the audio engine before every beat, and let a counted board go away */
 (function(){const b0=beat;beat=function(){try{if(actx&&actx.state!=='running')actx.resume()}catch(e){}return b0.apply(this,arguments)}})();
@@ -119,7 +119,7 @@ STAGE_ACTS.boardoff=async function(){const b=document.getElementById('board');if
   if(mode==='badge'){const b=document.createElement('div');b.id='badge24';b.innerHTML='<span class="ic"><i></i></span><b>Play and tap in the app</b>';st.appendChild(b);requestAnimationFrame(()=>b.classList.add('in'));await slp(2200);b.classList.remove('in');await slp(450);b.remove();return}
   if(mode==='demo2'){document.body.classList.add('blur24');ph=mkPhone(IMG.tree,'');show(ph);(async()=>{const d=ph;await slp(900);tapAt(d,27,21);d.querySelector('img').classList.add('wig');await slp(1300);tapAt(d,27,21);await slp(900);})();return}
   if(mode==='demo2end'){const d=ph;ph=null;if(d)await hide(d);document.body.classList.remove('blur24');return}
-  if(mode==='demo3'){const d=mkPhone(IMG.tree,'Tap, find, hear Pip');ph=d;show(d);window.__d3=(async()=>{const im=d.querySelector('img');await slp(700);tapAt(d,27,21);await slp(2300);im.src=IMG.patch;tapAt(d,61,46);await slp(2800);im.src=IMG.pip;im.style.transformOrigin='56% 40%';im.style.transition='transform .6s';im.style.transform='scale(2.1)';await slp(700);tapAt(d,56,38);await slp(2100)})();return}
+  if(mode==='demo3'){const d=mkPhone(IMG.tree,'Tap, find, hear Pip');ph=d;show(d);window.__d3=(async()=>{const im=d.querySelector('img');await slp(700);tapAt(d,27,21);await slp(2300);im.src=IMG.patch;tapAt(d,61,46);await slp(2800);im.src=IMG.pip;im.style.transformOrigin='50% 8%';im.style.transition='transform .6s';im.style.transform='scale(1.5)';await slp(700);tapAt(d,59,32);await slp(2100)})();return}
   if(mode==='demo3end'){try{await window.__d3}catch(e){}const d=ph;ph=null;if(d)await hide(d);return}
  };
 })();
