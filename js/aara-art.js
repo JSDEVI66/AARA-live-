@@ -27,7 +27,7 @@ function poseTick(){
  hookBurst();if(burstAt>lastBurst){lastBurst=burstAt;poseUntil=now+1300;setPose('cheer');return}
  if(now<poseUntil)return;
  flap++;
- if(st.classList.contains('dancing')){const bt=typeof BEATMS!=='undefined'?BEATMS:500;setPose(Math.floor(Date.now()/(bt*2)+1)%2?'cheer':'dance');return}
+ if(st.classList.contains('dancing')){const bt=typeof BEATMS!=='undefined'?BEATMS:500;setPose('dance');return}
  if(a.classList.contains('moving')){
   if(/wave|high five/i.test(mv))setPose(flap%6<3?'wave':'happy');
   else if(/draw|tap|puff|hum|pop|hiss|blow|show/i.test(mv))setPose('explain');
@@ -35,7 +35,7 @@ function poseTick(){
   return}
  if(a.classList.contains('talk')){
   const line=cap.replace(/^\s*Aara:\s*/,'');
-  if(/^(hi|hello|bye|good to see|thank you)|bye-bye|high five/i.test(line)){setPose(flap%4<2?'wave':'talk');return}
+  if(/^(hi|hello|bye|good to see|thank you)|bye-bye|high five/i.test(line)&&line.length<24){setPose(flap%4<2?'wave':'talk');return}
   if(/look again|count with|let's count|slowly|starts with|is it |it's the|it has |listen carefully|try counting|think about/i.test(line)){setPose(flap%4<2?'explain':'talk');return}
   setPose(flap%2&&Math.random()<.8?'talk':'neutral');return}
  if(st.classList.contains('listen')){setPose('think');return}

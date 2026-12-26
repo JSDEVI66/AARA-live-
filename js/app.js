@@ -49,7 +49,7 @@ const glow=v=>$('#aara').style.setProperty('--g',v);
 const baseGlow=()=>.3+feathers*(.5/GOAL);
 function burst(){const st=$('#stage'),r=$('#aara').getBoundingClientRect();for(let i=0;i<14;i++){const s=document.createElement('span'),a=i/14*6.283,d=80+Math.random()*90;s.className='spark';s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height*.28)+'px';s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');st.appendChild(s);setTimeout(()=>s.parentNode&&s.parentNode.removeChild(s),1000)}const a=$('#aara');a.classList.remove('burst');void a.offsetWidth;a.classList.add('burst');glow(Math.min(1,baseGlow()+.2))}
 function getF(n){feathers=Math.min(GOAL,feathers+n);tail(feathers);glow(baseGlow())}
-function flashTail(i){const u=$$('#mayil #tail > *')[i];if(u){const c=u.style.color;if(SK.meter==='fan')u.style.color='#ffd257';u.style.filter='drop-shadow(0 0 6px #fff) brightness(1.3)';setTimeout(()=>{u.style.color=c;u.style.filter=''},700)}}
+function flashTail(i){const u=$$('#mayil #tail > *')[i];if(u){const c=u.style.color;if(SK.meter==='fan')u.style.color='#ffd257';u.style.filter='drop-shadow(0 0 7px #ffd257) saturate(1.25)';u.style.transformBox='fill-box';u.style.transformOrigin='50% 100%';u.animate([{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:600,easing:'ease-in-out'});setTimeout(()=>{u.style.color=c;u.style.filter=''},700)}}
 function fly(){const el=$('#board .fl svg');if(!el){getF(1);return}
  const r=el.getBoundingClientRect(),m=$('#mayil').getBoundingClientRect(),c=el.cloneNode(true);
  Object.assign(c.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:0,transition:'transform .8s cubic-bezier(.5,-0.3,.5,1.2), opacity .8s',zIndex:5,animation:'none'});
@@ -58,15 +58,17 @@ function fly(){const el=$('#board .fl svg');if(!el){getF(1);return}
  setTimeout(()=>{c.parentNode&&c.parentNode.removeChild(c);getF(1)},800)}
 async function moveBreak(big,small,secs,line){
  if(line)await say('a',line);
- const m=$('#move');m.style.display='block';$('#aara').classList.add('moving');
- for(let s=secs;s>0;s--){await gate();m.innerHTML=`${esc(big)}<small>${esc(small)} · ${s}</small>`;glow(Math.min(1,baseGlow()+.1+(secs-s)/secs*.4));await sleep(1000)}
- m.style.display='none';$('#aara').classList.remove('moving');burst();await sleep(400);
+ const m=$('#move');m.style.display='block';$('#aara').classList.add('moving');const _jk=/hop|jump|bounce|gallop|skip/i.test(String(big)+' '+String(small));if(_jk)$('#stage').classList.add('mjump');
+ const _stopSnd=(typeof moveSound==='function'&&!/^dance/i.test(String(big)))?moveSound(big,secs):()=>{};
+ try{for(let s=secs;s>0;s--){await gate();m.innerHTML=`${esc(big)}<small>${small?esc(small)+' · ':''}${s}</small>`;glow(Math.min(1,baseGlow()+.1+(secs-s)/secs*.4));await sleep(1000)}}finally{_stopSnd()}
+ m.style.display='none';$('#aara').classList.remove('moving');$('#stage').classList.remove('mjump');burst();await sleep(400);
 }
 async function choose(c,node){
  const q={right:c.opts[0].words,wrongw:c.opts[1].words,choices:c.opts.map((o,i)=>({pic:o.pic,lab:o.lab,ok:i===0}))};
- await say('a',c.prompt);let r,tries=0;
+ if(self.__watch&&c.watchLine){const o0=c.opts[0];await say('a',c.watchLine);ROUTE[c.key]=o0.id;sfx('ding');await runSteps(o0.watchThen||o0.then,node);return}
+ await say('a',(self.__watch&&c.watch)||c.prompt);let r,tries=0;
  for(;;){r=await listen(q,WAIT());if(r.kind==='right'||r.kind==='wrong')break;
-  if(++tries>=2){r={kind:Math.random()<.5?'right':'wrong'};await say('a',"Let me pick... this one!");break}
+  if(++tries>=2){r={kind:Math.random()<.5?'right':'wrong'};await say('a',"That's okay! Let's look here first.");break}
   await say('a',"Which one? Say it, or tap a picture!")}
  const o=c.opts[r.kind==='right'?0:1];ROUTE[c.key]=o.id;burst();sfx('ding');await runSteps(o.then,node);
 }
@@ -112,22 +114,31 @@ async function runSteps(steps,node){
  for(const s of steps){
   await gate();const k=s[0];
   if(k==='a'||k==='m')await say(k,s[1]);
+  else if(k==='wa'){if(self.__watch)await say('a',s[1])}
+  else if(k==='wp'){if(self.__watch)await say('m',s[1])}
+  else if(k==='wd'){if(self.__watch&&window.__phoneDemo)await window.__phoneDemo(s[1])}
+  else if(k==='total'){await say('a','Now we have '+NUMW[Math.min(feathers,10)]+'!')}
+  else if(k==='totalpond'){const f=Math.min(feathers,10);await say('a',cap(NUMW[f])+' and '+NUMW[10-f]+' more makes ten!')}
   else if(k==='move')await moveBreak(s[1],s[2],s[3],s[4]);
   else if(k==='get')getF(+s[1]);
   else if(k==='sfx')sfx(s[1]);
   else if(k==='choose')await choose(s[1],node);
+  else if(k==='aout'){const a=$('#aara');a.style.transition='none';a.classList.add('out');void a.offsetWidth;a.style.transition=''}
+  else if(k==='ain'){$('#aara').classList.remove('out');await sleep(1700)}
   else if(k==='enter'){$('#mayil').classList.remove('out');await sleep(1700)}
-  else if(k==='count'||k==='count2'){const to=s[1],by=k==='count2'?2:1,have=Math.min(feathers,to),where=node.where||'over there',act=s[2]||'Jump';
-   if(have>0&&have<to)await say('a',`${SK.name} has ${NUMW[have]} ${have===1?SK.item:SK.items}, and ${NUMW[to-have]} more ${where}. Let's count them all together${by===2?', by twos':''}, up to ${NUMW[to]}! ${act} every time!`);
-   else await say('a',`Let's count${by===2?' by twos':''} to ${NUMW[to]}! ${act} every time!`);
-   for(let i=by;i<=to;i+=by){await gate();for(let j=i-by;j<i;j++){if(j<have)flashTail(j);else fly()}await say('a',cap(NUMW[i])+'!'+(act==='Clap'?'':' '+act+'!'));if(act==='Clap'&&typeof clapN==='function')await clapN(1)}}
+  else if(k==='count'||k==='count2'){const to=s[1],by=k==='count2'?2:1,have=Math.min(feathers,to),where=node.where||'over there',act=s[2]===undefined?'Jump':s[2];
+   if(have>0&&have<to)await say('a',`${SK.name} has ${NUMW[have]} ${have===1?SK.item:SK.items}, and ${NUMW[to-have]} more ${where}. Let's count them all together${by===2?', by twos':''}, up to ${NUMW[to]}!${act?` ${act} every time!`:''}`);
+   else await say('a',`Let's count${by===2?' by twos':''} to ${NUMW[to]}!${act?` ${act} every time!`:''}`);
+   for(let i=by;i<=to;i+=by){await gate();const _ta=window.__tallyAdd&&window.__tallyAdd(i,to);if(!_ta)for(let j=i-by;j<i;j++){if(j<have)flashTail(j);else fly()}const _jk2=/hop|jump|bounce|skip/i.test(act);if(_jk2)$('#stage').classList.add('mjump');try{await say('a',cap(NUMW[i])+'!'+((act==='Clap'||!act)?'':' '+act+'!'))}finally{if(_jk2)$('#stage').classList.remove('mjump')};if(act==='Clap'&&typeof clapN==='function')await clapN(1)}}
+  else if(k==='countfrom'){const o=sfx;sfx=()=>{};try{for(let i=1;i<s[1];i++)window.__tallyAdd&&window.__tallyAdd(i,s[2])}finally{sfx=o}
+   for(let i=s[1];i<=s[2];i++){await gate();window.__tallyAdd&&window.__tallyAdd(i,s[2]);await say('a',cap(NUMW[i])+'!')}}
   else if(k==='dance'){const line=INT.dance;beat(s[1]);$('#stage').classList.add('dancing');try{await moveBreak('Dance!',`Dance with Aara and ${SK.name}`,s[1],line)}finally{$('#stage').classList.remove('dancing')}}
   else if(k==='ask')await ask(s[1],node);
  }
 }
 async function ask(q,node){
  const tries=q.tries||2;let wrongs=0,silences=0,result='helped';
- await say('a',q.prompt);
+ await say('a',(self.__watch&&q.watch)||q.prompt);
  for(;;){
   const r=await listen(q,WAIT());
   if(r.kind==='right'){burst();sfx('ding');result=wrongs+silences?'second':'first';if(r.tap)result+='-tap';await runSteps(q.onRight,node);break}
@@ -145,11 +156,19 @@ async function play(){
  $('#micmode').textContent=ears==='native'?(local?'Mic: on-device':'Mic: Chrome online'):ears==='dict'?'Mic: dictation (tap the mic button)':(S.consent==='tap'?'Mic: off (taps only)':'Mic: not available here (taps only)');
  try{
   ROUTE={};
-  for(const node of makeRun()){
-   if(node.route){const [rk,rv]=node.route.split(':');if(ROUTE[rk]!==rv)continue}
-   $$('#scene .sc').forEach(g=>g.setAttribute('opacity',g.id===node.scene?1:0));
-   $('#board').innerHTML=boardFor(node);$('#board').className=node.pos||(node.board==='fcol'?'atbush':node.board==='f10'?'onpond':'');
-   await runSteps(node.steps,node);
+  const RL=makeRun();let ni=0;window.__jump=null;
+  for(;;){
+   try{
+    for(;ni<RL.length;ni++){const node=RL[ni];
+     if(node.route){const [rk,rv]=node.route.split(':');if(ROUTE[rk]!==rv)continue}
+     $$('#scene .sc').forEach(g=>g.setAttribute('opacity',g.id===node.scene?1:0));
+     $('#board').innerHTML=boardFor(node);$('#board').className=node.pos||(node.board==='fcol'?'atbush':node.board==='f10'?'onpond':'');
+     await runSteps(node.steps,node);
+    }
+    break;
+   }catch(e){
+    if(e==='quit'&&window.__jump!=null){ni=window.__jump;window.__jump=null;quit=false;interrupted=false;paused=false;if(window.seekReset)window.seekReset();continue}
+    throw e}
   }
   finish(true);
  }catch(e){if(e!=='quit')console.error(e);finish(false)}
@@ -173,7 +192,7 @@ $('#homeBtn').onclick=goHome;
 
 const EPS=[
  {lv:'3-4',file:'ep02-bunnys-lost-carrots.json',title:"Bunny's Lost Carrots",sk:'bunny',about:'Counting to 5, colors, circles and squares, big and small, lots of hopping.'},
- {lv:'4-5',file:'ep01-pips-lost-feathers.json',title:"Pip's Lost Feathers",sk:'pip',about:'Counting to 10, what comes next, shapes, mixing colors, letter sounds.'},
+ {lv:'4-5',file:'ep01-pips-lost-feathers.json',title:"Pip and the Missing Feathers",sk:'pip',about:'Counting to 10, what comes next, shapes, mixing colors, letter sounds.'},
  {lv:'2-3',ag:'2-7',file:'ep09-aara-jungle-party.json',title:'Aara Jungle: Christmas Party',sk:'luna',about:'A Christmas dinner with all the friends and Santa! Say hi, share the food, get presents from Santa and dance. Just tap, no questions.'},
  {lv:'3-4',nu:2,nd:'2026-12-23',file:'ep10-aara-jungle-ziggy-donut.json',title:'Aara Jungle: Ziggy and the One Donut',sk:'ziggy',about:'Peck and Pop have one donut. Help Ziggy share it fairly: tap the answers, say sorry, and swap halves so everyone is happy. Aara asks three questions: just tap.'},
  {lv:'3-4',file:'ep08-number-town-park-day.json',title:'Number Town: Park Day',sk:'pip',about:'The numbers are people! Meet the number kids, go to the park, help a friend with a scrape, and sing the Number Town song.'},

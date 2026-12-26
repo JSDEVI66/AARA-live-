@@ -5,7 +5,7 @@
      headfeather  a feather appears on Aara's head, next to her halo   (nohead: it pops off)
    Classic script, loaded after ladder.js; wraps runSteps like games7.js. */
 'use strict';
-const FEATHER_SVG=(w)=>`<g><path d="M0 0 Q-10 -40 0 -${w} Q10 -40 0 0Z" fill="#1fb5a6"/><path d="M0 -6 Q-6 -40 0 -${w-6} Q6 -40 0 -6Z" fill="#3fd8c4"/><ellipse cx="0" cy="-${w*0.72}" rx="7" ry="9" fill="#ffd54f"/><ellipse cx="0" cy="-${w*0.72}" rx="4.5" ry="6" fill="#1e63d6"/><ellipse cx="0" cy="-${w*0.72}" rx="2" ry="3" fill="#1b1450"/><path d="M0 4 V-${w-4}" stroke="#0d6e64" stroke-width="1.6"/></g>`;
+const FEATHER_SVG=(w,c)=>`<g><image href="art/friends/feather${c?'-'+c:''}.webp" x="${-w*0.28}" y="${-w}" width="${w*0.56}" height="${w}" preserveAspectRatio="xMidYMax meet"/></g>`;
 const SVGNS='http://www.w3.org/2000/svg';
 function sceneG(id,html){const sc=$('#scene');let g=sc.querySelector('#'+id);if(g)g.remove();g=document.createElementNS(SVGNS,'g');g.id=id;g.innerHTML=html;sc.appendChild(g);return g}
 function leaves(n){const cols=['#9be07a','#ffd54f','#ff8a65','#6cc785'];
@@ -39,26 +39,51 @@ const SQUIRREL=`<g class="sqb">
  <path d="M12 -44 Q22 -46 26 -38 M0 -44 Q-8 -40 -2 -34" stroke="#5a2a0c" stroke-width="5" stroke-linecap="round" fill="none"/>
 </g>`;
 async function actSquirrel(){
- const g=sceneG('squirrel',`<path d="M980 360 Q1050 346 1130 318" stroke="#6b4226" stroke-width="18" stroke-linecap="round" fill="none"/><g transform="translate(1085 340) scale(1.8)">${SQUIRREL}</g>`);
+ const g=sceneG('squirrel',`<g class="sqb"><image class="sqw" href="art/friends/squirrel-feather.webp" x="777" y="125" width="112" height="150" style="filter:drop-shadow(0 0 7px rgba(255,255,255,.85))" preserveAspectRatio="xMidYMax meet"/><image class="sqo" href="art/friends/squirrel.webp" x="777" y="125" width="112" height="150" preserveAspectRatio="xMidYMax meet" style="display:none;filter:drop-shadow(0 0 7px rgba(255,255,255,.85))"/><image class="sqk" href="art/friends/squirrel-wink.webp" x="753" y="125" width="160" height="150" preserveAspectRatio="xMidYMax meet" style="display:none;filter:drop-shadow(0 0 7px rgba(255,255,255,.85))"/></g>`);
  const b=g.querySelector('.sqb');b.style.transformBox='fill-box';b.style.transformOrigin='50% 100%';
  b.animate([{transform:'translateY(40px) scale(.2)',opacity:0},{transform:'translateY(-8px) scale(1.06)',opacity:1,offset:.7},{transform:'translateY(0) scale(1)',opacity:1}],{duration:700,easing:'ease-out'});
  sfx('pop');await sleep(700)}
+async function actSqWink(){
+ const g=$('#squirrel');if(!g)return;const b=g.querySelector('.sqb');
+ g.querySelector('.sqw').style.display='none';g.querySelector('.sqk').style.display='';
+ b.animate([{transform:'rotate(0deg)'},{transform:'rotate(-5deg)',offset:.3},{transform:'rotate(3deg)',offset:.6},{transform:'rotate(0deg)'}],{duration:1200,easing:'ease-in-out'});
+ sfx('pop');await sleep(1200)}
 async function actSqBow(){
- const g=$('#squirrel');if(!g)return;const b=g.querySelector('.sqb'),f=g.querySelector('.sqf');
+ const g=$('#squirrel');if(!g)return;const b=g.querySelector('.sqb'),k=g.querySelector('.sqk'),wk=k&&k.style.display!=='none',f=wk?k:g.querySelector('.sqw');
+ const X0=wk?844:843,Y0=wk?368:285;
  b.animate([{transform:'rotate(0deg)'},{transform:'rotate(28deg)',offset:.4},{transform:'rotate(28deg)',offset:.6},{transform:'rotate(0deg)'}],{duration:1600,easing:'ease-in-out'});
  await sleep(700);
- if(f){const fg=sceneG('sqfall',`<g transform="translate(1112 160)"><g transform="scale(1.8)">${FEATHER_SVG(58)}</g></g>`);f.style.display='none';
+ if(f){const fg=sceneG('sqfall',`<g transform="translate(${X0} ${Y0})"><g transform="scale(1.1)">${FEATHER_SVG(58)}</g></g>`);f.style.display='none';const o=g.querySelector('.sqo');if(o)o.style.display='';
   const m=$('#mayil').getBoundingClientRect(),sc=$('#scene').getBoundingClientRect(),k=1600/sc.width;
-  const tx=(m.left+m.width*.5-sc.left)*k-1112,ty=Math.min(860,(m.top+m.height*.5-sc.top)*k)-160;
-  fg.firstChild.animate([{transform:'translate(1112px,160px) rotate(0deg)'},{transform:`translate(${1112+tx*.3}px,${160+ty*.3}px) rotate(70deg)`,offset:.3},{transform:`translate(${1112+tx*.6}px,${160+ty*.6}px) rotate(-40deg)`,offset:.65},{transform:`translate(${1112+tx}px,${160+ty}px) rotate(20deg)`,opacity:.2}],{duration:1900,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>fg.remove();
+  const tx=(m.left+m.width*.5-sc.left)*k-X0,ty=Math.min(860,(m.top+m.height*.5-sc.top)*k)-Y0;
+  fg.firstChild.animate([{transform:`translate(${X0}px,${Y0}px) rotate(0deg)`},{transform:`translate(${X0+tx*.3}px,${Y0+ty*.3}px) rotate(70deg)`,offset:.3},{transform:`translate(${X0+tx*.6}px,${Y0+ty*.6}px) rotate(-40deg)`,offset:.65},{transform:`translate(${X0+tx}px,${Y0+ty}px) rotate(20deg)`,opacity:.2}],{duration:1900,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>fg.remove();
   fg.firstChild.removeAttribute('transform')}}
 async function actSqOut(){const g=$('#squirrel');if(!g)return;const b=g.querySelector('.sqb');
  b.animate([{transform:'translateY(0) scale(1)',opacity:1},{transform:'translateY(-30px) scale(1)',opacity:1,offset:.3},{transform:'translateY(30px) scale(.2)',opacity:0}],{duration:700,fill:'forwards'}).onfinish=()=>g.remove()}
 function actHeadFeather(){const a=$('#aara');let h=a.querySelector('#hfeather');if(h)h.remove();
- h=document.createElementNS(SVGNS,'g');h.id='hfeather';h.innerHTML=`<g transform="translate(138 70) rotate(26) scale(1.45)">${FEATHER_SVG(64)}</g>`;a.appendChild(h);
+ h=document.createElementNS(SVGNS,'g');h.id='hfeather';h.innerHTML=`<g transform="translate(132 86) rotate(30) scale(.8)">${FEATHER_SVG(64,(typeof window!=='undefined'&&window.__mixcol)||'green')}</g>`;a.appendChild(h);
  h.animate([{opacity:0,transform:'translateY(-30px)'},{opacity:1,transform:'translateY(0)'}],{duration:500,easing:'ease-out'});
  h.animate([{transform:'rotate(0deg)'},{transform:'rotate(4deg)'},{transform:'rotate(-3deg)'},{transform:'rotate(0deg)'}],{duration:1400,delay:500,iterations:3});
  h.style.transformBox='fill-box';h.style.transformOrigin='50% 100%'}
+
+async function actPatHead(){const a=$('#aara');if(!a)return;
+ const h=a.querySelector('#hfeather');
+ for(let i=0;i<3;i++){if(typeof setPose==='function')setPose('wave');
+  a.animate([{transform:'translateY(0)'},{transform:'translateY(2.5%)'},{transform:'translateY(0)'}],{duration:420,easing:'ease-in-out'});
+  if(h)h.animate([{transform:'rotate(0deg)'},{transform:'rotate(9deg)'},{transform:'rotate(-6deg)'},{transform:'rotate(0deg)'}],{duration:420});
+  sfx('pop');await sleep(480);if(typeof setPose==='function')setPose('think');await sleep(160)}
+ if(typeof setPose==='function')setPose('happy')}
+async function actHeadToPip(){const a=$('#aara'),h=a&&a.querySelector('#hfeather');if(!h)return;
+ const hb=h.getBoundingClientRect(),m=$('#mayil').getBoundingClientRect(),sc=$('#scene').getBoundingClientRect(),k=1600/sc.width;
+ const x0=(hb.left+hb.width/2-sc.left)*k,y0=(hb.top+hb.height/2-sc.top)*k,x1=(m.left+m.width*.5-sc.left)*k,y1=(m.top+m.height*.3-sc.top)*k;
+ h.remove();
+ const fg=sceneG('hfly',`<g class="hf" transform="translate(0 0)"><g transform="scale(1.8)">${FEATHER_SVG(58,(typeof window!=='undefined'&&window.__mixcol)||'green')}</g></g>`);
+ const g=fg.firstChild;
+ await new Promise(r=>{g.animate([{transform:`translate(${x0}px,${y0}px) rotate(30deg)`},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-90}px) rotate(-20deg)`,offset:.5},{transform:`translate(${x1}px,${y1}px) rotate(10deg)`}],{duration:1300,easing:'ease-in-out',fill:'forwards'}).onfinish=r});
+ sfx('pop');fg.remove();if(typeof setFPose==='function')setFPose('cheer')}
+async function actTitle(){const st=$('#stage');if(!st)return;let t=document.getElementById('titleBanner');if(t)t.remove();
+ t=document.createElement('div');t.id='titleBanner';t.textContent=(typeof EPD!=="undefined"&&EPD.title)||"Pip and the Missing Feathers";st.appendChild(t);
+ t.animate([{opacity:0,transform:'translate(-50%,-14px)'},{opacity:1,transform:'translate(-50%,0)',offset:.2},{opacity:1,transform:'translate(-50%,0)',offset:.85},{opacity:0,transform:'translate(-50%,-8px)'}],{duration:2600,fill:'forwards'}).onfinish=()=>t.remove()}
 function actNoHead(){const h=$('#aara #hfeather');if(!h)return;
  h.animate([{opacity:1,transform:'translate(0,0) rotate(0deg)'},{opacity:0,transform:'translate(40px,-60px) rotate(90deg)'}],{duration:600,fill:'forwards'}).onfinish=()=>h.remove()}
 
@@ -89,7 +114,7 @@ function actRoadOff(){const g=document.getElementById('roadg');if(g)g.remove()}
 async function actPopsOn(){NTPOP=1;ntRepaint();sfx('pop')}
 async function actPopsOff(){NTPOP=0;ntRepaint()}
 async function actClapN(n){await clapN(n||3)}
-const STAGE_ACTS={swingson:actSwingsOn,swingsoff:actSwingsOff,scrape:actScrape,bandaid:actBandaid,roadon:async()=>actRoadOn(),roadoff:async()=>actRoadOff(),repaint:actRepaint,nursein:actNurseIn,popson:actPopsOn,popsoff:actPopsOff,clapn:actClapN,statue:actStatue,spinon:actSpinOn,spinoff:actSpinOff,bump:actBump,squirrel:actSquirrel,sqbow:actSqBow,sqout:actSqOut,headfeather:actHeadFeather,nohead:actNoHead};
+const STAGE_ACTS={title:actTitle,notail:()=>{if(typeof pipTail==='function')pipTail(false)},pathead:actPatHead,headtopip:actHeadToPip,sqwink:actSqWink,swingson:actSwingsOn,swingsoff:actSwingsOff,scrape:actScrape,bandaid:actBandaid,roadon:async()=>actRoadOn(),roadoff:async()=>actRoadOff(),repaint:actRepaint,nursein:actNurseIn,popson:actPopsOn,popsoff:actPopsOff,clapn:actClapN,statue:actStatue,spinon:actSpinOn,spinoff:actSpinOff,bump:actBump,squirrel:actSquirrel,sqbow:actSqBow,sqout:actSqOut,headfeather:actHeadFeather,nohead:actNoHead};
 const _runStepsA=runSteps;
 runSteps=async function(steps,node){
  for(const s of steps){
@@ -100,6 +125,6 @@ runSteps=async function(steps,node){
 };
 /* clear leftovers when a show starts or ends */
 const _playA=play;
-play=async function(){if(typeof NTHURT!=='undefined'){NTHURT=0;NTPOP=0}document.querySelectorAll('.actg,#maxveh,#xspark').forEach(e=>e.remove());['aara','mayil'].forEach(i=>{const e=document.getElementById(i);if(e)e.classList.remove('statue','spin')});const mm=document.getElementById('mayil');if(mm)mm.style.translate='';['squirrel','sqfall'].forEach(id=>{const g=document.getElementById(id);if(g)g.remove()});const h=document.getElementById('hfeather');if(h)h.remove();
+play=async function(){if(typeof NTHURT!=='undefined'){NTHURT=0;NTPOP=0}{const _a=document.getElementById('aara');if(_a)_a.classList.remove('out')}document.querySelectorAll('.actg,#maxveh,#xspark').forEach(e=>e.remove());['aara','mayil'].forEach(i=>{const e=document.getElementById(i);if(e)e.classList.remove('statue','spin')});const mm=document.getElementById('mayil');if(mm)mm.style.translate='';['squirrel','sqfall'].forEach(id=>{const g=document.getElementById(id);if(g)g.remove()});const h=document.getElementById('hfeather');if(h)h.remove();
  const m=$('#mayil');if(m)m.getAnimations().forEach(a=>{if(a.effect&&a.effect.getKeyframes().some(k=>'translate' in k))a.cancel()});
  return _playA.apply(this,arguments)};

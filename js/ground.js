@@ -27,7 +27,7 @@ function feetBox(el,sel){const im=[...el.querySelectorAll(sel)].find(i=>getCompu
 function placePads(){const st=$('#stage');if(!st||!st.offsetParent&&getComputedStyle(st).display==='none')return;if(/\b(dancing|xform)\b/.test(st.className))return;
  const travel=/\bx(hop|bounce|tip|glide|fly|swing|slide|back)\b/.test(st.className);
  [['padA','#aara','image.pose'],['padB','#mayil','image.fpose']].forEach(([id,who,sel])=>{const p=$('#'+id),el=$(who);if(!p||!el)return;
-  const out=el.classList.contains('out')||travel;p.style.opacity=out?0:1;if(out)return;
+  const cs=getComputedStyle(el),er=el.getBoundingClientRect(),sr0=st.getBoundingClientRect();const out=el.classList.contains('out')||travel||cs.visibility==='hidden'||+cs.opacity<.1||er.right<sr0.left+4||er.left>sr0.right-4;p.style.opacity=out?0:1;if(out)return;
   const f=feetBox(el,sel),sr=st.getBoundingClientRect(),w=Math.max(80,f.w*1.25);
   p.style.width=w+'px';p.style.height=(w*.4)+'px';p.style.left=(f.x-sr.left-w/2)+'px';p.style.top=(f.y-sr.top-w*.4*.62)+'px'});}
 setInterval(placePads,120);window.addEventListener('resize',placePads);
