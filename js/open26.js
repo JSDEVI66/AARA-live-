@@ -32,7 +32,7 @@ async function doSneeze(){const w=Q('#op26w'),st=Q('#stage');if(!w||!st)return;w
   const s=st.getBoundingClientRect(),r=w.getBoundingClientRect();
   /* eye-spot positions of the ten tail feathers (fractions of the picture) and where each one drifts: tree, bushes, carrot patch, gate */
   const P=[[.10,.33],[.09,.43],[.10,.53],[.14,.62],[.19,.70],[.90,.33],[.91,.43],[.90,.53],[.86,.62],[.81,.70]];
-  const T=[[.28,.17],[.38,.09],[.14,.52],[.07,.38],[.18,.30],[.56,.14],[.66,.25],[.58,.46],[.90,.27],[.92,.50]];
+  const T=[[.19,.17],[.38,.08],[.19,.51],[.07,.38],[.13,.28],[.56,.12],[.62,.22],[.58,.46],[.80,.24],[.93,.50]];
   const H=s.height*.27,Wd=H*.5;
   P.forEach(([fx,fy],i)=>{const f=document.createElement('img');f.src='art/friends/feather.webp';f.alt='';
    const sx=r.left-s.left+r.width*fx,sy=r.top-s.top+r.height*fy,tx=s.width*T[i][0]-sx,ty=s.height*T[i][1]-sy,left=i<5,rot=(left?-1:1)*(100+(i%5)*35);
