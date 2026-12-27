@@ -1,7 +1,7 @@
 /* Number Town v12: walking-hands picture for the crossing */
 (()=>{
 const board=()=>document.getElementById('board');
-['van-in-a','van-in-w','van-in-b','walk5','hold5','bg-bdn','d2','bg-bdt','bg-bpops','bg-btwo','bg-swing','bg-run'].forEach(n=>{const i=new Image();i.src='art/nt/'+n+'.webp'});
+['van-in-a','van-in-w','van-in-b','walk5','hold5','bg-bdn','bg-bsing','bg-btwo5','van-in-s','1L','1R','3L','3R','4w','4L','5R','5w','1d','3d','4d','5d','2cheer','twob','4','5','bg-bdt','bg-bpops','bg-btwo','bg-swing','bg-run'].forEach(n=>{const i=new Image();i.src='art/nt/'+n+'.webp'});
 async function A_xwalk5(){const b=board();if(b)b.style.opacity='0';
  const g=inScene('tree','walkg','<g id="walkw"><g id="walkh"><image href="art/nt/walk5.webp" x="-380" y="-329" width="760" height="329"/></g></g>');if(!g)return;
  const w=g.querySelector('#walkw'),h=g.querySelector('#walkh');
@@ -55,5 +55,47 @@ async function A_demooff(){const d=document.getElementById('ntdemo');if(d)d.remo
 async function A_wait(ms){await new Promise(r=>setTimeout(r,+ms||1000))}
 async function A_democap(t){window.__demoCap=t}
 
-Object.assign(STAGE_ACTS,{demo:A_demo,demooff:A_demooff,wait:A_wait,democap:A_democap,hiw:A_hiw,xwalk5:A_xwalk5,dmoves:A_dmoves,dmoff:A_dmoff,icon:A_icon,iconoff:A_iconoff});
+
+/* ---- v12 fixes: sizes, poses, song camera, van size ---- */
+const BGI2=n=>`<image href="art/nt/bg-${n}.webp" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>`;
+const rm2=id=>{const g=document.getElementById(id);if(g)g.remove()};
+const sceneBg=async(n,hide=true)=>{rm2('wsigng');const b=board();if(b&&hide)b.style.opacity='0';document.body.classList.add('ntscn');
+ const old=document.getElementById('bgg');if(old)old.id='bggold';
+ const g=inScene('tree','bgg',BGI2(n));if(g){const a=g.animate([{opacity:0},{opacity:1}],{duration:1,fill:'backwards'});if(old)a.finished.then(()=>old.remove(),()=>old.remove())}};
+const RAT={'1d':.479,'1L':.396,'1R':.364,'3d':.656,'3L':.487,'3R':.492,'4d':.653,'4L':.5,'4w':.699,'5d':.661,'5R':.458,'5w':.731,'1':.496,'3':.649,'4':.605,'5':.618,'twob':.557,'2cheer':.706};
+const im=(k,cx,feet,h,vis)=>{const w=h*RAT[k];return `<image data-p="${k}" href="art/nt/${k}.webp" x="${cx-w/2}" y="${feet-h}" width="${w}" height="${h}" style="display:${vis?'inline':'none'}"/>`};
+const DPOSE={1:{cx:905,feet:812,h:360,seq:['1d','1L','1d','1R']},3:{cx:1235,feet:816,h:360,seq:['3d','3R','3d','3L']},4:{cx:1065,feet:790,h:450,seq:['4d','4w','4d','4L']},5:{cx:1420,feet:790,h:450,seq:['5d','5R','5d','5w']}};
+let swapT=null;
+async function A_dance2(){await sceneBg('bdn');rm2('dancers');
+ let html='';for(const n of [4,5,1,3]){const d=DPOSE[n];html+=`<g class="dn" data-k="${n}">${d.seq.filter((p,i,a)=>a.indexOf(p)===i).map((p,i)=>im(p,d.cx,d.feet,d.h,i===0)).join('')}</g>`}
+ html+=`<g class="dn" data-k="2">${im('2cheer',683,672,424,true)}${im('twob',683,672,424,false)}</g>`;
+ const g=inScene('tree','dancers',html);if(!g)return;
+ let i=0;g.querySelectorAll('.dn').forEach(e=>{e.style.transformBox='fill-box';e.style.transformOrigin='50% 100%';
+  e.animate([{transform:'translateY(0) rotate(-2deg)'},{transform:'translateY(-14px) rotate(2deg)'}],{duration:520,direction:'alternate',iterations:Infinity,easing:'ease-in-out',delay:(i++)*110})});
+ clearInterval(swapT);let tick=0;swapT=setInterval(()=>{if(!document.getElementById('dancers')){clearInterval(swapT);return}tick++;
+  for(const n of [1,3,4,5]){const e=g.querySelector(`.dn[data-k="${n}"]`);const seq=DPOSE[n].seq;const p=seq[(tick+n)%seq.length];e.querySelectorAll('image').forEach(x=>x.style.display=x.dataset.p===p?'inline':'none')}
+  const t2=g.querySelector('.dn[data-k="2"]');const on=(tick%5)===2||(tick%5)===4?'twob':'2cheer';t2.querySelectorAll('image').forEach(x=>x.style.display=x.dataset.p===on?'inline':'none')},1100)}
+/* song scene: kids on the bench (picture), uncles as their own layer so they can jump */
+async function A_sing2(){await sceneBg('bsing');rm2('dancers');
+ const g=inScene('tree','dancers',`<g class="up" data-k="4">${im('4',1100,790,600,true)}</g><g class="up" data-k="5">${im('5',1330,790,570,true)}</g>`);
+ if(g)g.querySelectorAll('.up').forEach(e=>{e.style.transformBox='fill-box';e.style.transformOrigin='50% 100%'});
+ const t=document.getElementById('tree');if(t){t.getAnimations().forEach(a=>a.cancel());t.style.transform=''}}
+const CAM=[[1,800,450],[1.6,690,430],[1.8,480,420],[1.8,660,400],[1.05,800,450],[1,800,450],[1.8,830,420],[1,800,450]];
+let camCur=[1,800,450];
+function camTo(i){const t=document.getElementById('tree');if(!t)return;const [s,ox,oy]=CAM[i%8];
+ const tf=(s,x,y)=>`translate(${x*(1-s)}px,${y*(1-s)}px) scale(${s})`;
+ t.getAnimations().forEach(a=>a.cancel());
+ t.animate([{transform:tf(...camCur)},{transform:tf(s,ox,oy)}],{duration:1200,easing:'ease-in-out',fill:'forwards'});camCur=[s,ox,oy];t.style.transform=tf(s,ox,oy)}
+function popNums(){const st=document.getElementById('stage');let d=document.getElementById('ntnum');if(d)d.remove();d=document.createElement('div');d.id='ntnum';d.style.cssText='position:absolute;left:60%;right:0;top:16%;text-align:center;z-index:8;pointer-events:none;font:900 26vh/1 \'Baloo 2\',Quicksand,sans-serif;-webkit-text-stroke:1vh #fff;paint-order:stroke fill;text-shadow:0 1vh 2vh #0007';st.appendChild(d);
+ [['1','#ff5c8a'],['2','#29b6f6'],['3','#ffca28']].forEach(([n,c],k)=>setTimeout(()=>{if(!document.getElementById('ntnum'))return;d.textContent=n;d.style.color=c;d.animate([{scale:'.3',opacity:0},{scale:'1.2',opacity:1,offset:.5},{scale:'1',opacity:1}],{duration:500});sfx('pop')},k*1100));
+ setTimeout(()=>{const x=document.getElementById('ntnum');if(x)x.remove()},3600)}
+function hopUncles(on){const g=document.getElementById('dancers');if(!g)return;g.querySelectorAll('.up').forEach((e,i)=>{e.getAnimations().forEach(a=>a.cancel());if(on)e.animate([{transform:'translateY(0)'},{transform:'translateY(-60px)'},{transform:'translateY(0)'}],{duration:620,iterations:6,delay:i*150,easing:'ease-out'})})}
+const _seg=window.NTSONGSEG;
+window.NTSONGSEG=(i)=>{if(_seg)_seg(i);if(!WATCH())return;if(!document.getElementById('dancers'))return;camTo(i);if(i===4)popNums();if(i===5||i===7)hopUncles(true)};
+const _rb5=ntBoardReset;ntBoardReset=function(){_rb5();clearInterval(swapT);camCur=[1,800,450];const t=document.getElementById('tree');if(t){t.getAnimations().forEach(a=>a.cancel());t.style.transform=''}const n=document.getElementById('ntnum');if(n)n.remove()};
+async function A_vanin2(){rm2('wsigng');const g=inScene('tree','vang',`<g id="vanbody">${NTI('van-eight',760,300,960,529)}</g>`);if(g){const v=g.querySelector('#vanbody');v.animate([{transform:'translateX(1000px)'},{transform:'translateX(0)'}],{duration:2000,easing:'ease-out',fill:'both'})}sfx('pop')}
+async function A_twosit2(){await sceneBg('btwo5');sfx('pop')}
+if(/watch=1/.test(location.search)){const st=document.createElement('style');st.textContent='#prog{display:none!important}';document.head.appendChild(st)}
+
+Object.assign(STAGE_ACTS,{dancepose:A_dance2,scnsing:A_sing2,vanin:A_vanin2,twosit:A_twosit2,demo:A_demo,demooff:A_demooff,wait:A_wait,democap:A_democap,hiw:A_hiw,xwalk5:A_xwalk5,dmoves:A_dmoves,dmoff:A_dmoff,icon:A_icon,iconoff:A_iconoff});
 })();

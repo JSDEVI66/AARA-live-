@@ -1669,7 +1669,7 @@
    "steps": [
     [
      "act",
-     "boardm"
+     "boardn"
     ],
     [
      "act",
@@ -1858,13 +1858,6 @@
       "act",
       "wait",
       6300
-     ]
-    ],
-    [
-     "wo",
-     [
-      "act",
-      "demooff"
      ]
     ]
    ],
