@@ -1168,7 +1168,6 @@
   "choices": 3,
   "wait": 9000,
   "nums": [
-   4,
    5
   ],
   "shapes": [
@@ -1196,7 +1195,6 @@
  "replay": {
   "level": {
    "nums": [
-    4,
     5
    ],
    "afterMin": 5,
