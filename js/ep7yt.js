@@ -4,24 +4,27 @@
 const RED='#e53935',BLUE='#1e88e5';
 const G=(r,c)=>GEARSVG(0,0,r,c);
 const veh=(kind)=>{const m=$('#mayil');m.classList.add('veh');const o=m.querySelector('#tkveh');if(o)o.remove();m.insertAdjacentHTML('beforeend',`<g id="tkveh" class="${kind}">${VEH[kind]}</g>`);const v=m.querySelector('#tkveh');v.style.transformBox='fill-box';return v};
+const flipV=(v,on,sc=1)=>{v.style.transform=on?`scale(${-sc},${sc})`:(sc===1?'':`scale(${sc})`);v.querySelectorAll('text').forEach(t=>{t.style.transformBox='fill-box';t.style.transformOrigin='center';t.style.transform=on?'scaleX(-1)':''})};
+const watchCss=()=>{if(document.getElementById('wcss'))return;const st=document.createElement('style');st.id='wcss';st.textContent='#padA,#padB{visibility:hidden!important}#prog{display:none!important}#tray{scale:1.9;transform-origin:50% 0}#scene #dots{display:none}#cap{min-height:0!important;bottom:1.6%!important}#aara,#mayil{filter:drop-shadow(0 7px 5px rgba(40,30,20,.3))}#stage.mg #choices{bottom:auto!important;top:19%!important}';document.head.appendChild(st)};
+window.__watchCss=watchCss;
 const set=(el,x)=>{el.style.translate=x+'px 0px'};
 const mv=(el,x0,x1,ms,ease='ease-in-out')=>{el.style.translate=x1+'px 0px';return el.animate([{translate:x0+'px 0px'},{translate:x1+'px 0px'}],{duration:ms,easing:ease}).finished};
 let shake=null,lights=null;
 const LT=(red,yel,grn)=>[[428,red],[470,yel],[512,grn]].map(([cy,on])=>on?'':`<circle cx="428" cy="${cy}" r="17" fill="#263238"/>`).join('');
-STAGE_ACTS.hookstart=async()=>{const st=$('#stage');st.classList.add('hk');const a=$('#aara'),m=$('#mayil');
+STAGE_ACTS.hookstart=async()=>{watchCss();danceWatch();const st=$('#stage');st.classList.add('hk');const a=$('#aara'),m=$('#mayil');
  try{clear()}catch(e){}
- m.style.transition='none';m.classList.remove('out');a.style.position='absolute';a.style.zIndex=6;const cv=veh('race');cv.style.transformOrigin='50% 100%';cv.style.transform='scale(1.9)';m.style.translate='-690px 0px';a.style.translate='0px 0px';
+ m.style.transition='none';m.classList.remove('out');a.style.position='absolute';a.style.zIndex=6;const cv=veh('race');cv.style.transformOrigin='50% 100%';flipV(cv,true,1.9);m.style.translate='-690px 0px';a.style.translate='0px 0px';
  inScene('tree','tlt',LT(1,0,0));
  shake=m.animate([{transform:'translate(0,0)'},{transform:'translate(-3px,2px)'},{transform:'translate(3px,-2px)'},{transform:'translate(-2px,-1px)'},{transform:'translate(0,0)'}],{duration:130,iterations:Infinity});
  sfx('engine');await sleep(1000)};
 STAGE_ACTS.hookgo=async()=>{const m=$('#mayil'),a=$('#aara');inScene('tree','tlt',LT(0,0,1));sfx('ding');
  if(shake){shake.cancel();shake=null}
  mv(m,-690,-630,2800,'ease-in');
- const w=a.animate([{translate:'0px 0px'},{translate:'170px -10px',offset:.17},{translate:'320px 0px',offset:.34},{translate:'470px -10px',offset:.51},{translate:'620px 0px',offset:.68},{translate:'780px -10px',offset:.85},{translate:'860px 0px'}],{duration:2500,delay:300,easing:'linear',fill:'both'});
- a.style.translate='860px 0px';w.finished.then(()=>{w.cancel()});
+ const w=a.animate([{translate:'0px 0px'},{translate:'170px 10px',offset:.17},{translate:'320px 18px',offset:.34},{translate:'470px 12px',offset:.51},{translate:'620px 16px',offset:.68},{translate:'815px 6px',offset:.85},{translate:'900px 0px'}],{duration:2500,delay:300,easing:'linear',fill:'both'});
+ a.style.translate='900px 0px';w.finished.then(()=>{w.cancel()});
  await sleep(700)};
-STAGE_ACTS.hookjoin=async()=>{const m=$('#mayil'),a=$('#aara');await mv(m,-630,-380,1500,'ease-out')};
-STAGE_ACTS.hookbanner=async()=>{inScene('tree','hkb',`<g transform="translate(600 230)"><rect x="-400" y="-62" width="800" height="124" rx="40" fill="#fff8e1" stroke="#ff7043" stroke-width="8"/><text x="0" y="22" text-anchor="middle" font-family="Baloo 2,Quicksand,sans-serif" font-weight="800" font-size="66" fill="#d84315">Tukku and the Lost Gears</text></g>`);const g=$('#hkb');if(g)popIn(g,500)};
+STAGE_ACTS.hookjoin=async()=>{const m=$('#mayil'),a=$('#aara');await mv(m,-630,-560,1200,'ease-out')};
+STAGE_ACTS.hookbanner=async()=>{inScene('tree','hkb',`<g transform="translate(780 150)"><rect x="-540" y="-66" width="1080" height="132" rx="42" fill="#fff8e1" stroke="#ff7043" stroke-width="8"/><text x="0" y="24" text-anchor="middle" textLength="940" lengthAdjust="spacingAndGlyphs" font-family="Baloo 2,Quicksand,sans-serif" font-weight="800" font-size="70" fill="#d84315">Tukku and the Lost Gears</text></g>`);const g=$('#hkb');if(g)popIn(g,500)};
 STAGE_ACTS.hookbanneroff=async()=>{const g=$('#hkb');if(g)g.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'}).onfinish=()=>g.remove()};
 STAGE_ACTS.trayon=async()=>{const st=$('#stage');st.classList.remove('hk');const t=$('#tray');if(t)t.animate([{transform:'scale(.2)',opacity:0},{transform:'scale(1.15)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:500});sfx('pop')};
 const cardBase=(x,lab)=>`<rect x="${x}" y="150" width="440" height="275" rx="26" fill="#fff8e1" stroke="#8d6e63" stroke-width="6"/>`;
@@ -29,14 +32,14 @@ const gears=(x0,y0,col,n=10)=>Array.from({length:n},(_,i)=>`<g transform="transl
 STAGE_ACTS.hookpic=async(w)=>{
  if(w==='off'){['hkc1','hkc2'].forEach(i=>{const g=document.getElementById(i);if(g)g.animate([{opacity:1},{opacity:0}],{duration:350,fill:'forwards'}).onfinish=()=>g.remove()});return}
  if(w==='town'){
-  const shed=`<g transform="translate(130 215)"><rect x="-44" y="0" width="88" height="70" fill="#ef9a9a" stroke="#c62828" stroke-width="4"/><path d="M-54 2 L0 -36 L54 2Z" fill="#8d6e63" stroke="#5d4037" stroke-width="4"/><rect x="-14" y="22" width="28" height="48" fill="#6d4c41"/><text y="96" text-anchor="middle" font-size="26" font-weight="800" fill="#5d4037" font-family="Quicksand,sans-serif">Repair shed</text></g>`;
-  const wash=`<g transform="translate(300 215)"><rect x="-54" y="-2" width="108" height="72" fill="#81d4fa" stroke="#0277bd" stroke-width="4"/><rect x="-54" y="-14" width="108" height="16" fill="#0277bd"/><circle cx="-20" cy="36" r="10" fill="#fff" opacity=".8"/><circle cx="12" cy="24" r="8" fill="#fff" opacity=".8"/><circle cx="26" cy="46" r="12" fill="#fff" opacity=".8"/><text y="96" text-anchor="middle" font-size="26" font-weight="800" fill="#01579b" font-family="Quicksand,sans-serif">Car wash</text></g>`;
-  const g=inScene('tree','hkc1',`<g transform="translate(-10 -25)">${cardBase(60,'In town')}${shed}${wash}</g><g transform="translate(-10 -25)">${gears(100,352,RED,10)}</g>`);
+  const shed=`<g transform="translate(160 215)"><rect x="-44" y="0" width="88" height="70" fill="#ef9a9a" stroke="#c62828" stroke-width="4"/><path d="M-54 2 L0 -36 L54 2Z" fill="#8d6e63" stroke="#5d4037" stroke-width="4"/><rect x="-14" y="22" width="28" height="48" fill="#6d4c41"/><text y="96" text-anchor="middle" font-size="26" font-weight="800" fill="#5d4037" font-family="Quicksand,sans-serif">Repair shed</text></g>`;
+  const wash=`<g transform="translate(330 215)"><rect x="-54" y="-2" width="108" height="72" fill="#81d4fa" stroke="#0277bd" stroke-width="4"/><rect x="-54" y="-14" width="108" height="16" fill="#0277bd"/><circle cx="-20" cy="36" r="10" fill="#fff" opacity=".8"/><circle cx="12" cy="24" r="8" fill="#fff" opacity=".8"/><circle cx="26" cy="46" r="12" fill="#fff" opacity=".8"/><text y="96" text-anchor="middle" font-size="26" font-weight="800" fill="#01579b" font-family="Quicksand,sans-serif">Car wash</text></g>`;
+  const g=inScene('tree','hkc1',`<g transform="translate(2 45) scale(.8)">${cardBase(60,'In town')}${shed}${wash}</g><g transform="translate(2 45) scale(.8)">${gears(100,352,RED,10)}</g>`);
   if(g){popIn(g,500);const gs=g.querySelectorAll('g');}
   const c=$('#hkc1');if(c)c.animate([{filter:'brightness(1.0)'},{filter:'brightness(1.25) drop-shadow(0 0 18px #ffd54f)'},{filter:'brightness(1.1) drop-shadow(0 0 12px #ffd54f)'}],{duration:900,fill:'forwards'});sfx('pop')}
  if(w==='mud'){
   const c1=$('#hkc1');if(c1)c1.animate([{filter:'brightness(1.1) drop-shadow(0 0 12px #ffd54f)'},{filter:'brightness(.8)'}],{duration:400,fill:'forwards'});
-  const g=inScene('tree','hkc2',`<g transform="translate(430 -25)">${cardBase(60,'In the mud')}<ellipse cx="280" cy="300" rx="190" ry="60" fill="#6d4c41"/><ellipse cx="280" cy="290" rx="150" ry="38" fill="#8d6e63"/>${gears(150,236,BLUE,10)}</g>`);
+  const g=inScene('tree','hkc2',`<g transform="translate(412 45) scale(.8)">${cardBase(60,'In the mud')}<ellipse cx="280" cy="300" rx="190" ry="60" fill="#6d4c41"/><ellipse cx="280" cy="290" rx="150" ry="38" fill="#8d6e63"/>${gears(150,236,BLUE,10)}</g>`);
   if(g){popIn(g,500)}
   const c=$('#hkc2');if(c)c.animate([{filter:'brightness(1.0)'},{filter:'brightness(1.25) drop-shadow(0 0 18px #ffd54f)'}],{duration:900,fill:'forwards'});sfx('pop')}
 };
@@ -56,8 +59,28 @@ STAGE_ACTS.hifive=async()=>{const g=inScene('tree','hf5',`<g transform="translat
  const l=g.querySelector('.hl'),r=g.querySelector('.hr'),st=g.querySelector('.star');
  l.animate([{transform:'translateX(-300px)'},{transform:'translateX(0)'}],{duration:500,easing:'ease-out',fill:'both'});r.animate([{transform:'translateX(300px) scale(-1 1)'},{transform:'translateX(0) scale(-1 1)'}],{duration:500,easing:'ease-out',fill:'both'});
  await sleep(520);sfx('clink');burst();st.animate([{opacity:1,transform:'scale(.3)'},{opacity:1,transform:'scale(2.4)',offset:.5},{opacity:0,transform:'scale(3.2)'}],{duration:700,fill:'forwards'});await sleep(900);g.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'}).onfinish=()=>g.remove()};
-STAGE_ACTS.fridge=async()=>{const g=inScene('tree','frg',`<g transform="translate(800 400) scale(2)"><rect x="-70" y="-110" width="140" height="230" rx="14" fill="#eceff1" stroke="#607d8b" stroke-width="5"/><path d="M-70 -20 H70" stroke="#607d8b" stroke-width="4"/><rect x="-54" y="-80" width="10" height="40" rx="4" fill="#90a4ae"/><rect x="-54" y="0" width="10" height="50" rx="4" fill="#90a4ae"/><g transform="translate(16 -50)"><rect x="-26" y="-22" width="52" height="44" fill="#fff59d" stroke="#f9a825" stroke-width="2"/></g><g id="fmg" transform="translate(8 -62)"><path d="M-14 0 V10 A14 14 0 0 0 14 10 V0" stroke="#e53935" stroke-width="9" fill="none"/></g></g>`);if(!g)return;popIn(g,600);sfx('pop');const m=g.querySelector('#fmg');m.animate([{transform:'translate(120px,-60px) scale(1)'},{transform:'translate(8px,-62px) scale(1)'}],{duration:700,easing:'ease-in',fill:'backwards'});await sleep(750);sfx('clink');burst();await sleep(400)};
-STAGE_ACTS.zip=async()=>{const m=$('#mayil');const cur=parseFloat((m.style.translate||'0').split(' ')[0])||0;sfx('whoosh');await mv(m,cur,-420,500,'ease-in');sfx('whoosh');await mv(m,-420,140,600,'ease-in-out');sfx('whoosh');await mv(m,140,0,500,'ease-out')};
+STAGE_ACTS.fridge=async()=>{const g=inScene('tree','frg',`<g transform="translate(800 585) scale(2)"><rect x="-70" y="-110" width="140" height="230" rx="14" fill="#eceff1" stroke="#607d8b" stroke-width="5"/><path d="M-70 -20 H70" stroke="#607d8b" stroke-width="4"/><rect x="-54" y="-80" width="10" height="40" rx="4" fill="#90a4ae"/><rect x="-54" y="0" width="10" height="50" rx="4" fill="#90a4ae"/><g transform="translate(16 -50)"><rect x="-26" y="-22" width="52" height="44" fill="#fff59d" stroke="#f9a825" stroke-width="2"/></g><g id="fmg" transform="translate(8 -62)"><path d="M-14 0 V10 A14 14 0 0 0 14 10 V0" stroke="#e53935" stroke-width="9" fill="none"/></g></g>`);if(!g)return;popIn(g,600);sfx('pop');const m=g.querySelector('#fmg');m.animate([{transform:'translate(120px,-60px) scale(1)'},{transform:'translate(8px,-62px) scale(1)'}],{duration:700,easing:'ease-in',fill:'backwards'});await sleep(750);sfx('clink');burst();await sleep(400)};
+STAGE_ACTS.zip=async()=>{const m=$('#mayil');const cur=parseFloat((m.style.translate||'0').split(' ')[0])||0;sfx('whoosh');await mv(m,cur,-420,500,'ease-in');const zv=m.querySelector('#tkveh');if(zv)flipV(zv,true);sfx('whoosh');await mv(m,-420,140,600,'ease-in-out');if(zv)flipV(zv,false);sfx('whoosh');await mv(m,140,0,500,'ease-out')};
 STAGE_ACTS.tkstep=async()=>{const m=$('#mayil');const cur=parseFloat((m.style.translate||'0').split(' ')[0])||0;
  await mv(m,cur,cur-260,1100,'ease-in-out');m.animate([{transform:'translateY(0)'},{transform:'translateY(-10px)'},{transform:'translateY(0)'}],{duration:260,iterations:3});sfx('bonk');await sleep(800)};
+
+STAGE_ACTS.magin=(o=>async()=>{$('#stage').classList.add('mg');return o()})(STAGE_ACTS.magin);
+STAGE_ACTS.sink=async()=>{const m=$('#mayil'),v=m.querySelector('#tkveh');if(!v)return;const r=m.getBoundingClientRect();
+ v.style.transition='transform .6s';v.animate([{translate:'0 0'},{translate:'0 20px'}],{duration:600,fill:'forwards'});
+ const d=document.createElement('div');d.id='sinkmud';d.style.cssText=`position:absolute;z-index:3;left:${r.left}px;top:${r.bottom-34}px;width:${r.width}px;height:40px;pointer-events:none`;
+ d.innerHTML='<svg viewBox="0 0 300 40" preserveAspectRatio="none" width="100%" height="100%"><path d="M0 22 Q20 4 50 14 Q80 0 110 12 Q150 2 190 12 Q230 0 260 14 Q285 6 300 20 V40 H0Z" fill="#6d4c41"/><path d="M10 20 Q40 10 70 18 Q120 8 160 18 Q220 8 290 20" stroke="#8d6e63" stroke-width="4" fill="none"/></svg>';
+ $('#stage').appendChild(d);await sleep(300)};
+STAGE_ACTS.sinkoff=async()=>{const m=$('#mayil'),v=m&&m.querySelector('#tkveh');
+ await m.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'}).finished;
+ const d=$('#sinkmud');if(d)d.remove();if(v)v.getAnimations().forEach(x=>x.cancel());m.style.translate='0px 0px';
+ m.getAnimations().forEach(x=>x.cancel());$('#stage').classList.remove('mg')};
+
+/* richer dance for the watch cut: side steps, bounce and a turn for both, in turns */
+let danceAn=[];
+const danceWatch=()=>{const st=$('#stage');if(!st||st._dw)return;st._dw=1;
+ new MutationObserver(()=>{const on=st.classList.contains('dancing');
+  if(on&&!danceAn.length){const a=$('#aara'),m=$('#mayil');
+   const mk=(el,x,ph)=>el.animate([{translate:'0px 0px',scale:'1 1',offset:0},{translate:`${-x}px -18px`,scale:'1 1',offset:.12},{translate:`${-x}px 0px`,scale:'1 1',offset:.2},{translate:'0px -22px',scale:'1 1',offset:.3},{translate:`${x}px 0px`,scale:'1 1',offset:.42},{translate:`${x}px -18px`,scale:'1 1',offset:.5},{translate:'0px 0px',scale:'1 1',offset:.6},{translate:'0px -26px',scale:'1 1',offset:.68},{translate:'0px 0px',scale:'0.04 1',offset:.76},{translate:'0px -26px',scale:'-1 1',offset:.84},{translate:'0px 0px',scale:'0.04 1',offset:.92},{translate:'0px 0px',scale:'1 1',offset:1}],{duration:4800,iterations:Infinity,delay:ph});
+   danceAn=[mk(a,100,0),mk(m,-100,-2400)]}
+  else if(!on&&danceAn.length){danceAn.forEach(x=>x.cancel());danceAn=[]}}).observe(st,{attributes:true,attributeFilter:['class']})};
 })();
