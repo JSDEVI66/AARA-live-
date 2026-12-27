@@ -3,27 +3,40 @@
    Classic script, loaded last. Pip's body stays the tail-less pose; the tail is drawn behind him. */
 'use strict';
 (function(){
- const M=[[4.43,67.99,59.43,58.56],[1.83,104.63,43.85,39.81],[-12.88,131.17,77.31,29.71],[-12.88,156.26,87.12,31.16],[-12.88,170.69,83.95,60.29],[146.64,68.85,58.27,57.98],[164.82,106.07,42.69,38.94],[146.36,131.74,76.16,29.14],[135.11,156.26,87.99,30.87],[136.84,169.82,86.25,61.73]];
- const ORD=[2,7,1,6,3,8,0,5,4,9];   /* middle pair first, then up and down, so 5 reads as a small fan */
+ const ANG=[-116,-96,-76,-56,-36,36,56,76,96,116];   /* ten whole feathers in an open fan around Pip, five a side */
+ const ORD=[2,7,1,8,3,6,0,9,4,5];   /* middle ones first, then outwards, so every early feather sits where it can be seen and counted */
+ const CX=110,CY=172,R=88;
+ const M=ANG.map(a=>{const r=a*Math.PI/180,x=CX+Math.sin(r)*R,y=CY-Math.cos(r)*R;return [x-36,y-36,72,72]});
  const NS='http://www.w3.org/2000/svg';
- M.forEach((_,i)=>{const im=new Image();im.src='art/friends/tail/t'+i+'.webp'});
  const isPip=()=>typeof SK!=='undefined'&&SK&&SK.name==='Pip'&&SK.meter==='fan';
  let shown=0;
  const _tail=tail;
+ /* one whole feather, drawn pointing up from (0,0): fuzzy yellow tip, green blade, big yellow eye with a blue ring and a deep blue centre, like Pip's own tail */
+ function defs(svg){if(svg.querySelector('#tf27d'))return;const d=document.createElementNS(NS,'defs');d.id='tf27d';
+  d.innerHTML='<linearGradient id="tf27b" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1f9d3a"/><stop offset=".55" stop-color="#3cc21c"/><stop offset=".85" stop-color="#b6e11a"/><stop offset="1" stop-color="#f4e21c"/></linearGradient>'+
+  '<radialGradient id="tf27e" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe94a"/><stop offset="1" stop-color="#f4c400"/></radialGradient>';
+  svg.insertBefore(d,svg.firstChild)}
+ function feather(ang){const w=document.createElementNS(NS,'g'),f=document.createElementNS(NS,'g');
+  w.setAttribute('class','tf27');f.setAttribute('transform','translate('+CX+' '+CY+') rotate('+ang+')');
+  f.innerHTML='<image href="art/friends/feather.webp" x="-33" y="-125" width="66" height="118"/>';
+  w.appendChild(f);return w}
  tail=function(n){
   if(!isPip())return _tail.apply(this,arguments);
   const g=document.querySelector('#mayil #tail');if(!g)return;
-  g.removeAttribute('class');g.style.display='';
-  const old=shown;n=Math.max(0,Math.min(10,n|0));
+  g.removeAttribute('class');g.style.display='';defs(g.ownerSVGElement);
+  const fresh=[];const old=shown;n=Math.max(0,Math.min(10,n|0));
   if(n<old||g.children.length!==old){g.innerHTML='';shown=0}
-  for(let k=shown;k<n;k++){const i=ORD[k],m=M[i];
-   const im=document.createElementNS(NS,'image');im.setAttribute('href','art/friends/tail/t'+i+'.webp');
-   im.setAttribute('x',m[0]);im.setAttribute('y',m[1]);im.setAttribute('width',m[2]);im.setAttribute('height',m[3]);im.setAttribute('class','tf27');
-   g.appendChild(im);
-   if(old<n&&old>0||old===0&&n>0){landFeather(im,m,k-shown)}
-  }
+  /* wider ones go in first so the middle ones sit on top of them */
+  for(let k=shown;k<n;k++){const i=ORD[k],im=feather(ANG[i]);im.dataset.i=i;g.appendChild(im);fresh.push([im,M[i],k-shown])}
+  [...g.children].sort((a,b)=>Math.abs(ANG[+b.dataset.i])-Math.abs(ANG[+a.dataset.i])).forEach(c=>g.appendChild(c));
   shown=n;
+  if(old<n){fresh.forEach(a=>landFeather(a[0],a[1],a[2]));fadeBoard()}
  };
+ /* the feathers shown in the tree/bush picture leave it as they fly to Pip, so they never hang there once they are back on his tail */
+ function fadeBoard(){try{const b=document.querySelector('#board');if(!b)return;b.querySelectorAll('svg,img').forEach(v=>{if(!(v.querySelector&&v.querySelector('use[href="#fe"]'))&&!/feather/.test(v.getAttribute('src')||''))return;
+   const mm=document.querySelector('#mayil'),gone=mm&&(mm.style.visibility==='hidden'||document.querySelector('#stage').classList.contains('nochars22'));
+   const go=()=>{v.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-14px) scale(.6)'}],{duration:800,delay:250,fill:'forwards'});setTimeout(()=>{v.style.visibility='hidden'},1100)};
+   go()})}catch(e){}}
  /* the new feather flies in from the picture it was found in (the board, or the tree) and lands on the tail */
  function landFeather(im,m,k){try{
   const svg=im.ownerSVGElement,st=document.querySelector('#stage');if(!svg||!st)return;
@@ -36,7 +49,7 @@
   const pt=svg.createSVGPoint();pt.x=sx;pt.y=sy;const u=pt.matrixTransform(inv);
   const cx=m[0]+m[2]/2,cy=m[1]+m[3]/2,dx=u.x-cx,dy=u.y-cy;
   im.style.transformBox='fill-box';im.style.transformOrigin='50% 50%';
-  im.animate([{transform:`translate(${dx}px,${dy}px) scale(.35) rotate(${k%2?-40:40}deg)`,opacity:0},{transform:`translate(${dx*.45}px,${dy*.45-30}px) scale(.7) rotate(${k%2?-20:20}deg)`,opacity:1,offset:.45},{transform:'translate(0,0) scale(1.12) rotate(0deg)',opacity:1,offset:.85},{transform:'none',opacity:1}],{duration:900,delay:k*110,easing:'ease-in-out',fill:'both'});
+  im.animate([{transform:`translate(${dx}px,${dy}px) scale(.35) rotate(${k%2?-40:40}deg)`,opacity:0},{transform:`translate(${dx*.45}px,${dy*.45-30}px) scale(.7) rotate(${k%2?-20:20}deg)`,opacity:1,offset:.45},{transform:'translate(0,0) scale(1.12) rotate(0deg)',opacity:1,offset:.85},{transform:'none',opacity:1}],{duration:900,delay:k*110,easing:'ease-in-out',fill:'backwards'});
   im.animate([{filter:'drop-shadow(0 0 0 #ffd257)'},{filter:'drop-shadow(0 0 10px #ffd257)',offset:.85},{filter:'none'}],{duration:1300,delay:k*110});
   if(typeof sfx==='function')try{sfx('chime')}catch(e){}
  }catch(e){}}
