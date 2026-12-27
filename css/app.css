@@ -643,3 +643,8 @@ body #board.atbush2{left:75.7%!important;top:40.5%!important;scale:1.4!important
 .tf27{transition:transform .6s ease}
 body.pipside27 #mayil{right:9%}body.pipside27 #mayil.out{right:-45%}
 body.pipside27 #bfly1,body.pipside27 #bfly2{display:none!important}
+/* v84: keep cards clear of Pip's tail, hide empty phone caption strip */
+#phone24 .pcap:empty{display:none!important}
+body.pipside27 #board.onmix{left:40%!important;width:38%!important}
+body.pipside27 #stage:not(.nochars22) #choices{left:43%}
+body.pipside27 #stage.listen:has(#board.onmix) #choices,body.pipside27:has(#board.onmix) #choices{left:40%!important}
