@@ -33,7 +33,9 @@
  };
  /* the feathers shown in the tree/bush picture leave it as they fly to Pip, so they never hang there once they are back on his tail */
  function fadeBoard(){try{const b=document.querySelector('#board');if(!b)return;
-   [...b.children].forEach(v=>{if(v.__fd)return;v.__fd=1;v.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-16px) scale(.6)'}],{duration:700,delay:300,fill:'forwards'})})}catch(e){}}
+   [...b.children].forEach(v=>{if(v.__fd)return;v.__fd=1;v.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-16px) scale(.6)'}],{duration:700,delay:300,fill:'forwards'})});
+   /* the empty paint card melts away with its last feather (background only: fading the whole board stalls the story) */
+   if(b.classList.contains('onmix')){setTimeout(()=>{b.classList.add('cardgone');if(!b.__mo){b.__mo=new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes].some(n=>n.nodeType===1&&!n.__fd))){b.classList.remove('cardgone')}});b.__mo.observe(b,{childList:true})}},500)}}catch(e){}}
  /* the new feather flies in from the picture it was found in (the board, or the tree) and lands on the tail */
  function landFeather(im,m,k){try{
   const svg=im.ownerSVGElement,st=document.querySelector('#stage');if(!svg||!st)return;
