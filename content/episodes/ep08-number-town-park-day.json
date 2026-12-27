@@ -45,8 +45,20 @@
      "xcarbg"
     ],
     [
+     "act",
+     "stoppose"
+    ],
+    [
      "a",
-     "Stop! A car is coming. One, Two, Three are going to the park. Look left, right, left with us!"
+     "Stop! A car is coming."
+    ],
+    [
+     "a",
+     "One, Two, Three are going to the park."
+    ],
+    [
+     "a",
+     "Look left, right, left with us!"
     ],
     [
      "act",
@@ -278,6 +290,7 @@
    "skill": null,
    "scene": "tree",
    "show": [
+    1,
     2
    ],
    "steps": [
@@ -361,6 +374,8 @@
    "skill": null,
    "scene": "tree",
    "show": [
+    1,
+    2,
     3
    ],
    "steps": [
@@ -424,8 +439,8 @@
    "skill": null,
    "scene": "tree",
    "show": [
-    13,
-    4
+    4,
+    13
    ],
    "steps": [
     [
@@ -445,7 +460,7 @@
     [
      "n",
      4,
-     "Of course! We would love to!"
+     "Of course! I would love to!"
     ],
     [
      "act",
@@ -696,7 +711,7 @@
         "then": [
          [
           "a",
-          "Yes! At the corner, we stop first."
+          "Yes! At the crosswalk, we stop first."
          ]
         ]
        },
@@ -710,17 +725,20 @@
         "then": [
          [
           "a",
-          "That's the go sign. At the corner, we stop first!"
+          "That's the go sign. At the crosswalk, we stop first!"
          ]
         ]
        }
       ],
-      "watch": "Watch, Buddy! We stop at the corner."
+      "watch": "Watch, Buddy! We stop at the corner.",
+      "W": {
+       "say": "Yes! At the crosswalk, we stop first."
+      }
      }
     ],
     [
      "a",
-     "We stop at the corner. Cars drive on the right side of the road. So before we cross, we look left, then right, then left again."
+     "Cars drive on the right side of the road. So before we cross, we look left, then right, then left again."
     ],
     [
      "act",
@@ -763,9 +781,12 @@
      "lookoff"
     ],
     [
-     "n",
-     4,
-     "Here comes a car. We wait."
+     "ao",
+     [
+      "n",
+      4,
+      "Here comes a car. We wait."
+     ]
     ],
     [
      "act",
@@ -872,7 +893,7 @@
      "demooff"
     ]
    ],
-   "wonly": 1
+   "skip": 1
   },
   {
    "id": "park",
@@ -1009,6 +1030,10 @@
     ],
     [
      "act",
+     "boardh"
+    ],
+    [
+     "act",
      "tworun"
     ],
     [
@@ -1027,6 +1052,10 @@
     [
      "a",
      "Oh! Two was running fast... Oops! He tripped and scraped his knee."
+    ],
+    [
+     "act",
+     "kneepush"
     ],
     [
      "n",
@@ -1252,8 +1281,11 @@
         ],
         "then": [
          [
-          "a",
-          "The doctor looks first, to see what help is needed."
+          "ao",
+          [
+           "a",
+           "The doctor looks first, to see what help is needed."
+          ]
          ]
         ]
        },
@@ -1425,7 +1457,7 @@
     ],
     [
      "a",
-     "Two was scared, but he asked for help. That is brave!"
+     "Two was scared, but he told Uncle Four it hurt. That is brave!"
     ],
     [
      "act",
@@ -1564,6 +1596,13 @@
     [
      "a",
      "The kids sit on the bench and eat ice pops."
+    ],
+    [
+     "wo",
+     [
+      "act",
+      "camice"
+     ]
     ],
     [
      "n",
@@ -1862,8 +1901,14 @@
       "act",
       "demo",
       "pwait",
-      "pvan",
-      "pband"
+      "pvan"
+     ]
+    ],
+    [
+     "wo",
+     [
+      "a",
+      "Parents, in the Aara Live app, your child can tap and play this game!"
      ]
     ],
     [
@@ -1871,7 +1916,7 @@
      [
       "act",
       "wait",
-      6300
+      2200
      ]
     ]
    ],

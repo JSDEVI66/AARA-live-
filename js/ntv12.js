@@ -19,13 +19,14 @@ let dm=null;
 const MOVES={hop:[{translate:'0 0'},{translate:'0 -5vh'},{translate:'0 0'},{translate:'0 -4vh'},{translate:'0 0'}],
  sway:[{rotate:'0deg'},{rotate:'-7deg'},{rotate:'7deg'},{rotate:'-7deg'},{rotate:'0deg'}],
  wiggle:[{rotate:'0deg'},{rotate:'9deg'},{rotate:'-9deg'},{rotate:'9deg'},{rotate:'-9deg'},{rotate:'0deg'}],
+ gsway:[{rotate:'0deg',translate:'0 0'},{rotate:'-2.5deg',translate:'0 -.6vh'},{rotate:'0deg',translate:'0 0'},{rotate:'2.5deg',translate:'0 -.6vh'},{rotate:'0deg',translate:'0 0'}],
  squash:[{scale:'1 1'},{scale:'1.12 .88'},{scale:'.9 1.12'},{scale:'1.1 .9'},{scale:'1 1'}]};
 function moveEls(els,kind,ms){els.forEach((e,i)=>{try{e.style.transformOrigin='50% 100%';e.animate(MOVES[kind],{duration:ms,delay:i*90,easing:'ease-in-out'})}catch(_){}})}
 const ORDER=['hop','sway','wiggle','squash'];
 function stopDM(){if(dm){clearInterval(dm);dm=null}}
-async function A_dmoves(){stopDM();let k=0;const go=()=>{const kind=ORDER[k++%4],b=board(),a=document.getElementById('aara');moveEls([...(b?b.querySelectorAll('.ntc'):[])],kind,1800);if(a)moveEls([a],kind==='hop'?'hop':kind,1800)};go();dm=setInterval(go,2200)}
+async function A_dmoves(){stopDM();let k=0;const go=()=>{const kind=ORDER[k++%4],b=board(),a=document.getElementById('aara');moveEls([...(b?b.querySelectorAll('.ntc'):[])],kind,1800);if(a)moveEls([a],'gsway',2400)};go();dm=setInterval(go,2200)}
 async function A_dmoff(){stopDM()}
-window.NTSONGSEG=(i)=>{if(!WATCH())return;const kind=ORDER[i%4],a=document.getElementById('aara'),bg=document.getElementById('benchg');moveEls([a].filter(Boolean),kind,2200);if(bg)moveEls([bg],'hop',900)};
+window.NTSONGSEG=(i)=>{if(!WATCH())return;const kind=ORDER[i%4],a=document.getElementById('aara'),bg=document.getElementById('benchg');moveEls([a].filter(Boolean),'gsway',3000);if(bg)moveEls([bg],'hop',900)};
 const _rb4=ntBoardReset;ntBoardReset=function(){_rb4();stopDM();const b=board();if(b&&WATCH()){b.getAnimations().filter(a=>a.id==='push').forEach(a=>a.cancel());b.style.transformOrigin='50% 100%';b.animate([{scale:'1'},{scale:'1.06'}],{duration:9000,easing:'ease-out',fill:'forwards',id:'push'})}};
 async function A_icon(k){const st=document.getElementById('stage');let d=document.getElementById('nticon');if(!d){d=document.createElement('div');d.id='nticon';d.style.cssText='position:absolute;right:5%;top:9%;width:20vh;height:20vh;z-index:6;pointer-events:none';st.appendChild(d)}
  d.innerHTML=(typeof PIC!=='undefined'&&PIC[k])||'';const s=d.querySelector('svg');if(s){s.style.width='100%';s.style.height='100%'}d.animate([{scale:'.2',opacity:0},{scale:'1.15',opacity:1,offset:.6},{scale:'1',opacity:1}],{duration:450,fill:'both'});sfx('pop')}
@@ -36,13 +37,13 @@ async function A_hiw(){try{setPose('wave')}catch(e){}try{glow(1)}catch(e){}}
 const DEMO={pwait:['STOP','Tap the STOP sign!','pgo','GO'],pvan:['Medical van','Tap the medical van!','phouse','House'],pband:['Star bandage','Tap the star bandage!','ppop','Ice pop']};
 async function A_demo(...keys){let d=document.getElementById('ntdemo');if(d)d.remove();const st=document.getElementById('stage');
  d=document.createElement('div');d.id='ntdemo';d.style.cssText='position:absolute;inset:0;z-index:30;background:linear-gradient(160deg,#2b1b6b,#5a35b0);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Quicksand,sans-serif;color:#fff';
- d.innerHTML='<div id="ndh" style="font:800 5.5vh/1 \'Baloo 2\',Quicksand,sans-serif;margin-bottom:4vh;text-align:center"></div><div id="ndr" style="display:flex;gap:6vh"></div><div id="ndf" style="position:absolute;font-size:11vh;transition:left .6s ease-in-out,top .6s ease-in-out;left:80%;top:95%;filter:drop-shadow(0 1vh 1vh #0008)">\u{1F446}</div><div id="ndc" style="position:absolute;bottom:5vh;left:0;right:0;text-align:center;font:800 5vh \'Baloo 2\',Quicksand,sans-serif;color:#ffd257;text-shadow:0 .5vh 1vh #0008"></div>';
+ d.innerHTML='<div id="ndt" style="font:800 8vh/1 \'Baloo 2\',Quicksand,sans-serif;margin-bottom:3vh;text-align:center;color:#ffd257;text-shadow:0 .5vh 1vh #0008">Play this game in the Aara Live app!</div><div id="ndp" style="position:relative;border:2.4vh solid #14102e;border-radius:7vh;outline:.5vh solid #8a86b8;background:linear-gradient(160deg,#3b2a8c,#6a40c0);padding:4vh 7vh;box-shadow:0 1.5vh 4vh #000a;display:flex;flex-direction:column;align-items:center"><div style="position:absolute;top:-1.75vh;left:50%;width:1.3vh;height:1.3vh;border-radius:50%;background:#46466e;transform:translateX(-50%)"></div><div style="position:absolute;bottom:-1.7vh;left:50%;width:14vh;height:.7vh;border-radius:1vh;background:#8a86b8;transform:translateX(-50%)"></div><div id="ndh" style="font:800 6vh/1 \'Baloo 2\',Quicksand,sans-serif;margin-bottom:3vh;text-align:center"></div><div id="ndr" style="display:flex;gap:7vh"></div></div><div id="ndf" style="position:absolute;font-size:11vh;transition:left .6s ease-in-out,top .6s ease-in-out;left:80%;top:95%;filter:drop-shadow(0 1vh 1vh #0008)">\u{1F446}</div><div id="ndc" style="position:absolute;bottom:3vh;left:0;right:0;text-align:center;font:800 6vh \'Baloo 2\',Quicksand,sans-serif;color:#ffd257;text-shadow:0 .5vh 1vh #0008"></div>';
  st.appendChild(d);
- if(keys.length>0&&window.__demoCap)document.getElementById('ndc').textContent=window.__demoCap;
+ if(keys.length>0&&window.__demoCap)document.getElementById('ndc').textContent=window.__demoCap;if(!window.__demoCap){const t=document.getElementById('ndt');if(t)t.remove()}
  (async()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));
   for(const k of keys){const [lab,head,dk,dl]=DEMO[k];if(!document.getElementById('ntdemo'))return;
    document.getElementById('ndh').textContent=head;const row=document.getElementById('ndr');
-   const card=(p,l)=>`<div class="ndc" style="width:30vh;height:34vh;border-radius:3vh;background:#fff;color:#2b1b6b;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 1vh 3vh #0006;font:800 4vh Quicksand,sans-serif"><div style="width:20vh;height:20vh">${PIC[p]}</div>${l}</div>`;
+   const card=(p,l)=>`<div class="ndc" style="width:32vh;height:37vh;border-radius:3vh;background:#fff;color:#2b1b6b;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 1vh 3vh #0006;font:800 5vh Quicksand,sans-serif"><div style="width:21vh;height:21vh">${PIC[p]}</div>${l}</div>`;
    const wrongFirst=k==='pwait'?false:true;row.innerHTML=card(k,lab)+card(dk,dl);const cs=[...row.children];cs.forEach(c=>{const s=c.querySelector('svg');if(s){s.style.width='100%';s.style.height='100%'}});
    cs.forEach(c=>c.animate([{scale:'.6',opacity:0},{scale:'1',opacity:1}],{duration:350,easing:'ease-out'}));await sl(500);
    const r=cs[0].getBoundingClientRect(),sr=st.getBoundingClientRect(),f=document.getElementById('ndf');
@@ -77,17 +78,17 @@ async function A_dance2(){await sceneBg('bdn');rm2('dancers');
   const t2=g.querySelector('.dn[data-k="2"]');const on=(tick%5)===2||(tick%5)===4?'twob':'2cheer';t2.querySelectorAll('image').forEach(x=>x.style.display=x.dataset.p===on?'inline':'none')},1100)}
 /* song scene: kids on the bench (picture), uncles as their own layer so they can jump */
 async function A_sing2(){await sceneBg('bsing');rm2('dancers');
- const g=inScene('tree','dancers',`<g class="up" data-k="4">${im('4',1020,790,500,true)}</g><g class="up" data-k="5">${im('5',1400,790,475,true)}</g>`);
+ const g=inScene('tree','dancers',`<g class="up" data-k="4">${im('4',1020,790,500,true)}</g><g class="up" data-k="5">${im('5',1280,790,475,true)}</g>`);
  if(g)g.querySelectorAll('.up').forEach(e=>{e.style.transformBox='fill-box';e.style.transformOrigin='50% 100%'});
  const t=document.getElementById('tree');if(t){t.getAnimations().forEach(a=>a.cancel());t.style.transform=''}}
-const CAM=[[1,800,450],[1.6,690,430],[1.8,480,420],[1.8,660,400],[1.05,800,450],[1,800,450],[1.8,830,420],[1,800,450]];
+const CAM=[[1,800,450],[1.3,900,450],[1.3,780,450],[1.3,880,450],[1.05,800,450],[1,800,450],[1.3,950,450],[1,800,450]];
 let camCur=[1,800,450];
 function camTo(i){const t=document.getElementById('tree');if(!t)return;const [s,ox,oy]=CAM[i%8];
  const tf=(s,x,y)=>`translate(${x*(1-s)}px,${y*(1-s)}px) scale(${s})`;
  t.getAnimations().forEach(a=>a.cancel());
  t.animate([{transform:tf(...camCur)},{transform:tf(s,ox,oy)}],{duration:1200,easing:'ease-in-out',fill:'forwards'});camCur=[s,ox,oy];t.style.transform=tf(s,ox,oy)}
 function popNums(){const st=document.getElementById('stage');document.querySelectorAll('.ntnum').forEach(x=>x.remove());
- [['1','#ff5c8a',31,17],['2','#29b6f6',40.5,15.5],['3','#ffca28',51,20]].forEach(([n,c,x,y],k)=>setTimeout(()=>{if(!document.getElementById('dancers'))return;const d=document.createElement('div');d.className='ntnum';d.textContent=n;d.style.cssText=`position:absolute;left:${x}%;top:${y}%;transform:translateX(-50%);z-index:8;pointer-events:none;color:${c};font:900 10.5vh/1 'Baloo 2',Quicksand,sans-serif;-webkit-text-stroke:.8vh #fff;paint-order:stroke fill;text-shadow:0 .8vh 1.6vh #0007`;st.appendChild(d);d.animate([{scale:'.3',opacity:0},{scale:'1.2',opacity:1,offset:.5},{scale:'1',opacity:1}],{duration:500});sfx('pop');setTimeout(()=>d.remove(),1300)},k*1200))}
+ [['1','#ff5c8a',31,17],['2','#29b6f6',40.5,15.5],['3','#ffca28',51,20]].forEach(([n,c,x,y],k)=>setTimeout(()=>{if(!document.getElementById('dancers'))return;const d=document.createElement('div');d.className='ntnum';d.textContent=n;d.style.cssText=`position:absolute;left:${x}%;top:${y}%;transform:translateX(-50%);z-index:8;pointer-events:none;color:${c};font:900 12vh/1 'Baloo 2',Quicksand,sans-serif;-webkit-text-stroke:.8vh #fff;paint-order:stroke fill;text-shadow:0 .8vh 1.6vh #0007`;st.appendChild(d);d.animate([{scale:'.3',opacity:0},{scale:'1.2',opacity:1,offset:.5},{scale:'1',opacity:1}],{duration:500});sfx('pop');setTimeout(()=>d.remove(),1300)},k*1200))}
 function hopUncles(on){const g=document.getElementById('dancers');if(!g)return;g.querySelectorAll('.up').forEach((e,i)=>{e.getAnimations().forEach(a=>a.cancel());if(on)e.animate([{transform:'translateY(0)'},{transform:'translateY(-60px)'},{transform:'translateY(0)'}],{duration:620,iterations:6,delay:i*150,easing:'ease-out'})})}
 const _seg=window.NTSONGSEG;
 window.NTSONGSEG=(i)=>{if(_seg)_seg(i);if(!WATCH())return;if(!document.getElementById('dancers'))return;camTo(i);{const aa=document.getElementById('aara');if(aa){aa.style.transition='translate .5s';aa.style.translate=CAM[i%8][0]>=1.5?'-32vw 0':''}}if(i===4)popNums();if(i===5||i===7)hopUncles(true)};
@@ -96,5 +97,17 @@ async function A_vanin2(){rm2('wsigng');const g=inScene('tree','vang',`<g id="va
 async function A_twosit2(){await sceneBg('btwo5');sfx('pop')}
 if(/watch=1/.test(location.search)){const st=document.createElement('style');st.textContent='#prog{display:none!important}';document.head.appendChild(st)}
 
-Object.assign(STAGE_ACTS,{dancepose:A_dance2,scnsing:A_sing2,vanin:A_vanin2,twosit:A_twosit2,demo:A_demo,demooff:A_demooff,wait:A_wait,democap:A_democap,hiw:A_hiw,xwalk5:A_xwalk5,dmoves:A_dmoves,dmoff:A_dmoff,icon:A_icon,iconoff:A_iconoff});
+
+async function A_kneepush(){const st=document.getElementById('stage');if(!st)return;const sr=st.getBoundingClientRect();
+ const kx=sr.left+sr.width*.476,ky=sr.top+sr.height*.40,S=2.0;
+ const run=(e,ox,oy,s0)=>{const tx=(1-S)*(kx-ox),ty=(1-S)*(ky-oy);
+  e.animate([{scale:String(s0),translate:'0px 0px'},{scale:String(s0*S),translate:tx+'px '+ty+'px',offset:.3},{scale:String(s0*S),translate:tx+'px '+ty+'px',offset:.62},{scale:String(s0),translate:'0px 0px'}],{duration:4600,easing:'ease-in-out'})};
+ const g=document.getElementById('bgg');if(g)run(g,0,0,1);
+ const b=document.getElementById('board');if(b){const cs=getComputedStyle(b),m=new DOMMatrix(cs.transform),o=cs.transformOrigin.split(' ').map(parseFloat),s0=parseFloat(cs.scale)||1;
+  run(b,sr.left+b.offsetLeft+o[0],sr.top+b.offsetTop+o[1],s0)}}
+Object.assign(STAGE_ACTS,{kneepush:A_kneepush,dancepose:A_dance2,scnsing:A_sing2,vanin:A_vanin2,twosit:A_twosit2,demo:A_demo,demooff:A_demooff,wait:A_wait,democap:A_democap,hiw:A_hiw,xwalk5:A_xwalk5,dmoves:A_dmoves,dmoff:A_dmoff,icon:A_icon,iconoff:A_iconoff});
 })();
+
+/* v12b: ice-pop close-up, quicker pauses, stop pose */
+Object.assign(STAGE_ACTS,{camice:async()=>{const t=document.getElementById('tree');if(!t)return;const tf=(s,x,y)=>`translate(${x*(1-s)}px,${y*(1-s)}px) scale(${s})`;t.getAnimations().forEach(a=>a.cancel());t.animate([{transform:tf(1,700,480)},{transform:tf(1.55,700,480)}],{duration:900,easing:'ease-in-out',fill:'forwards'});t.style.transform=tf(1.55,700,480)},camoff:async()=>{const t=document.getElementById('tree');if(!t)return;t.getAnimations().forEach(a=>a.cancel());t.style.transform=''},stoppose:async()=>{}});
+if(/watch=1/.test(location.search)){const _b=STAGE_ACTS.beat;STAGE_ACTS.beat=async()=>{await sleep(900)}}

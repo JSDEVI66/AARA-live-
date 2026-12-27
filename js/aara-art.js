@@ -24,7 +24,7 @@ function poseTick(){
  const a=$('#aara'),st=$('#stage');if(!a||!st||!st.classList.contains('on')||!a.querySelector('image.pose'))return;
  const now=Date.now(),cap=($('#cap')||{}).textContent||'',mv=($('#move')||{}).textContent||'';
  if(a.classList.contains('statue')){setPose('neutral');return}
- hookBurst();if(burstAt>lastBurst){lastBurst=burstAt;poseUntil=now+1300;setPose('cheer');return}
+ hookBurst();if(burstAt>lastBurst){lastBurst=burstAt;poseUntil=now+1300;setPose(/doctor|hurt|knee|scrape|fell|bandage|wipe|help is|medical/i.test(cap)?'happy':'cheer');return}
  if(now<poseUntil)return;
  flap++;
  if(st.classList.contains('dancing')){const bt=typeof BEATMS!=='undefined'?BEATMS:500;setPose(Math.floor(Date.now()/(bt*2)+1)%2?'cheer':'dance');return}
@@ -36,6 +36,7 @@ function poseTick(){
  if(a.classList.contains('talk')){
   const line=cap.replace(/^\s*Aara:\s*/,'');
   if(/^(hi|hello|bye|good to see|thank you)|bye-bye|high five/i.test(line)){setPose(flap%4<2?'wave':'talk');return}
+  if(/^stop[!.]/i.test(line)){setPose('explain');return}
   if(/look again|count with|let's count|slowly|starts with|is it |it's the|it has |listen carefully|try counting|think about/i.test(line)){setPose(flap%4<2?'explain':'talk');return}
   setPose(flap%2&&Math.random()<.8?'talk':'neutral');return}
  if(st.classList.contains('listen')){setPose('think');return}
