@@ -77,12 +77,14 @@ A.pipflap=async function(){const el=$('#mayil');if(!el)return;const base=el.quer
  const a=mk(2),b=mk(3);el.classList.add('tframes');let i=0;const t=setInterval(()=>{a.style.display=i%2?'none':'';b.style.display=i%2?'':'none';i++},260);sfx('whoosh');await slp(2400);clearInterval(t);a.remove();b.remove();el.classList.remove('tframes')};
 Object.assign(STAGE_ACTS,A);
 /* ---------- real dance poses, in order, while the dance runs ---------- */
-(function(){let iv=null,st=[];
+(function(){let iv=null,st=[];const KEEP=window.__danceKeep=window.__danceKeep||{};
+ const prel=u=>KEEP[u]||(KEEP[u]=(()=>{const i=new Image();i.src=u;return i.decode?i.decode().then(()=>i,()=>i):Promise.resolve(i)})());
+ const preAll=()=>{['girl','boy'].forEach(g=>{for(let i=1;i<=6;i++){prel(`art/aara/${g}-dance${i}.webp`)}});for(let i=1;i<=6;i++)prel(`art/friends/pip-dance${i}.webp`)};setTimeout(preAll,1500);
  const urls=who=>{const g=(typeof artG!=='undefined'&&artG)||'girl';return Array.from({length:6},(_,i)=>who==='a'?`art/aara/${g}-dance${i+1}.webp`:`art/friends/pip-dance${i+1}.webp`)};
  function mk(sel,who){const el=$(sel);if(!el)return null;const base=el.querySelector('image.pose.on,image.fpose.on')||el.querySelector('image.pose,image.fpose');if(!base)return null;
   const ims=urls(who).map(u=>{const im=document.createElementNS(SV,'image');['x','y','width','height'].forEach(k=>im.setAttribute(k,base.getAttribute(k)));im.setAttribute('href',u);im.setAttribute('class','tframe');im.style.display='none';base.parentNode.appendChild(im);return im});
-  el.classList.add('tframes');return{el,ims}}
- function start(){stop();st=[mk('#aara','a'),mk('#mayil','p')].filter(Boolean);let i=0;const show=()=>{st.forEach(s=>s.ims.forEach((m,j)=>m.style.display=j===i%6?'':'none'));i++};show();iv=setInterval(show,1400)}
+  return{el,ims}}
+ let starting=false;async function start(){if(starting)return;starting=true;stop();st=[mk('#aara','a'),mk('#mayil','p')].filter(Boolean);const mine=st;const g=(typeof artG!=='undefined'&&artG)||'girl';try{await Promise.race([Promise.all([...urls('a'),...urls('p')].map(prel)),new Promise(r=>setTimeout(r,900))])}catch(e){}starting=false;if(st!==mine||!$('#stage').classList.contains('dancing'))return;st.forEach(s=>s.el.classList.add('tframes'));let i=0;const show=()=>{st.forEach(s=>s.ims.forEach((m,j)=>m.style.display=j===i%6?'':'none'));i++};show();iv=setInterval(show,1400)}
  function stop(){clearInterval(iv);iv=null;st.forEach(s=>{s.ims.forEach(m=>m.remove());s.el.classList.remove('tframes')});st=[]}
  new MutationObserver(()=>{const on=$('#stage').classList.contains('dancing');if(on&&!iv)start();else if(!on&&iv)stop()}).observe($('#stage'),{attributes:true,attributeFilter:['class']});
 })();
