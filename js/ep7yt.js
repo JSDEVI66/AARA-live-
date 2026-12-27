@@ -10,7 +10,7 @@ let shake=null,lights=null;
 const LT=(red,yel,grn)=>[[428,red],[470,yel],[512,grn]].map(([cy,on])=>on?'':`<circle cx="428" cy="${cy}" r="17" fill="#263238"/>`).join('');
 STAGE_ACTS.hookstart=async()=>{const st=$('#stage');st.classList.add('hk');const a=$('#aara'),m=$('#mayil');
  try{clear()}catch(e){}
- m.style.transition='none';m.classList.remove('out');const cv=veh('race');cv.style.transformOrigin='50% 100%';cv.style.transform='scale(1.9)';m.style.translate='-690px 0px';a.style.translate='0px 0px';
+ m.style.transition='none';m.classList.remove('out');a.style.position='absolute';a.style.zIndex=6;const cv=veh('race');cv.style.transformOrigin='50% 100%';cv.style.transform='scale(1.9)';m.style.translate='-690px 0px';a.style.translate='0px 0px';
  inScene('tree','tlt',LT(1,0,0));
  shake=m.animate([{transform:'translate(0,0)'},{transform:'translate(-3px,2px)'},{transform:'translate(3px,-2px)'},{transform:'translate(-2px,-1px)'},{transform:'translate(0,0)'}],{duration:130,iterations:Infinity});
  sfx('engine');await sleep(1000)};
@@ -40,7 +40,7 @@ STAGE_ACTS.hookpic=async(w)=>{
   if(g){popIn(g,500)}
   const c=$('#hkc2');if(c)c.animate([{filter:'brightness(1.0)'},{filter:'brightness(1.25) drop-shadow(0 0 18px #ffd54f)'}],{duration:900,fill:'forwards'});sfx('pop')}
 };
-STAGE_ACTS.hookhome=async()=>{const m=$('#mayil'),a=$('#aara');
+STAGE_ACTS.hookhome=async()=>{try{$('#aara').style.zIndex=''}catch(e){};const m=$('#mayil'),a=$('#aara');
  const mc=parseFloat((m.style.translate||'0').split(' ')[0])||0,ac=parseFloat((a.style.translate||'0').split(' ')[0])||0;
  ['tlt'].forEach(i=>{const g=document.getElementById(i);if(g)g.remove()});
  await Promise.all([mv(m,mc,0,1000),mv(a,ac,0,1000)])};
