@@ -80,7 +80,7 @@
   /* v79: count10 - the row of ten flies to Pip's tail BEFORE the full tail and the 10 of 10 badge appear */
   A.tallyfly=async function(){const d=Q('#tally23'),m=Q('#mayil');if(!(d&&m&&isPip()))return;
    const pr=m.getBoundingClientRect(),tx=pr.left+pr.width*.5,ty=pr.top+pr.height*.78;if(typeof sfx==='function')sfx('whoosh');
-   await Promise.all([...d.children].map((e,k)=>{const r=e.getBoundingClientRect();return new Promise(res=>{e.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${(tx-(r.left+r.width/2))*.5}px,${(ty-(r.top+r.height/2))*.5-40}px) scale(.8) rotate(${k%2?-25:25}deg)`,opacity:1,offset:.5},{transform:`translate(${tx-(r.left+r.width/2)}px,${ty-(r.top+r.height/2)}px) scale(.25)`,opacity:0}],{duration:900,delay:k*60,easing:'ease-in-out',fill:'forwards'}).onfinish=res})}));d.remove()};
+   await Promise.all([...d.children].map((e,k)=>{const r=e.getBoundingClientRect();return new Promise(res=>{e.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${(tx-(r.left+r.width/2))*.5}px,${(ty-(r.top+r.height/2))*.5-40}px) scale(.8) rotate(${k%2?-25:25}deg)`,opacity:1,offset:.5},{transform:`translate(${tx-(r.left+r.width/2)}px,${ty-(r.top+r.height/2)}px) scale(.25)`,opacity:0}],{duration:900,delay:k*60,easing:'ease-in-out',fill:'forwards'}).onfinish=res})}));document.body.classList.add('pfgone23');d.remove()};
   /* bonus feather: path around Pip's face to the tail (no tally any more) */
   const gp=A.giftpip;
   A.giftpip=async function(){return gp&&gp.apply(this,arguments)};
