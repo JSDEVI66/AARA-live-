@@ -14,7 +14,7 @@
 
  /* ---- watch cut: count first, cards after ---- */
  let counted=false;
- A.countfirst=async function(){if(!isPip())return;counted=false;self.__cf=1;
+ A.countfirst=async function(){if(!isPip()||!self.__watch)return;counted=false;self.__cf=1;
   await say('a',"How many feathers can we see? Let's count them together!");
   if(typeof A.countalong==='function')await A.countalong();self.__cf=0;counted=true};
  {const ca=A.countalong;if(ca)A.countalong=async function(){if(counted){counted=false;return}return ca.apply(this,arguments)}}
@@ -81,6 +81,10 @@
   A.tallyfly=async function(){const d=Q('#tally23'),m=Q('#mayil');if(!(d&&m&&isPip()))return;
    const pr=m.getBoundingClientRect(),tx=pr.left+pr.width*.5,ty=pr.top+pr.height*.78;if(typeof sfx==='function')sfx('whoosh');
    await Promise.all([...d.children].map((e,k)=>{const r=e.getBoundingClientRect();return new Promise(res=>{e.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${(tx-(r.left+r.width/2))*.5}px,${(ty-(r.top+r.height/2))*.5-40}px) scale(.8) rotate(${k%2?-25:25}deg)`,opacity:1,offset:.5},{transform:`translate(${tx-(r.left+r.width/2)}px,${ty-(r.top+r.height/2)}px) scale(.25)`,opacity:0}],{duration:900,delay:k*60,easing:'ease-in-out',fill:'forwards'}).onfinish=res})}));document.body.classList.add('pfgone23');d.remove()};
+  /* app only: the silly squirrel pops up at the recap line (the frozen YouTube cut is not touched) */
+  A.recapsq=async function(){if(self.__watch||!isPip())return;const st=Q('#stage');if(!st)return;const im=document.createElement('img');im.src='art/friends/squirrel.webp';im.style.cssText='position:absolute;z-index:8;right:6%;bottom:14%;height:34%;pointer-events:none;filter:drop-shadow(0 6px 8px #0005)';st.appendChild(im);
+   im.animate([{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'scale(1.1)',offset:.6},{opacity:1,transform:'scale(1)'}],{duration:500,easing:'ease-out',fill:'forwards'});if(typeof sfx==='function')sfx('pop');
+   setTimeout(()=>{im.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'}).onfinish=()=>im.remove()},4200)};
   /* bonus feather: path around Pip's face to the tail (no tally any more) */
   const gp=A.giftpip;
   A.giftpip=async function(){return gp&&gp.apply(this,arguments)};
