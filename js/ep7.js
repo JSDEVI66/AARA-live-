@@ -44,7 +44,7 @@ STAGE_ACTS.bankon=async()=>{{const e=document.getElementById('mudspot');if(e)e.r
 /* YouTube watch cut: solid land, a clear brown mud bank, ten countable blue gears half sunk in it */
 STAGE_ACTS.bankon=(orig=>async()=>{if(!window.__WATCH)return orig();
  {const e=document.getElementById('mudspot');if(e)e.remove()}
- SLOTS.splice(0,10,...[0,1,2,3,4].flatMap(k=>[[480+k*98,786],[529+k*98,842]]).sort((a,b)=>a[1]-b[1]||a[0]-b[0]));
+ SLOTS.splice(0,10,...[0,1,2,3,4].flatMap(k=>[[470+k*112,782],[526+k*112,846]]).sort((a,b)=>a[1]-b[1]||a[0]-b[0]));
  const landL=`<defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ccc65"/><stop offset="1" stop-color="#7cb342"/></linearGradient></defs>
  <path d="M-20 698 Q400 678 800 700 T1620 694 V750 H-20Z" fill="#2196f3"/><path d="M200 716 q60-8 120 0 M700 712 q70-8 140 0 M1100 716 q60-8 120 0" stroke="#90caf9" stroke-width="5" fill="none" stroke-linecap="round"/>
  <ellipse cx="90" cy="718" rx="280" ry="62" fill="#8bc34a"/><ellipse cx="1510" cy="718" rx="280" ry="62" fill="#8bc34a"/>
