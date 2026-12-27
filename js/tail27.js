@@ -27,6 +27,9 @@
  /* the new feather flies in from the picture it was found in (the board, or the tree) and lands on the tail */
  function landFeather(im,m,k){try{
   const svg=im.ownerSVGElement,st=document.querySelector('#stage');if(!svg||!st)return;
+  /* if Pip is not in the shot (a close-up of the carrot patch, say) the feather waits and lands the moment he is back on screen */
+  const mm=document.querySelector('#mayil'),gone=()=>mm&&(mm.style.visibility==='hidden'||st.classList.contains('nochars22'));
+  if(gone()&&!im.__w){im.__w=1;im.style.opacity='0';let n=0;const iv=setInterval(()=>{if(!gone()||++n>200){clearInterval(iv);im.style.opacity='';setTimeout(()=>landFeather(im,m,k),350)}},100);return}
   const ctm=svg.getScreenCTM();if(!ctm)return;const inv=ctm.inverse();
   const b=document.querySelector('#board'),sr=st.getBoundingClientRect();let sx=sr.left+sr.width*.38,sy=sr.top+sr.height*.3;
   if(b){const r=b.getBoundingClientRect();if(r.width>20&&r.height>10){sx=r.left+r.width/2;sy=r.top+r.height/2}}

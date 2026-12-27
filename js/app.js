@@ -114,6 +114,7 @@ async function runSteps(steps,node){
  for(const s of steps){
   await gate();const k=s[0];
   if(k==='a'||k==='m')await say(k,s[1]);
+  else if(k==='ap'){if(!self.__watch)await say('a',s[1])}
   else if(k==='wa'){if(self.__watch)await say('a',s[1])}
   else if(k==='wp'){if(self.__watch)await say('m',s[1])}
   else if(k==='wd'){if(self.__watch&&window.__phoneDemo)await window.__phoneDemo(s[1])}

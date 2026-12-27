@@ -146,7 +146,7 @@
         "halostars"
        ],
        [
-        "a",
+        "ap",
         "See my halo sparkle? It sparkles every time you answer!"
        ]
       ],
@@ -183,17 +183,13 @@
         "halostars"
        ],
        [
-        "a",
+        "ap",
         "See my halo sparkle? It sparkles every time you answer!"
        ]
       ],
       "tries": 1,
       "watch": "Will you help us find all ten feathers? Say yes!"
      }
-    ],
-    [
-     "wd",
-     "badge"
     ]
    ]
   },
@@ -312,15 +308,15 @@
         "{Num}! {praise}"
        ],
        [
+        "get",
+        "{n}"
+       ],
+       [
         "m",
         [
          "{Num} feathers back! My tail is growing!",
          "Feather-tastic! {Num} feathers!"
         ]
-       ],
-       [
-        "get",
-        "{n}"
        ],
        [
         "act",
@@ -441,15 +437,15 @@
         "{Num}! {praise}"
        ],
        [
+        "get",
+        "{n}"
+       ],
+       [
         "m",
         [
          "{Num} feathers back! My tail is growing!",
          "Feather-tastic! {Num} feathers!"
         ]
-       ],
-       [
-        "get",
-        "{n}"
        ],
        [
         "act",
