@@ -349,6 +349,10 @@
         "{numcount}. Great counting together!"
        ],
        [
+        "a",
+        "That's okay! You're doing great. Let's keep going!"
+       ],
+       [
         "get",
         "{n}"
        ],
@@ -359,10 +363,6 @@
        [
         "act",
         "boardoff"
-       ],
-       [
-        "a",
-        "That's okay! You're doing great. Let's keep going!"
        ]
       ],
       "tries": 2,
@@ -474,16 +474,16 @@
         "{numcount}. Great counting together!"
        ],
        [
+        "a",
+        "That's okay! You're doing great. Let's keep going!"
+       ],
+       [
         "get",
         "{n}"
        ],
        [
         "act",
         "boardoff"
-       ],
-       [
-        "a",
-        "That's okay! You're doing great. Let's keep going!"
        ]
       ],
       "tries": 2,
@@ -651,6 +651,10 @@
         "It's the white one! White like snow."
        ],
        [
+        "a",
+        "That's okay! You're doing great. Let's keep going!"
+       ],
+       [
         "m",
         "Thank you for finding them! One more for my tail!"
        ],
@@ -672,10 +676,6 @@
        [
         "a",
         "But this feather is white. Let's paint it to match Pip's tail!"
-       ],
-       [
-        "a",
-        "That's okay! You're doing great. Let's keep going!"
        ]
       ],
       "tries": 2,
@@ -765,6 +765,10 @@
         "{mixA} and {mixB} make {mixC}! {mixLike}."
        ],
        [
+        "a",
+        "That's okay! You're doing great. Let's keep going!"
+       ],
+       [
         "act",
         "mixtopip"
        ],
@@ -778,10 +782,6 @@
        [
         "act",
         "badge26"
-       ],
-       [
-        "a",
-        "That's okay! You're doing great. Let's keep going!"
        ]
       ],
       "tries": 2,
@@ -881,16 +881,16 @@
         "It's {aShape}! {shapeHint} Three, two, one... open!"
        ],
        [
+        "a",
+        "That's okay! You're doing great. Let's keep going!"
+       ],
+       [
         "act",
         "gateopen"
        ],
        [
         "act",
         "shotoff"
-       ],
-       [
-        "a",
-        "That's okay! You're doing great. Let's keep going!"
        ]
       ],
       "tries": 2,
