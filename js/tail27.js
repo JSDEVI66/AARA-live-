@@ -32,10 +32,8 @@
   if(old<n){fresh.forEach(a=>landFeather(a[0],a[1],Math.max(0,a[2])));fadeBoard()}
  };
  /* the feathers shown in the tree/bush picture leave it as they fly to Pip, so they never hang there once they are back on his tail */
- function fadeBoard(){try{const b=document.querySelector('#board');if(!b)return;b.querySelectorAll('svg,img').forEach(v=>{if(!(v.querySelector&&v.querySelector('use[href="#fe"]'))&&!/feather/.test(v.getAttribute('src')||''))return;
-   const mm=document.querySelector('#mayil'),gone=mm&&(mm.style.visibility==='hidden'||document.querySelector('#stage').classList.contains('nochars22'));
-   const go=()=>{v.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-14px) scale(.6)'}],{duration:800,delay:250,fill:'forwards'});setTimeout(()=>{v.style.visibility='hidden'},1100)};
-   go()})}catch(e){}}
+ function fadeBoard(){try{const b=document.querySelector('#board');if(!b)return;
+   [...b.children].forEach(v=>{if(v.__fd)return;v.__fd=1;v.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-16px) scale(.6)'}],{duration:700,delay:300,fill:'forwards'})})}catch(e){}}
  /* the new feather flies in from the picture it was found in (the board, or the tree) and lands on the tail */
  function landFeather(im,m,k){try{
   const svg=im.ownerSVGElement,st=document.querySelector('#stage');if(!svg||!st)return;
