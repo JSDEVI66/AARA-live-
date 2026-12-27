@@ -514,3 +514,4 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 #stage.ep7s.dancing #aara:has(image.pose){animation:aHop .5s ease-in-out infinite alternate!important}@keyframes aHop{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-7%) rotate(4deg)}}
 
 #stage.ep7s #choices.hi5{left:auto;right:5%;transform:none;bottom:15%}
+#stage.hk #tray{opacity:0}

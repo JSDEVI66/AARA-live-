@@ -45,10 +45,10 @@ const bankEls=()=>[...document.querySelectorAll('#bankg .bk')];
 const toTray=async(els)=>{const [tx,ty]=trayPt();await Promise.all(els.map((e,i)=>{const s=SLOTS[+e.dataset.s];return fly(e,s[0],s[1],tx,ty,800,i*90,140)}));sfx('clink');els.forEach(e=>e.remove())};
 STAGE_ACTS.racescoop=async()=>{const loose=bankEls().filter(e=>!e.classList.contains('st'));await toTray(loose);getF(loose.length)};
 STAGE_ACTS.wheelspin=async()=>{const m=$('#mayil'),v=m.querySelector('#tkveh');spinWheels(v,true);sfx('bonk');m.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:260,iterations:6});await sleep(1700);spinWheels(v,false)};
-STAGE_ACTS.bankpull=async()=>{const d=MAGD,els=bankEls();if(!els.length){return}
+STAGE_ACTS.bankpull=async(hang)=>{const d=MAGD,els=bankEls();if(!els.length){return}
  for(const grp of [els]){if(!grp.length)continue;
   const cx=grp.reduce((a,e)=>a+SLOTS[+e.dataset.s][0],0)/grp.length;if(d)await moveMag(cx,d.gy-70,900);sfx('whoosh');
-  const mx=d?d.mx:cx,my=d?d.my+50:SLOTS[0][1]-300;await Promise.all(grp.map((e,i)=>{const s=SLOTS[+e.dataset.s];const a=fly(e,s[0],s[1],mx+(i%5-2)*16,my+(i>4?24:0),650,i*80,40);a.onfinish=()=>{e.style.transform=`translate(${mx+(i%5-2)*16}px,${my+(i>4?24:0)}px)`};return a.finished}));sfx('clink');
+  const mx=d?d.mx:cx,my=d?d.my+50:SLOTS[0][1]-300;await Promise.all(grp.map((e,i)=>{const s=SLOTS[+e.dataset.s];const a=fly(e,s[0],s[1],mx+(i%5-2)*16,my+(i>4?24:0),650,i*80,40);a.onfinish=()=>{e.style.transform=`translate(${mx+(i%5-2)*16}px,${my+(i>4?24:0)}px)`};return a.finished}));sfx('clink');if(hang)return;
   const [tx,ty]=trayPt();if(d)await Promise.all([moveMag(tx,d.gy-120,900),...grp.map((e,i)=>e.animate([{transform:`translate(${mx+(i%5-2)*16}px,${my+(i>4?24:0)}px)`},{transform:`translate(${tx+(i%5-2)*16}px,${ty+(i>4?24:0)+50}px)`,opacity:.9}],{duration:900,fill:'forwards',easing:'ease-in-out'}).finished)]);grp.forEach(e=>e.remove())}
  sfx('clink');const bg=$('#bankg');if(bg)bg.remove();await sleep(500)};
 
@@ -94,7 +94,7 @@ STAGE_ACTS.lrhands=async()=>{const bd=$('#board');if(bd)bd.style.visibility='hid
 STAGE_ACTS.lrhandsoff=async()=>{const bd=$('#board');if(bd)bd.style.visibility='';const e=document.getElementById('lrh');if(e)e.remove()};
 STAGE_ACTS.boardoff=async()=>{const b=$('#board');if(b){b.innerHTML='';b.className=''}};
 /* the race car drives into the mud for the gears and gets stuck */
-STAGE_ACTS.racedrive=async()=>{const m=$('#mayil'),mud=document.getElementById('bankm');if(!m||!mud)return;const r=m.getBoundingClientRect(),mr=mud.getBoundingClientRect(),cur=parseFloat((m.style.translate||'0').split(' ')[0])||0,dx=(mr.right-mr.width*.18)-r.left;if(dx<-6){const tk=m.querySelector('#tkveh');spinWheels(tk,true);sfx('whoosh');await slide(m,cur+'px 0px',(cur+dx)+'px 0px',1500,'ease-in');spinWheels(tk,false)}};
+STAGE_ACTS.racedrive=async()=>{const m=$('#mayil'),mud=document.getElementById('bankm');if(!m||!mud)return;const r=m.getBoundingClientRect(),mr=mud.getBoundingClientRect(),cur=parseFloat((m.style.translate||'0').split(' ')[0])||0,dx=(mr.right-mr.width*.18)-r.left;if(dx<-6){const tk=m.querySelector('#tkveh');spinWheels(tk,true);sfx('whoosh');await slide(m,cur+'px 0px',(cur+dx)+'px 0px',2600,'ease-in');spinWheels(tk,false)}};
 /* the car drives up close to the mud before Tukku says he cannot go in */
 STAGE_ACTS.carnear=async()=>{const m=$('#mayil'),mud=document.getElementById('bankm');if(!m||!mud)return;const r=m.getBoundingClientRect(),mr=mud.getBoundingClientRect(),dx=(mr.right+14)-r.left;if(dx<-6){const tk=m.querySelector('#tkveh');spinWheels(tk,true);await slide(m,'0px 0px',dx+'px 0px',1400);spinWheels(tk,false)}};
 /* the big transformation car: glamorous, shiny, our own classic luxury design (no brand shapes) */
