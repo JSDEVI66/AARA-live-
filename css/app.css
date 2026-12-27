@@ -629,3 +629,5 @@ body.meadow22.pondon22 #pf image{scale:2.3}
 
 body.pondon22 #stage.atback22 #move{top:20%!important;bottom:auto!important;left:74.5%!important;width:13vw!important;font-size:2.9vw!important;padding:.1em .3em .15em!important}
 #phone24 .pcap{background:rgba(20,18,50,.6);padding:.2em .7em;border-radius:1em}
+/* v75: the Glide! label sits at the top left so the flying glider never passes behind it */
+body:has(#glider22) #move{top:5%!important;bottom:auto!important;left:3%!important;right:auto!important;transform:none!important;width:auto!important}
