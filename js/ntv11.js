@@ -16,8 +16,8 @@ async function A_boardrr(){const b=board();if(b){b.style.opacity='';b.style.setP
 const A_twosit=async()=>{await scn('btwo');sfx('pop')};
 const A_pops=async()=>{await scn('bpops',false);sfx('pop')};
 const A_sing=async()=>{await scn('bpops');rm('dancers')};
-const D={d1:[854,404,179,360],d3:[972,399,209,360],d4:[1116,363,238,420],d5:[1268,367,242,420]};
-async function A_dance(){await scn('bdt');rm('dancers');
+const D={d2:[542,248,299,424],d1:[854,404,179,360],d3:[972,399,209,360],d4:[1116,363,238,420],d5:[1268,367,242,420]};
+async function A_dance(){await scn('bdn');rm('dancers');
  const g=inScene('tree','dancers',Object.entries(D).map(([k,[x,y,w,h]])=>`<g class="dn" data-k="${k}"><image href="art/nt/${k}.webp" x="${x}" y="${y}" width="${w}" height="${h}"/></g>`).join(''));
  if(!g)return;let i=0;g.querySelectorAll('.dn').forEach(e=>{e.style.transformBox='fill-box';e.style.transformOrigin='50% 100%';
   e.animate([{transform:'translateY(0) rotate(-2deg)'},{transform:'translateY(-14px) rotate(2deg)'}],{duration:520,direction:'alternate',iterations:Infinity,easing:'ease-in-out',delay:(i++)*110})})}

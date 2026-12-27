@@ -91,6 +91,10 @@ function makeRun(){
   if(kd==='pic'){q.right=PICW[pname];q.wrongw=pOpts.filter(x=>x!==pname).flatMap(x=>PICW[x]);q.choices=pOpts.map(x=>({pic:'p'+x,lab:cap(x),ok:x===pname}))}
   if(kd==='shape'){q.right=SHAPES[shape].w;q.wrongw=Object.keys(SHAPES).filter(x=>x!==shape).flatMap(x=>SHAPES[x].w).concat(['banana']);q.choices=sOpts.map(x=>({pic:'s'+x,lab:cap(x),ok:x===shape}))}
  }}
+ if(run.some(n=>n.aonly||n.wonly||n.skip)){const W=!!window.NTWATCH;
+  const fx=a=>a.flatMap(s=>{if(s[0]==='wo')return W?[s[1]]:[];if(s[0]==='ao')return W?[]:[s[1]];
+   if(s[0]==='choose'){const c=s[1];if(W&&c.W!==undefined){if(!c.W)return [];return (c.W.say?[['a',c.W.say]]:[]).concat(c.W.then||[])}c.opts.forEach(o=>{o.then=fx(o.then)});return [s]}return [s]});
+  return run.filter(n=>!n.skip&&!(W?n.aonly:n.wonly)).map(n=>{n.steps=fx(n.steps);return n})}
  return run;
 }
 const bigSVG=s=>`<div class="big" style="height:90%">${s.replace('<svg','<svg style="height:100%"')}</div>`;

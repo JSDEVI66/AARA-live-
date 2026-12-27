@@ -20,6 +20,100 @@
  },
  "nodes": [
   {
+   "id": "hook",
+   "skill": null,
+   "scene": "tree",
+   "show": [
+    4,
+    1,
+    2,
+    3,
+    5
+   ],
+   "steps": [
+    [
+     "act",
+     "bg",
+     "xw0"
+    ],
+    [
+     "act",
+     "boardd"
+    ],
+    [
+     "act",
+     "xcarbg"
+    ],
+    [
+     "a",
+     "Stop! A car is coming. One, Two, Three are going to the park. Look left, right, left with us!"
+    ],
+    [
+     "act",
+     "lookl"
+    ],
+    [
+     "act",
+     "beat"
+    ],
+    [
+     "act",
+     "lookr"
+    ],
+    [
+     "act",
+     "beat"
+    ],
+    [
+     "act",
+     "lookl"
+    ],
+    [
+     "act",
+     "beat"
+    ],
+    [
+     "act",
+     "lookoff"
+    ]
+   ],
+   "showh": 60,
+   "wonly": 1
+  },
+  {
+   "id": "hello",
+   "skill": null,
+   "scene": "tree",
+   "show": [],
+   "steps": [
+    [
+     "act",
+     "bg",
+     "town"
+    ],
+    [
+     "act",
+     "hiw"
+    ],
+    [
+     "a",
+     "Hi Buddy, I am Aara. This is Number Town."
+    ],
+    [
+     "act",
+     "zoomin"
+    ],
+    [
+     "a",
+     "Numbers live here as families. Come, let's meet them!"
+    ],
+    [
+     "enter"
+    ]
+   ],
+   "wonly": 1
+  },
+  {
    "id": "intro",
    "skill": null,
    "scene": "tree",
@@ -98,7 +192,8 @@
       "watch": "Watch, Buddy! The sign says Number Town!"
      }
     ]
-   ]
+   ],
+   "aonly": 1
   },
   {
    "id": "one",
@@ -171,7 +266,8 @@
         ]
        }
       ],
-      "watch": "Watch, Buddy! One waves hello!"
+      "watch": "Watch, Buddy! One waves hello!",
+      "W": 0
      }
     ]
    ],
@@ -190,9 +286,20 @@
      "And Two!"
     ],
     [
-     "n",
-     2,
-     "Hello! I'm Two. Do you like my blue cap? It's my favorite!"
+     "ao",
+     [
+      "n",
+      2,
+      "Hello! I'm Two. Do you like my blue cap? It's my favorite!"
+     ]
+    ],
+    [
+     "wo",
+     [
+      "n",
+      2,
+      "Hello! I'm Two!"
+     ]
     ],
     [
      "act",
@@ -240,7 +347,10 @@
          ]
         ]
        }
-      ]
+      ],
+      "W": {
+       "say": "Two is here! Blue cap, ready for the park!"
+      }
      }
     ]
    ],
@@ -314,9 +424,8 @@
    "skill": null,
    "scene": "tree",
    "show": [
-    4,
     13,
-    5
+    4
    ],
    "steps": [
     [
@@ -382,7 +491,16 @@
         ]
        }
       ],
-      "watch": "Watch! Uncle Four tips his hat!"
+      "watch": "Watch! Uncle Four tips his hat!",
+      "W": {
+       "say": "Uncle Four tips his brown hat. Off to the park!",
+       "then": [
+        [
+         "a",
+         "Park is close, Buddy!"
+        ]
+       ]
+      }
      }
     ]
    ],
@@ -394,7 +512,6 @@
    "scene": "tree",
    "show": [
     4,
-    13,
     5
    ],
    "steps": [
@@ -405,11 +522,6 @@
     [
      "a",
      "And this is Uncle Five. He loves to laugh."
-    ],
-    [
-     "n",
-     13,
-     "Uncle Five, you too?"
     ],
     [
      "n",
@@ -461,7 +573,10 @@
          ]
         ]
        }
-      ]
+      ],
+      "W": {
+       "say": "Uncle Five pushes up his round glasses. Ready to go!"
+      }
      }
     ]
    ],
@@ -728,7 +843,7 @@
     ],
     [
      "act",
-     "xwalk"
+     "xwalk5"
     ],
     [
      "act",
@@ -736,6 +851,28 @@
     ]
    ],
    "showh": 60
+  },
+  {
+   "id": "demo1",
+   "skill": null,
+   "scene": "tree",
+   "show": [],
+   "steps": [
+    [
+     "act",
+     "demo",
+     "pwait"
+    ],
+    [
+     "a",
+     "In the app, your child taps and talks with Aara."
+    ],
+    [
+     "act",
+     "demooff"
+    ]
+   ],
+   "wonly": 1
   },
   {
    "id": "park",
@@ -813,7 +950,10 @@
         ]
        }
       ],
-      "watch": "Watch! Here is the way in."
+      "watch": "Watch! Here is the way in.",
+      "W": {
+       "say": "The park gate is open. Let's play!"
+      }
      }
     ]
    ],
@@ -886,7 +1026,7 @@
     ],
     [
      "a",
-     "Oh! Two was running fast... and he tripped. Bump! He scraped his knee."
+     "Oh! Two was running fast... Oops! He tripped and scraped his knee."
     ],
     [
      "n",
@@ -912,6 +1052,10 @@
      "You can run in the park, but you have to be watchful."
     ],
     [
+     "a",
+     "Oh, Two fell. Sit down slowly. Help is coming."
+    ],
+    [
      "choose",
      {
       "key": "hurt",
@@ -932,7 +1076,7 @@
         "then": [
          [
           "a",
-          "Yes! When we get hurt, we ask for help. Uncle Four calls the medical team."
+          "When we get hurt, we ask for help. Uncle Four calls the medical team."
          ]
         ]
        },
@@ -953,7 +1097,10 @@
         ]
        }
       ],
-      "watch": "Watch! Two asks for help."
+      "watch": "Watch! Two asks for help.",
+      "W": {
+       "say": "When we get hurt, we ask for help. Uncle Four calls the medical team."
+      }
      }
     ],
     [
@@ -1024,7 +1171,7 @@
         "then": [
          [
           "a",
-          "Yes! Eight is here to help!"
+          "Eight is here to help."
          ]
         ]
        },
@@ -1043,7 +1190,10 @@
         ]
        }
       ],
-      "watch": "Watch, Buddy! The van stops right here."
+      "watch": "Watch, Buddy! The van stops right here.",
+      "W": {
+       "say": "Eight is here to help."
+      }
      }
     ],
     [
@@ -1103,7 +1253,7 @@
         "then": [
          [
           "a",
-          "Yes! The doctor looks first, to see what help is needed."
+          "The doctor looks first, to see what help is needed."
          ]
         ]
        },
@@ -1161,7 +1311,7 @@
         "then": [
          [
           "a",
-          "Yes! Clean and gentle."
+          "Nurse Ten is soft and gentle."
          ]
         ]
        },
@@ -1179,7 +1329,10 @@
          ]
         ]
        }
-      ]
+      ],
+      "W": {
+       "say": "Nurse Ten wipes it, soft and gentle."
+      }
      }
     ],
     [
@@ -1375,7 +1528,10 @@
         ]
        }
       ],
-      "watch": "Watch! Look what Eleven has."
+      "watch": "Watch! Look what Eleven has.",
+      "W": {
+       "say": "Eleven has ice pops for everyone!"
+      }
      }
     ]
    ]
@@ -1411,7 +1567,7 @@
     ],
     [
      "n",
-     11,
+     3,
      "Yum! Cold and sweet!"
     ]
    ]
@@ -1469,6 +1625,13 @@
      "dancepose"
     ],
     [
+     "wo",
+     [
+      "act",
+      "dmoves"
+     ]
+    ],
+    [
      "a",
      "Time for a Number Town dance party! Two rests on the bench and cheers us on."
     ],
@@ -1499,7 +1662,9 @@
    "show": [
     7,
     13,
-    2
+    1,
+    2,
+    3
    ],
    "steps": [
     [
@@ -1603,16 +1768,47 @@
    ],
    "steps": [
     [
+     "wo",
+     [
+      "act",
+      "icon",
+      "pwait"
+     ]
+    ],
+    [
      "a",
      "We stopped, looked left, right, left, waited, and held hands."
+    ],
+    [
+     "wo",
+     [
+      "act",
+      "icon",
+      "pvan"
+     ]
     ],
     [
      "a",
      "The medical team helped Two."
     ],
     [
+     "wo",
+     [
+      "act",
+      "icon",
+      "ppop"
+     ]
+    ],
+    [
      "a",
      "We had ice pops, we sang, and we danced!"
+    ],
+    [
+     "wo",
+     [
+      "act",
+      "iconoff"
+     ]
     ],
     [
      "n",
@@ -1625,7 +1821,7 @@
     ],
     [
      "a",
-     "Big shout-out to the parents, for choosing Aara Live! Please subscribe and like!"
+     "Big shout-out to the parents, for choosing Aara Live!"
     ],
     [
      "move",
@@ -1637,9 +1833,55 @@
     [
      "a",
      "See you in the next story!"
+    ],
+    [
+     "wo",
+     [
+      "act",
+      "democap",
+      "Parents, play free. Age 3-4."
+     ]
+    ],
+    [
+     "wo",
+     [
+      "act",
+      "demo",
+      "pwait",
+      "pvan",
+      "pband"
+     ]
+    ],
+    [
+     "wo",
+     [
+      "act",
+      "wait",
+      6300
+     ]
+    ],
+    [
+     "wo",
+     [
+      "act",
+      "demooff"
+     ]
     ]
    ],
    "showh": 62
+  },
+  {
+   "id": "brave_alt",
+   "skill": null,
+   "scene": "tree",
+   "show": [],
+   "steps": [
+    [
+     "a",
+     "Two was scared, but he told Uncle Four it hurt. That is brave!"
+    ]
+   ],
+   "skip": 1
   }
  ]
 }
