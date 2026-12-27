@@ -44,14 +44,14 @@ STAGE_ACTS.bankon=async()=>{{const e=document.getElementById('mudspot');if(e)e.r
 /* YouTube watch cut: solid land, a clear brown mud bank, ten countable blue gears half sunk in it */
 STAGE_ACTS.bankon=(orig=>async()=>{if(!window.__WATCH)return orig();
  {const e=document.getElementById('mudspot');if(e)e.remove()}
- SLOTS.splice(0,10,...[0,1,2,3,4].flatMap(k=>[[470+k*112,782],[526+k*112,846]]).sort((a,b)=>a[1]-b[1]||a[0]-b[0]));
+ SLOTS.splice(0,10,...[0,1,2,3,4].flatMap(k=>[[470+k*112,738],[526+k*112,812]]).sort((a,b)=>a[1]-b[1]||a[0]-b[0]));
  const landL=`<defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ccc65"/><stop offset="1" stop-color="#7cb342"/></linearGradient></defs>
  <path d="M-20 698 Q400 678 800 700 T1620 694 V750 H-20Z" fill="#2196f3"/><path d="M200 716 q60-8 120 0 M700 712 q70-8 140 0 M1100 716 q60-8 120 0" stroke="#90caf9" stroke-width="5" fill="none" stroke-linecap="round"/>
  <ellipse cx="90" cy="718" rx="280" ry="62" fill="#8bc34a"/><ellipse cx="1510" cy="718" rx="280" ry="62" fill="#8bc34a"/>
  <path d="M-20 746 Q300 728 640 744 T1280 740 T1640 746 V920 H-20Z" fill="url(#lg1)"/>
  ${[[60,716],[200,730],[1400,728],[1540,716]].map(([x,y])=>`<g transform="translate(${x} ${y})"><ellipse cy="6" rx="38" ry="22" fill="#558b2f"/><ellipse cx="-18" cy="10" rx="22" ry="15" fill="#689f38"/><ellipse cx="20" cy="10" rx="22" ry="15" fill="#689f38"/></g>`).join('')}`;
- const land=` <ellipse cx="760" cy="818" rx="390" ry="104" fill="#5d4037"/><ellipse cx="760" cy="812" rx="372" ry="94" fill="#6d4c41"/><ellipse cx="760" cy="804" rx="330" ry="76" fill="#7b5546"/>
- ${[[430,880,26,9],[1090,870,30,10],[600,905,22,8],[900,900,26,9],[760,752,26,7],[1010,770,22,7]].map(([x,y,rx,ry])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#5d4037"/>`).join('')}
+ const land=` <ellipse cx="760" cy="772" rx="390" ry="100" fill="#5d4037"/><ellipse cx="760" cy="766" rx="372" ry="90" fill="#6d4c41"/><ellipse cx="760" cy="758" rx="330" ry="72" fill="#7b5546"/>
+ ${[[430,836,26,9],[1090,826,30,10],[600,858,22,8],[900,854,26,9]].map(([x,y,rx,ry])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#5d4037"/>`).join('')}
  <g transform="translate(450 746)"><rect x="-6" y="-70" width="12" height="74" fill="#5d4037"/><rect x="-78" y="-100" width="156" height="42" rx="8" fill="#fff8e1" stroke="#5d4037" stroke-width="4"/><text y="-70" text-anchor="middle" font-size="20" font-weight="800" fill="#37474f">RIVER BANK</text></g>`;
  const gears=SLOTS.slice(0,10).map((s,k)=>`<g class="bk${STUCK.includes(k)?' st':''}" data-s="${k}" transform="translate(${s[0]} ${s[1]})"><g transform="rotate(${(k*47)%90})">${gsvg(40,BLUE)}</g><path d="M-48 14 Q-28 2 0 6 Q28 2 44 14 Q40 34 0 34 Q-40 34 -44 14Z" fill="#6d4c41"/><path d="M-36 12 Q-20 4 0 8 Q20 4 36 12" stroke="#8d6e63" stroke-width="4" fill="none" stroke-linecap="round"/></g>`).join('');
  const gl=inScene('pond','bankl',landL);const gm=inScene('pond','bankm',land);if(gm)popIn(gm,500);const g=inScene('pond','bankg',gears);if(g)popIn(g,500);sfx('pop')})(STAGE_ACTS.bankon);
