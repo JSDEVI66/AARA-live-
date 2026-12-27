@@ -105,7 +105,7 @@ async function actMagDrop(){const d=MAGD;if(!d)return;for(const k of ['spoon','k
 async function actMagItem(name){const d=MAGD;if(!d)return;const old=Object.keys(d.items);old.forEach(k=>{const o=d.items[k];if(o&&o.el.parentNode&&!['spoon','key'].includes(k))o.el.parentNode.removeChild(o.el)});
  dropItem(name,d.tx+155);await sleep(600)}
 async function actMagTry(name,sticks){const d=MAGD,o=d&&d.items[name];if(!o)return;
- await moveMag(o.x,d.gy-140,800);
+ await moveMag(o.x,d.gy-(window.__WATCH&&sticks==='no'?185:140),800);
  if(sticks==='yes'||sticks===true){sfx('clank');await tween(420,t=>itPlace(o,o.x,o.y+(d.my+78-o.y)*t,0));sfx('clink');await sleep(700)}
  else if(window.__WATCH){const y0=d.my;await tween(300,t=>{d.my=y0+28*t;setMag()});sfx('bonk');const iy=o.y,ty=d.my+78;await tween(350,t=>itPlace(o,o.x,iy+(ty-iy)*t,0));await sleep(250);sfx('pop');await tween(650,t=>{const b=Math.abs(Math.sin(t*Math.PI*2.5))*(1-t)*40;itPlace(o,o.x+60*t,ty+(iy-ty)*Math.min(1,t*1.6)-b,-35*t)});await moveMag(d.tx+60,d.ty+40,500);await sleep(500)}
  else{const y0=d.my;await tween(300,t=>{d.my=y0+28*t;setMag()});sfx('bonk');await tween(300,t=>{d.my=y0+28-28*t;setMag()});

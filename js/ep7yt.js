@@ -69,8 +69,8 @@ STAGE_ACTS.magin=(o=>async()=>{$('#stage').classList.add('mg');return o()})(STAG
 STAGE_ACTS.sink=async()=>{const m=$('#mayil'),v=m.querySelector('#tkveh');if(!v)return;const r=m.getBoundingClientRect();
  const sh=v.querySelector('ellipse');if(sh)sh.style.opacity='0';
  v.animate([{translate:'0 0'},{translate:'0 22px'}],{duration:600,fill:'forwards'});
- const w=r.width*1.3,h=r.height*.24,d=document.createElement('div');d.id='sinkmud';d.style.cssText=`position:absolute;z-index:3;left:${r.left-(w-r.width)/2}px;top:${r.bottom-h*.55}px;width:${w}px;height:${h}px;pointer-events:none`;
- d.innerHTML='<svg viewBox="0 0 400 100" preserveAspectRatio="none" width="100%" height="100%"><path d="M0 100 Q6 70 24 62 Q34 46 60 50 Q78 30 104 40 Q122 26 150 38 Q176 20 204 34 Q232 18 262 34 Q290 24 312 40 Q338 32 356 52 Q382 56 392 76 Q400 88 400 100Z" fill="#6d4c41"/><path d="M26 64 Q36 52 60 54 Q80 36 104 44 Q124 32 150 42 Q176 26 204 38 Q232 24 262 38 Q290 30 312 44 Q336 38 352 56" stroke="#8d6e63" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="90" cy="70" rx="22" ry="7" fill="#5d4037"/><ellipse cx="290" cy="74" rx="26" ry="8" fill="#5d4037"/></svg>';
+ const w=r.width*1.3,h=r.height*.24,d=document.createElement('div');d.id='sinkmud';d.style.cssText=`position:absolute;z-index:2;left:${r.left-(w-r.width)/2}px;top:${r.bottom-h*.55}px;width:${w}px;height:${h}px;pointer-events:none`;
+ d.innerHTML='<svg viewBox="0 0 400 100" preserveAspectRatio="none" width="100%" height="100%"><path d="M0 80 Q6 70 24 62 Q34 46 60 50 Q78 30 104 40 Q122 26 150 38 Q176 20 204 34 Q232 18 262 34 Q290 24 312 40 Q338 32 356 52 Q382 56 392 76 Q400 84 394 92 Q350 100 312 93 Q262 99 214 91 Q160 100 110 92 Q56 98 14 91 Q2 86 0 80Z" fill="#6d4c41"/><path d="M26 64 Q36 52 60 54 Q80 36 104 44 Q124 32 150 42 Q176 26 204 38 Q232 24 262 38 Q290 30 312 44 Q336 38 352 56" stroke="#8d6e63" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="90" cy="70" rx="22" ry="7" fill="#5d4037"/><ellipse cx="290" cy="74" rx="26" ry="8" fill="#5d4037"/></svg>';
  $('#stage').appendChild(d);await sleep(300)};
 STAGE_ACTS.sinkoff=async()=>{const m=$('#mayil'),v=m&&m.querySelector('#tkveh');
  await m.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'}).finished;
@@ -114,4 +114,15 @@ if(typeof doTransform==='function'){const _dt=doTransform;window.doTransform=asy
  else{m.classList.add('veh');m.insertAdjacentHTML('beforeend',`<g id="tkveh" class="${kind}">${VEH[kind]||VEH.car}</g>`);const v=m.querySelector('#tkveh');v.style.transformBox='fill-box';hideSh(true);
   v.querySelectorAll('.wh').forEach((w,i)=>{w.style.transformBox='fill-box';w.style.transformOrigin='50% 50%';w.animate([{transform:'scale(0)'},{transform:'scale(1.3)',offset:.7},{transform:'scale(1)'}],{duration:450,delay:i*140,easing:'ease-out',fill:'backwards'});setTimeout(()=>sfx('pop'),i*140)})}
  hop();sparksAt(m,14);await sleep(700);hideSh(false)}}
+})();
+
+(function(){
+const flyPt=()=>{const m=$('#mayil'),r=m.getBoundingClientRect();return toScene(r.left+r.width*.5,r.top+r.height*.5)};
+const fly=(el,x0,y0,x1,y1,ms,delay=0,lift=120)=>el.animate([{transform:`translate(${x0}px,${y0}px) scale(1)`,opacity:1},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-lift}px) scale(1.15)`,opacity:1,offset:.5},{transform:`translate(${x1}px,${y1}px) scale(.8)`,opacity:1}],{duration:ms,delay,easing:'ease-in-out',fill:'both'}).finished;
+/* watch cut: ten red gears laid out as six and four, clear of light and Aara */
+STAGE_ACTS.gearfind=async(x,y,n)=>{document.querySelectorAll('.bpile').forEach(e=>e.remove());n=Math.max(1,Math.min(14,+n||1));
+ const pos=i=>{const row=i<6?0:1,c=row?i-6:i,cnt=row?n-6:Math.min(6,n);return[(row?1100:1000)+(c-(cnt-1)/2)*92,row?175:270]};
+ const g=inScene('tree','gfind',Array.from({length:n},(_,i)=>`<g class="gf">${GEARSVG(0,0,26,"#e53935")}</g>`).join(''));if(!g)return;sfx('pop');
+ const els=[...g.querySelectorAll('.gf')];els.forEach((e,i)=>{const[px,py]=pos(i);e.animate([{transform:`translate(${px}px,${py-80}px) scale(.2)`,opacity:0},{transform:`translate(${px}px,${py}px) scale(1.1)`,opacity:1,offset:.6},{transform:`translate(${px}px,${py}px) scale(1)`}],{duration:700,delay:i*40,easing:'ease-out',fill:'both'})});
+ await sleep(1700+n*40);const [tx,ty]=flyPt();await Promise.all(els.map((e,i)=>{const[px,py]=pos(i);return fly(e,px,py,tx,ty,700,i*60,90)}));sfx('clink');g.remove()};
 })();
