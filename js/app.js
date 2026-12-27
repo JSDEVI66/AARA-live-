@@ -133,7 +133,7 @@ async function runSteps(steps,node){
    for(let i=by;i<=to;i+=by){await gate();const _ta=window.__tallyAdd&&window.__tallyAdd(i,to);if(!_ta)for(let j=i-by;j<i;j++){if(j<have)flashTail(j);else fly()}const _jk2=/hop|jump|bounce|skip/i.test(act);if(_jk2)$('#stage').classList.add('mjump');try{await say('a',cap(NUMW[i])+'!'+((act==='Clap'||!act)?'':' '+act+'!'))}finally{if(_jk2)$('#stage').classList.remove('mjump')};if(act==='Clap'&&typeof clapN==='function')await clapN(1)}}
   else if(k==='countfrom'){const o=sfx;sfx=()=>{};try{for(let i=1;i<s[1];i++)window.__tallyAdd&&window.__tallyAdd(i,s[2])}finally{sfx=o}
    for(let i=s[1];i<=s[2];i++){await gate();window.__tallyAdd&&window.__tallyAdd(i,s[2]);await say('a',cap(NUMW[i])+'!')}}
-  else if(k==='dance'){const line=INT.dance;beat(s[1]);$('#stage').classList.add('dancing');try{await moveBreak('Dance!',`Dance with Aara and ${SK.name}`,s[1],line)}finally{$('#stage').classList.remove('dancing')}}
+  else if(k==='dance'){const line=INT.dance;beat(s[1]+4);$('#stage').classList.add('dancing');try{await moveBreak('Dance!',`Dance with Aara and ${SK.name}`,s[1],line)}finally{$('#stage').classList.remove('dancing')}}
   else if(k==='ask')await ask(s[1],node);
  }
 }
