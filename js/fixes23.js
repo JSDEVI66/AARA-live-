@@ -30,7 +30,9 @@
    return p0})();
    const p=undefined;
    return p};
-  A.glideoff=async function(){try{await A._gp}catch(e){}const gd=Q('#glider22'),a0=Q('#aara'),m0=Q('#mayil');if(!gd||!gf||!a0||!m0)return gf&&gf.apply(this,arguments);
+  /* v75: the glide line is spoken WHILE the 5 s flight and the Glide! label run (not before them) */
+  A.glidesay=async function(){A._gs=say('a',"A feather glider! Hold tight! We're flying! Wohoo!")};
+  A.glideoff=async function(){try{await A._gp}catch(e){}try{await A._gs}catch(e){}const gd=Q('#glider22'),a0=Q('#aara'),m0=Q('#mayil');if(!gd||!gf||!a0||!m0)return gf&&gf.apply(this,arguments);
    const g=A._g22;if(g&&g.bob)g.bob.cancel();gd.getAnimations().forEach(x=>{if(x.effect&&x.iterations===Infinity)x.cancel()});
    /* v34: no ghosts, no doubles: glider fades out alone, view changes while the meadow is empty, friends fade in once at their spots */
    /* v67: one continuous shot: the glider touches down, friends take its place in the same spot (short soft swap), then the view moves in */

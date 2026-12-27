@@ -934,11 +934,14 @@
           "glideon"
          ],
          [
+          "act",
+          "glidesay"
+         ],
+         [
           "move",
           "Glide!",
           "Arms out wide like wings",
-          5,
-          "A feather glider! Hold tight! We're flying! Wohoo!"
+          5
          ],
          [
           "act",

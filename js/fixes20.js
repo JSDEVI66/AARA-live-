@@ -17,8 +17,10 @@ function startTurn(sel,who){const el=$(sel);if(!el||timers.has(sel))return false
  show();const iv=setInterval(show,150);timers.set(sel,{iv,imgs,el});return true}
 function stopTurn(sel){const t=timers.get(sel);if(!t)return;clearInterval(t.iv);t.imgs.forEach(m=>m.remove());t.el.classList.remove('tframes');timers.delete(sel)}
 const _on=STAGE_ACTS.spinon,_off=STAGE_ACTS.spinoff;
-STAGE_ACTS.spinon=async function(only){if(only==='pip'){startTurn('#mayil','friend');return}startTurn('#aara','aara');startTurn('#mayil','friend');return _on()};
-STAGE_ACTS.spinoff=async function(){stopTurn('#aara');stopTurn('#mayil');return _off()};
+/* v75: a held pose picture (e.g. Pip's proud full-tail pose) must not show behind the turn frames */
+const hideHeld=on=>['#aara','#mayil'].forEach(q=>{const e=$(q);if(e)e.querySelectorAll('image.p22').forEach(i=>i.style.display=on?'none':'')});
+STAGE_ACTS.spinon=async function(only){hideHeld(true);if(only==='pip'){startTurn('#mayil','friend');return}startTurn('#aara','aara');startTurn('#mayil','friend');return _on()};
+STAGE_ACTS.spinoff=async function(){stopTurn('#aara');stopTurn('#mayil');hideHeld(false);return _off()};
 STAGE_ACTS.sqzoom=async function(){const sc=$('#scene');if(!sc)return;sc.style.transformOrigin='50% 33%';
  const a=sc.animate([{transform:'scale(1)'},{transform:'scale(1.8)',offset:.25},{transform:'scale(1.8)',offset:.8},{transform:'scale(1)'}],{duration:2600,easing:'ease-in-out'});try{await a.finished}catch(e){}};
 STAGE_ACTS.halo=async function(){const a=$('#aara');if(!a)return;a.classList.add('burst');setTimeout(()=>a.classList.remove('burst'),1100)};
