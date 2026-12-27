@@ -56,9 +56,9 @@
   window.__tallyAdd=function(i,to){if(!isPip()||to!==10)return false;let d=Q('#tally23');if(i===1)document.body.classList.remove('pfgone23');if(i===1||!d)d=mk();const col=(i-1===window.__mixIdx&&window.__mixcol)||'green';
    if(i>=9){const pf=Q('#pf');if(pf){const vis=[...pf.children].filter(c=>c.style.display!=='none'&&c.style.visibility!=='hidden');if(vis[0]){const c0=vis[0],r=c0.getBoundingClientRect(),m=Q('#mayil');c0.style.visibility='hidden';
      /* v73: the real pond feather flies to Pip's tail while its number is said */
-     if(m&&r.width){const pr=m.getBoundingClientRect(),fx=document.createElement('img');fx.src='art/friends/feather-green.webp';fx.style.cssText=`position:fixed;z-index:30;pointer-events:none;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;object-fit:contain`;document.body.appendChild(fx);
+     if(m&&r.width){const pr=m.getBoundingClientRect(),fx=document.createElement('img');fx.src='art/friends/feather-green.webp';fx.style.cssText=`position:fixed;z-index:30;pointer-events:none;left:${r.left}px;top:${r.top}px;width:${r.width*1.7}px;height:${r.height*1.7}px;margin:${-r.height*.35}px 0 0 ${-r.width*.35}px;object-fit:contain`;document.body.appendChild(fx);
       const dx=pr.left+pr.width*.5-(r.left+r.width/2),dy=pr.top+pr.height*.7-(r.top+r.height/2);if(typeof sfx==='function')sfx('whoosh');
-      fx.animate([{transform:'translate(0,0) scale(1) rotate(0)',opacity:1},{transform:`translate(${dx*.5}px,${dy*.5-60}px) scale(.8) rotate(-20deg)`,opacity:1,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.3) rotate(10deg)`,opacity:0}],{duration:1100,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>fx.remove()}}}}
+      fx.animate([{transform:'translate(0,0) scale(1) rotate(0)',opacity:1},{transform:`translate(${dx*.5}px,${dy*.5-60}px) scale(.8) rotate(-20deg)`,opacity:1,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.3) rotate(10deg)`,opacity:0}],{duration:1500,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>fx.remove()}}}}
    const it=item(i,col,450);if(i>=9)it.classList.add('pulse23');d.appendChild(it);if(typeof sfx==='function')sfx('chime');return true};
   const tailon=A.tailon;
   A.tailon=async function(){const r=tailon&&await tailon.apply(this,arguments);document.body.classList.add('pfgone23');return r};

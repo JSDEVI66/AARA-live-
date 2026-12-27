@@ -634,3 +634,7 @@ body:has(#glider22) #move{top:5%!important;bottom:auto!important;left:3%!importa
 body.pondon22:has(#glider22) #stage #move,body.pondon22:has(#glider22) #stage.atback22 #move,body.meadow22.pondon22:has(#glider22) #stage.atback22.nopad22 #move{top:5%!important;bottom:auto!important;left:auto!important;right:3%!important;transform:none!important;width:auto!important}
 /* v75: the "Play and tap in the app" pill sits at the top centre, clear of Pip and Aara */
 #badge24{right:0!important;left:0!important;margin:0 auto!important;width:max-content!important;bottom:auto!important;top:4%!important}
+
+/* v76/77: Glide! label does not slide in from another spot; app phone caption gets a darker pill */
+body:has(#glider22) #move{transition:none!important}
+#phone24 .pcap{background:rgba(20,18,50,.82)!important;padding:.25em .9em!important}
