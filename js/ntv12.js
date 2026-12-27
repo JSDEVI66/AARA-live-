@@ -77,7 +77,7 @@ async function A_dance2(){await sceneBg('bdn');rm2('dancers');
   const t2=g.querySelector('.dn[data-k="2"]');const on=(tick%5)===2||(tick%5)===4?'twob':'2cheer';t2.querySelectorAll('image').forEach(x=>x.style.display=x.dataset.p===on?'inline':'none')},1100)}
 /* song scene: kids on the bench (picture), uncles as their own layer so they can jump */
 async function A_sing2(){await sceneBg('bsing');rm2('dancers');
- const g=inScene('tree','dancers',`<g class="up" data-k="4">${im('4',1030,790,560,true)}</g><g class="up" data-k="5">${im('5',1200,790,530,true)}</g>`);
+ const g=inScene('tree','dancers',`<g class="up" data-k="4">${im('4',1020,790,500,true)}</g><g class="up" data-k="5">${im('5',1400,790,475,true)}</g>`);
  if(g)g.querySelectorAll('.up').forEach(e=>{e.style.transformBox='fill-box';e.style.transformOrigin='50% 100%'});
  const t=document.getElementById('tree');if(t){t.getAnimations().forEach(a=>a.cancel());t.style.transform=''}}
 const CAM=[[1,800,450],[1.6,690,430],[1.8,480,420],[1.8,660,400],[1.05,800,450],[1,800,450],[1.8,830,420],[1,800,450]];
