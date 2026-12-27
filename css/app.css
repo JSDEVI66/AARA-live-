@@ -638,3 +638,5 @@ body.pondon22:has(#glider22) #stage #move,body.pondon22:has(#glider22) #stage.at
 /* v76/77: Glide! label does not slide in from another spot; app phone caption gets a darker pill */
 body:has(#glider22) #move{transition:none!important}
 #phone24 .pcap{background:rgba(20,18,50,.82)!important;padding:.25em .9em!important}
+/* v234: bush count feathers sit ON the bush (peeking out), all five inside the bush shape */
+body #board.atbush2{left:75.7%!important;top:40.5%!important;scale:1.4!important}
