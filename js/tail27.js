@@ -32,7 +32,7 @@
   if(old<n){fresh.forEach(a=>landFeather(a[0],a[1],Math.max(0,a[2])));fadeBoard()}
  };
  /* the feathers shown in the tree/bush picture leave it as they fly to Pip, so they never hang there once they are back on his tail */
- function fadeBoard(){try{const b=document.querySelector('#board');if(!b)return;if(b.classList.contains('onmix')){b.classList.add('mixgone');if(!b.__mo){b.__mo=new MutationObserver(()=>{if(!b.classList.contains('onmix'))b.classList.remove('mixgone')});b.__mo.observe(b,{attributes:true,attributeFilter:['class']})}}
+ function fadeBoard(){try{const b=document.querySelector('#board');if(!b)return;
    [...b.children].forEach(v=>{if(v.__fd)return;v.__fd=1;v.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-16px) scale(.6)'}],{duration:700,delay:300,fill:'forwards'})})}catch(e){}}
  /* the new feather flies in from the picture it was found in (the board, or the tree) and lands on the tail */
  function landFeather(im,m,k){try{
