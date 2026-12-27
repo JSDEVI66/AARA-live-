@@ -72,7 +72,7 @@ async function actMapCircle(){ // the fixed map, with a red circle around the tu
  const g=inScene('tree','tmap',`<g transform="translate(330 90) rotate(-4)"><rect width="330" height="250" rx="12" fill="#fff3d6" stroke="#8d6e63" stroke-width="6"/><path d="M20 190 Q110 150 170 190 T310 170" stroke="#90a4ae" stroke-width="22" fill="none"/><path d="M118 168 V140 Q118 112 150 112 Q182 112 182 140 V168Z" fill="#8d6e63" stroke="#5d4037" stroke-width="3"/><path d="M132 168 V144 Q132 128 150 128 Q168 128 168 144 V168Z" fill="#ffe082"/><ellipse class="rc" cx="150" cy="140" rx="82" ry="62" fill="none" stroke="#e53935" stroke-width="8" stroke-linecap="round" stroke-dasharray="420" stroke-dashoffset="420"/><text x="165" y="232" text-anchor="middle" font-size="28" font-weight="800" fill="#6d4c41" font-family="Quicksand,sans-serif">TUNNEL</text></g>`);
  popIn(g,500);const c=g.querySelector('.rc');c.animate([{strokeDashoffset:420},{strokeDashoffset:0}],{duration:1400,delay:500,easing:'ease-in-out',fill:'forwards'});sfx('pop');await sleep(2000)}
 /* magnet lesson (tow truck path): spoon and key zoom up; then the child guesses stick or no stick for a crayon, a teddy and a gear */
-let MAGD=null;const MSC=()=>window.__WATCH?2:1.4;
+let MAGD=null;const MSC=()=>window.__WATCH?1.7:1.4;
 function hookPoint(){const r=$('#mayil').getBoundingClientRect();return toScene(r.left+208/220*r.width,r.top+150/272*r.height)}
 const MITEM={
  spoon:`<ellipse rx="13" ry="18" fill="#e0e6ea" stroke="#607d8b" stroke-width="3"/><rect x="-4" y="14" width="8" height="42" rx="4" fill="#cfd8dc" stroke="#607d8b" stroke-width="2"/>`,

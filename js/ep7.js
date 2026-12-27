@@ -109,7 +109,7 @@ STAGE_ACTS.lrhands=async()=>{const bd=$('#board');if(bd)bd.style.visibility='hid
 STAGE_ACTS.lrhandsoff=async()=>{const bd=$('#board');if(bd)bd.style.visibility='';const e=document.getElementById('lrh');if(e)e.remove()};
 STAGE_ACTS.boardoff=async()=>{const b=$('#board');if(b){b.innerHTML='';b.className=''}};
 /* the race car drives into the mud for the gears and gets stuck */
-STAGE_ACTS.racedrive=async()=>{const m=$('#mayil'),mud=document.getElementById('bankm');if(!m||!mud)return;const r=m.getBoundingClientRect(),mr=mud.getBoundingClientRect(),cur=parseFloat((m.style.translate||'0').split(' ')[0])||0,dx=(mr.right-mr.width*.18)-r.left;if(dx<-6){const tk=m.querySelector('#tkveh');spinWheels(tk,true);sfx('whoosh');await slide(m,cur+'px 0px',(cur+dx)+'px 0px',2600,'ease-in');spinWheels(tk,false)}};
+STAGE_ACTS.racedrive=async()=>{const m=$('#mayil'),mud=document.getElementById('bankm');if(!m||!mud)return;const r=m.getBoundingClientRect(),mr=mud.getBoundingClientRect(),cur=parseFloat((m.style.translate||'0').split(' ')[0])||0,dx=(mr.right-mr.width*(window.__WATCH?.22:.18))-r.left;if(dx<-6){const tk=m.querySelector('#tkveh');spinWheels(tk,true);sfx('whoosh');await slide(m,cur+'px 0px',(cur+dx)+'px 0px',2600,'ease-in');spinWheels(tk,false)}};
 /* the car drives up close to the mud before Tukku says he cannot go in */
 STAGE_ACTS.carnear=async()=>{const m=$('#mayil'),mud=document.getElementById('bankm');if(!m||!mud)return;const r=m.getBoundingClientRect(),mr=mud.getBoundingClientRect(),dx=(mr.right+14)-r.left;if(dx<-6){const tk=m.querySelector('#tkveh');spinWheels(tk,true);await slide(m,'0px 0px',dx+'px 0px',1400);spinWheels(tk,false)}};
 /* the big transformation car: glamorous, shiny, our own classic luxury design (no brand shapes) */
