@@ -5,8 +5,8 @@
 const N=6;
 function frameUrls(who){
  if(who==='aara'){const g=(typeof artG!=='undefined'&&artG)||'girl';return Array.from({length:N},(_,i)=>`art/aara/${g}-turn${i+1}.webp`)}
- const m=$('#mayil');const first=m&&m.querySelector('image.fpose');const nt=first&&/-nt\.webp/.test(first.getAttribute('href')||'');
- const k=((typeof SK!=='undefined'&&SK.name)||'Pip').toLowerCase();
+ const m=$('#mayil');const first=m&&m.querySelector('image.fpose');const k=((typeof SK!=='undefined'&&SK.name)||'Pip').toLowerCase();
+ const nt=first&&/-nt\.webp/.test(first.getAttribute('href')||'')&&!(k==='pip'&&typeof feathers!=='undefined'&&feathers>0); /* v37: once feathers are back on his tail the turn pictures keep the tail */
  return Array.from({length:N},(_,i)=>`art/friends/${k}-turn${i+1}${nt?'-nt':''}.webp`)}
 const timers=new Map();
 function startTurn(sel,who){const el=$(sel);if(!el||timers.has(sel))return false;
