@@ -3,34 +3,34 @@
    Classic script, loaded last. Pip's body stays the tail-less pose; the tail is drawn behind him. */
 'use strict';
 (function(){
- const ANG=[-116,-96,-76,-56,-36,36,56,76,96,116];   /* ten whole feathers in an open fan around Pip, five a side */
- const ORD=[2,7,1,8,3,6,0,9,4,5];   /* middle ones first, then outwards, so every early feather sits where it can be seen and counted */
- const CX=110,CY=172,R=88;
- const M=ANG.map(a=>{const r=a*Math.PI/180,x=CX+Math.sin(r)*R,y=CY-Math.cos(r)*R;return [x-36,y-36,72,72]});
+ /* ten whole feathers on one open arc from low left, over the shoulders, to low right (the head sits in the gap at the top).
+    Fewer than ten are spread evenly over the same ten places and slide along as more arrive, so every eye spot stays whole and countable. */
+ const SLOT=[-128,-105.5,-83,-60.5,-38,38,60.5,83,105.5,128];
+ const CX=110,CY=172,RE=105;
  const NS='http://www.w3.org/2000/svg';
  const isPip=()=>typeof SK!=='undefined'&&SK&&SK.name==='Pip'&&SK.meter==='fan';
+ const slotsFor=n=>Array.from({length:n},(_,k)=>n===1?(Math.random()<.5?3:6):Math.round(k*9/(n-1)));
  let shown=0;
  const _tail=tail;
- /* one whole feather, drawn pointing up from (0,0): fuzzy yellow tip, green blade, big yellow eye with a blue ring and a deep blue centre, like Pip's own tail */
- function defs(svg){if(svg.querySelector('#tf27d'))return;const d=document.createElementNS(NS,'defs');d.id='tf27d';
-  d.innerHTML='<linearGradient id="tf27b" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1f9d3a"/><stop offset=".55" stop-color="#3cc21c"/><stop offset=".85" stop-color="#b6e11a"/><stop offset="1" stop-color="#f4e21c"/></linearGradient>'+
-  '<radialGradient id="tf27e" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe94a"/><stop offset="1" stop-color="#f4c400"/></radialGradient>';
-  svg.insertBefore(d,svg.firstChild)}
+ const ctr=a=>{const r=a*Math.PI/180;return [CX+Math.sin(r)*RE,CY-Math.cos(r)*RE]};
  function feather(ang){const w=document.createElementNS(NS,'g'),f=document.createElementNS(NS,'g');
-  w.setAttribute('class','tf27');f.setAttribute('transform','translate('+CX+' '+CY+') rotate('+ang+')');
-  f.innerHTML='<image href="art/friends/feather.webp" x="-33" y="-125" width="66" height="118"/>';
+  w.setAttribute('class','tf27');f.setAttribute('transform','translate('+CX+' '+CY+') rotate('+ang+')');f.dataset.a=ang;
+  f.innerHTML='<image href="art/friends/feather.webp" x="-28" y="-146" width="56" height="100"/>';
   w.appendChild(f);return w}
+ function slide(w,to){const f=w.firstChild,from=+f.dataset.a;if(from===to)return;const t0=performance.now();
+  (function step(t){const k=Math.min(1,(t-t0)/700),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,a=from+(to-from)*e;f.setAttribute('transform','translate('+CX+' '+CY+') rotate('+a+')');f.dataset.a=a;if(k<1)requestAnimationFrame(step)})(t0)}
  tail=function(n){
   if(!isPip())return _tail.apply(this,arguments);
   const g=document.querySelector('#mayil #tail');if(!g)return;
-  g.removeAttribute('class');g.style.display='';defs(g.ownerSVGElement);
+  g.removeAttribute('class');g.style.display='';
   const fresh=[];const old=shown;n=Math.max(0,Math.min(10,n|0));
   if(n<old||g.children.length!==old){g.innerHTML='';shown=0}
-  /* wider ones go in first so the middle ones sit on top of them */
-  for(let k=shown;k<n;k++){const i=ORD[k],im=feather(ANG[i]);im.dataset.i=i;g.appendChild(im);fresh.push([im,M[i],k-shown])}
-  [...g.children].sort((a,b)=>Math.abs(ANG[+b.dataset.i])-Math.abs(ANG[+a.dataset.i])).forEach(c=>g.appendChild(c));
+  const sl=n?(n===1?[3]:slotsFor(n)):[];
+  const have=[...g.children];
+  for(let k=have.length;k<n;k++){const im=feather(SLOT[sl[k]]);g.appendChild(im);fresh.push([im,[ctr(SLOT[sl[k]])[0]-36,ctr(SLOT[sl[k]])[1]-36,72,72],k-old])}
+  [...g.children].forEach((w,k)=>{if(!fresh.some(x=>x[0]===w))slide(w,SLOT[sl[k]])});
   shown=n;
-  if(old<n){fresh.forEach(a=>landFeather(a[0],a[1],a[2]));fadeBoard()}
+  if(old<n){fresh.forEach(a=>landFeather(a[0],a[1],Math.max(0,a[2])));fadeBoard()}
  };
  /* the feathers shown in the tree/bush picture leave it as they fly to Pip, so they never hang there once they are back on his tail */
  function fadeBoard(){try{const b=document.querySelector('#board');if(!b)return;b.querySelectorAll('svg,img').forEach(v=>{if(!(v.querySelector&&v.querySelector('use[href="#fe"]'))&&!/feather/.test(v.getAttribute('src')||''))return;
