@@ -19,7 +19,7 @@
   const w=mk();if(!w)return;show('proud');
   /* quick twirl on one leg: front, 3/4, side, 3/4 flipped, front (non-blocking, ~1 s) */
   (async()=>{const seq=['twirl34','twirlside','twirl34f','proud'];
-   for(const n of seq){w.animate([{transform:'scaleX(.9)'},{transform:'scaleX(1)'}],{duration:240,easing:'ease-out'});show(n);await slp(250)}})()};
+   for(const n of seq){w.animate([{transform:'scaleX(.9)'},{transform:'scaleX(1)'}],{duration:240,easing:'ease-out'});show(n);await slp(250)}})();await slp(520)};
  A.open26b=async function(){const w=Q('#op26w');if(!w)return;
   show('proud');
   /* build-up: breath in (grows), nose twitch shakes, then the sneeze lands near the end of "ah-choo" */
