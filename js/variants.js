@@ -21,7 +21,7 @@ const LETS={P:{say:['p','pee','pea'],pic:'pizza',w:['puppy','panda','pillow'],ma
  F:{say:['f','ef','eff'],pic:'fish',w:['feather','fan','five'],may:'F! F for fish, swimming fast!',act:'Touch your top teeth to your lip and blow softly, like a fan!',big:'Blow!',small:'Blow softly like a fan'},
  T:{pic:'tree',say:['t','tee','tea','ti'],w:['tiger','toy','tummy'],may:'T! T for tiger. Roar!',act:'Tap your tongue behind your top teeth. Tap, tap, tap!',big:'Tap!',small:'Tap your tongue'}};
 const PICW={pizza:['pizza','pizzas','peetza'],mango:['mango','mangoes','mangos','maango'],ball:['ball','balls','bal'],sun:['sun','son','sunny'],fish:['fish','fishes','meen'],tree:['tree','trees','maram']};
-const pick=(a,not)=>{const b=a.filter(x=>x!==not);return b[Math.floor(Math.random()*b.length)]};
+const pick=(a,not)=>{let b=a.filter(x=>x!==not);if(!b.length)b=a;return b[Math.floor(Math.random()*b.length)]};
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const cap=t=>t[0].toUpperCase()+t.slice(1);
 /* More shapes for older kids, and side counts for the "how many sides?" game */
