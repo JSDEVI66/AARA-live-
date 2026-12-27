@@ -9,13 +9,13 @@
  const CX=110,CY=172,RE=105;
  const NS='http://www.w3.org/2000/svg';
  const isPip=()=>typeof SK!=='undefined'&&SK&&SK.name==='Pip'&&SK.meter==='fan';
- const slotsFor=n=>Array.from({length:n},(_,k)=>n===1?(Math.random()<.5?3:6):Math.round(k*9/(n-1)));
+ const slotsFor=n=>Array.from({length:n},(_,k)=>k);   /* fill from one side, low left over the top to low right; feathers already there never move */
  let shown=0;
  const _tail=tail;
  const ctr=a=>{const r=a*Math.PI/180;return [CX+Math.sin(r)*RE,CY-Math.cos(r)*RE]};
  function feather(ang){const w=document.createElementNS(NS,'g'),f=document.createElementNS(NS,'g');
   w.setAttribute('class','tf27');f.setAttribute('transform','translate('+CX+' '+CY+') rotate('+ang+')');f.dataset.a=ang;
-  f.innerHTML='<image href="art/friends/feather.webp" x="-28" y="-146" width="56" height="100"/>';
+  f.innerHTML='<path d="M0 -50 L0 0" stroke="#e6c21a" stroke-width="3" fill="none"/><image href="art/friends/feather.webp" x="-28" y="-146" width="56" height="100"/>';
   w.appendChild(f);return w}
  function slide(w,to){const f=w.firstChild,from=+f.dataset.a;if(from===to)return;const t0=performance.now();
   (function step(t){const k=Math.min(1,(t-t0)/700),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,a=from+(to-from)*e;f.setAttribute('transform','translate('+CX+' '+CY+') rotate('+a+')');f.dataset.a=a;if(k<1)requestAnimationFrame(step)})(t0)}
@@ -25,11 +25,10 @@
   g.removeAttribute('class');g.style.display='';
   const fresh=[];const old=shown;n=Math.max(0,Math.min(10,n|0));
   if(n<old||g.children.length!==old){g.innerHTML='';shown=0}
-  const sl=n?(n===1?[3]:slotsFor(n)):[];
+  const sl=slotsFor(n);
   const have=[...g.children];
   for(let k=have.length;k<n;k++){const im=feather(SLOT[sl[k]]);g.appendChild(im);fresh.push([im,[ctr(SLOT[sl[k]])[0]-36,ctr(SLOT[sl[k]])[1]-36,72,72],k-old])}
-  [...g.children].forEach((w,k)=>{if(!fresh.some(x=>x[0]===w))slide(w,SLOT[sl[k]])});
-  shown=n;
+    shown=n;
   if(old<n){fresh.forEach(a=>landFeather(a[0],a[1],Math.max(0,a[2])));fadeBoard()}
  };
  /* the feathers shown in the tree/bush picture leave it as they fly to Pip, so they never hang there once they are back on his tail */
@@ -49,13 +48,13 @@
   const pt=svg.createSVGPoint();pt.x=sx;pt.y=sy;const u=pt.matrixTransform(inv);
   const cx=m[0]+m[2]/2,cy=m[1]+m[3]/2,dx=u.x-cx,dy=u.y-cy;
   im.style.transformBox='fill-box';im.style.transformOrigin='50% 50%';
-  im.animate([{transform:`translate(${dx}px,${dy}px) scale(.35) rotate(${k%2?-40:40}deg)`,opacity:0},{transform:`translate(${dx*.45}px,${dy*.45-30}px) scale(.7) rotate(${k%2?-20:20}deg)`,opacity:1,offset:.45},{transform:'translate(0,0) scale(1.12) rotate(0deg)',opacity:1,offset:.85},{transform:'none',opacity:1}],{duration:900,delay:k*110,easing:'ease-in-out',fill:'backwards'});
-  im.animate([{filter:'drop-shadow(0 0 0 #ffd257)'},{filter:'drop-shadow(0 0 10px #ffd257)',offset:.85},{filter:'none'}],{duration:1300,delay:k*110});
+  im.animate([{transform:`translate(${dx}px,${dy}px) scale(.35) rotate(${k%2?-40:40}deg)`,opacity:0},{transform:`translate(${dx*.45}px,${dy*.45-30}px) scale(.7) rotate(${k%2?-20:20}deg)`,opacity:1,offset:.45},{transform:'translate(0,0) scale(1.12) rotate(0deg)',opacity:1,offset:.85},{transform:'none',opacity:1}],{duration:900,delay:k*240,easing:'ease-in-out',fill:'backwards'});
+  im.animate([{filter:'drop-shadow(0 0 0 #ffd257)'},{filter:'drop-shadow(0 0 10px #ffd257)',offset:.85},{filter:'none'}],{duration:1300,delay:k*240});
   if(typeof sfx==='function')try{sfx('chime')}catch(e){}
  }catch(e){}}
  /* a full-tail body picture must never replace the tail-less one once feathers are coming back: the tail is the layer behind him */
  const _pipTail=pipTail;
  pipTail=function(on){if(on&&typeof feathers!=='undefined'&&feathers>0&&isPip())return _pipTail(false);return _pipTail(on)};
  /* the tail starts empty again when a game starts */
- const _useSide=useSide;useSide=function(k){shown=0;return _useSide.apply(this,arguments)};
+ const _useSide=useSide;useSide=function(k){shown=0;const r=_useSide.apply(this,arguments);try{document.body.classList.toggle('pipside27',isPip())}catch(e){}return r};
 })();

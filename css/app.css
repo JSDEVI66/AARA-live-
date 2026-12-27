@@ -641,3 +641,4 @@ body:has(#glider22) #move{transition:none!important}
 /* v234: bush count feathers sit ON the bush (peeking out), all five inside the bush shape */
 body #board.atbush2{left:75.7%!important;top:40.5%!important;scale:1.4!important}
 .tf27{transition:transform .6s ease}
+body.pipside27 #mayil{right:9%}body.pipside27 #mayil.out{right:-45%}
