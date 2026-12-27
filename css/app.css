@@ -648,3 +648,6 @@ body.pipside27 #bfly1,body.pipside27 #bfly2{display:none!important}
 body.pipside27 #board.onmix{left:40%!important;width:38%!important}
 body.pipside27 #stage:not(.nochars22) #choices{left:43%}
 body.pipside27 #stage.listen:has(#board.onmix) #choices,body.pipside27:has(#board.onmix) #choices{left:40%!important}
+/* v85: paint card leaves with the feather; choice cards sit lower so they never cover feathers on the ground */
+#board.mixgone{opacity:0!important;transition:opacity .6s ease .25s}
+@media(min-width:601px){body.pipside27 #stage.listen:not(:has(#board.onmix)) #choices:not(.hi5){bottom:18.5%}}
