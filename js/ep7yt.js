@@ -49,7 +49,7 @@ STAGE_ACTS.hookhome=async()=>{try{$('#aara').style.zIndex=''}catch(e){};const m=
  await Promise.all([mv(m,mc,0,1000),mv(a,ac,0,1000)])};
 STAGE_ACTS.hundred=async()=>{const m=$('#mayil');const r=m.getBoundingClientRect(),[cx,cy]=toScene(r.left+r.width*.5,r.top-10);
  const g=inScene('tree','hnd',`<g transform="translate(${cx-60} ${cy-150})"><circle r="120" fill="#fff" stroke="#7e57c2" stroke-width="9"/><text y="34" text-anchor="middle" font-family="Baloo 2,Quicksand,sans-serif" font-weight="800" font-size="104" fill="#5e35b1">100</text></g>`);
- if(!g)return;sfx('pop');popIn(g,400);await sleep(1600);
+ if(!g)return;sfx('pop');popIn(g,400);await sleep(window.__HOLD||1600);window.__HOLD=0;
  await g.animate([{transform:'scale(1)',opacity:1},{transform:'scale(1.6)',opacity:0}],{duration:350,fill:'forwards'}).finished;sfx('pop');g.remove()};
 
 STAGE_ACTS.capoff=async()=>{const c=$('#cap');if(c)c.innerHTML=''};
@@ -116,13 +116,20 @@ if(typeof doTransform==='function'){const _dt=doTransform;window.doTransform=asy
  hop();sparksAt(m,14);await sleep(700);hideSh(false)}}
 })();
 
+/* watch cut: ten red gears laid out as six and four, clear of light and Aara; they can roll in during the line (gearroll) and fly later (gearfind) */
 (function(){
 const flyPt=()=>{const m=$('#mayil'),r=m.getBoundingClientRect();return toScene(r.left+r.width*.5,r.top+r.height*.5)};
 const fly=(el,x0,y0,x1,y1,ms,delay=0,lift=120)=>el.animate([{transform:`translate(${x0}px,${y0}px) scale(1)`,opacity:1},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-lift}px) scale(1.15)`,opacity:1,offset:.5},{transform:`translate(${x1}px,${y1}px) scale(.8)`,opacity:1}],{duration:ms,delay,easing:'ease-in-out',fill:'both'}).finished;
-/* watch cut: ten red gears laid out as six and four, clear of light and Aara */
-STAGE_ACTS.gearfind=async(x,y,n)=>{document.querySelectorAll('.bpile').forEach(e=>e.remove());n=Math.max(1,Math.min(14,+n||1));
- const pos=i=>{const row=i<6?0:1,c=row?i-6:i,cnt=row?n-6:Math.min(6,n);return[(row?1100:1000)+(c-(cnt-1)/2)*92,row?175:270]};
- const g=inScene('tree','gfind',Array.from({length:n},(_,i)=>`<g class="gf">${GEARSVG(0,0,26,"#e53935")}</g>`).join(''));if(!g)return;sfx('pop');
- const els=[...g.querySelectorAll('.gf')];els.forEach((e,i)=>{const[px,py]=pos(i);e.animate([{transform:`translate(${px}px,${py-80}px) scale(.2)`,opacity:0},{transform:`translate(${px}px,${py}px) scale(1.1)`,opacity:1,offset:.6},{transform:`translate(${px}px,${py}px) scale(1)`}],{duration:700,delay:i*40,easing:'ease-out',fill:'both'})});
- await sleep(1700+n*40);const [tx,ty]=flyPt();await Promise.all(els.map((e,i)=>{const[px,py]=pos(i);return fly(e,px,py,tx,ty,700,i*60,90)}));sfx('clink');g.remove()};
+const pos=(i,n)=>[(i<6?420+i*82:420+6*82+60+(i-6)*82),775];
+const mk=n=>inScene('tree','gfind',Array.from({length:n},(_,i)=>`<g class="gf">${GEARSVG(0,0,26,"#e53935")}</g>`).join(''));
+STAGE_ACTS.gearroll=async()=>{(async()=>{await sleep(700);const n=10,g=mk(n);if(!g)return;sfx('pop');window.__gfroll=1;
+ [...g.querySelectorAll('.gf')].forEach((e,i)=>{const[px,py]=pos(i,n);e.animate([{transform:`translate(840px,560px) scale(.2) rotate(0deg)`,opacity:0},{transform:`translate(${(840+px)/2}px,${Math.min(560,py)-120}px) scale(1) rotate(200deg)`,opacity:1,offset:.5},{transform:`translate(${px}px,${py}px) scale(1) rotate(360deg)`,opacity:1}],{duration:800,delay:i*260,easing:'ease-out',fill:'both'})})})()};
+STAGE_ACTS.hundredlate=async()=>{setTimeout(()=>{window.__HOLD=1000;STAGE_ACTS.hundred()},4700)};
+STAGE_ACTS.gearfind=async(x,y,n)=>{n=Math.max(1,Math.min(14,+n||1));document.querySelectorAll('.bpile').forEach(e=>e.remove());
+ let g=document.getElementById('gfind'),pre=!!(g&&g.querySelector('.gf'));
+ if(!pre){g=mk(n);if(!g)return;sfx('pop')}
+ const els=[...g.querySelectorAll('.gf')];
+ if(!pre){els.forEach((e,i)=>{const[px,py]=pos(i,n);e.animate([{transform:`translate(${px}px,${py-80}px) scale(.2)`,opacity:0},{transform:`translate(${px}px,${py}px) scale(1.1)`,opacity:1,offset:.6},{transform:`translate(${px}px,${py}px) scale(1)`}],{duration:700,delay:i*40,easing:'ease-out',fill:'both'})});await sleep(1700+n*40)}
+ else await sleep(500);
+ const [tx,ty]=flyPt();await Promise.all(els.map((e,i)=>{const[px,py]=pos(i,n);return fly(e,px,py,tx,ty,700,i*60,90)}));sfx('clink');g.remove();window.__gfroll=0};
 })();
