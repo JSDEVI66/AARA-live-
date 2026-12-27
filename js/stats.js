@@ -25,8 +25,17 @@ const _playT=play;
 play=function(){_trkRun={t0:Date.now(),sent:0,act:0};track('start');if(S.setupAt&&!S.fgDone){S.fgDone=1;save();track('first',{sec:Math.max(0,Math.min(604800,Math.round((Date.now()-S.setupAt)/1000)))})}return _playT.apply(this,arguments)};
 const _finishT=finish;
 /* finish = got to the end; stop = a parent or child pressed End / Start again; err = the show hit an error and ended itself; left = page closed or refreshed mid-show */
+/* The ending is sent the moment the show ends (before the high-five question), so a child who walks away during it still counts as finished.
+   The high-five goes later as its own message. */
 finish=async function(done){const run=_trkRun,hf0=((S.hi5||{})[EPD.id])||0,p=prog(),ended=quit;
+ try{if(run&&!run.sent){run.sent=1;track(done?'finish':(ended?'stop':'err'),p)}}catch(e){}
  const r=await _finishT.apply(this,arguments);
- try{if(run&&!run.sent){run.sent=1;track(done?'finish':(ended?'stop':'err'),p);if(done&&(((S.hi5||{})[EPD.id])||0)>hf0)track('hf')}}catch(e){}
+ try{if(run&&done&&(((S.hi5||{})[EPD.id])||0)>hf0)track('hf')}catch(e){}
  return r};
 window.addEventListener('pagehide',()=>{if(_trkRun&&!_trkRun.sent&&$('#stage').classList.contains('on')){_trkRun.sent=1;track('left',Object.assign(prog(),{beacon:1}))}});
+
+/* screen locked / app switched / tab hidden mid-show: count it as "left" at once (tablets often send no page-close signal).
+   If the child comes back and carries on, "back" takes that back. No new data: same scene id and numbers as before. */
+document.addEventListener('visibilitychange',()=>{try{
+ if(document.hidden){if(_trkRun&&!_trkRun.sent&&$('#stage').classList.contains('on')){_trkRun.sent=1;_trkRun.hl=1;track('left',Object.assign(prog(),{beacon:1}))}}
+ else if(_trkRun&&_trkRun.hl){_trkRun.hl=0;_trkRun.sent=0;track('back')}}catch(e){}});
