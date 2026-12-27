@@ -614,6 +614,10 @@
         "Thank you for finding them! One more for my tail!"
        ],
        [
+        "act",
+        "greenfly"
+       ],
+       [
         "get",
         1
        ],
@@ -649,6 +653,10 @@
        [
         "m",
         "Thank you for finding them! One more for my tail!"
+       ],
+       [
+        "act",
+        "greenfly"
        ],
        [
         "get",
@@ -1015,6 +1023,10 @@
     [
      "m",
      "Yes! Ten feathers!"
+    ],
+    [
+     "act",
+     "tallyfly"
     ],
     [
      "act",

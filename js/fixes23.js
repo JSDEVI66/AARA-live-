@@ -70,6 +70,17 @@
     await Promise.all(its.map((e,k)=>{const r=e.getBoundingClientRect();return new Promise(res=>{e.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${(tx-(r.left+r.width/2))*.5}px,${(ty-(r.top+r.height/2))*.5-40}px) scale(.8) rotate(${k%2?-25:25}deg)`,opacity:1,offset:.5},{transform:`translate(${tx-(r.left+r.width/2)}px,${ty-(r.top+r.height/2)}px) scale(.25)`,opacity:0}],{duration:900,delay:k*60,easing:'ease-in-out',fill:'forwards'}).onfinish=res})}));
     d.remove()}
    return tenon&&tenon.apply(this,arguments)};
+  /* v79: patch shot - the green feather flies off to Pip's tail on "One more for my tail!" */
+  A.greenfly=async function(){const d=Q('#patch22'),m=Q('#mayil');const im=d&&[...d.querySelectorAll('img')].find(x=>/green/.test(x.src));if(!im)return;
+   const r=im.getBoundingClientRect(),sr=Q('#stage').getBoundingClientRect();let tx=sr.left+sr.width*.2,ty=sr.top+sr.height*.62;
+   if(m){const pr=m.getBoundingClientRect();tx=Math.min(Math.max(pr.left+pr.width/2,sr.left+sr.width*.12),sr.right-sr.width*.12);ty=Math.min(Math.max(pr.top+pr.height*.7,sr.top+sr.height*.2),sr.bottom-sr.height*.2)}
+   const fx=document.createElement('img');fx.src=im.src;fx.style.cssText=`position:fixed;z-index:30;pointer-events:none;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;object-fit:contain;filter:drop-shadow(0 3px 4px #0006)`;document.body.appendChild(fx);im.style.visibility='hidden';
+   if(typeof sfx==='function')sfx('whoosh');const dx=tx-(r.left+r.width/2),dy=ty-(r.top+r.height/2);
+   await new Promise(res=>fx.animate([{transform:'translate(0,0) rotate(0) scale(1)',opacity:1},{transform:`translate(${dx*.5}px,${dy*.5-70}px) rotate(-25deg) scale(.9)`,opacity:1,offset:.5},{transform:`translate(${dx}px,${dy}px) rotate(10deg) scale(.35)`,opacity:0}],{duration:1100,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>{fx.remove();res()})}
+  /* v79: count10 - the row of ten flies to Pip's tail BEFORE the full tail and the 10 of 10 badge appear */
+  A.tallyfly=async function(){const d=Q('#tally23'),m=Q('#mayil');if(!(d&&m&&isPip()))return;
+   const pr=m.getBoundingClientRect(),tx=pr.left+pr.width*.5,ty=pr.top+pr.height*.78;if(typeof sfx==='function')sfx('whoosh');
+   await Promise.all([...d.children].map((e,k)=>{const r=e.getBoundingClientRect();return new Promise(res=>{e.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${(tx-(r.left+r.width/2))*.5}px,${(ty-(r.top+r.height/2))*.5-40}px) scale(.8) rotate(${k%2?-25:25}deg)`,opacity:1,offset:.5},{transform:`translate(${tx-(r.left+r.width/2)}px,${ty-(r.top+r.height/2)}px) scale(.25)`,opacity:0}],{duration:900,delay:k*60,easing:'ease-in-out',fill:'forwards'}).onfinish=res})}));d.remove()};
   /* bonus feather: path around Pip's face to the tail (no tally any more) */
   const gp=A.giftpip;
   A.giftpip=async function(){return gp&&gp.apply(this,arguments)};
