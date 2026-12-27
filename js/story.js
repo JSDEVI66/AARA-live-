@@ -72,7 +72,7 @@ async function actMapCircle(){ // the fixed map, with a red circle around the tu
  const g=inScene('tree','tmap',`<g transform="translate(330 90) rotate(-4)"><rect width="330" height="250" rx="12" fill="#fff3d6" stroke="#8d6e63" stroke-width="6"/><path d="M20 190 Q110 150 170 190 T310 170" stroke="#90a4ae" stroke-width="22" fill="none"/><path d="M118 168 V140 Q118 112 150 112 Q182 112 182 140 V168Z" fill="#8d6e63" stroke="#5d4037" stroke-width="3"/><path d="M132 168 V144 Q132 128 150 128 Q168 128 168 144 V168Z" fill="#ffe082"/><ellipse class="rc" cx="150" cy="140" rx="82" ry="62" fill="none" stroke="#e53935" stroke-width="8" stroke-linecap="round" stroke-dasharray="420" stroke-dashoffset="420"/><text x="165" y="232" text-anchor="middle" font-size="28" font-weight="800" fill="#6d4c41" font-family="Quicksand,sans-serif">TUNNEL</text></g>`);
  popIn(g,500);const c=g.querySelector('.rc');c.animate([{strokeDashoffset:420},{strokeDashoffset:0}],{duration:1400,delay:500,easing:'ease-in-out',fill:'forwards'});sfx('pop');await sleep(2000)}
 /* magnet lesson (tow truck path): spoon and key zoom up; then the child guesses stick or no stick for a crayon, a teddy and a gear */
-let MAGD=null;
+let MAGD=null;const MSC=()=>window.__WATCH?2:1.4;
 function hookPoint(){const r=$('#mayil').getBoundingClientRect();return toScene(r.left+208/220*r.width,r.top+150/272*r.height)}
 const MITEM={
  spoon:`<ellipse rx="13" ry="18" fill="#e0e6ea" stroke="#607d8b" stroke-width="3"/><rect x="-4" y="14" width="8" height="42" rx="4" fill="#cfd8dc" stroke="#607d8b" stroke-width="2"/>`,
@@ -88,10 +88,10 @@ async function actMagIn(){ // Tukku the tow truck swings out his magnet
  MAGD={tx,ty,gy,mx:tx+60,my:ty+40,items:{}};
  const g=inScene('pond','magdemo',`<g id="mdI"></g><line id="mrope" x1="${tx}" y1="${ty}" x2="${tx}" y2="${ty+40}" stroke="#37474f" stroke-width="5"/><g id="mmag"><path d="M-22 34 V-6 A22 22 0 0 1 22 -6 V34" stroke="#e53935" stroke-width="15" fill="none"/><path d="M-22 34 V20 M22 34 V20" stroke="#cfd8dc" stroke-width="15"/></g>`);
  setMag();popIn(g.querySelector('#mmag'),500);sfx('pop');await sleep(600)}
-function dropItem(name,x){const d=MAGD,gy=d.gy;const it=document.createElementNS(SV,'g');it.id='mi_'+name;it.setAttribute('transform',`translate(${x} ${gy-30}) scale(1.4)`);it.innerHTML=MITEM[name];$('#mdI').appendChild(it);d.items[name]={x,y:gy-30,el:it};
- it.animate([{opacity:0,transform:`translate(${x}px,${gy-200}px) scale(1.4)`},{opacity:1,transform:`translate(${x}px,${gy-30}px) scale(1.4)`}],{duration:450,easing:'ease-in'}).onfinish=()=>sfx('pop');
+function dropItem(name,x){const d=MAGD,gy=d.gy;const it=document.createElementNS(SV,'g');it.id='mi_'+name;it.setAttribute('transform',`translate(${x} ${gy-30}) scale(${MSC()})`);it.innerHTML=MITEM[name];$('#mdI').appendChild(it);d.items[name]={x,y:gy-30,el:it};
+ it.animate([{opacity:0,transform:`translate(${x}px,${gy-200}px) scale(${MSC()})`},{opacity:1,transform:`translate(${x}px,${gy-30}px) scale(${MSC()})`}],{duration:450,easing:'ease-in'}).onfinish=()=>sfx('pop');
  return d.items[name]}
-const itPlace=(o,x,y,rot=0)=>o.el.setAttribute('transform',`translate(${x} ${y}) rotate(${rot}) scale(1.4)`);
+const itPlace=(o,x,y,rot=0)=>o.el.setAttribute('transform',`translate(${x} ${y}) rotate(${rot}) scale(${MSC()})`);
 async function moveMag(x,y,ms){const d=MAGD,x0=d.mx,y0=d.my;await tween(ms,t=>{d.mx=x0+(x-x0)*t;d.my=y0+(y-y0)*t;setMag()})}
 async function actMagZoom(){ // spoon and key zoom up to the magnet with a clink
  const d=MAGD,a=dropItem('spoon',d.tx+110),b=dropItem('key',d.tx+200);await sleep(700);
@@ -108,7 +108,7 @@ async function actMagTry(name,sticks){const d=MAGD,o=d&&d.items[name];if(!o)retu
  await moveMag(o.x,d.gy-140,800);
  if(sticks==='yes'||sticks===true){sfx('clank');await tween(420,t=>itPlace(o,o.x,o.y+(d.my+78-o.y)*t,0));sfx('clink');await sleep(700)}
  else{const y0=d.my;await tween(300,t=>{d.my=y0+28*t;setMag()});sfx('bonk');await tween(300,t=>{d.my=y0+28-28*t;setMag()});
-  o.el.animate([{transform:`translate(${o.x}px,${o.y}px) scale(1.4) rotate(0deg)`},{transform:`translate(${o.x}px,${o.y}px) scale(1.4) rotate(-6deg)`},{transform:`translate(${o.x}px,${o.y}px) scale(1.4) rotate(6deg)`},{transform:`translate(${o.x}px,${o.y}px) scale(1.4) rotate(0deg)`}],{duration:400});await sleep(700)}}
+  o.el.animate([{transform:`translate(${o.x}px,${o.y}px) scale(${MSC()}) rotate(0deg)`},{transform:`translate(${o.x}px,${o.y}px) scale(${MSC()}) rotate(-6deg)`},{transform:`translate(${o.x}px,${o.y}px) scale(${MSC()}) rotate(6deg)`},{transform:`translate(${o.x}px,${o.y}px) scale(${MSC()}) rotate(0deg)`}],{duration:400});await sleep(700)}}
 async function actMagOut(){const d=MAGD;if(!d)return;
  if(d.items.gear){const o=d.items.gear;const y0=d.my+78;await tween(350,t=>itPlace(o,o.x,y0+(d.gy-30-y0)*t,0))}
  const g=$('#magdemo');if(g)g.parentNode.removeChild(g);const hk=$('#mayil .hk');if(hk)hk.style.display='';MAGD=null}

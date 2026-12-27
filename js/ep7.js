@@ -4,6 +4,7 @@
 (function(){
 const gsvg=(r,c)=>GEARSVG(0,0,r,c);
 const RED='#e53935',BLUE='#1e88e5',MUD='#8d6e63';
+const flyPt=()=>{if(window.__WATCH){const m=$('#mayil'),r=m.getBoundingClientRect();return toScene(r.left+r.width*.5,r.top+r.height*.5)}return trayPt()};
 const trayPt=()=>{const t=$('#tray'),r=t.getBoundingClientRect();return toScene(r.left+r.width/2,r.top+r.height*.4)};
 const fly=(el,x0,y0,x1,y1,ms,delay=0,lift=120)=>el.animate([{transform:`translate(${x0}px,${y0}px) scale(1)`,opacity:1},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-lift}px) scale(1.15)`,opacity:1,offset:.5},{transform:`translate(${x1}px,${y1}px) scale(.8)`,opacity:1}],{duration:ms,delay,easing:'ease-in-out',fill:'both'}).finished;
 const ep7=()=>typeof EPD!=='undefined'&&EPD&&EPD.id==='ep07';
@@ -27,7 +28,7 @@ STAGE_ACTS.tracksoff=async()=>{['tks','glint'].forEach(i=>{const e=document.getE
 /* found gears fly into the Gear Box */
 STAGE_ACTS.gearfind=async(x,y,n)=>{document.querySelectorAll('.bpile').forEach(e=>e.remove());n=Math.max(1,Math.min(14,+n||1));const g=inScene('tree','gfind',Array.from({length:n},(_,i)=>`<g class="gf">${gsvg(26,RED)}</g>`).join(''));if(!g)return;sfx('pop');
  const els=[...g.querySelectorAll('.gf')];els.forEach((e,i)=>e.animate([{transform:`translate(${x}px,${y-80}px) scale(.2)`,opacity:0},{transform:`translate(${x+(i%6-2.5)*40}px,${y-(i>5?35:0)}px) scale(1.1)`,opacity:1,offset:.6},{transform:`translate(${x+(i%6-2.5)*40}px,${y-(i>5?35:0)}px) scale(1)`}],{duration:700,delay:i*40,easing:'ease-out',fill:'both'}));
- await sleep(900+n*40);const [tx,ty]=trayPt();await Promise.all(els.map((e,i)=>fly(e,x+(i%6-2.5)*40,y-(i>5?35:0),tx,ty,700,i*60,90)));sfx('clink');g.remove()};
+ await sleep(900+n*40);const [tx,ty]=flyPt();await Promise.all(els.map((e,i)=>fly(e,x+(i%6-2.5)*40,y-(i>5?35:0),tx,ty,700,i*60,90)));sfx('clink');g.remove()};
 STAGE_ACTS.gearget=async(n)=>{getF(Math.min(+n||0,Math.max(0,GOAL-feathers)))};
 STAGE_ACTS.rumble=async()=>{const st=$('#stage');sfx('bonk');st.animate([{transform:'translate(0,0)'},{transform:'translate(-6px,3px)'},{transform:'translate(6px,-3px)'},{transform:'translate(-5px,-2px)'},{transform:'translate(4px,3px)'},{transform:'none'}],{duration:900,iterations:2});
  const g=inScene('tree','glint',`<g transform="translate(1090 560)"><path d="M0 -34 L9 -9 L34 0 L9 9 L0 34 L-9 9 L-34 0 L-9 -9Z" fill="#fff8c4" stroke="#ffd54f" stroke-width="3"/></g>`);if(g)popIn(g,600);await sleep(1900)};
@@ -60,7 +61,7 @@ STAGE_ACTS.washgears=async()=>{const xs=Array.from({length:10},(_,i)=>472+i*56);
  g.querySelectorAll('.mg').forEach((e,i)=>e.animate([{opacity:1},{opacity:0}],{duration:900,delay:i*120,fill:'forwards'}));
  g.querySelectorAll('.bg').forEach((e,i)=>e.animate([{opacity:0},{opacity:1}],{duration:900,delay:i*120,fill:'forwards'}));
  await sleep(2300);sfx('ding');await sleep(700);
- const [tx,ty]=trayPt();await Promise.all([...g.querySelectorAll('.bg')].map((e,i)=>fly(e.parentNode,xs[i],735,tx,ty,700,i*50,90)));sfx('clink');g.remove()};
+ const [tx,ty]=flyPt();await Promise.all([...g.querySelectorAll('.bg')].map((e,i)=>fly(e.parentNode,xs[i],735,tx,ty,700,i*50,90)));sfx('clink');g.remove()};
 /* the big transformation, the co-pilot badge, the fridge, the treasure map */
 STAGE_ACTS.sparkle=async()=>{const m=$('#mayil');sparksAt(m,40);sfx('ding');await sleep(600);sparksAt(m,30)};
 STAGE_ACTS.badge=async()=>{const g=inScene('tree','cpb',`<g transform="translate(800 150)"><rect x="-150" y="-34" width="300" height="68" rx="34" fill="#ffd54f" stroke="#f57f17" stroke-width="5"/><text y="-2" text-anchor="middle" font-size="19" font-weight="800" fill="#5d4037">CO-PILOT</text><text y="24" text-anchor="middle" font-size="26" font-weight="800" fill="#bf360c">${esc(nm()).slice(0,14)}</text></g>`);if(g)popIn(g,600);sfx('pop')};
