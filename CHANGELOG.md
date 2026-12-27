@@ -2,6 +2,10 @@
 
 Newest first. Every change gets a line here.
 
+## Dec 27 (stats: finishes no longer lost)
+- Fix: the game count "Finished" was too low. The "finished" and "high-five" messages were sent together and one overwrote the other on the server, so some finished games (the ones with a high-five) showed as not finished. Now the finish is sent the moment the game ends, the high-five goes alone later, and the server saves each message in one step.
+- New: locking the screen or switching apps mid-game is counted as "left" at once (tablets often send no close signal). If the child comes back and carries on, that "left" is taken back. Nothing new is collected: same scene name and seconds as before.
+
 ## Dec 23 (Christmas colouring sheets)
 - Printables page: two new free Christmas colouring sheets, "Christmas night with Aara" (the stable with the holy family, camel, Aara, Pip, Jumbo) and "Aara's Christmas sleigh ride" (both Aaras and Jumbo). One PDF each. Downloads are counted anonymously (stats show Xmas 6 and Xmas 7). They sit at the top of the Christmas section, above the Pip pack.
 
