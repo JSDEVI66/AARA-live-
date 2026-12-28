@@ -193,7 +193,7 @@ $('#homeBtn').onclick=goHome;
 
 const EPS=[
  {lv:'3-4',file:'ep02-bunnys-lost-carrots.json',title:"Bunny's Lost Carrots",sk:'bunny',about:'Counting to 5, colors, circles and squares, big and small, lots of hopping.'},
- {lv:'4-5',file:'ep01-pips-lost-feathers.json',title:"Pip and the Missing Feathers",sk:'pip',about:'Counting to 10, what comes next, shapes, mixing colors, letter sounds.'},
+ {lv:'3-4',file:'ep01-pips-lost-feathers.json',title:"Pip and the Missing Feathers",sk:'pip',about:'Counting to 10, what comes next, shapes, mixing colors, letter sounds.'},
  {lv:'2-3',ag:'2-7',file:'ep09-aara-jungle-party.json',title:'Aara Jungle: Christmas Party',sk:'luna',about:'A Christmas dinner with all the friends and Santa! Say hi, share the food, get presents from Santa and dance. Just tap, no questions.'},
  {lv:'3-4',nu:2,nd:'2026-12-23',file:'ep10-aara-jungle-ziggy-donut.json',title:'Aara Jungle: Ziggy and the One Donut',sk:'ziggy',about:'Peck and Pop have one donut. Help Ziggy share it fairly: tap the answers, say sorry, and swap halves so everyone is happy. Aara asks three questions: just tap.'},
  {lv:'3-4',file:'ep08-number-town-park-day.json',title:'Number Town: Park Day',sk:'pip',about:'The numbers are people! Meet the number kids, go to the park, help a friend with a scrape, and sing the Number Town song.'},
