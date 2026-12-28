@@ -5,13 +5,13 @@
  const Q=s=>document.querySelector(s),slp=ms=>new Promise(r=>setTimeout(r,ms));
  const isPip=()=>typeof SK!=='undefined'&&SK&&SK.name==='Pip'&&SK.meter==='fan';
  const A=(typeof STAGE_ACTS!=='undefined')?STAGE_ACTS:{};
- function mkclone(r){const h=r.width,w=Math.max(8,r.width*.5),fx=document.createElement('img');fx.src='art/friends/feather-green.webp';
-  fx.style.cssText=`position:fixed;z-index:30;pointer-events:none;left:${r.left+r.width/2-w/2}px;top:${r.top+r.height/2-h/2}px;width:${w}px;height:${h}px;object-fit:contain;transform:rotate(-90deg);filter:drop-shadow(0 3px 4px #0006)`;document.body.appendChild(fx);return fx}
+ function mkclone(r){const h=r.width,w=Math.max(8,r.width*.56),fx=document.createElement('img');fx.src='art/friends/feather-green.webp';
+  fx.style.cssText=`position:fixed;z-index:30;pointer-events:none;left:${r.left+r.width/2-w/2}px;top:${r.top+r.height/2-h/2}px;width:${w}px;height:${h}px;object-fit:contain;transform:rotate(92deg);filter:drop-shadow(0 3px 4px #0006)`;document.body.appendChild(fx);return fx}
  function fly(fx,r,to){return new Promise(res=>{
   const dx=to[0]-(r.left+r.width/2),dy=to[1]-(r.top+r.height/2);if(typeof sfx==='function')try{sfx('whoosh')}catch(e){}
-  fx.animate([{transform:'translate(0,0) scale(1) rotate(-90deg)',opacity:1},{transform:`translate(${dx*.5}px,${dy*.5-70}px) scale(.7) rotate(-45deg)`,opacity:1,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.3) rotate(8deg)`,opacity:1}],{duration:1100,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>{fx.remove();res()}})}
+  fx.animate([{transform:'translate(0,0) scale(1) rotate(92deg)',opacity:1},{transform:`translate(${dx*.5}px,${dy*.5-70}px) scale(.7) rotate(50deg)`,opacity:1,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.3) rotate(8deg)`,opacity:1}],{duration:1100,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>{fx.remove();res()}})}
  /* 1. the two feathers on the pond are picked up and fly to Pip, one after the other */
- A.pondfly=async function(){if(!isPip()||typeof getF!=='function'){return}document.body.classList.add('pf87');
+ A.pondfly=async function(){if(!isPip()||typeof getF!=='function'){return}document.body.classList.add('pf87');{const cp=Q('#cap');if(cp)cp.innerHTML=''}
   const pf=Q('#pf');const vis=pf?[...pf.children].filter(c=>c.style.display!=='none'&&c.style.visibility!=='hidden'):[];
   const items=vis.slice(0,2).map(c=>{const r=c.getBoundingClientRect();return {c,r,fx:r.width?mkclone(r):null}});items.forEach(it=>{it.c.style.visibility='hidden'});
   await slp(500);
