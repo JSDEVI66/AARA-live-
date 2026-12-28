@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Tukku and the Lost Gears (watch cut)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Fredoka;src:url(fonts/fredoka-500.ttf) format('truetype');font-weight:500}
+@font-face{font-family:Fredoka;src:url(fonts/fredoka-700.ttf) format('truetype');font-weight:700}
+html,body{margin:0;background:#fff8e1;overflow:hidden;font-family:Fredoka,'Baloo 2',Quicksand,sans-serif}
+#st{position:absolute;left:0;top:0;width:100vw;height:56.25vw;overflow:hidden;background:#cfe9ff}
+svg#sc{position:absolute;left:0;top:0;width:100%;height:100%}
+#cap{position:absolute;left:50%;bottom:1.8%;transform:translateX(-50%);max-width:86%;text-align:center;font-weight:700;font-size:2.7vw;line-height:1.15;color:#fff;background:rgba(40,30,70,.62);padding:.45vw 1.6vw .6vw;border-radius:1.6vw;text-shadow:0 .15vw .3vw #0008;display:none;z-index:30}
+#cards{position:absolute;left:0;right:0;top:8%;display:flex;justify-content:center;gap:2.2vw;z-index:25;pointer-events:none}
+.card{width:17vw;height:15vw;border-radius:2vw;background:#fff8e1;border:.5vw solid #ff7043;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:9vw;color:#d84315;box-shadow:0 .6vw 1.4vw #0004;transform:scale(.01);opacity:0}
+.card.win{border-color:#43a047;background:#e8f5e9;color:#2e7d32}
+#flash{position:absolute;inset:0;background:#fff8e1;opacity:0;z-index:40;pointer-events:none}
+#film{position:absolute;inset:0;z-index:35;pointer-events:none;display:none;box-shadow:inset 0 0 0 1.4vw #3e2a1a,inset 0 0 6vw 2vw #3e2a1acc;border-radius:2.4vw}
+#bar{position:absolute;right:1.6vw;top:1.6vw;z-index:26;display:none}
+</style></head><body>
+<div id="st">
+<svg id="sc" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#e9f7ff"/></linearGradient>
+<linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ccc65"/><stop offset="1" stop-color="#7cb342"/></linearGradient>
+<linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#78909c"/><stop offset="1" stop-color="#607d8b"/></linearGradient>
+<radialGradient id="mudg" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#8d6e63"/><stop offset="1" stop-color="#5d4037"/></radialGradient>
+</defs>
+<g id="world"><g id="bg"></g><g id="mid"></g><g id="chars"></g><g id="fg"></g></g>
+<g id="hud"></g>
+</svg>
+<div id="bar"></div>
+<div id="cards"></div>
+<div id="cap"></div>
+<div id="film"></div>
+<div id="flash"></div>
+</div>
+<script src="js/yt20.js"></script><script src="js/yt20b.js"></script><script src="js/yt20c.js"></script>
+</body></html>
