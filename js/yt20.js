@@ -77,13 +77,13 @@ const spin=(g,on)=>{const c=g.querySelector('.carart');c.getAnimations().forEach
 /* sparkle burst */
 function sparks(x,y,n=10,col='#fff59d'){for(let i=0;i<n;i++){const a=i*6.283/n;const s=mk(`<path d="M0 -14 L4 -4 L14 0 L4 4 L0 14 L-4 4 L-14 0 L-4 -4Z" fill="${col}" stroke="#f9a825" stroke-width="2"/>`,FG);s.setAttribute('transform',`translate(${x} ${y})`);anim(s,[{translate:'0px 0px',scale:'.3',opacity:1},{translate:`${Math.cos(a)*110}px ${Math.sin(a)*90}px`,scale:'1.1',opacity:1,offset:.6},{translate:`${Math.cos(a)*150}px ${Math.sin(a)*120}px`,scale:'.2',opacity:0}],{d:700,e:'ease-out'}).then(()=>s.remove())}}
 /* robot -> car in place */
-async function toCar(x,y,s,right=true,speedy=false){const t=tk();fx('clank');sparks(x,y-120,10);
+async function toCar(x,y,s,right=true,speedy=false){const t=tk();fx('clank');sparks(x,y-120,10);t.style.transformOrigin=`${x}px ${y}px`;
  await anim(t,[{filter:'none',scale:'1'},{filter:'brightness(2) drop-shadow(0 0 20px #fff)',scale:'1.1',offset:.5},{filter:'brightness(2.4)',scale:'.05'}],{d:420});
- t.style.display='none';fx('clink');const g=carGroup(MID,x,y,s,right);g.id='car';g.style.transformBox='fill-box';spin(g,false);
+ t.style.display='none';t.style.transformOrigin='';fx('clink');const g=carGroup(MID,x,y,s,right);g.id='car';g.style.transformBox='view-box';g.style.transformOrigin=`${x}px ${y}px`;spin(g,false);
  await anim(g,[{scale:'.05',opacity:0},{scale:'1.15',opacity:1,offset:.7},{scale:'1',opacity:1}],{d:480,e:'ease-out'});sparks(x,y-90,8);return g}
 async function toRobot(x,y){const g=$('#car');const t=tk();t.getAnimations().forEach(a=>a.cancel());t.style.filter='';fx('clank');sparks(x,y-90,10);
- if(g){await anim(g,[{scale:'1',opacity:1},{scale:'1.15',opacity:1,offset:.4},{scale:'.05',opacity:0}],{d:380});g.remove()}
- T3(t,x,y);t.style.display='';t.style.scale='1';await anim(t,[{scale:'.05',opacity:0},{scale:'1.12',opacity:1,offset:.7},{scale:'1',opacity:1}],{d:480,e:'ease-out'});t.getAnimations().forEach(a=>a.cancel());t.style.filter='';t.style.scale='1';t.style.opacity='1';fx('clink');sparks(x,y-200,8)}
+ if(g){g.style.transformBox='view-box';g.style.transformOrigin=`${x}px ${y}px`;await anim(g,[{scale:'1',opacity:1},{scale:'1.15',opacity:1,offset:.4},{scale:'.05',opacity:0}],{d:380});g.remove()}
+ T3(t,x,y);t.style.display='';t.style.scale='1';t.style.transformOrigin=`${x}px ${y}px`;await anim(t,[{scale:'.05',opacity:0},{scale:'1.12',opacity:1,offset:.7},{scale:'1',opacity:1}],{d:480,e:'ease-out'});t.getAnimations().forEach(a=>a.cancel());t.style.transformOrigin='';t.style.filter='';t.style.scale='1';t.style.opacity='1';fx('clink');sparks(x,y-200,8)}
 /* ---------- backgrounds (ChatGPT 3D art) ---------- */
 const bgImg=n=>`<image href="art/tukku/bg-${n}.webp" x="0" y="0" width="1600" height="900"/>`;
 const SIGN=(x,y,t,w=300)=>`<g transform="translate(${x} ${y})"><rect x="-8" y="0" width="16" height="70" fill="#8d6e63" stroke="#5d4037" stroke-width="3"/><rect x="${-w/2}" y="-56" width="${w}" height="64" rx="14" fill="#fff8e1" stroke="#6d4c41" stroke-width="6"/><text y="-8" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="40" fill="#5d4037">${t}</text></g>`;

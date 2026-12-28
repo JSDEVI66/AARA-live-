@@ -115,7 +115,7 @@ async function main(){
  const eq=mk(`<g transform="translate(800 190)"><rect x="-230" y="-70" width="460" height="130" rx="40" fill="#fff8e1" stroke="#ff7043" stroke-width="8"/><text y="32" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="92" fill="#d84315">6 + 4 = ?</text></g>`,HUD);popIn(eq,400);
  await sleep(600);await cp('six-plus-four');
  setPose('t','think');await Tk('six gears, and four more rolled out! My robot brain says... a hundred?',{keep:true,capt:'Six gears, and four more rolled out! My robot brain says... a hundred?'});
- const hb=mk(`<g transform="translate(330 360)"><circle r="104" fill="#fff" stroke="#7e57c2" stroke-width="9"/><text y="30" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="92" fill="#5e35b1">100</text></g>`,HUD);popIn(hb,350);fx('pop');
+ const hb=mk(`<g transform="translate(250 250)"><circle r="104" fill="#fff" stroke="#7e57c2" stroke-width="9"/><text y="30" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="92" fill="#5e35b1">100</text></g>`,HUD);popIn(hb,350);fx('pop');
  await sleep(900);await anim(hb,[{opacity:1,scale:'1'},{opacity:0,scale:'1.5'}],{d:350});hb.remove();
  await Tk("No wait, that's wrong. Help!");
  await A('Six plus four, Buddy. How many?');
@@ -226,9 +226,9 @@ async function main(){
  const car2=await toCar(1440,835,.9,false);spin(car2,true);fx('engine');
  await tween(500,u=>placeCar(car2,1440-u*120,835,.9));await cp('full-power');
  fx('whoosh');
- const ghosts=[1,2,3,4,5,6].map(k=>{const gg=car2.cloneNode(true);gg.removeAttribute('id');gg.style.opacity=String(.6/(k*.8+.4));gg.style.filter='blur(5px)';MID.insertBefore(gg,car2);return gg});
- const streaks=Array.from({length:12},(_,k)=>{const y=380+k*42;const e=mk(`<rect x="0" y="${y}" width="${520+(k%3)*220}" height="${14+(k%2)*8}" rx="9" fill="${k%2?'#fff':'#fff59d'}" opacity=".9"/>`,FG);e.animate([{transform:'translateX(1700px)'},{transform:'translateX(-1900px)'}],{duration:(700+(k%4)*120)*TT,delay:(k*90)*TT,iterations:2,fill:'both',easing:'linear'});return e});
- await tween(1700,u=>{const x=1320-u*1900;placeCar(car2,x,835,.95);ghosts.forEach((gg,k)=>placeCar(gg,x+(k+1)*70*Math.min(1,u*5),835,.95))},x=>x*x);
+ const ghosts=[1,2,3,4,5,6].map(k=>{const gg=car2.cloneNode(true);gg.removeAttribute('id');gg.style.opacity=String(.6/(k*.8+.4));gg.style.filter='blur(5px)';gg.style.visibility='hidden';MID.insertBefore(gg,car2);return gg});
+ const streaks=Array.from({length:12},(_,k)=>{const y=380+k*42;const e=mk(`<rect x="0" y="${y}" width="${520+(k%3)*220}" height="${14+(k%2)*8}" rx="9" fill="${k%2?'#fff':'#fff59d'}" opacity=".9"/>`,MID);e.animate([{transform:'translateX(1700px)'},{transform:'translateX(-1900px)'}],{duration:(700+(k%4)*120)*TT,delay:(k*90)*TT,iterations:2,fill:'both',easing:'linear'});return e});
+ await tween(1700,u=>{const x=1320-u*1900;placeCar(car2,x,835,.95);ghosts.forEach((gg,k)=>{placeCar(gg,x+(k+1)*70*Math.min(1,u*5),835,.95);gg.style.visibility=''})},x=>x*x);
  ghosts.forEach(gg=>gg.remove());streaks.forEach(e=>e.remove());
  car2.remove();
  await flash(150,10,200,async()=>{});
