@@ -20,47 +20,49 @@ const GD2=220,DIST=GD2*.875;
 function pairGears(par,cx,cy,sep){const a=mk(`<g class="pg">${GI(0,0,GD2,'red')}</g>`,par),b=mk(`<g class="pg">${GI(0,0,GD2,'red')}</g>`,par);const set=(sepx,rotA,rotB)=>{T3(a,cx-sepx/2,cy,1,rotA);T3(b,cx+sepx/2,cy,1,rotB)};set(sep,18,0);return{a,b,set}}
 const rotA=th=>18+th,rotB=th=>-th;
 function turnPair(p,sep,ms,deg){return tween(ms,u=>p.set(sep,rotA(deg*u),rotB(deg*u)),t=>t)}
-const arrow=(x,y,cw)=>`<g transform="translate(${x} ${y}) ${cw?'':'scale(-1 1)'}"><path d="M-70 0 A70 70 0 1 1 0 70" fill="none" stroke="#ffee58" stroke-width="14" stroke-linecap="round"/><path d="M-4 40 L26 74 L-14 92Z" fill="#ffee58" transform="translate(-2 -6)"/></g>`;
+const arrow=(x,y,cw)=>`<g transform="translate(${x} ${y}) ${cw?'':'scale(-1 1)'}"><path d="M-78 24 A84 84 0 0 1 70 -8" fill="none" stroke="#ffee58" stroke-width="16" stroke-linecap="round"/><path d="M52 -44 L96 4 L40 14Z" fill="#ffee58" stroke="#ffee58" stroke-width="6" stroke-linejoin="round"/></g>`;
 /* ---------- socks, hands ---------- */
 const sock=(c)=>`<path d="M-14 -34 H14 V6 Q14 14 24 18 Q36 24 30 36 Q22 44 6 38 L-14 28Z" fill="#fff" stroke="${c}" stroke-width="5"/><path d="M-14 -22 H14 M-14 -8 H14" stroke="${c}" stroke-width="6"/>`;
 /* ======================  SCRIPT  ====================== */
 async function main(){
+ await Promise.all(['tukku/bg-river.webp','tukku/towtruck-body.webp','tukku/gear-blue-hd.webp','tukku/gear-red-hd.webp','friends/tukku-think.webp','friends/tukku-explain.webp','aara/girl-wave.webp','aara/girl-neutral.webp','aara/girl-think.webp'].map(f=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src='art/'+f})));
  const [a,t]=mkChars();LG('start',1);
  buildBank({rings:false});gearBar(0,0,false);
  const bed=BEDXY.map(([x,y])=>[TX+x,TY+y]);
  /* ---- row 1 and 2: the tow truck works, Aara walks in ---- */
  const lp=liftPair('P0',bed,{started:true,slow:true}).then(async()=>{bedG.innerHTML='';bedGears(2);gearEls.P0.forEach(g=>g.remove());await hooksHome()});
+ place(t,TXP,835);setPose('t','think');
+
+ const tag=mk(`<g transform="translate(${TXP} 430)"><rect x="-96" y="-34" width="192" height="52" rx="26" fill="#fff8e1" stroke="#1565c0" stroke-width="6"/><text y="6" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="40" fill="#0d47a1">TUKKU</text></g>`,HUD);popIn(tag,350);fx('pop');
  fx('engine');await cp('bank-open');await sleep(450);
  fx('whoosh');const inA=slideX(a,-260,AX,1400);await Promise.all([inA]);setPose('a','wave');await cp('open-aara');
  const hl=halo();
+ await A('Oh no, gears in the mud!',{pose:'think'});await A('What happened, Tukku?');
+ await Tk('I lost my gears! Ten red and ten blue!',{pose:'think'});await cp('open-tukku');
  await A('Hello, Buddy!',{pose:'wave'});await A("I'm Aara.");
- await A('Look, the tow truck is helping Tukku!');
+ await A("Let's help Tukku find all twenty!");
  const lifting=A('It is lifting gears out of the mud!');
  await Promise.all([lp,lifting]);
  await cp('bank-aara');
  /* ---- row 3: count to ten ---- */
  const dots=[];const mudC=[].concat(PAIRS.Q3,PAIRS.Q1,PAIRS.Q4,PAIRS.Q2);
- await A('How many blue gears can you see?');
+ tag.remove();await A('How many blue gears can you see?');
  W.style.transformOrigin='640px 760px';const z1=anim(W,[{scale:'1'},{scale:'1.5'}],{d:700});
  await A('Count with me!');await z1;
  const nm=['One!','Two!','Three!','Four!','Five!','Six!','Seven!','Eight!'];
  for(let i=0;i<8;i++){const [x,y]=mudC[i];dots.push(numDot(x,i<4?634-38-23:693,i+1,19,FG));await A(nm[i],{gap:20,keep:true});if(i===2||i===6)await cp('count-'+(i+1))}
  await camOff(450);
- W.style.transformOrigin='1250px 760px';const z2=anim(W,[{scale:'1'},{scale:'1.7'}],{d:600});
+ W.style.transformOrigin='1120px 760px';const z2=anim(W,[{scale:'1'},{scale:'1.4'}],{d:600});
  const bd=bed;const p9=numDot(bd[0][0],bd[0][1]-38-24,9,19,FG),p10=(async()=>{await sleep(900);return numDot(bd[1][0],bd[1][1]-38-24,10,19,FG)})();
  await A('And two on the truck: nine, ten!');
  dots.push(p9);const d10=await p10;dots.push(d10);await z2;await cp('count-truck');
  await camOff(450);
- await A('Ten blue gears!');await A('Oh no, what happened?');await A("Buddy, let's ask Tukku!");
+ await A('Ten blue gears!');
  dots.forEach(d=>d.remove());
  await cp('bank-count');
- /* ---- row 4: Tukku rolls in, slowly ---- */
- setPose('t','wave');t.style.display='';
- const roll=(async()=>{fx('engine');setTimeout(()=>fx('engine'),1400*TT);const e=t.querySelector('#tkimg');await tween(3000,u=>{T3(t,-260+(TXP+260)*u,835-Math.abs(Math.sin(u*18))*4,1,Math.sin(u*18)*1.4)},x=>x)})();
- await roll;T3(t,TXP,835);
- const tag=mk(`<g transform="translate(${TXP} 430)"><rect x="-96" y="-34" width="192" height="52" rx="26" fill="#fff8e1" stroke="#1565c0" stroke-width="6"/><text y="6" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="40" fill="#0d47a1">TUKKU</text></g>`,HUD);popIn(tag,350);fx('pop');
- await cp('tukku-in');await A('This is Tukku!');await A('Tukku, what happened?');
+ /* ---- row 4: Tukku is already here ---- */
  setPose('t','explain');
+ await cp('tukku-in');
  await Tk('Those are my blue gears! This morning I turned into a red race car, and I zoomed. Let me show you!',{pose:'explain'});
  tag.remove();
  const clk=mk(`<g transform="translate(150 150)"><circle r="70" fill="#fff8e1" stroke="#5d4037" stroke-width="9"/><g id="cl1"><path d="M0 0 V-46" stroke="#5d4037" stroke-width="9" stroke-linecap="round"/><path d="M0 0 H30" stroke="#d84315" stroke-width="9" stroke-linecap="round"/></g><circle r="8" fill="#5d4037"/></g>`,HUD);
@@ -79,7 +81,7 @@ async function main(){
  ttl.animate([{opacity:1},{opacity:0}],{duration:350*TT,fill:'forwards'}).onfinish=()=>ttl.remove();
  /* ---- row 6b ---- */
  gearBar(0,0,true);fx('pop');await sleep(300);
- await A('Ten red, ten blue.');await A('Twenty gears are lost!');
+ await A('Ten red, ten blue.');
  await Tk("Without my gears, my wheels are slow. I can't zoom!",{pose:'think'});
  await A('Tow truck, wait here!');
  await A("First, Tukku needs his red gears to go fast!");await A("Let's find them in town!");
@@ -112,8 +114,8 @@ async function main(){
  await A('Ten! Six plus four makes ten.');await cardsOff();
  await cp('sum-done');
  eq.remove();plus.remove();
- await Promise.all(g10.map((g,i)=>{const [sx,sy]=sumPos(i);return sleep(i*60).then(()=>tween(700,u=>{T3(g,sx+(330-sx)*u,sy+(640-sy)*u-Math.sin(u*3.14)*140,1-.6*u,u*300)})).then(()=>g.remove())}));
- fx('clink');gearBar(10,0,true);sparks(330,640,8);
+ await Promise.all(g10.map((g,i)=>{const [sx,sy]=sumPos(i);return sleep(i*60).then(()=>tween(700,u=>{T3(g,sx+(330-sx)*u,sy+(735-sy)*u-Math.sin(u*3.14)*60,1-.6*u,u*300)})).then(()=>g.remove())}));
+ fx('clink');gearBar(10,0,true);sparks(330,735,8);
  setPose('t','cheer');await Tk('Thank you! My red gears are back!',{pose:'cheer'});
  /* ---- row 9: how gears turn ---- */
  await Tk("Let's peek inside! Watch my gears!",{pose:'explain'});
@@ -130,7 +132,7 @@ async function main(){
  await A('Which way will its neighbor turn: the same way, or the other way?');
  const spin2=turnPair(P,DIST,3200,120);
  LG('music',{f:'audio/music/tukku-wait.mp3',wait:true});await sleep(3000);LG('musicstop',{});
- const ar2=mk(arrow(PCX+DIST/2,110,false),pg);fx('ding');
+ const ar2=mk(arrow(PCX+DIST/2,110,false),pg);fx('ding');await cp('arrows');
  await A('The other way!');
  await spin2;
  await Tk("Gears pass the turn along. That's how they make me go!",{pose:'explain'});
@@ -164,7 +166,18 @@ async function main(){
  setPose('t','cheer');await Tk('Hooray! All my blue gears are out!',{pose:'cheer'});
  await cp('all-out');
  /* ---- row 12: car wash ---- */
- await A('Too muddy for Tukku\'s gear box!');
+ /* load the muddy gears onto the truck, on screen */
+ const PILE=[[0,0],[1,0],[2,0],[3,0],[.5,1],[1.5,1],[2.5,1],[1,2],[2,2],[1.5,3]].map(([c,r])=>[40+c*52,470*TS-26-r*46]);
+ const mudAt=i=>GI(PILE[i][0],PILE[i][1],50,'mud');
+ const muddyL=A("Too muddy for Tukku's gear box!");
+ bedG.innerHTML=mudAt(0)+mudAt(1);
+ {const wr=W.getBoundingClientRect(),k=wr.width/1600;
+  const els=['Q1','Q2','Q3','Q4'].flatMap(q=>gearEls[q]||[]);
+  els.forEach((g,i)=>{const r=g.getBoundingClientRect();const cx=(r.left+r.width/2-wr.left)/k,cy=(r.top+r.height/2-wr.top)/k;const tx=TX+PILE[i+2][0],ty=TY+PILE[i+2][1];
+   g.animate([{translate:'0px 0px'},{translate:`${(tx-cx)/2}px ${(ty-cy)/2-150}px`,offset:.5},{translate:`${tx-cx}px ${ty-cy}px`}],{duration:650*TT,delay:i*150*TT,fill:'forwards',easing:'ease-in-out'});
+   setTimeout(()=>{fx('pop');g.style.display='none';bedG.innerHTML+=mudAt(i+2)},(i*150+640)*TT)});
+  await sleep((8*150+700)*TT)}
+ await muddyL;await cp('loaded');
  const ROADY=775,TKX=1440;
  await flash(260,40,300,async()=>{bgTown();townProps();resetT(t);t.style.display='';place(a,100);place(t,TKX)});
  const wtruck=mk(`<image href="art/tukku/towtruck-body.webp" x="0" y="0" width="${TW}" height="${TH}"/>`,MID);
