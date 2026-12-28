@@ -46,30 +46,31 @@ async function main(){
  const doorAt=x=>[x-CW*OS/2+.47*CW*OS,OY-CARH*OS*.34];
  const REDS=[],BLUES=[];let cx=640;
  const enterWash=g=>{fx('pop');return tween(500,u=>{const x=g._x+(WASHX-g._x)*u,y=g._y+(540-g._y)*u-Math.sin(u*3.14)*70;T3(g,x,y,1-.6*u,u*260);g.style.opacity=String(1-.85*u)}).then(()=>g.remove())};
- const drive=tween(2800,u=>{cx=640+u*300;placeCar(car,cx,OY,OS)},x=>x);
+ const drive=tween(2300,u=>{cx=640+u*300;placeCar(car,cx,OY,OS)},x=>x);
  for(let i=0;i<10;i++){const [dx,dy]=doorAt(cx);const lx=dx-330-(i%5)*38,ly=770+(i%3)*18;
    REDS.push(rollGear('red',dx,dy-30,lx,ly,700,74,430,SP).then(async g=>{g._x=lx;g._y=ly;await tween(1300,u=>T3(g,lx+(WASHX-70-lx)*u*(.55+.45*u),ly-Math.abs(Math.sin(u*9))*34*(1-u),1,u*500),x=>x);g._x=WASHX-70;g._y=ly-0;enterWash(g);return g}));
    BLUES.push(rollGear('blue',dx,dy-30,dx-380-(i%4)*40,790+(i%3)*14,760,70,430,SP).then(async g=>{const x0=dx-380-(i%4)*40;await tween(1500,u=>T3(g,x0-u*(x0+220),790+(i%3)*14-Math.abs(Math.sin(u*8))*30*(1-u),1,-u*500),x=>x);g.remove();return g}));
    if(i===5)await cp('open-spill');
-   await sleep(230)}
- await drive;await Promise.all(REDS);await Promise.all(BLUES);
+   await sleep(170)}
+ const gearsDone=Promise.all([...REDS,...BLUES]);await drive;
  await v1;await v2;spin(car,false);
  /* ---- he turns back into the robot, wobbly ---- */
  setPose('t','worry');await toRobot(cx,835);setPose('t','worry');
  t.style.transformOrigin=`${cx}px 835px`;const wob=anim(t,[{rotate:'-3deg'},{rotate:'3deg'},{rotate:'-3deg'}],{d:700,it:6});
  await cp('open-robot');await cam(730,590,1.25,500);
  /* ---- Aara arrives: hello, twenty lost, title ---- */
- a.style.display='';const inA=slideX(a,-260,520,1200);await sleep(450);halo();
+ a.style.display='';const inA=slideX(a,-260,520,1200);await sleep(200);halo();
  await A('Hello, Buddy!',{pose:'wave',gap:40});await inA;await A("I'm Aara.",{gap:40});
  await A('Oh no! Twenty gears are lost!',{gap:40});await cp('open-aara');
- await A("Let's help Tukku find all twenty!",{gap:60});await camOff(350);
+ await A("Let's help Tukku find all twenty!",{gap:0});await gearsDone;
+ const camP=camOff(350);
  t.getAnimations().forEach(x=>x.cancel());t.style.transformOrigin='';t.style.rotate='';
- const ttl=title();popIn(ttl,500);fx('ding');
- await cp('title');await A("Now let's play Tukku and the Lost Gears!");await A("Be Tukku's co-pilot, Buddy!",{pose:'wave'});
- ttl.animate([{opacity:1},{opacity:0}],{duration:350*TT,fill:'forwards'}).onfinish=()=>ttl.remove();await sleep(380);
- gearBar(0,0,true,'Gears found');fx('pop');await cp('bar-start');await sleep(300);
- await A("First, Tukku needs his red gears to go fast!");setPose('t','neutral');await A("Let's find them in town!");
- await Promise.all([tween(1500,u=>{place(a,520+(100-520)*u);place(t,cx+(350-cx)*u)})]);
+ const ttl=title();popIn(ttl,400);fx('ding');
+ await A("Now let's play Tukku and the Lost Gears!",{gap:0});await camP;await A("Be Tukku's co-pilot, Buddy!",{pose:'wave',gap:0});
+ ttl.animate([{opacity:1},{opacity:0}],{duration:300*TT,fill:'forwards'}).onfinish=()=>ttl.remove();
+ gearBar(0,0,true,'Gears found');fx('pop');
+ await A("First, Tukku needs his red gears to go fast!",{gap:0});setPose('t','neutral');
+ await Promise.all([A("Let's find them in town!",{gap:0}),tween(1500,u=>{place(a,520+(100-520)*u);place(t,cx+(350-cx)*u)})]);
  /* ---- the choice ---- */
  const gl=mk(`<g transform="translate(${(SHEDX+WASHX)/2+20} 480)"><path d="M0 -26 L7 -8 L26 0 L7 8 L0 26 L-7 8 L-26 0 L-7 -8Z" fill="#ff5252" stroke="#fff" stroke-width="4"/></g>`,FG);
  anim(gl,[{scale:'.4',opacity:0},{scale:'1.3',opacity:1,offset:.4},{scale:'.8',opacity:.9,offset:.7},{scale:'1.2',opacity:1}],{d:1600,it:2});fx('clink');
@@ -89,7 +90,7 @@ async function main(){
  for(let i=0;i<6;i++)await rollOut(i,true);
  await sleep(500);
  const six=numDot(sumPos(2)[0]+49,SUMY-96,6,30,FG);gearBar(6,0,true,'Gears found');fx('ding');await cp('wash-six');
- await A('Are there more?');sparks(WASHX,500,8,'#ffd54f');
+ await A('Are there more?');$('#bar').style.display='none';sparks(WASHX,500,8,'#ffd54f');
  inside.slice(6).forEach((g,i)=>setTimeout(()=>{g.style.opacity='1';fx('pop')},(100+i*120)*TT));await sleep(900);
  for(let i=6;i<10;i++)await rollOut(i,false);
  await sleep(500);
@@ -218,9 +219,11 @@ async function main(){
  $('#bar').style.display='none';
  const rowR=[],rowB=[];for(let i=0;i<10;i++){const x=300+i*80;rowR.push([x,650]);rowB.push([x,752])}
  const rg=[];
- for(let i=0;i<10;i++){const g=mk(GI(0,0,76,'red'),FG);T3(g,rowR[i][0],rowR[i][1],1,0);rg.push(g);popIn(g,200);fx('pop');await sleep(70)}
- for(let i=0;i<10;i++){const g=mk(GI(0,0,76,'blue'),FG);T3(g,rowB[i][0],rowB[i][1],1,0);rg.push(g);popIn(g,200);fx('pop');await sleep(70)}
- await A('Ten red, ten blue.');await cp('two-rows');
+ const rowsP=(async()=>{
+ for(let i=0;i<10;i++){const g=mk(GI(0,0,76,'red'),FG);T3(g,rowR[i][0],rowR[i][1],1,0);rg.push(g);popIn(g,200);fx('pop');await sleep(55)}
+ await sleep(60);
+ for(let i=0;i<10;i++){const g=mk(GI(0,0,76,'blue'),FG);T3(g,rowB[i][0],rowB[i][1],1,0);rg.push(g);popIn(g,200);fx('pop');await sleep(55)}})();
+ await A('Ten red, ten blue.');await rowsP;await cp('two-rows');
  await A('How many gears is that?');
  await cards([10,20,30],20,3000);
  await A('Twenty!');await A('Two rows of ten make twenty!');await cardsOff();
@@ -304,7 +307,7 @@ async function songSlot(a,t){
   const beat=(st-S.beat0)/S.beat,b=Math.floor(beat),fr=beat-b;
   if(beat>=0&&b!==bi){bi=b;const L=Math.max(0,li);setPose('t',TP[L][b%2]);setPose('a',AP[L][b%2])}
   const on=beat>=0?1:0;
-  const hopT=on*Math.abs(Math.sin(Math.PI*fr))*22,hopA=on*Math.abs(Math.sin(Math.PI*((fr+.5)%1)))*14;
+  const hopT=on*Math.abs(Math.sin(Math.PI*fr))*11,hopA=on*Math.abs(Math.sin(Math.PI*((fr+.5)%1)))*7;
   const syT=1+on*.035*Math.cos(2*Math.PI*fr),syA=1+on*.025*Math.cos(2*Math.PI*fr);
   const lean=(off,amp)=>on*amp*Math.sin(Math.PI*(beat+off)/2);
   pose(a,AXs,hopA,lean(0,6),syA);pose(t,TXs,hopT,lean(1,-7),syT)});
