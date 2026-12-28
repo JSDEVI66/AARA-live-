@@ -2,6 +2,9 @@
 
 Newest first. Every change gets a line here.
 
+## Dec 28 (Play fix)
+- Fix: a game never started if setup picked "Microphone, on this device only" and Chrome still had to download the speech language pack (blank stage, nothing played). The game now waits at most 2.5 s per step for the pack, then carries on with taps (sw v122).
+
 ## Dec 27 (stats: finishes no longer lost)
 - Fix: the game count "Finished" was too low. The "finished" and "high-five" messages were sent together and one overwrote the other on the server, so some finished games (the ones with a high-five) showed as not finished. Now the finish is sent the moment the game ends, the high-five goes alone later, and the server saves each message in one step.
 - New: locking the screen or switching apps mid-game is counted as "left" at once (tablets often send no close signal). If the child comes back and carries on, that "left" is taken back. Nothing new is collected: same scene name and seconds as before.
