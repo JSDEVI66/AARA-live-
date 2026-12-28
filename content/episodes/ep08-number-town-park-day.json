@@ -619,6 +619,10 @@
    "steps": [
     [
      "act",
+     "dadoff"
+    ],
+    [
+     "act",
      "cpos",
      ""
     ],
@@ -1716,6 +1720,10 @@
     3
    ],
    "steps": [
+    [
+     "act",
+     "dadoff"
+    ],
     [
      "act",
      "boardn"

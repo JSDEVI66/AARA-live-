@@ -110,10 +110,11 @@ async function A_kneepush(){const st=document.getElementById('stage');if(!st)ret
  const a=document.getElementById('aara');if(a)a.animate([{opacity:1},{opacity:.0,offset:.2},{opacity:0,offset:.7},{opacity:1}],{duration:D})}
 
 async function A_dad0(){document.body.classList.add('ntdad0')}
+async function A_dadoff(){document.body.classList.remove('ntdad0','ntdad1','ntdad2')}
 async function A_dadgo(){document.body.classList.add('ntdad1');setTimeout(()=>document.body.classList.add('ntdad2'),1500)}
 async function A_vtags(){const st=document.getElementById('stage');if(!st)return;document.querySelectorAll('.vtag').forEach(e=>e.remove());
  [['Doctor Nine',46,30],['Nurse Ten',60,21]].forEach(([t,l,tp],i)=>{const d=document.createElement('div');d.className='vtag';d.textContent=t;d.style.cssText=`position:absolute;left:${l}%;top:${tp}%;transform:translateX(-50%);z-index:12;background:#2b1b6b;color:#fff;font:800 3.6vh 'Baloo 2',Quicksand,sans-serif;padding:.8vh 2.4vh;border-radius:2.4vh;border:.5vh solid #ffd257;box-shadow:0 .6vh 1.6vh #0007;opacity:0;transition:opacity .4s`;st.appendChild(d);setTimeout(()=>d.style.opacity='1',60+i*200);setTimeout(()=>d.style.opacity='0',2900);setTimeout(()=>d.remove(),3400)})}
-Object.assign(STAGE_ACTS,{dad0:A_dad0,dadgo:A_dadgo,vtags:A_vtags,kneepush:A_kneepush,dancepose:A_dance2,scnsing:A_sing2,vanin:A_vanin2,twosit:A_twosit2,demo:A_demo,demooff:A_demooff,wait:A_wait,democap:A_democap,hiw:A_hiw,xwalk5:A_xwalk5,dmoves:A_dmoves,dmoff:A_dmoff,icon:A_icon,iconoff:A_iconoff});
+Object.assign(STAGE_ACTS,{dadoff:A_dadoff,dad0:A_dad0,dadgo:A_dadgo,vtags:A_vtags,kneepush:A_kneepush,dancepose:A_dance2,scnsing:A_sing2,vanin:A_vanin2,twosit:A_twosit2,demo:A_demo,demooff:A_demooff,wait:A_wait,democap:A_democap,hiw:A_hiw,xwalk5:A_xwalk5,dmoves:A_dmoves,dmoff:A_dmoff,icon:A_icon,iconoff:A_iconoff});
 })();
 
 /* v12b: ice-pop close-up, quicker pauses, stop pose */
