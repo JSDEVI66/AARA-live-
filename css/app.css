@@ -416,7 +416,7 @@ body.ntbig #board>div{height:84%!important}
 body.ntbig #board>div:has(.ntc:nth-child(4)){height:64%!important}
 body.ntvan #board>div{height:66%!important}
 #stage:has(#move[style*="block"]) body.ntbig #board,body.ntbig #stage:has(#move[style*="block"]) #board:has(.ntc){transform:translateX(-50%)!important}
-body.ntvan #board>div{width:46%!important}
+body.ntvan #board>div{width:42%!important}
 body[data-theme=ntpark] #stage #choices{left:auto;right:20%;transform:none;bottom:auto;top:3%}
 body[data-theme=ntpark] #stage:has(#kneelg) #choices{left:auto;right:2%;top:auto;bottom:17%}
 body[data-theme=ntpark] #stage #choices.hi5{right:20%;top:3%;bottom:auto}
@@ -429,3 +429,7 @@ body.nthid5 #board .ntc[data-n="5"]{opacity:0}
 body[data-theme=ntpark] #board .ntc{transition:opacity .7s}
 body[data-theme=ntpark] #board:has(.ntc[data-n="4"]):has(.ntc[data-n="13"]):has(.ntc[data-n="5"])>div{gap:0!important;translate:0 5.5vh}
 body[data-theme=ntpark] #board:has(.ntc[data-n="4"]):has(.ntc[data-n="13"]):has(.ntc[data-n="5"]) .ntc{margin:0 -1.6%}
+
+body.ntdad0 #board .ntc[data-n="13"]{translate:17vw 0}
+body.ntdad1 #board .ntc[data-n="13"]{translate:26vw 0;transition:translate 1.5s ease-in-out}
+body.ntdad2 #board .ntc[data-n="13"]{translate:50vw 0;opacity:0;transition:translate 1.6s ease-in,opacity 1.2s .3s}

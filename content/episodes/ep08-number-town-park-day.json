@@ -449,6 +449,10 @@
      "h45"
     ],
     [
+     "act",
+     "dad0"
+    ],
+    [
      "a",
      "Next door live the uncles. This is Uncle Four, with his brown hat and mustache."
     ],
@@ -461,6 +465,10 @@
      "n",
      4,
      "Of course! I would love to!"
+    ],
+    [
+     "act",
+     "dadgo"
     ],
     [
      "act",
@@ -1061,6 +1069,11 @@
      "n",
      2,
      "Ouch! My knee!"
+    ],
+    [
+     "act",
+     "wait",
+     2000
     ]
    ],
    "showh": 84
@@ -1250,6 +1263,10 @@
     [
      "act",
      "vanon"
+    ],
+    [
+     "act",
+     "vtags"
     ],
     [
      "n",
@@ -1596,13 +1613,6 @@
     [
      "a",
      "The kids sit on the bench and eat ice pops."
-    ],
-    [
-     "wo",
-     [
-      "act",
-      "camice"
-     ]
     ],
     [
      "n",
