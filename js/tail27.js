@@ -19,6 +19,8 @@
   w.appendChild(f);return w}
  function slide(w,to){const f=w.firstChild,from=+f.dataset.a;if(from===to)return;const t0=performance.now();
   (function step(t){const k=Math.min(1,(t-t0)/700),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,a=from+(to-from)*e;f.setAttribute('transform','translate('+CX+' '+CY+') rotate('+a+')');f.dataset.a=a;if(k<1)requestAnimationFrame(step)})(t0)}
+ /* screen position of tail slot k (0 to 9), for feathers that fly to Pip and for the 1-to-10 numbers */
+ window.__tailSlotXY=function(k,re){const g=document.querySelector('#mayil #tail');if(!g||!g.ownerSVGElement)return null;const ctm=g.getScreenCTM();if(!ctm)return null;const a=SLOT[Math.max(0,Math.min(9,k))]*Math.PI/180,R=re||RE;const pt=g.ownerSVGElement.createSVGPoint();pt.x=CX+Math.sin(a)*R;pt.y=CY-Math.cos(a)*R;const q=pt.matrixTransform(ctm);return [q.x,q.y]};
  tail=function(n){
   if(!isPip())return _tail.apply(this,arguments);
   const g=document.querySelector('#mayil #tail');if(!g)return;
@@ -38,6 +40,7 @@
    if(b.classList.contains('onmix')){setTimeout(()=>{b.classList.add('cardgone');if(!b.__mo){b.__mo=new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes].some(n=>n.nodeType===1&&!n.__fd))){b.classList.remove('cardgone')}});b.__mo.observe(b,{childList:true})}},500)}}catch(e){}}
  /* the new feather flies in from the picture it was found in (the board, or the tree) and lands on the tail */
  function landFeather(im,m,k){try{
+  if(window.__noLand){im.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1.15)',offset:.6},{opacity:1,transform:'none'}],{duration:320});im.animate([{filter:'drop-shadow(0 0 0 #ffd257)'},{filter:'drop-shadow(0 0 10px #ffd257)',offset:.5},{filter:'none'}],{duration:900});return}
   const svg=im.ownerSVGElement,st=document.querySelector('#stage');if(!svg||!st)return;
   /* if Pip is not in the shot (a close-up of the carrot patch, say) the feather waits and lands the moment he is back on screen */
   const mm=document.querySelector('#mayil'),gone=()=>mm&&(mm.style.visibility==='hidden'||st.classList.contains('nochars22'));

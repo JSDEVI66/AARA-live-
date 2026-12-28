@@ -1008,33 +1008,33 @@
    "board": "f10",
    "steps": [
     [
-     "countfrom",
-     1,
-     10
+     "act",
+     "pondfly"
     ],
     [
      "a",
      "Now it's ten!"
     ],
     [
+     "act",
+     "badge26"
+    ],
+    [
+     "countfrom",
+     1,
+     10
+    ],
+    [
+     "act",
+     "numsoff"
+    ],
+    [
      "m",
      "Yes! Ten feathers!"
     ],
     [
-     "act",
-     "tallyfly"
-    ],
-    [
-     "act",
-     "tailon"
-    ],
-    [
-     "get",
-     2
-    ],
-    [
-     "act",
-     "badge26"
+     "sfx",
+     "chime"
     ],
     [
      "act",
