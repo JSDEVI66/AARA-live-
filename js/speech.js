@@ -41,8 +41,10 @@ async function setupEars(){
  ears='tap';local=false;if(S.consent==='tap')return;
  if(S.consent==='cloud'&&dictReady){dict=dictReady;ears='dict';return}
  if(SR){
-  if(SR.available){try{const st=await SR.available({langs:['en-US'],processLocally:true});
-   if(st==='available')local=true;else if((st==='downloadable'||st==='downloading')&&SR.install)local=!!(await SR.install({langs:['en-US'],processLocally:true}))}catch(e){}}
+  /* never let the on-device language pack hold the game back: give it 2.5 s, then go on (taps, or Chrome online if allowed) */
+  const lim=(pr,ms)=>Promise.race([pr,new Promise(r=>setTimeout(()=>r('late'),ms))]);
+  if(SR.available){try{const st=await lim(SR.available({langs:['en-US'],processLocally:true}),2500);
+   if(st==='available')local=true;else if((st==='downloadable'||st==='downloading')&&SR.install){const ok=await lim(SR.install({langs:['en-US'],processLocally:true}),2500);local=ok===true}}catch(e){}}
   if(local||S.consent==='cloud'){ears='native';return}
  }
 
