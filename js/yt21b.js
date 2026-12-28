@@ -42,13 +42,14 @@ async function main(){
  spin(car,false);spin(car,true);
  v2=Tk('Oops, my gears!',{mute:true,gap:0});await tween(380,u=>placeCar(car,600+u*40,OY-Math.sin(u*3.14)*55,OS),x=>x);fx('bonk');
  car.querySelector('#carB').style.display='';fx('clank');
+ const SP=mk('',MID);MID.insertBefore(SP,car);
  const doorAt=x=>[x-CW*OS/2+.47*CW*OS,OY-CARH*OS*.34];
  const REDS=[],BLUES=[];let cx=640;
  const enterWash=g=>{fx('pop');return tween(500,u=>{const x=g._x+(WASHX-g._x)*u,y=g._y+(540-g._y)*u-Math.sin(u*3.14)*70;T3(g,x,y,1-.6*u,u*260);g.style.opacity=String(1-.85*u)}).then(()=>g.remove())};
  const drive=tween(2800,u=>{cx=640+u*300;placeCar(car,cx,OY,OS)},x=>x);
  for(let i=0;i<10;i++){const [dx,dy]=doorAt(cx);const lx=dx-330-(i%5)*38,ly=770+(i%3)*18;
-   REDS.push(rollGear('red',dx,dy-30,lx,ly,700,74,430).then(async g=>{g._x=lx;g._y=ly;await tween(1300,u=>T3(g,lx+(WASHX-70-lx)*u*(.55+.45*u),ly-Math.abs(Math.sin(u*9))*34*(1-u),1,u*500),x=>x);g._x=WASHX-70;g._y=ly-0;enterWash(g);return g}));
-   BLUES.push(rollGear('blue',dx,dy-30,dx-380-(i%4)*40,790+(i%3)*14,760,70,430).then(async g=>{const x0=dx-380-(i%4)*40;await tween(1500,u=>T3(g,x0-u*(x0+220),790+(i%3)*14-Math.abs(Math.sin(u*8))*30*(1-u),1,-u*500),x=>x);g.remove();return g}));
+   REDS.push(rollGear('red',dx,dy-30,lx,ly,700,74,430,SP).then(async g=>{g._x=lx;g._y=ly;await tween(1300,u=>T3(g,lx+(WASHX-70-lx)*u*(.55+.45*u),ly-Math.abs(Math.sin(u*9))*34*(1-u),1,u*500),x=>x);g._x=WASHX-70;g._y=ly-0;enterWash(g);return g}));
+   BLUES.push(rollGear('blue',dx,dy-30,dx-380-(i%4)*40,790+(i%3)*14,760,70,430,SP).then(async g=>{const x0=dx-380-(i%4)*40;await tween(1500,u=>T3(g,x0-u*(x0+220),790+(i%3)*14-Math.abs(Math.sin(u*8))*30*(1-u),1,-u*500),x=>x);g.remove();return g}));
    if(i===5)await cp('open-spill');
    await sleep(230)}
  await drive;await Promise.all(REDS);await Promise.all(BLUES);
@@ -185,9 +186,9 @@ async function main(){
  pile.innerHTML=PILE.map(([x,y])=>GI(x,y,50,'bluemud')).join('');
  const grp=mk('',MID);grp.insertAdjacentHTML('beforeend',`<ellipse cx="${TW*.5}" cy="${TH-4}" rx="${TW*.46}" ry="16" fill="#000" fill-opacity=".28"/>`);grp.appendChild(wtruck);grp.appendChild(pile);grp.id='wt';
  grp.setAttribute('transform',`translate(-640 ${ROADY-TH})`);
- const car3=carGroup(MID,-900,835,.9,true);car3.id='car';spin(car3,true);
+ const car3=carGroup(MID,-100,835,.9,true);car3.id='car';spin(car3,true);
  fx('engine');setTimeout(()=>fx('engine'),1100*TT);setTimeout(()=>{a.style.display=''},2300*TT);
- await Promise.all([tween(3000,u=>{grp.setAttribute('transform',`translate(${-640+(STOPX+640)*u} ${ROADY-TH})`);placeCar(car3,-900+(TKX+900)*u,835,.9)},x=>1-(1-x)*(1-x))]);
+ await Promise.all([tween(3000,u=>{grp.setAttribute('transform',`translate(${-640+(STOPX+640)*u} ${ROADY-TH})`);placeCar(car3,-100+(TKX+100)*u,835,.9)},x=>1-(1-x)*(1-x))]);
  spin(car3,false);await cp('wash-arrive');
  /* close view: muddy gears hop in, bubbles, brown turns blue (shiny) */
  const WCX=WASHX-5,WCY=470;W.style.transformOrigin=`${WCX}px ${WCY}px`;await anim(W,[{scale:'1'},{scale:'2.15'}],{d:700});
@@ -211,7 +212,8 @@ async function main(){
  await sleep(700);car3.querySelector('#carB').style.display='none';fx('clink');sparks(TKX,700,10);
  await cp('wash-clean');
  await Tk('Clean! Full power!',{pose:'cheer'});
- grp.remove();
+ [0,380,760].forEach(d=>setTimeout(()=>fx('beep'),d*TT));fx('engine');
+ await tween(1700,u=>grp.setAttribute('transform',`translate(${STOPX-(STOPX+700)*u} ${ROADY-TH})`),x=>x*x);grp.remove();
  /* ---- row 13: two rows of ten make twenty ---- */
  $('#bar').style.display='none';
  const rowR=[],rowB=[];for(let i=0;i<10;i++){const x=340+i*92;rowR.push([x,650]);rowB.push([x,752])}
@@ -279,28 +281,39 @@ async function main(){
  await sleep(400);
  LG('end',1);window.__done=true;
 }
-/* song slot: audio/music/tukku-song.mp3 (tune C, 29.4 s). Four caption lines, one pose per line, gentle sway only (no hop, no snapping). window.TUKKU_SONG can override file, ms and lines. */
-window.TUKKU_SONG=window.TUKKU_SONG||{f:'audio/music/tukku-song.mp3',ms:28900,lines:[[1400,'Tukku, Tukku, shiny and bright!'],[8400,'Click, clack, spin, in a flash of light!'],[15400,'Race car, big truck, ship to the moon!'],[20760,'Our robot hero, zoom, zoom, zoom!']]};
+/* song slot: audio/music/tukku-song.mp3 (tune C). Four caption lines; a simple dance on the beat with feet on the road (bounce, arms up, turn, zoom arms); a bubble shows race car, truck and rocket on their words; gear counter hidden. */
+window.TUKKU_SONG=window.TUKKU_SONG||{f:'audio/music/tukku-song.mp3',ms:28900,beat0:1400,beat:510,lines:[[1400,'Tukku, Tukku, shiny and bright!'],[8400,'Click, clack, spin, in a flash of light!'],[15400,'Race car, big truck, ship to the moon!'],[20760,'Our robot hero, zoom, zoom, zoom!']]};
+const ROCKET=`<path d="M0 -62 C26 -40 30 10 22 42 L-22 42 C-30 10 -26 -40 0 -62Z" fill="#eceff1" stroke="#90a4ae" stroke-width="4"/><path d="M0 -62 C10 -56 14 -50 16 -44 L-16 -44 C-14 -50 -10 -56 0 -62Z" fill="#e53935"/><circle cx="0" cy="-12" r="12" fill="#4fc3f7" stroke="#0288d1" stroke-width="4"/><path d="M-22 14 L-44 52 L-22 40Z" fill="#e53935"/><path d="M22 14 L44 52 L22 40Z" fill="#e53935"/><path d="M-14 46 Q0 90 14 46Z" fill="#ffb300"/>`;
 async function songSlot(a,t){
- const S=window.TUKKU_SONG;const ms=S.ms;
- const AXs=600,TXs=1000,GY=845;
- place(a,AXs,GY,1.2);place(t,TXs,GY,1.2);setPose('a','neutral');setPose('t','neutral');
- a.style.transformOrigin=`${AXs}px ${GY}px`;t.style.transformOrigin=`${TXs}px ${GY}px`;
- const n=Math.ceil(ms/1700)+1;
- anim(a,[{rotate:'-1.6deg'},{rotate:'1.6deg'},{rotate:'-1.6deg'}],{d:1700,it:n,e:'ease-in-out'});
- anim(t,[{rotate:'1.6deg'},{rotate:'-1.6deg'},{rotate:'1.6deg'}],{d:1700,it:n,e:'ease-in-out'});
+ const S=window.TUKKU_SONG;const ms=S.ms;$('#bar').style.display='none';
+ const AXs=600,TXs=1000,GY=845,K=1.2;
+ setPose('a','neutral');setPose('t','neutral');
+ const TP=[['wave','neutral'],['explain','neutral'],['wave','explain'],['explain','explain']],AP=[['wave','neutral'],['neutral','wave'],['wave','neutral'],['wave','wave']];
+ const pose=(el,x,hop,sx,sy)=>el.setAttribute('transform',`translate(${x} ${GY-hop}) scale(${sx*K} ${sy*K})`);
  LG('music',{f:S.f,wait:false});
- const TP=['cheer','explain','cheer','wave'],AP=['neutral','wave','neutral','wave'];
- const t0=performance.now();
- for(let i=0;i<S.lines.length;i++){const [st,txt]=S.lines[i];const wait=st*TT-(performance.now()-t0);if(wait>0)await sleep(wait/TT);
-  setPose('t',TP[i%4]);setPose('a',AP[i%4]);cap(txt);if(i===0)await cp('song');}
- const rest=ms*TT-(performance.now()-t0);if(rest>0)await sleep(rest/TT);
- cap('');a.getAnimations().forEach(x=>x.cancel());t.getAnimations().forEach(x=>x.cancel());a.style.rotate='';t.style.rotate='';a.style.transformOrigin='';t.style.transformOrigin='';
- setPose('t','neutral');LG('musicstop',{});
+ let li=-1,bi=-99,bub=null,ics=[];const ev={};
+ const mkIcon=(dx,html)=>{const g=mk(`<g transform="translate(${800+dx} 250)">${html}</g>`,HUD);g.style.opacity='0';return g};
+ const show=g=>anim(g,[{opacity:0,translate:'0px -26px'},{opacity:1,translate:'0px 0px'}],{d:300,e:'ease-out'});
+ await tween(ms,(u)=>{const st=u*ms;
+  while(li+1<S.lines.length&&st>=S.lines[li+1][0]){li++;cap(S.lines[li][1])}
+  if(st>=15100&&!ev.b){ev.b=1;bub=mk(`<g transform="translate(800 250)"><rect x="-290" y="-98" width="580" height="196" rx="48" fill="#fff" stroke="#4fc3f7" stroke-width="10"/><path d="M-26 92 L0 150 L26 92Z" fill="#fff" stroke="#4fc3f7" stroke-width="10" stroke-linejoin="round"/><rect x="-22" y="84" width="44" height="18" fill="#fff"/></g>`,HUD);fx('pop')}
+  if(st>=15500&&!ev.c){ev.c=1;const g=mkIcon(-185,`<image href="art/tukku/racecar.webp" x="-80" y="-52" width="160" height="105"/>`);ics.push(g);show(g);fx('pop')}
+  if(st>=16250&&!ev.d){ev.d=1;const g=mkIcon(0,`<image href="art/tukku/towtruck-body.webp" x="-82" y="-58" width="164" height="114"/>`);ics.push(g);show(g);fx('pop')}
+  if(st>=17000&&!ev.e){ev.e=1;const g=mkIcon(185,ROCKET);ics.push(g);show(g);fx('pop')}
+  if(st>=19900&&bub&&!ev.x){ev.x=1;[bub,...ics].forEach(e=>e.remove())}
+  const beat=(st-S.beat0)/S.beat,b=Math.floor(beat),fr=beat-b;
+  if(beat>=0&&b!==bi){bi=b;const L=Math.max(0,li);setPose('t',TP[L][b%2]);setPose('a',AP[L][b%2])}
+  const on=beat>=0?1:0;
+  const hopT=on*Math.abs(Math.sin(Math.PI*fr))*22,hopA=on*Math.abs(Math.sin(Math.PI*((fr+.5)%1)))*14;
+  const syT=1+on*.035*Math.cos(2*Math.PI*fr),syA=1+on*.025*Math.cos(2*Math.PI*fr);
+  const turn=off=>{const m=beat+2+off,n=Math.floor(m/8),r=m%8;if(n<1)return 1;return Math.cos(Math.PI*((n-1)+Math.min(1,r)))};
+  pose(a,AXs,hopA,turn(0)*1,syA);pose(t,TXs,hopT,turn(2),syT)});
+ cap('');[bub,...ics].forEach(e=>e&&e.parentNode&&e.remove());
+ a.removeAttribute('transform');t.removeAttribute('transform');
+ setPose('t','neutral');setPose('a','neutral');LG('musicstop',{});
 }
-
 /* silent test of the three robot/car changes */
 async function testChanges(){const [a,t]=mkChars();LG('start',1);bgTown();townProps();a.style.display='none';
  const c=carGroup(MID,640,845,1.45,true);c.id='car';await sleep(600);await toRobot(640,835);setPose('t','worry');await sleep(900);
- await toCar(900,835,.9,true);await sleep(900);await toRobot(900,835);setPose('t','cheer');await sleep(900);
- await toCar(900,835,.9,true);await sleep(700);await toRobot(900,835);await sleep(700);LG('end',1);window.__done=true}
+ await toCar(640,835,.9,true);await sleep(900);await toRobot(640,835);setPose('t','cheer');await sleep(900);
+ await toCar(640,835,.9,true);await sleep(700);await toRobot(640,835);await sleep(700);LG('end',1);window.__done=true}

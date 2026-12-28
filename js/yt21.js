@@ -78,19 +78,30 @@ const spin=(g,on)=>{const c=g.querySelector('.carart');c.getAnimations().forEach
 function sparks(x,y,n=10,col='#fff59d'){for(let i=0;i<n;i++){const a=i*6.283/n;const s=mk(`<path d="M0 -14 L4 -4 L14 0 L4 4 L0 14 L-4 4 L-14 0 L-4 -4Z" fill="${col}" stroke="#f9a825" stroke-width="2"/>`,FG);s.setAttribute('transform',`translate(${x} ${y})`);anim(s,[{translate:'0px 0px',scale:'.3',opacity:1},{translate:`${Math.cos(a)*110}px ${Math.sin(a)*90}px`,scale:'1.1',opacity:1,offset:.6},{translate:`${Math.cos(a)*150}px ${Math.sin(a)*120}px`,scale:'.2',opacity:0}],{d:700,e:'ease-out'}).then(()=>s.remove())}}
 /* robot -> car in place */
 /* Tukku's own transform: click (flash), clack (squash), spin, pop. About 2 s with his voice sound "Click! Clack! Spin!" (fx 'transform'). */
-const TRN={click:550,clack:550,spin:620,pop:480};
+const TRN={click:550,clack:550,spin:650,pop:450};
+const GLOW='brightness(1.9) drop-shadow(0 0 24px #fff59d)';
+/* Tukku stays on screen on the same spot: Click (arms fold), Clack (wheels pop), Spin (turns with a glow at full size), BOING (lands big with a bounce). */
 const wrapG=(g,ox,oy)=>{const w=document.createElementNS(NS,'g');g.parentNode.insertBefore(w,g);w.appendChild(g);w.style.transformBox='view-box';w.style.transformOrigin=`${ox}px ${oy}px`;return w};
-async function toCar(x,y,s,right=true,speedy=false){const t=tk();fx('transform');t.style.transformOrigin='0px -160px';
- await anim(t,[{filter:'none',scale:'1'},{filter:'brightness(2.2) drop-shadow(0 0 20px #fff)',scale:'1.06'}],{d:TRN.click});sparks(x,y-150,6,'#fff59d');
- await anim(t,[{filter:'brightness(2.2)',scale:'1.06'},{filter:'brightness(1.6)',scale:'1.18 .78'}],{d:TRN.clack});
- await anim(t,[{filter:'brightness(1.6)',scale:'1.18 .78',rotate:'0deg'},{filter:'brightness(2.4)',scale:'.05',rotate:'360deg'}],{d:TRN.spin,e:'ease-in'});
- t.style.display='none';t.style.transformOrigin='';const g=carGroup(MID,x,y,s,right);g.id='car';spin(g,false);const w=wrapG(g,x,y-CARH*s/2);
- await anim(w,[{scale:'.05',opacity:0,rotate:'-360deg'},{scale:'1.2',opacity:1,rotate:'0deg',offset:.7},{scale:'1',opacity:1,rotate:'0deg'}],{d:TRN.pop,e:'ease-out'});w.getAnimations().forEach(a=>a.cancel());w.style.transformOrigin='';sparks(x,y-90,8);return g}
+const boing=(el,ms)=>anim(el,[{translate:'0px 0px',scale:'1 1'},{translate:'0px -52px',scale:'.9 1.14',offset:.32},{translate:'0px 0px',scale:'1.2 .84',offset:.62},{translate:'0px -12px',scale:'.96 1.05',offset:.82},{translate:'0px 0px',scale:'1 1'}],{d:ms,e:'ease-out'});
+const clickClack=async(el,x,y)=>{
+ await anim(el,[{filter:'none',scale:'1 1'},{filter:GLOW,scale:'.8 1.07'}],{d:TRN.click});
+ sparks(x,y-20,6,'#fff59d');
+ await anim(el,[{filter:GLOW,scale:'.8 1.07',translate:'0px 0px'},{filter:GLOW,scale:'1.08 .9',translate:'0px -30px',offset:.5},{filter:GLOW,scale:'1 1',translate:'0px 0px'}],{d:TRN.clack,e:'ease-in-out'})};
+async function toCar(x,y,s,right=true,speedy=false){const t=tk();fx('transform');t.style.transformOrigin=`${x}px ${y-160}px`;
+ await clickClack(t,x,y);
+ await anim(t,[{filter:GLOW,scale:'1 1'},{filter:GLOW,scale:'0 1'}],{d:TRN.spin/2,e:'ease-in'});
+ t.style.display='none';t.style.transformOrigin='';t.getAnimations().forEach(a=>a.cancel());
+ const g=carGroup(MID,x,y,s,right);g.id='car';spin(g,false);const w=wrapG(g,x,y-CARH*s/2);
+ await anim(w,[{filter:GLOW,scale:'0 1'},{filter:'none',scale:'1 1'}],{d:TRN.spin/2,e:'ease-out'});
+ sparks(x,y-90,8);await boing(w,TRN.pop);w.getAnimations().forEach(a=>a.cancel());w.style.transformOrigin='';return g}
 async function toRobot(x,y){const g=$('#car');const t=tk();t.getAnimations().forEach(a=>a.cancel());t.style.filter='';fx('transform');
  if(g){const sg=parseFloat((g.getAttribute('transform').match(/scale\(([\d.]+)/)||[0,.9])[1]);const w=wrapG(g,x,y-CARH*sg/2);
-  await anim(w,[{scale:'1',opacity:1,rotate:'0deg',filter:'none'},{scale:'1.1',opacity:1,rotate:'0deg',filter:'brightness(2.2)',offset:.3},{scale:'1.1 .78',opacity:1,rotate:'0deg',filter:'brightness(1.6)',offset:.55},{scale:'.05',opacity:0,rotate:'360deg',filter:'brightness(2.4)'}],{d:TRN.click+TRN.clack+TRN.spin,e:'ease-in'});w.remove()}
- T3(t,x,y);t.style.display='';t.style.scale='1';t.style.transformOrigin='0px -160px';await anim(t,[{scale:'.05',opacity:0,rotate:'-360deg'},{scale:'1.15',opacity:1,rotate:'0deg',offset:.7},{scale:'1',opacity:1,rotate:'0deg'}],{d:TRN.pop,e:'ease-out'});
- t.getAnimations().forEach(a=>a.cancel());t.style.transformOrigin='';t.style.filter='';t.style.scale='1';t.style.rotate='';t.style.opacity='1';sparks(x,y-200,8)}
+  await clickClack(w,x,y);
+  await anim(w,[{filter:GLOW,scale:'1 1'},{filter:GLOW,scale:'0 1'}],{d:TRN.spin/2,e:'ease-in'});w.remove()}
+ T3(t,x,y);t.style.display='';t.style.transformOrigin=`${x}px ${y-160}px`;
+ await anim(t,[{filter:GLOW,scale:'0 1'},{filter:'none',scale:'1 1'}],{d:TRN.spin/2,e:'ease-out'});
+ sparks(x,y-200,8);await boing(t,TRN.pop);
+ t.getAnimations().forEach(a=>a.cancel());t.style.transformOrigin='';t.style.filter='';t.style.scale='1';t.style.rotate='';t.style.translate='';t.style.opacity='1'}
 /* ---------- backgrounds (ChatGPT 3D art) ---------- */
 const bgImg=n=>`<image href="art/tukku/bg-${n}.webp" x="0" y="0" width="1600" height="900"/>`;
 const SIGN=(x,y,t,w=300)=>`<g transform="translate(${x} ${y})"><rect x="-8" y="0" width="16" height="70" fill="#8d6e63" stroke="#5d4037" stroke-width="3"/><rect x="${-w/2}" y="-56" width="${w}" height="64" rx="14" fill="#fff8e1" stroke="#6d4c41" stroke-width="6"/><text y="-8" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="40" fill="#5d4037">${t}</text></g>`;

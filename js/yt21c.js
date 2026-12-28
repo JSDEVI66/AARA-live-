@@ -9,7 +9,7 @@ async function flashbackScene(){
  mk(bgImg('road')+SIGN(215,585,'TOWN',200)+SIGN(1000,470,'RIVER BANK',260),BG);
  const t=tk();place(t,300,ROAD);t.style.display='';setPose('t','neutral');
 }
-function rollGear(kind,x0,y0,x1,y1,ms,d=58,arc=60){const g=mk(GI(0,0,d,kind),FG);T3(g,x0,y0);fx('pop');const spinr=(x1-x0)*.9+((x1*7)%40-20);
+function rollGear(kind,x0,y0,x1,y1,ms,d=58,arc=60,layer=FG){const g=mk(GI(0,0,d,kind),layer);T3(g,x0,y0);fx('pop');const spinr=(x1-x0)*.9+((x1*7)%40-20);
  return tween(ms,u=>{T3(g,x0+(x1-x0)*u,y0+(y1-y0)*u-Math.sin(u*3.14)*arc*(1-u*.5),1,spinr*u)},x=>x).then(()=>g)}
 async function flashback(clk){
  const t=tk();
