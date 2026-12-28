@@ -65,7 +65,7 @@ const sceneBg=async(n,hide=true)=>{rm2('wsigng');const b=board();if(b&&hide)b.st
  const g=inScene('tree','bgg',BGI2(n));if(g){const a=g.animate([{opacity:0},{opacity:1}],{duration:1,fill:'backwards'});if(old)a.finished.then(()=>old.remove(),()=>old.remove())}};
 const RAT={'1d':.479,'1L':.396,'1R':.364,'3d':.656,'3L':.487,'3R':.492,'4d':.653,'4L':.5,'4w':.699,'5d':.661,'5R':.458,'5w':.731,'1':.496,'3':.649,'4':.605,'5':.618,'twob':.557,'2cheer':.706};
 const im=(k,cx,feet,h,vis)=>{const w=h*RAT[k];return `<image data-p="${k}" href="art/nt/${k}.webp" x="${cx-w/2}" y="${feet-h}" width="${w}" height="${h}" style="display:${vis?'inline':'none'}"/>`};
-const DPOSE={1:{cx:1110,feet:835,h:330,seq:['1d','1L','1d','1R']},3:{cx:1270,feet:840,h:330,seq:['3d','3R','3d','3L']},4:{cx:930,feet:775,h:430,seq:['4d','4w','4d','4L']},5:{cx:1460,feet:775,h:430,seq:['5d','5R','5d','5w']}};
+const DPOSE={1:{cx:1050,feet:838,h:345,seq:['1d','1L','1d','1R']},3:{cx:1240,feet:842,h:345,seq:['3d','3R','3d','3L']},4:{cx:870,feet:775,h:430,seq:['4d','4w','4d','4L']},5:{cx:1500,feet:775,h:410,seq:['5d','5R','5d','5w']}};
 let swapT=null;
 async function A_dance2(){await sceneBg('bdn');rm2('dancers');
  let html='';for(const n of [4,5,1,3]){const d=DPOSE[n];html+=`<g class="dn" data-k="${n}">${d.seq.filter((p,i,a)=>a.indexOf(p)===i).map((p,i)=>im(p,d.cx,d.feet,d.h,i===0)).join('')}</g>`}
@@ -111,10 +111,18 @@ async function A_kneepush(){const st=document.getElementById('stage');if(!st)ret
 
 async function A_dad0(){document.body.classList.add('ntdad0')}
 async function A_dadoff(){document.body.classList.remove('ntdad0','ntdad1','ntdad2')}
+async function A_halosp(){const a=document.getElementById('aara');if(!a)return;setTimeout(()=>{const old=document.getElementById('hsp');if(old)old.remove();const NS='http://www.w3.org/2000/svg',g=document.createElementNS(NS,'g');g.id='hsp';g.setAttribute('pointer-events','none');
+g.innerHTML='<defs><filter id="hspb" x="-40%" y="-200%" width="180%" height="500%"><feGaussianBlur stdDeviation="3.2"/></filter></defs><ellipse cx="94.7" cy="15.4" rx="36" ry="11.5" fill="none" stroke="#ffc400" stroke-width="9" filter="url(#hspb)" opacity=".95"/><ellipse cx="94.7" cy="15.4" rx="35.5" ry="11" fill="none" stroke="#fff3a8" stroke-width="3.2" opacity=".9"/><image href="art/nt/halo-stars.png" x="22" y="-17" width="145" height="72.5"/>';
+a.appendChild(g);g.animate([{opacity:0},{opacity:1,offset:.12},{opacity:.65,offset:.3},{opacity:1,offset:.5},{opacity:.65,offset:.7},{opacity:1,offset:.85},{opacity:0}],{duration:2800});setTimeout(()=>g.remove(),2900)},850)}
+setInterval(()=>{try{const a=document.getElementById('aara'),p=document.getElementById('padA');if(!a||!p)return;const cs=getComputedStyle(a);const hid=+cs.opacity<.08||cs.visibility==='hidden'||cs.display==='none';p.style.visibility=hid?'hidden':''}catch(e){}},100);
+async function A_wavebye(){NTX[3]='v';NTX[7]='v';ntRepaint();NTLOOK='wave';try{setPose('wave')}catch(e){}}
+async function A_wavebyeoff(){delete NTX[3];delete NTX[7];ntRepaint();NTLOOK='';try{setPose('neutral')}catch(e){}}
+async function A_wave3(){NTX[3]='v';ntRepaint()}
+async function A_wave3off(){if(NTX[3]==='v'){delete NTX[3];ntRepaint()}}
 async function A_dadgo(){document.body.classList.add('ntdad1');setTimeout(()=>document.body.classList.add('ntdad2'),1500)}
 async function A_vtags(){const st=document.getElementById('stage');if(!st)return;document.querySelectorAll('.vtag').forEach(e=>e.remove());
  [['Doctor Nine',46,30],['Nurse Ten',60,21]].forEach(([t,l,tp],i)=>{const d=document.createElement('div');d.className='vtag';d.textContent=t;d.style.cssText=`position:absolute;left:${l}%;top:${tp}%;transform:translateX(-50%);z-index:12;background:#2b1b6b;color:#fff;font:800 3.6vh 'Baloo 2',Quicksand,sans-serif;padding:.8vh 2.4vh;border-radius:2.4vh;border:.5vh solid #ffd257;box-shadow:0 .6vh 1.6vh #0007;opacity:0;transition:opacity .4s`;st.appendChild(d);setTimeout(()=>d.style.opacity='1',60+i*200);setTimeout(()=>d.style.opacity='0',2900);setTimeout(()=>d.remove(),3400)})}
-Object.assign(STAGE_ACTS,{dadoff:A_dadoff,dad0:A_dad0,dadgo:A_dadgo,vtags:A_vtags,kneepush:A_kneepush,dancepose:A_dance2,scnsing:A_sing2,vanin:A_vanin2,twosit:A_twosit2,demo:A_demo,demooff:A_demooff,wait:A_wait,democap:A_democap,hiw:A_hiw,xwalk5:A_xwalk5,dmoves:A_dmoves,dmoff:A_dmoff,icon:A_icon,iconoff:A_iconoff});
+Object.assign(STAGE_ACTS,{wavebye:A_wavebye,wavebyeoff:A_wavebyeoff,halosp:A_halosp,wave3:A_wave3,wave3off:A_wave3off,dadoff:A_dadoff,dad0:A_dad0,dadgo:A_dadgo,vtags:A_vtags,kneepush:A_kneepush,dancepose:A_dance2,scnsing:A_sing2,vanin:A_vanin2,twosit:A_twosit2,demo:A_demo,demooff:A_demooff,wait:A_wait,democap:A_democap,hiw:A_hiw,xwalk5:A_xwalk5,dmoves:A_dmoves,dmoff:A_dmoff,icon:A_icon,iconoff:A_iconoff});
 })();
 
 /* v12b: ice-pop close-up, quicker pauses, stop pose */

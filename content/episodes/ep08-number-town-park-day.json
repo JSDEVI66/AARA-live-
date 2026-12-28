@@ -1702,6 +1702,10 @@
      "Again! Again!"
     ],
     [
+     "act",
+     "halosp"
+    ],
+    [
      "a",
      "Wow, what great dancing! My halo is shining so bright!"
     ]
@@ -1715,6 +1719,8 @@
    "show": [
     7,
     13,
+    4,
+    5,
     1,
     2,
     3
@@ -1769,8 +1775,9 @@
     7,
     13,
     4,
-    2,
+    5,
     1,
+    2,
     3
    ],
    "steps": [
@@ -1807,6 +1814,8 @@
    "show": [
     7,
     13,
+    4,
+    5,
     1,
     2,
     3
@@ -1821,9 +1830,17 @@
      "noss"
     ],
     [
+     "act",
+     "wavebye"
+    ],
+    [
      "n",
      13,
      "Come on, kids. Time to go home. Wave goodbye!"
+    ],
+    [
+     "act",
+     "wavebyeoff"
     ]
    ],
    "showh": 56
@@ -1882,9 +1899,17 @@
      ]
     ],
     [
+     "act",
+     "wave3"
+    ],
+    [
      "n",
      3,
      "Bye! Come play with us again!"
+    ],
+    [
+     "act",
+     "wave3off"
     ],
     [
      "a",

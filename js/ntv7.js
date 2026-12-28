@@ -37,7 +37,7 @@ async function actBoardL(){const b=document.getElementById('board');if(b)b.style
 async function actBoardM(){const b=document.getElementById('board');if(b)b.style.translate='5vw 0'}
 async function actBoardU(){const b=document.getElementById('board');if(b)b.style.translate='';document.body.classList.remove('ntup')}
 async function actAaraOff(){NTLOOK='';setPose('neutral')}
-async function actAaraRe(){NTLOOK='relief';setPose('relief')}
+async function actAaraRe(){NTLOOK='happy';setPose('happy')}
 async function actBoardR(){const b=document.getElementById('board');if(b)b.style.translate='20% 0'}
 async function actHi(){await say('a',window.NTWATCH?'Hi Buddy! I am Aara. Nice to meet you! Today we visit Number Town!':(S.name.trim()?'Hi {name}! I am Aara. Nice to meet you! Today we visit Number Town!':'Hi there! I am Aara. Nice to meet you! Today we visit Number Town!'))}
 Object.assign(STAGE_ACTS,{boardd:actBoardD,boardm:actBoardM,boardl:actBoardL,xcarshot:actXCarShot,walksign:actWalkSign,boardh:actBoardH,boardu:actBoardU,aaraoff:actAaraOff,aaraco:actAaraCo,aarare:actAaraRe,holdh:actHoldH,holdoff:actHoldOff,hi:actHi,boardr:actBoardR,bg:actBg,bgoff:actBgOff,zoomin:actZoomIn,xcar:actXCar,xcarstart:()=>{actXCar();},tworun:actRun,twoband:actTwoBand,unc4phone:actUnc4Phone,unc4off:actUnc4Off,momwave:actMomWave,walk4:actWalk4,vanon:actVanOn,vanband:actVanBand});

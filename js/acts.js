@@ -120,7 +120,7 @@ async function actClapN(n){await clapN(n||3)}
 /* ---- Number Town v6: real turn poses, holding-hands walk, Pip flies up, trip, phone, kneeling doctor ---- */
 const NTLIST=[1,2,3,4,5,7,13];
 function ntSetX(x,list){NTX={};if(x)(list||NTLIST).forEach(n=>{if(NTMETA[n+x])NTX[n]=x});ntRepaint()}
-let NTLOOK='';{const _sp3=setPose;setPose=function(p){if(NTLOOK&&/^(talk|neutral|blink)$/.test(p))p=NTLOOK;else if(NTLOOK==='concern'&&!/^(concern|relief|brave)$/.test(p)&&!/all better/i.test((document.getElementById('cap')||{}).textContent||''))p='concern';return _sp3(p)}}
+let NTLOOK='';{const _sp3=setPose;setPose=function(p){if(NTLOOK==='concern'&&/all better/i.test((document.getElementById('cap')||{}).textContent||''))NTLOOK='happy';if(NTLOOK&&/^(talk|neutral|blink)$/.test(p))p=NTLOOK;else if(NTLOOK==='concern'&&!/^(concern|relief|brave)$/.test(p)&&!/all better/i.test((document.getElementById('cap')||{}).textContent||''))p='concern';return _sp3(p)}}
 async function actLookL(){NTLOOK='lookL';setPose('lookL');ntSetX('L')}
 async function actLookR(){NTLOOK='lookR';setPose('lookR');ntSetX('R')}
 async function actLookOff(){NTLOOK='';setPose('neutral');ntSetX('')}
