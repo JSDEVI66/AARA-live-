@@ -20,7 +20,7 @@ async function actTwoBand(){NTX[2]='bnd';ntRepaint()}
 async function actUnc4Phone(){NTX[4]='p';ntRepaint();sfx('ding')}
 async function actUnc4Off(){delete NTX[4];ntRepaint()}
 async function actMomWave(){NTX[7]='v';ntRepaint()}
-async function actHoldH(){const b=document.getElementById('board');if(b)b.style.opacity='0';const g=inScene('tree','holdg',`<image href="art/nt/hold5.webp" x="360" y="350" width="786" height="337"/>`);if(g)g.animate([{opacity:0},{opacity:1}],{duration:400,fill:'backwards'});sfx('pop')}
+async function actHoldH(){const b=document.getElementById('board');if(b)b.style.opacity='0';const g=inScene('tree','holdg',`<image href="art/nt/hold5.webp" x="360" y="350" width="786" height="337"/>`);sfx('pop')}
 async function actHoldOff(){const g=document.getElementById('holdg');if(g)g.remove();const b=document.getElementById('board');if(b)b.style.opacity=''}
 async function actWalk4(){ntSetX('w',[1,2,3,4,5]);const b=document.getElementById('board');if(b)b.animate([{translate:'-24% 0'},{translate:'0 0'}],{duration:3400,easing:'ease-out'});sfx('pop')}
 const VANI=(two)=>`${BG('van')}${NTI('9',370,350,235,425)}${two}${NTI('10',900,365,280,410)}`;

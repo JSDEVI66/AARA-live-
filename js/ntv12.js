@@ -13,7 +13,7 @@ async function A_xwalk5(){const b=board();if(b)b.style.opacity='0';
 const WATCH=()=>!!window.NTWATCH;
 let prev=[];
 const mo=new MutationObserver(()=>{const b=board();if(!b||!WATCH())return;const cs=[...b.querySelectorAll('.ntc')],now=cs.map(e=>+e.dataset.n);
- cs.forEach((e,i)=>{if(!prev.includes(+e.dataset.n)&&prev.length+cs.length>0){if(+e.dataset.n===11){e.style.opacity='0';setTimeout(()=>{e.style.opacity='';const st=document.getElementById('stage').getBoundingClientRect(),r=e.getBoundingClientRect();const fx=r.left+r.width/2,fy=r.bottom,W=st.width,H=st.height;const bs=parseFloat(getComputedStyle(board()).scale)||1;const T=(x,y)=>((st.left+W*x-fx)/bs)+'px '+((st.top+H*y-fy)/bs)+'px';e.animate([{translate:T(.30,.50),scale:.14,opacity:0,offset:0},{translate:T(.30,.50),scale:.14,opacity:1,offset:.05},{translate:T(.66,.29),scale:.13,opacity:1,offset:.45},{translate:T(.94,.33),scale:.17,opacity:1,offset:.72},{translate:'0 0',scale:1,opacity:1,offset:1}],{duration:3000,easing:'linear'})},350);return}const left=i<cs.length/2;e.animate([{translate:(left?'-38vw':'38vw')+' 0',opacity:0},{translate:'0 0',opacity:1}],{duration:500,easing:'ease-out'})}});prev=now});
+ cs.forEach((e,i)=>{if(!prev.includes(+e.dataset.n)&&prev.length+cs.length>0){if(+e.dataset.n===11){e.style.opacity='0';setTimeout(()=>{e.style.opacity='';const st=document.getElementById('stage').getBoundingClientRect(),r=e.getBoundingClientRect();const fx=r.left+r.width/2,fy=r.bottom,W=st.width,H=st.height;const bs=parseFloat(getComputedStyle(board()).scale)||1;const T=(x,y)=>((st.left+W*x-fx)/bs)+'px '+((st.top+H*y-fy)/bs)+'px';e.animate([{translate:T(.965,.49),scale:.46,opacity:0,offset:0},{translate:T(.965,.49),scale:.46,opacity:1,offset:.06},{translate:T(.955,.62),scale:.66,opacity:1,offset:.5},{translate:'0 0',scale:1,opacity:1,offset:1}],{duration:3400,easing:'ease-in-out'})},700);return}if(cs.some(x=>+x.dataset.n===7)&&cs.some(x=>+x.dataset.n===13)&&![7,13].includes(+e.dataset.n))return;const left=i<cs.length/2;e.animate([{translate:(left?'-38vw':'38vw')+' 0',opacity:0},{translate:'0 0',opacity:1}],{duration:500,easing:'ease-out'})}});prev=now});
 const bd=document.getElementById('board');if(bd)mo.observe(bd,{childList:true});
 let dm=null;
 const MOVES={hop:[{translate:'0 0'},{translate:'0 -5vh'},{translate:'0 0'},{translate:'0 -4vh'},{translate:'0 0'}],
@@ -65,11 +65,11 @@ const sceneBg=async(n,hide=true)=>{rm2('wsigng');const b=board();if(b&&hide)b.st
  const g=inScene('tree','bgg',BGI2(n));if(g){const a=g.animate([{opacity:0},{opacity:1}],{duration:1,fill:'backwards'});if(old)a.finished.then(()=>old.remove(),()=>old.remove())}};
 const RAT={'1d':.479,'1L':.396,'1R':.364,'3d':.656,'3L':.487,'3R':.492,'4d':.653,'4L':.5,'4w':.699,'5d':.661,'5R':.458,'5w':.731,'1':.496,'3':.649,'4':.605,'5':.618,'twob':.557,'2cheer':.706};
 const im=(k,cx,feet,h,vis)=>{const w=h*RAT[k];return `<image data-p="${k}" href="art/nt/${k}.webp" x="${cx-w/2}" y="${feet-h}" width="${w}" height="${h}" style="display:${vis?'inline':'none'}"/>`};
-const DPOSE={1:{cx:1050,feet:838,h:345,seq:['1d','1L','1d','1R']},3:{cx:1240,feet:842,h:345,seq:['3d','3R','3d','3L']},4:{cx:870,feet:775,h:430,seq:['4d','4w','4d','4L']},5:{cx:1500,feet:775,h:410,seq:['5d','5R','5d','5w']}};
+const DPOSE={1:{cx:1090,feet:776,h:390,seq:['1d','1L','1d','1R']},3:{cx:1245,feet:778,h:390,seq:['3d','3R','3d','3L']},4:{cx:905,feet:775,h:385,seq:['4d','4w','4d','4L']},5:{cx:1440,feet:775,h:385,seq:['5d','5R','5d','5w']}};
 let swapT=null;
 async function A_dance2(){await sceneBg('bdn');rm2('dancers');
  let html='';for(const n of [4,5,1,3]){const d=DPOSE[n];html+=`<g class="dn" data-k="${n}">${d.seq.filter((p,i,a)=>a.indexOf(p)===i).map((p,i)=>im(p,d.cx,d.feet,d.h,i===0)).join('')}</g>`}
- html+=`<g class="dn" data-k="2">${im('2cheer',683,672,340,true)}${im('twob',683,672,340,false)}</g>`;
+ html+=`<g class="dn" data-k="2">${im('2cheer',660,672,340,true)}${im('twob',660,672,340,false)}</g>`;
  const g=inScene('tree','dancers',html);if(!g)return;
  let i=0;g.querySelectorAll('.dn').forEach(e=>{e.style.transformBox='fill-box';e.style.transformOrigin='50% 100%';
   e.animate([{transform:'translateY(0) rotate(-2deg)'},{transform:'translateY(-14px) rotate(2deg)'}],{duration:520,direction:'alternate',iterations:Infinity,easing:'ease-in-out',delay:(i++)*110})});
