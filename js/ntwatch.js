@@ -6,8 +6,9 @@
   await sleep(700);ROUTE[c.key]=o.id;burst();sfx('ding');await runSteps(o.then,node)};
  const _mb=moveBreak;
  moveBreak=async function(big,small,secs,line){
-  if(line)await say('a',line==='Bye-bye! High five!'?'Give the screen a big high five at home!':line);
+  if(line)await say('a',line==='Bye-bye! High five!'?'High five, Buddy!':line);
+  window.NTSING=1;NTLOOK='wave';try{setPose('wave')}catch(e){}
   const m=$('#move');m.style.display='block';$('#aara').classList.add('moving');m.innerHTML=`${esc(big)}<small>${esc(small)}</small>`;
-  await sleep(2500);m.style.display='none';$('#aara').classList.remove('moving');burst();await sleep(300)};
+  await sleep(2500);m.style.display='none';$('#aara').classList.remove('moving');window.NTSING=0;NTLOOK='';try{setPose('neutral')}catch(e){}burst();await sleep(300)};
 
 })();

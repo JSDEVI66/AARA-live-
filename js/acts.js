@@ -78,7 +78,7 @@ function actSwingsOn(){const e=document.getElementById('emptyswings');
  const g=inScene('tree','swingkids',kid(1,1104)+kid(3,1171)+`<svg x="1210" y="300" width="120" height="170" viewBox="0 0 100 142">${numChar(4).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`);
  if(g){g.querySelectorAll('.swk').forEach((k,i)=>k.animate([{transform:'rotate(-9deg)'},{transform:'rotate(9deg)'}],{duration:1500,iterations:Infinity,direction:'alternate',easing:'ease-in-out',delay:i*400}))}sfx('pop')}
 function actSwingsOff(){const g=document.getElementById('swingkids');if(g)g.remove();const e=document.getElementById('emptyswings');if(e)e.style.display=''}
-function ntRepaint(){document.querySelectorAll('#board .ntc').forEach(el=>{const n=+el.dataset.n;el.innerHTML=numChar(n).replace('<svg','<svg style="height:100%;overflow:visible"')})}
+function ntRepaint(){document.querySelectorAll('#board .ntc').forEach(el=>{const n=+el.dataset.n;el.innerHTML=numChar(n).replace('<svg','<svg style="height:100%;overflow:visible"');el.classList.toggle('nthurtstill',n===2&&NTX[2]==='h')});document.body.classList.toggle('nthurt',NTX[2]==='h')}
 async function actScrape(){NTHURT=1;ntRepaint();sfx('bonk')}
 async function actBandaid(){NTHURT=2;ntRepaint();sfx('pop')}
 async function actNurseIn(){const r=document.querySelector('#board .ntc');if(!r||document.querySelector('#board .ntc[data-n="10"]'))return;const c=r.cloneNode(true);c.dataset.n=10;c.innerHTML=numChar(10).replace('<svg','<svg style="height:100%;overflow:visible"');r.parentNode.appendChild(c);sfx('pop')}
@@ -120,7 +120,7 @@ async function actClapN(n){await clapN(n||3)}
 /* ---- Number Town v6: real turn poses, holding-hands walk, Pip flies up, trip, phone, kneeling doctor ---- */
 const NTLIST=[1,2,3,4,5,7,13];
 function ntSetX(x,list){NTX={};if(x)(list||NTLIST).forEach(n=>{if(NTMETA[n+x])NTX[n]=x});ntRepaint()}
-let NTLOOK='';{const _sp3=setPose;setPose=function(p){if(NTLOOK==='concern'&&/all better/i.test((document.getElementById('cap')||{}).textContent||''))NTLOOK='happy';if(NTLOOK&&/^(talk|neutral|blink)$/.test(p))p=NTLOOK;else if(NTLOOK==='concern'&&!/^(concern|relief|brave)$/.test(p)&&!/all better/i.test((document.getElementById('cap')||{}).textContent||''))p='concern';return _sp3(p)}}
+let NTLOOK='';{const _sp3=setPose;setPose=function(p){if(window.NTSING&&!/^(talk|neutral|blink)$/.test(p))p='neutral';if(NTLOOK==='concern'&&/all better/i.test((document.getElementById('cap')||{}).textContent||''))NTLOOK='happy';if(NTLOOK&&/^(talk|neutral|blink)$/.test(p))p=NTLOOK;else if(NTLOOK==='concern'&&!/^(concern|relief|brave)$/.test(p)&&!/all better/i.test((document.getElementById('cap')||{}).textContent||''))p='concern';return _sp3(p)}}
 async function actLookL(){NTLOOK='lookL';setPose('lookL');ntSetX('L')}
 async function actLookR(){NTLOOK='lookR';setPose('lookR');ntSetX('R')}
 async function actLookOff(){NTLOOK='';setPose('neutral');ntSetX('')}
