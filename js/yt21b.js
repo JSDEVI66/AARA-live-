@@ -66,7 +66,7 @@ async function main(){
  t.getAnimations().forEach(x=>x.cancel());t.style.transformOrigin='';t.style.rotate='';
  const ttl=title();popIn(ttl,500);fx('ding');
  await cp('title');await A("Now let's play Tukku and the Lost Gears!");await A("Be Tukku's co-pilot, Buddy!",{pose:'wave'});
- ttl.animate([{opacity:1},{opacity:0}],{duration:350*TT,fill:'forwards'}).onfinish=()=>ttl.remove();
+ ttl.animate([{opacity:1},{opacity:0}],{duration:350*TT,fill:'forwards'}).onfinish=()=>ttl.remove();await sleep(380);
  gearBar(0,0,true,'Gears found');fx('pop');await cp('bar-start');await sleep(300);
  await A("First, Tukku needs his red gears to go fast!");setPose('t','neutral');await A("Let's find them in town!");
  await Promise.all([tween(1500,u=>{place(a,520+(100-520)*u);place(t,cx+(350-cx)*u)})]);
@@ -179,7 +179,7 @@ async function main(){
  /* the car and the truck drive off together */
  fx('engine');await Promise.all([tween(1500,u=>placeCar(c2,TXP+u*1700,835,.9),x=>x*x),tween(1500,u=>{setTruck(1145+u*900);hookXY=hookRest();drawCables()},x=>x*x)]);
  /* ---- town: the car wash, muddy going in ---- */
- const ROADY=822,TKX=1440,STOPX=540;
+ const ROADY=822,TKX=1350,STOPX=540;
  await flash(260,40,300,async()=>{c2.remove();bgTown();townProps();gearBar(10,10,true,'Gears found');a.style.display='none';t.style.display='none';place(a,100)});
  const wtruck=mk(`<image href="art/tukku/towtruck-body.webp" x="0" y="0" width="${TW}" height="${TH}"/>`,MID);
  const pile=mk('',MID);
@@ -188,7 +188,7 @@ async function main(){
  grp.setAttribute('transform',`translate(-640 ${ROADY-TH})`);
  const car3=carGroup(MID,-100,835,.9,true);car3.id='car';spin(car3,true);
  fx('engine');setTimeout(()=>fx('engine'),1100*TT);setTimeout(()=>{a.style.display=''},2300*TT);
- await Promise.all([tween(3000,u=>{grp.setAttribute('transform',`translate(${-640+(STOPX+640)*u} ${ROADY-TH})`);placeCar(car3,-100+(TKX+100)*u,835,.9)},x=>1-(1-x)*(1-x))]);
+ await Promise.all([tween(3000,u=>{grp.setAttribute('transform',`translate(${-1000+(STOPX+1000)*u} ${ROADY-TH})`);placeCar(car3,-100+(TKX+100)*u,835,.9)},x=>1-(1-x)*(1-x))]);
  spin(car3,false);await cp('wash-arrive');
  /* close view: muddy gears hop in, bubbles, brown turns blue (shiny) */
  const WCX=WASHX-5,WCY=470;W.style.transformOrigin=`${WCX}px ${WCY}px`;await anim(W,[{scale:'1'},{scale:'2.15'}],{d:700});
@@ -300,7 +300,7 @@ async function songSlot(a,t){
   if(st>=15500&&!ev.c){ev.c=1;const g=mkIcon(-185,`<image href="art/tukku/racecar.webp" x="-80" y="-52" width="160" height="105"/>`);ics.push(g);show(g);fx('pop')}
   if(st>=16250&&!ev.d){ev.d=1;const g=mkIcon(0,`<image href="art/tukku/towtruck-body.webp" x="-82" y="-58" width="164" height="114"/>`);ics.push(g);show(g);fx('pop')}
   if(st>=17000&&!ev.e){ev.e=1;const g=mkIcon(185,ROCKET);ics.push(g);show(g);fx('pop')}
-  if(st>=19900&&bub&&!ev.x){ev.x=1;[bub,...ics].forEach(e=>e.remove())}
+  if(st>=21000&&bub&&!ev.x){ev.x=1;[bub,...ics].forEach(e=>e.remove())}
   const beat=(st-S.beat0)/S.beat,b=Math.floor(beat),fr=beat-b;
   if(beat>=0&&b!==bi){bi=b;const L=Math.max(0,li);setPose('t',TP[L][b%2]);setPose('a',AP[L][b%2])}
   const on=beat>=0?1:0;
