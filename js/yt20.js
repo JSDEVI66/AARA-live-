@@ -87,7 +87,8 @@ async function toRobot(x,y){const g=$('#car');const t=tk();t.getAnimations().for
 /* ---------- backgrounds (ChatGPT 3D art) ---------- */
 const bgImg=n=>`<image href="art/tukku/bg-${n}.webp" x="0" y="0" width="1600" height="900"/>`;
 const SIGN=(x,y,t,w=300)=>`<g transform="translate(${x} ${y})"><rect x="-8" y="0" width="16" height="70" fill="#8d6e63" stroke="#5d4037" stroke-width="3"/><rect x="${-w/2}" y="-56" width="${w}" height="64" rx="14" fill="#fff8e1" stroke="#6d4c41" stroke-width="6"/><text y="-8" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="40" fill="#5d4037">${t}</text></g>`;
-function bgBank(sign=true){clear(BG);mk(bgImg('river')+(sign?SIGN(660,470,'RIVER BANK',250):''),BG)}
+let signOn=true;
+function bgBank(sign=signOn){clear(BG);mk(bgImg('river')+(sign?SIGN(660,470,'RIVER BANK',250):''),BG)}
 const TILT=[-9,7,-5,10,-8,6,-11,4,8,-6,9,-4];
 const mudGear=(cx,cy,d)=>{const r=TILT[Math.abs(Math.round(cx*7+cy*3))%TILT.length];return `<g class="mg"><g class="rot" transform="rotate(${r} ${cx} ${cy})">${GI(cx,cy,d,'blue')}</g><path class="lip" d="M${cx-d*.7} ${cy+d*.52} Q${cx-d*.66} ${cy+d*.2} ${cx-d*.34} ${cy+d*.2} Q${cx-d*.12} ${cy+d*.1} ${cx+d*.08} ${cy+d*.22} Q${cx+d*.4} ${cy+d*.14} ${cx+d*.68} ${cy+d*.52}Z" fill="#c27846" filter="url(#soft)"/></g>`};
 /* positions inside the mud patch of the river bank picture (mud spans about x 150-1420, y 575-810) */
