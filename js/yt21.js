@@ -104,7 +104,7 @@ async function toRobot(x,y){const g=$('#car');const t=tk();t.getAnimations().for
  t.getAnimations().forEach(a=>a.cancel());t.style.transformOrigin='';t.style.filter='';t.style.scale='1';t.style.rotate='';t.style.translate='';t.style.opacity='1'}
 /* ---------- backgrounds (ChatGPT 3D art) ---------- */
 const bgImg=n=>`<image href="art/tukku/bg-${n}.webp" x="0" y="0" width="1600" height="900"/>`;
-const SIGN=(x,y,t,w=300)=>`<g transform="translate(${x} ${y})"><rect x="-8" y="0" width="16" height="70" fill="#8d6e63" stroke="#5d4037" stroke-width="3"/><rect x="${-w/2}" y="-56" width="${w}" height="64" rx="14" fill="#fff8e1" stroke="#6d4c41" stroke-width="6"/><text y="-8" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="40" fill="#5d4037">${t}</text></g>`;
+const SIGN=(x,y,t,w=300)=>`<g transform="translate(${x} ${y})"><rect x="-8" y="0" width="16" height="70" fill="#8d6e63" stroke="#5d4037" stroke-width="3"/><rect x="${-w/2}" y="-56" width="${w}" height="64" rx="14" fill="#fff8e1" stroke="#6d4c41" stroke-width="6"/><text y="-8" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="38" letter-spacing="4" fill="#5d4037">${t}</text></g>`;
 let signOn=true;
 function bgBank(sign=signOn){clear(BG);mk(bgImg('river')+(sign?SIGN(1400,430,'RIVER BANK',250):''),BG)}
 const TILT=[-9,7,-5,10,-8,6,-11,4,8,-6,9,-4];
