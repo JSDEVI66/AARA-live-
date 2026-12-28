@@ -25,22 +25,25 @@ const setPose=(w,p)=>{const e=$('#'+(w==='a'?'aaraimg':'tkimg'));if(e)e.setAttri
 const cap=t=>{const c=$('#cap');if(!t){c.style.display='none';return}c.textContent=t;c.style.display='block'};
 const chop=x=>(x.includes(', or ')||(x.match(/,/g)||[]).length>=3)?x.split(/(?<=,)\s+/).map(c=>c.trim()):[x];
 const splitA=t=>t.split(/(?<=[.!?])\s+/).flatMap(x=>chop(x.trim()));
+const capChunks=(str,max=44)=>{const atoms=[];for(const x of str.split(/(?<=[.!?])\s+/))for(const y of x.split(/(?<=,)\s+/))atoms.push(y.trim());
+ const sp=c=>{if(c.length<=max+6)return[c];const m=c.length/2;const i=c.lastIndexOf(' ',m+6),j=c.indexOf(' ',m);const k=(i>0&&(j<0||m-i<=j-m))?i:j;return k<0?[c]:[...sp(c.slice(0,k)),...sp(c.slice(k+1))]};
+ const parts=atoms.flatMap(sp);const out=[];let cur='';for(const q of parts){const n=(cur?cur+' ':'')+q;if(n.length<=max)cur=n;else{if(cur)out.push(cur);cur=q}}if(cur)out.push(cur);return out};
 async function say(who,text,o={}){
  let files=[[(o.file||(DIR[who]+fnv(text)+'.mp3'))]];let ms=await dur(files[0][0]);let parts=[text];
  if(!ms&&who==='a'&&!o.file){parts=splitA(text);const ds=[];for(const p of parts)ds.push(await dur(DIR.a+fnv(p)+'.mp3'));if(ds.every(x=>x>0)){files=parts.map(p=>[DIR.a+fnv(p)+'.mp3']);ms=-1;var dss=ds}}
  else if(!ms){if(!PREV)LG('MISSING',{who,text})}
- const shown=o.capt||text;if(!o.nocap)cap(shown);
+ const shown=o.capt||text;const chunks=capChunks(shown);const capT=[];if(!o.nocap){cap(chunks[0]);const D=ms===-1?dss.reduce((x,y)=>x+y,0):(ms||600);const tot=chunks.reduce((x,y)=>x+y.length,0);let cum=chunks[0].length;for(let k=1;k<chunks.length;k++){const c=chunks[k],at=cum/tot*D;capT.push(setTimeout(()=>cap(c),at*TT));cum+=c.length}}
  const base=o.pose||'talk';let on=true;const tid=setInterval(()=>{if(o.mute)return;setPose(who,on?base:'neutral');on=!on},230*Math.max(TT,.05));
  if(ms===-1){for(let i=0;i<files.length;i++){LG('voice',{f:files[i][0],ms:dss[i]});await sleep(dss[i]+(i===files.length-1?(o.gap??120):40))}}
  else{LG('voice',{f:files[0][0],ms});await sleep((ms||600)+(o.gap??120))}
- clearInterval(tid);setPose(who,o.rest||'neutral');if(o.keep!==true&&!o.nocap)cap('');
+ clearInterval(tid);capT.forEach(clearTimeout);setPose(who,o.rest||'neutral');if(o.keep!==true&&!o.nocap)cap('');
 }
 const A=(t,o)=>say('a',t,o),Tk=(t,o)=>say('t',t,o);
 const sayAll=async(who,arr,o)=>{for(const t of arr)await say(who,t,{...o,gap:60})};
 /* ---------- characters ---------- */
 function mkChars(){clear(CH);
- const a=mk(`<image id="aaraimg" href="art/aara/girl-neutral.webp" x="-131" y="-380" width="262" height="380"/><g id="halo" opacity="0"><image href="art/halo-stars-only.png" x="-75" y="-400" width="138" height="69"/></g>`,CH);a.id='aara';
  const t=mk(`<image id="tkimg" href="art/friends/tukku-neutral.webp" x="-135" y="-380" width="270" height="380"/><g id="tkcar" style="display:none"></g>`,CH);t.id='tk';
+ const a=mk(`<image id="aaraimg" href="art/aara/girl-neutral.webp" x="-131" y="-380" width="262" height="380"/><g id="halo" opacity="0"><image href="art/halo-stars-only.png" x="-75" y="-400" width="138" height="69"/></g>`,CH);a.id='aara';
  T3(a,-300,835);T3(t,-300,835);return[a,t]}
 const aara=()=>$('#aara'),tk=()=>$('#tk');
 const place=(el,x,y=835,s=1)=>T3(el,x,y,s);
@@ -50,10 +53,10 @@ async function halo(){const h=$('#halo');if(!h)return;h.setAttribute('opacity','
 async function flash(inMs=220,hold=60,outMs=260,mid){const f=$('#flash');fx('whoosh');await anim(f,[{opacity:0},{opacity:1}],{d:inMs});if(mid)await mid();await sleep(hold);await anim(f,[{opacity:1},{opacity:0}],{d:outMs})}
 function popIn(g,ms=380){g.style.transformBox='fill-box';g.style.transformOrigin='center';return anim(g,[{scale:'.2',opacity:0},{scale:'1.18',opacity:1,offset:.7},{scale:'1',opacity:1}],{d:ms,e:'ease-out'})}
 function title(){const g=mk(`<g transform="translate(800 140)"><rect x="-560" y="-70" width="1120" height="140" rx="44" fill="#fff8e1" stroke="#ff7043" stroke-width="9"/><text x="0" y="26" text-anchor="middle" textLength="980" lengthAdjust="spacingAndGlyphs" font-family="Fredoka,sans-serif" font-weight="700" font-size="76" fill="#d84315">Tukku and the Lost Gears</text></g>`,HUD);return g}
-function numDot(x,y,n){const g=mk(`<g transform="translate(${x} ${y})"><circle r="27" fill="#fff" stroke="#7e57c2" stroke-width="6"/><text y="14" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="40" fill="#5e35b1">${n}</text></g>`,HUD);popIn(g,260);fx('pop');return g}
+function numDot(x,y,n,r=27,par=HUD){const g=mk(`<g transform="translate(${x} ${y})"><circle r="${r}" fill="#fff" stroke="#7e57c2" stroke-width="${r>22?6:4}"/><text y="${r*.52}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="${r*1.48}" fill="#5e35b1">${n}</text></g>`,par);popIn(g,260);fx('pop');return g}
 async function cards(vals,win,ms=3000,sel){const c=$('#cards');c.innerHTML=vals.map(v=>`<div class="card">${v}</div>`).join('');const cs=[...c.children];
  for(const e of cs){anim(e,[{transform:'scale(.2)',opacity:0},{transform:'scale(1.12)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{d:380,e:'ease-out'});fx('pop');await sleep(110)}
- LG('music',{f:'audio/music/tukku-wait.mp3',wait:true});await sleep(ms);LG('musicstop',{});
+ LG('music',{f:'audio/music/tukku-wait.mp3',wait:true});await cp('cards-'+vals.join(''));await sleep(ms);LG('musicstop',{});
  if(win!=null){const w=cs[vals.indexOf(win)];w.classList.add('win');await anim(w,[{transform:'scale(1)'},{transform:'scale(1.16)'}],{d:300});fx('ding')}
  return cs}
 const cardsOff=async()=>{const c=$('#cards');await Promise.all([...c.children].map(e=>anim(e,[{opacity:1},{opacity:0}],{d:250})));c.innerHTML=''};
@@ -86,10 +89,10 @@ const bgImg=n=>`<image href="art/tukku/bg-${n}.webp" x="0" y="0" width="1600" he
 const SIGN=(x,y,t,w=300)=>`<g transform="translate(${x} ${y})"><rect x="-8" y="0" width="16" height="70" fill="#8d6e63" stroke="#5d4037" stroke-width="3"/><rect x="${-w/2}" y="-56" width="${w}" height="64" rx="14" fill="#fff8e1" stroke="#6d4c41" stroke-width="6"/><text y="-8" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="40" fill="#5d4037">${t}</text></g>`;
 function bgBank(sign=true){clear(BG);mk(bgImg('river')+(sign?SIGN(1235,470,'RIVER BANK',250):''),BG)}
 const TILT=[-9,7,-5,10,-8,6,-11,4,8,-6,9,-4];
-const mudGear=(cx,cy,d)=>{const r=TILT[Math.abs(Math.round(cx*7+cy*3))%TILT.length];return `<g class="mg"><g class="rot" transform="rotate(${r} ${cx} ${cy})">${GI(cx,cy,d,'blue')}</g><path class="lip" d="M${cx-d*.66} ${cy+d*.55} Q${cx-d*.62} ${cy+d*.2} ${cx-d*.34} ${cy+d*.2} Q${cx-d*.12} ${cy+d*.1} ${cx+d*.08} ${cy+d*.22} Q${cx+d*.4} ${cy+d*.14} ${cx+d*.64} ${cy+d*.55}Z" fill="#b8683a" stroke="#8d4e2a" stroke-width="2"/></g>`};
+const mudGear=(cx,cy,d)=>{const r=TILT[Math.abs(Math.round(cx*7+cy*3))%TILT.length];return `<g class="mg"><g class="rot" transform="rotate(${r} ${cx} ${cy})">${GI(cx,cy,d,'blue')}</g><path class="lip" d="M${cx-d*.7} ${cy+d*.52} Q${cx-d*.66} ${cy+d*.2} ${cx-d*.34} ${cy+d*.2} Q${cx-d*.12} ${cy+d*.1} ${cx+d*.08} ${cy+d*.22} Q${cx+d*.4} ${cy+d*.14} ${cx+d*.68} ${cy+d*.52}Z" fill="#c27846" filter="url(#soft)"/></g>`};
 /* positions inside the mud patch of the river bank picture (mud spans about x 150-1420, y 575-810) */
 const GD=76;
-const PAIRS={P0:[[880,690],[960,690]],Q1:[[690,690],[770,690]],Q2:[[690,768],[770,768]],Q3:[[500,690],[580,690]],Q4:[[500,768],[580,768]]};
+const PAIRS={P0:[[880,690],[960,690]],Q1:[[690,634],[770,634]],Q2:[[690,752],[770,752]],Q3:[[500,634],[580,634]],Q4:[[500,752],[580,752]]};
 const RINGS=[[470,515],[670,515],[870,515],[1070,515]];
 /* truck geometry */
 const TS=.34,TW=1324*TS,TH=924*TS;let TX=1145,TY=880-TH;
@@ -128,14 +131,14 @@ async function liftPair(pid,dest,opt={}){const gs=gearEls[pid];const xy=PAIRS[pi
  const hooksAt=(c,dy=0)=>c.map(([x,y])=>[x,y-HOFF+dy]);
  const level=()=>gs.forEach(g=>{const p=g.querySelector('.lip');if(p)p.remove();const r=g.querySelector('.rot');if(r)r.setAttribute('transform','')});
  gs.forEach(g=>MID.appendChild(g));[BM1,BM2,SPB,CB1,CB2,H1,H2].forEach(e=>MID.appendChild(e));
- const c0=hooksAt(xy);
- if(opt.started){level();hookXY=hooksAt(xy,-30);gs.forEach((g,i)=>g.style.translate=`${hookXY[i][0]-c0[i][0]}px ${hookXY[i][1]-c0[i][1]}px`);drawCables();fx('whoosh')}
+ const c0=hooksAt(xy);const hum=setInterval(()=>fx('crane'),1500*TT);fx('crane');const SL=opt.slow?1:0;
+ if(opt.started){level();hookXY=hooksAt(xy,-30);gs.forEach((g,i)=>g.style.translate=`${hookXY[i][0]-c0[i][0]}px ${hookXY[i][1]-c0[i][1]}px`);drawCables();fx('whoosh');fx('squelch')}
  else{const above=hooksAt(xy,-140);
   await mv(hookXY,above,800);fx('whoosh');
   await mv(hookXY,hooksAt(xy),480);fx('clink');level()}
- fx('engine');await mv(hookXY,hooksAt(xy,-170),opt.started?700:560,c0);
- await cp('lift-up-'+pid);await mv(hookXY,hooksAt(dest,-170),opt.started?1500:900,c0);await cp('lift-over-'+pid);
- await mv(hookXY,hooksAt(dest),opt.started?900:560,c0);fx('thud');
+ fx('engine');await mv(hookXY,hooksAt(xy,-170),opt.started?(SL?2000:700):560,c0);
+ await cp('lift-up-'+pid);await mv(hookXY,hooksAt(dest,-170),opt.started?(SL?4600:1500):900,c0);await cp('lift-over-'+pid);
+ await mv(hookXY,hooksAt(dest),opt.started?(SL?2600:900):560,c0);clearInterval(hum);fx('thud');
  gs.forEach((g,i)=>{g.style.translate='';g.setAttribute('transform',`translate(${dest[i][0]-xy[i][0]} ${dest[i][1]-xy[i][1]})`)});
  await mv(hookXY,hooksAt(dest,-110),420);
  return gs}

@@ -3,16 +3,16 @@
 const resetT=t=>{t.getAnimations().forEach(a=>a.cancel());t.style.filter='';t.style.scale='1';t.style.opacity='1'};
 const cam=async(x,y,s,ms=600)=>{W.style.transformOrigin=`${x}px ${y}px`;await anim(W,[{scale:'1'},{scale:String(s)}],{d:ms})};
 const camOff=async(ms=450)=>{await anim(W,[{scale:getComputedStyle(W).scale||'1'},{scale:'1'}],{d:ms});W.getAnimations().forEach(a=>a.cancel());W.style.scale=''};
-const AX=80,TXP=260;/* Aara and Tukku standing spots */
+const AX=90,TXP=325;/* Aara and Tukku standing spots */
 /* ---------- town ---------- */
 function bgTown(){clear(BG);mk(bgImg('town'),BG)}
-const WASHX=1240,SHEDX=368,BLDY=565;
+const WASHX=1150,SHEDX=368,BLDY=565;
 function townProps(){clear(MID);clear(FG);
  const shed=mk(`<g transform="translate(${SHEDX} ${BLDY})"><image href="art/tukku/shed.webp" x="-150" y="-248" width="300" height="248"/></g>`,MID);shed.id='shed';
  const wash=mk(`<g transform="translate(${WASHX} ${BLDY})"><image id="washimg" href="art/tukku/wash.webp" x="-160" y="-270" width="320" height="269"/></g>`,MID);wash.id='wash';return[shed,wash]}
 /* ---------- gears on the road for 6 + 4 ---------- */
 const SUMY=730,SD=92;
-const sumPos=i=>i<6?[520+i*98,SUMY]:[520+5*98+110+(i-5)*98,SUMY];
+const sumPos=i=>i<6?[520+i*98,SUMY]:[520+5*98+208+(i-6)*98,SUMY];const PLUSX=520+5*98+104;
 /* ---------- belly window ---------- */
 function panel(w=820,h=520,x=720,y=120){const bolts=Array.from({length:14},(_,k)=>{const a=k/14*6.283;return `<circle cx="${w/2+Math.cos(a)*(w/2-9)}" cy="${h/2+Math.sin(a)*(h/2-9)}" r="6" fill="#ffd600" stroke="#f9a825" stroke-width="2"/>`}).join('');
  const g=mk(`<g transform="translate(${x} ${y})"><ellipse cx="${w/2}" cy="${h/2}" rx="${w/2}" ry="${h/2}" fill="#fafafa" stroke="#4fc3f7" stroke-width="12"/><ellipse cx="${w/2}" cy="${h/2}" rx="${w/2-20}" ry="${h/2-20}" fill="#283593" stroke="#ffd600" stroke-width="7"/>${bolts}<g id="pgears"></g></g>`,HUD);g.id='panel';return g}
@@ -29,22 +29,28 @@ async function main(){
  buildBank({rings:false});gearBar(0,0,false);
  const bed=BEDXY.map(([x,y])=>[TX+x,TY+y]);
  /* ---- row 1 and 2: the tow truck works, Aara walks in ---- */
- const lp=liftPair('P0',bed,{started:true}).then(async()=>{bedG.innerHTML='';bedGears(2);gearEls.P0.forEach(g=>g.remove());await hooksHome()});
- await cp('bank-open');await sleep(5600);
- fx('whoosh');const inA=slideX(a,-260,AX,1500);await Promise.all([inA]);setPose('a','wave');
+ const lp=liftPair('P0',bed,{started:true,slow:true}).then(async()=>{bedG.innerHTML='';bedGears(2);gearEls.P0.forEach(g=>g.remove());await hooksHome()});
+ fx('engine');await cp('bank-open');await sleep(450);
+ fx('whoosh');const inA=slideX(a,-260,AX,1400);await Promise.all([inA]);setPose('a','wave');await cp('open-aara');
  const hl=halo();
  await A('Hello, Buddy!',{pose:'wave'});await A("I'm Aara.");
- await Promise.all([lp,A('Look, the tow truck is helping Tukku!')]);
- await A('It is lifting gears out of the mud!');
+ await A('Look, the tow truck is helping Tukku!');
+ const lifting=A('It is lifting gears out of the mud!');
+ await Promise.all([lp,lifting]);
  await cp('bank-aara');
  /* ---- row 3: count to ten ---- */
- const dots=[];const mudC=[].concat(PAIRS.Q1,PAIRS.Q3,PAIRS.Q2,PAIRS.Q4);
- await A('How many blue gears can you see?');await A('Count with me!');
+ const dots=[];const mudC=[].concat(PAIRS.Q3,PAIRS.Q1,PAIRS.Q4,PAIRS.Q2);
+ await A('How many blue gears can you see?');
+ W.style.transformOrigin='640px 760px';const z1=anim(W,[{scale:'1'},{scale:'1.5'}],{d:700});
+ await A('Count with me!');await z1;
  const nm=['One!','Two!','Three!','Four!','Five!','Six!','Seven!','Eight!'];
- for(let i=0;i<8;i++){const [x,y]=mudC[i];dots.push(numDot(x,y-52,i+1));await A(nm[i],{gap:20,keep:true})}
- const bd=bed;const p9=numDot(bd[0][0],bd[0][1]-56,9),p10=(async()=>{await sleep(900);return numDot(bd[1][0],bd[1][1]-56,10)})();
+ for(let i=0;i<8;i++){const [x,y]=mudC[i];dots.push(numDot(x,i<4?634-38-23:693,i+1,19,FG));await A(nm[i],{gap:20,keep:true});if(i===2||i===6)await cp('count-'+(i+1))}
+ await camOff(450);
+ W.style.transformOrigin='1250px 760px';const z2=anim(W,[{scale:'1'},{scale:'1.7'}],{d:600});
+ const bd=bed;const p9=numDot(bd[0][0],bd[0][1]-38-24,9,19,FG),p10=(async()=>{await sleep(900);return numDot(bd[1][0],bd[1][1]-38-24,10,19,FG)})();
  await A('And two on the truck: nine, ten!');
- dots.push(p9);const d10=await p10;dots.push(d10);
+ dots.push(p9);const d10=await p10;dots.push(d10);await z2;await cp('count-truck');
+ await camOff(450);
  await A('Ten blue gears!');await A('Oh no, what happened?');await A("Buddy, let's ask Tukku!");
  dots.forEach(d=>d.remove());
  await cp('bank-count');
@@ -78,8 +84,8 @@ async function main(){
  await A('Tow truck, wait here!');
  await A("First, Tukku needs his red gears to go fast!");await A("Let's find them in town!");
  /* ---- row 7: to town, the choice ---- */
- await flash(260,40,300,async()=>{bgTown();const [shed,wash]=townProps();gearBar(0,0,true);resetT(t);t.style.display='';place(a,100);place(t,-200);setPose('t','neutral')});
- fx('engine');setTimeout(()=>fx('engine'),1500*TT);const rl=slideX(t,-200,330,3600,835,x=>x);
+ await flash(260,40,300,async()=>{bgTown();const [shed,wash]=townProps();gearBar(0,0,true);resetT(t);t.style.display='';place(a,80);place(t,-200);setPose('t','neutral')});
+ fx('engine');setTimeout(()=>fx('engine'),1500*TT);const rl=slideX(t,-200,350,3600,835,x=>x);
  await rl;
  const gl=mk(`<g transform="translate(${(SHEDX+WASHX)/2+20} 480)"><path d="M0 -26 L7 -8 L26 0 L7 8 L0 26 L-7 8 L-26 0 L-7 -8Z" fill="#ff5252" stroke="#fff" stroke-width="4"/></g>`,FG);
  anim(gl,[{scale:'.4',opacity:0},{scale:'1.3',opacity:1,offset:.4},{scale:'.8',opacity:.9,offset:.7},{scale:'1.2',opacity:1}],{d:1600,it:2});fx('clink');
@@ -94,7 +100,7 @@ async function main(){
    anim(g,[{translate:'0px 0px',opacity:0},{translate:'0px 0px',opacity:1,offset:.01},{translate:'0px 0px',opacity:1}],{d:10});
    fx('pop');tween(650,u=>{T3(g,WASHX+(x-WASHX)*u,500+(y-500)*u-Math.sin(u*3.14)*110,.3+.7*u,u*360);g.style.opacity='1'});await sleep(i<6?200:260)}
  fx('pop');
- const plus=mk(`<text x="${520+5*98+55}" y="${SUMY+26}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="70" fill="#d84315">+</text>`,FG);
+ const plus=mk(`<text x="${PLUSX}" y="${SUMY+34}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="104" fill="#d84315">+</text>`,FG);
  const eq=mk(`<g transform="translate(800 190)"><rect x="-230" y="-70" width="460" height="130" rx="40" fill="#fff8e1" stroke="#ff7043" stroke-width="8"/><text y="32" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="92" fill="#d84315">6 + 4 = ?</text></g>`,HUD);popIn(eq,400);
  await sleep(600);await cp('six-plus-four');
  setPose('t','think');await Tk('six gears, and four more rolled out! My robot brain says... a hundred?',{keep:true,capt:'Six gears, and four more rolled out! My robot brain says... a hundred?'});
@@ -102,7 +108,7 @@ async function main(){
  await sleep(900);await anim(hb,[{opacity:1,scale:'1'},{opacity:0,scale:'1.5'}],{d:350});hb.remove();
  await Tk("No wait, that's wrong. Help!");
  await A('Six plus four, Buddy. How many?');
- await cards([9,7,10],10,3000);
+ eq.style.display='none';await cards([9,7,10],10,3000);
  await A('Ten! Six plus four makes ten.');await cardsOff();
  await cp('sum-done');
  eq.remove();plus.remove();
@@ -147,11 +153,11 @@ async function main(){
  const L2=liftPair('Q2',ringDest(1));await A('Lift two!');await L2;await hooksHome();
  const L3=liftPair('Q3',ringDest(2));await A('Lift three!');await L3;await hooksHome();
  await cp('three-lifts');
- await cam(770,500,1.9,700);
+ anim(CH,[{opacity:1},{opacity:0}],{d:250});await cam(770,500,1.9,700);
  await A('Three lifts, two gears each time.');await A('How many gears is that?');
  await cards([4,6,8],6,3000);
  await A('Six!');await A('Two, four, six.');await cardsOff();
- await camOff();
+ await camOff();CH.getAnimations().forEach(x=>x.cancel());CH.style.opacity='';
  const L4=liftPair('Q4',ringDest(3));await A('One more lift!');await L4;await hooksHome();
  await A('Four groups of two make eight.');
  await A('Eight, plus the two on the truck: ten blue gears!');
@@ -159,44 +165,52 @@ async function main(){
  await cp('all-out');
  /* ---- row 12: car wash ---- */
  await A('Too muddy for Tukku\'s gear box!');
- await flash(260,40,300,async()=>{bgTown();townProps();resetT(t);t.style.display='';place(a,100);place(t,1500)});
- await A('Wash the muddy gears!');
-
- const ROADY=775;const wtruck=mk(`<image href="art/tukku/towtruck-body.webp" x="0" y="0" width="${TW}" height="${TH}"/>`,MID);
+ const ROADY=775,TKX=1440;
+ await flash(260,40,300,async()=>{bgTown();townProps();resetT(t);t.style.display='';place(a,100);place(t,TKX)});
+ const wtruck=mk(`<image href="art/tukku/towtruck-body.webp" x="0" y="0" width="${TW}" height="${TH}"/>`,MID);
  const pile=mk('',MID);
  const pilePos=[[0,0],[1,0],[2,0],[3,0],[.5,1],[1.5,1],[2.5,1],[1,2],[2,2],[1.5,3]];
  pile.innerHTML=pilePos.map(([c,r])=>GI(40+c*52,470*TS-26-r*46,50,'mud')).join('');
  const grp=mk('',MID);grp.appendChild(wtruck);grp.appendChild(pile);grp.id='wt';
- grp.setAttribute('transform',`translate(-640 ${ROADY-TH})`);
- fx('engine');await tween(1700,u=>grp.setAttribute('transform',`translate(${-640+(250+640)*u} ${ROADY-TH})`),x=>1-(1-x)*(1-x));
- await A('Wash the muddy gears!');
+ const STOPX=540;grp.setAttribute('transform',`translate(-640 ${ROADY-TH})`);
+ fx('engine');setTimeout(()=>fx('engine'),1100*TT);
+ await Promise.all([tween(2300,u=>grp.setAttribute('transform',`translate(${-640+(STOPX+640)*u} ${ROADY-TH})`),x=>1-(1-x)*(1-x)),A('Wash the muddy gears!')]);
+ await cp('wash-arrive');
+ /* close view of the car wash: muddy gears hop in, bubbles cover them, brown turns blue */
+ const WCX=WASHX-5,WCY=470;W.style.transformOrigin=`${WCX}px ${WCY}px`;await anim(W,[{scale:'1'},{scale:'2.15'}],{d:700});
  const gl2=[...pile.children];
- for(let i=0;i<gl2.length;i++){const g=gl2[i];const bb=g.getBBox();const sx=250+bb.x+bb.width/2,sy=ROADY-TH+bb.y+bb.height/2;g.style.transformBox='view-box';
-   const fly=g.animate([{transform:'translate(0px,0px) scale(1)',opacity:1},{transform:`translate(${(WASHX-sx)/2}px,-180px) scale(1.1)`,opacity:1,offset:.5},{transform:`translate(${WASHX-sx}px,${500-sy}px) scale(.4)`,opacity:0}],{duration:600*TT,fill:'forwards',delay:i*120*TT,easing:'ease-in'});}
- await sleep(1400);fx('whoosh');
- await sleep(500);
- const wi=$('#washimg');wi.setAttribute('href','art/tukku/wash-clean.webp');fx('ding');
- await sleep(300);
- const clean=[];
- for(let i=0;i<10;i++){const g=mk(GI(0,0,56,'blue'),FG);T3(g,WASHX,500,.4);clean.push(g);
-   const tx=place;tween(800,u=>{const x1=1500,y1=680;T3(g,WASHX+(x1-WASHX)*u,500+(y1-500)*u-Math.sin(u*3.14)*160,.4+.4*(1-Math.abs(u*2-1)),u*240)}).then(()=>g.remove());await sleep(130)}
+ const CL=[0,1,2,3,4,5,6,7,8,9].map(i=>[WASHX-88+(i%5)*40,i<5?470:508]);
+ const cg=CL.map(([x,y])=>{const g=mk(`<g>${GI(0,0,50,'blue')}<g class="mud">${GI(0,0,50,'mud')}</g></g>`,FG);T3(g,x,y,.72);g.style.opacity='0';return g});
+ const bub=(n,big)=>{for(let k=0;k<n;k++){const bx=WASHX-95+Math.random()*170,by=532-Math.random()*80,r=(big?9:6)+Math.random()*(big?13:10);const b=mk(`<circle r="${r}" fill="#ffffffb0" stroke="#4fc3f7" stroke-width="2.5"/><circle cx="${-r*.3}" cy="${-r*.3}" r="${r*.25}" fill="#fff"/>`,FG);b.setAttribute('transform',`translate(${bx} ${by})`);
+   anim(b,[{translate:'0px 0px',scale:'.4',opacity:0},{translate:`${(Math.random()-.5)*24}px -40px`,scale:'1',opacity:1,offset:.35},{translate:`${(Math.random()-.5)*34}px -70px`,scale:'1.2',opacity:0}],{d:1000+Math.random()*700,delay:Math.random()*500,e:'ease-out'}).then(()=>b.remove())}};
+ for(let i=0;i<gl2.length;i++){const g=gl2[i];const bb=g.getBBox();const sx=STOPX+bb.x+bb.width/2,sy=ROADY-TH+bb.y+bb.height/2;g.style.transformBox='view-box';const [tx,ty]=CL[i];
+   g.animate([{transform:'translate(0px,0px) scale(1)',opacity:1},{transform:`translate(${(tx-sx)/2}px,${(ty-sy)/2-130}px) scale(1.1)`,opacity:1,offset:.5},{transform:`translate(${tx-sx}px,${ty-sy}px) scale(.7)`,opacity:0.1}],{duration:650*TT,fill:'forwards',delay:i*140*TT,easing:'ease-in'});
+   setTimeout(()=>{cg[i].style.opacity='1';fx('pop')},(i*140+620)*TT)}
+ await sleep(1500);await cp('wash-gears');bub(18,false);fx('whoosh');await sleep(900);bub(22,true);await sleep(500);await cp('wash-bubbles');
+ for(let i=0;i<10;i++){const m=cg[i].querySelector('.mud');m.animate([{opacity:1},{opacity:0}],{duration:700*TT,fill:'forwards',delay:i*110*TT});setTimeout(()=>{fx('pop');if(i%3==0)sparks(CL[i][0],CL[i][1],5,'#e1f5fe')},(i*110+300)*TT)}
+ bub(20,true);await sleep(1500);
+ const wi=$('#washimg');wi.setAttribute('href','art/tukku/wash-clean.webp');fx('ding');await cp('wash-blue');
+ await sleep(300);await camOff(500);
+ for(let i=0;i<10;i++){const g=cg[i];const [x0,y0]=CL[i];fx('pop');
+   tween(800,u=>{T3(g,x0+(TKX-x0)*u,y0+(700-y0)*u-Math.sin(u*3.14)*160,.72+.2*u,u*240)}).then(()=>g.remove());await sleep(130)}
+ await cp('wash-clean');
  setPose('t','cheer');await Tk('Clean! Full power!',{pose:'cheer'});
- gearBar(10,10,true);fx('clink');sparks(1500,680,10);
+ gearBar(10,10,true);fx('clink');sparks(TKX,700,10);
  grp.remove();
  /* ---- row 13: full power and the gear box ---- */
   const bar=$('#bar');bar.animate([{filter:'none',scale:'1'},{filter:'drop-shadow(0 0 20px #ffd54f) brightness(1.2)',scale:'1.12'},{filter:'none',scale:'1'}],{duration:900*TT});
  await Tk('All twenty gears! Now I can zoom the fastest!',{pose:'cheer'});
- const car2=await toCar(1500,835,.9,false);spin(car2,true);fx('engine');
- await tween(500,u=>placeCar(car2,1500-u*120,835,.9));await cp('full-power');
+ const car2=await toCar(1440,835,.9,false);spin(car2,true);fx('engine');
+ await tween(500,u=>placeCar(car2,1440-u*120,835,.9));await cp('full-power');
  fx('whoosh');
  const ghosts=[1,2,3,4,5,6].map(k=>{const gg=car2.cloneNode(true);gg.removeAttribute('id');gg.style.opacity=String(.6/(k*.8+.4));gg.style.filter='blur(5px)';MID.insertBefore(gg,car2);return gg});
  const streaks=Array.from({length:12},(_,k)=>{const y=380+k*42;const e=mk(`<rect x="0" y="${y}" width="${520+(k%3)*220}" height="${14+(k%2)*8}" rx="9" fill="${k%2?'#fff':'#fff59d'}" opacity=".9"/>`,FG);e.animate([{transform:'translateX(1700px)'},{transform:'translateX(-1900px)'}],{duration:(700+(k%4)*120)*TT,delay:(k*90)*TT,iterations:2,fill:'both',easing:'linear'});return e});
- await tween(1700,u=>{const x=1380-u*1900;placeCar(car2,x,835,.95);ghosts.forEach((gg,k)=>placeCar(gg,x+(k+1)*70*Math.min(1,u*5),835,.95))},x=>x*x);
+ await tween(1700,u=>{const x=1320-u*1900;placeCar(car2,x,835,.95);ghosts.forEach((gg,k)=>placeCar(gg,x+(k+1)*70*Math.min(1,u*5),835,.95))},x=>x*x);
  ghosts.forEach(gg=>gg.remove());streaks.forEach(e=>e.remove());
  car2.remove();
  await flash(150,10,200,async()=>{});
- {const c3=carGroup(MID,1900,835,.9,false);c3.id='car';spin(c3,true);fx('engine');await tween(1100,u=>placeCar(c3,1900-(1900-1500)*u,835,.9),x=>1-(1-x)*(1-x));spin(c3,false);await toRobot(1500,835)}
- place(t,1500);
+ {const c3=carGroup(MID,1900,835,.9,false);c3.id='car';spin(c3,true);fx('engine');await tween(1100,u=>placeCar(c3,1900-(1900-1440)*u,835,.9),x=>1-(1-x)*(1-x));spin(c3,false);await toRobot(1440,835)}
+ place(t,1440);
  await Tk('Look inside! My gears fit and turn!',{pose:'explain'});
  const pn2=panel(940,470,330,150);popIn(pn2,400);fx('pop');
  const pg2=pn2.querySelector('#pgears');const D3=90,dst3=D3*.875;
@@ -205,11 +219,13 @@ async function main(){
  const setRow=(r,th)=>r.forEach(o=>T3(o.g,o.x,o.y,1,o.i%2===0?18+th:-th));
  setRow(rowR,0);setRow(rowB,0);
  const tr=tween(3600,u=>{setRow(rowR,200*u);setRow(rowB,-200*u)},x=>x);
- await Tk('Gear box closed! All twenty gears are home!',{pose:'cheer'});
- await tr;fx('clank');await cp('gearbox');
+ const gbLine=Tk('Gear box closed! All twenty gears are home!',{pose:'cheer'});
+ await sleep(1300);await cp('hatch-open');
+ pn2.style.transformBox='fill-box';pn2.style.transformOrigin='center';fx('clank');await anim(pn2,[{scale:'1',opacity:1},{scale:'.04',opacity:1,offset:.85},{scale:'.02',opacity:0}],{d:600,e:'ease-in'});await cp('hatch-closed');
+ await gbLine;await tr;
  pn2.remove();
  /* ---- row 14: socks ---- */
- await flash(200,20,260,async()=>{buildBank({});bedGears(0);gearEls.P0&&0;place(a,160);place(t,1450);setPose('t','cheer');gearBar(10,10,false);$('#bar').style.display='none';clear(MID);clear(FG);bgBank(false);});
+ await flash(200,20,260,async()=>{buildBank({});bedGears(0);gearEls.P0&&0;place(a,160);place(t,1440);setPose('t','cheer');gearBar(10,10,false);$('#bar').style.display='none';clear(MID);clear(FG);bgBank(false);});
  setPose('t','happy');
  await Tk('You saved my gears! You are the best co-pilot!',{pose:'cheer'});
  const SR=[[500,520],[680,520],[860,520],[1040,520],[1220,520]];
@@ -221,11 +237,13 @@ async function main(){
  await cp('socks');
  /* ---- row 15: high five, goodbye ---- */
  clear(MID);clear(FG);
- await A('Robot high five!',{pose:'wave'});
- const hf=mk(`<g transform="translate(840 400)"><g class="hl"><path d="M-200 40 Q-210 -20 -170 -40 L-160 -110 Q-150 -130 -135 -110 L-130 -50 L-120 -140 Q-108 -160 -96 -138 L-90 -50 L-78 -126 Q-66 -142 -56 -120 L-54 -40 L-40 -90 Q-30 -104 -20 -88 L-24 20 Q-30 90 -90 100 Q-190 100 -200 40Z" fill="#ffcc80" stroke="#e65100" stroke-width="7"/></g><g class="hr" transform="scale(-1 1)"><path d="M-200 40 Q-210 -20 -170 -40 L-160 -110 Q-150 -130 -135 -110 L-130 -50 L-120 -140 Q-108 -160 -96 -138 L-90 -50 L-78 -126 Q-66 -142 -56 -120 L-54 -40 L-40 -90 Q-30 -104 -20 -88 L-24 20 Q-30 90 -90 100 Q-190 100 -200 40Z" fill="#b3e5fc" stroke="#0277bd" stroke-width="7"/></g></g>`,FG);
- const hl2=hf.querySelector('.hl'),hr2=hf.querySelector('.hr');
- hl2.animate([{transform:'translateX(-420px)'},{transform:'translateX(0)'}],{duration:500*TT,fill:'both',easing:'ease-out'});hr2.animate([{transform:'translateX(420px) scale(-1,1)'},{transform:'translateX(0) scale(-1,1)'}],{duration:500*TT,fill:'both',easing:'ease-out'});
- await sleep(520);fx('clink');sparks(840,380,12);await sleep(700);hf.remove();
+ const FL=(el,x,y,flip)=>el.setAttribute('transform',`translate(${x} ${y})${flip?' scale(-1 1)':''}`);
+ setPose('a','wave');setPose('t','wave');
+ const hfLine=A('Robot high five!',{pose:'wave',mute:true,rest:'wave'});await sleep(350);
+ fx('whoosh');await Promise.all([tween(650,u=>FL(a,160+(712-160)*u,835,true)),tween(650,u=>FL(t,1440+(888-1440)*u,835-45*u,true))]);
+ fx('clink');sparks(800,520,12);await cp('highfive');await hfLine;await sleep(350);
+ await Promise.all([tween(600,u=>FL(a,712+(160-712)*u,835,true)),tween(600,u=>FL(t,888+(1440-888)*u,790+45*u,true))]);
+ FL(a,160,835,false);FL(t,1440,835,false);
  setPose('a','wave');setPose('t','wave');
  await A('Bye-bye, Buddy!',{pose:'wave'});await A('See you next time!',{pose:'wave'});
  /* ---- row 16: parents ---- */
