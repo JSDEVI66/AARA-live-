@@ -25,22 +25,25 @@ const arrow=(x,y,cw)=>`<g transform="translate(${x} ${y}) ${cw?'':'scale(-1 1)'}
 const sock=(c)=>`<path d="M-14 -34 H14 V6 Q14 14 24 18 Q36 24 30 36 Q22 44 6 38 L-14 28Z" fill="#fff" stroke="${c}" stroke-width="5"/><path d="M-14 -22 H14 M-14 -8 H14" stroke="${c}" stroke-width="6"/>`;
 /* ======================  SCRIPT  ====================== */
 async function main(){
- await Promise.all(['tukku/bg-river.webp','tukku/towtruck-body.webp','tukku/gear-blue-hd.webp','tukku/gear-red-hd.webp','friends/tukku-think.webp','friends/tukku-explain.webp','aara/girl-wave.webp','aara/girl-neutral.webp','aara/girl-think.webp'].map(f=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src='art/'+f})));
+ await Promise.all(['tukku/bg-river.webp','tukku/towtruck-body.webp','tukku/gear-blue-hd.webp','tukku/gear-red-hd.webp','tukku/gear-bluemud-hd.webp','friends/tukku-worry.webp','friends/tukku-worrytalk.webp','friends/tukku-think.webp','friends/tukku-explain.webp','aara/girl-wave.webp','aara/girl-neutral.webp','aara/girl-think.webp'].map(f=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src='art/'+f})));
+ W.style.transformOrigin='400px 760px';W.style.scale='1.6';
  const [a,t]=mkChars();LG('start',1);
  buildBank({rings:false});gearBar(0,0,false);
  const bed=BEDXY.map(([x,y])=>[TX+x,TY+y]);
  /* ---- row 1 and 2: the tow truck works, Aara walks in ---- */
  const lp=liftPair('P0',bed,{started:true,slow:true}).then(async()=>{bedG.innerHTML='';bedGears(2);gearEls.P0.forEach(g=>g.remove());await hooksHome()});
- place(t,TXP,835);setPose('t','think');
+ place(t,TXP,835);setPose('t','worry');
 
- const tag=mk(`<g transform="translate(${TXP} 430)"><rect x="-96" y="-34" width="192" height="52" rx="26" fill="#fff8e1" stroke="#1565c0" stroke-width="6"/><text y="6" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="40" fill="#0d47a1">TUKKU</text></g>`,HUD);popIn(tag,350);fx('pop');
- fx('engine');await cp('bank-open');await sleep(450);
- fx('whoosh');const inA=slideX(a,-260,AX,1400);await Promise.all([inA]);setPose('a','wave');await cp('open-aara');
+ const tag=mk(`<g transform="translate(${TXP} 395)"><rect x="-96" y="-34" width="192" height="52" rx="26" fill="#fff8e1" stroke="#1565c0" stroke-width="6"/><text y="6" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="40" fill="#0d47a1">TUKKU</text></g>`,HUD);popIn(tag,350);fx('pop');
+ fx('engine');await cp('bank-open');await sleep(300);
+ const zo=anim(W,[{scale:'1.6'},{scale:'1'}],{d:1900,e:'ease-in-out'}).then(()=>{W.getAnimations().forEach(x=>x.cancel());W.style.scale=''});
+ await sleep(150);fx('whoosh');const inA=slideX(a,-260,AX,1400);await Promise.all([inA,zo]);setPose('a','wave');await cp('open-aara');
  const hl=halo();
  await A('Oh no, gears in the mud!',{pose:'think'});await A('What happened, Tukku?');
- await Tk('I lost my gears! Ten red and ten blue!',{pose:'think'});await cp('open-tukku');
+ await Tk('I lost my gears! Ten red and ten blue!',{pose:'worrytalk',alt:'worry',rest:'worry'});await cp('open-tukku');
  await A('Hello, Buddy!',{pose:'wave'});await A("I'm Aara.");
- await A("Let's help Tukku find all twenty!");
+ await A("Let's help Tukku find all twenty!");setPose('t','neutral');
+ await A('Look, the tow truck is helping Tukku!');
  const lifting=A('It is lifting gears out of the mud!');
  await Promise.all([lp,lifting]);
  await cp('bank-aara');
@@ -75,7 +78,7 @@ async function main(){
  /* ---- row 6: back at the bank, title, twenty lost ---- */
  await flash(260,40,300,async()=>{$('#sc').style.filter='';BG.style.filter='';$('#film').style.display='none';clk.remove();buildBank({});bedGears(2);gearEls.P0&&gearEls.P0.forEach(g=>g.remove());PAIRS.P0&&0;a.style.display='';resetT(t);t.style.display='';place(a,AX);setPose('a','neutral');place(t,TXP);setPose('t','think');hookXY=hookRest();drawCables();$('#aaraimg')});
  await cp('bank-after');
- await A('Oh no!',{keep:true});await A("Let's help Tukku.");
+
  const ttl=title();popIn(ttl,500);fx('ding');
  await cp('title');await A("Now let's play Tukku and the Lost Gears!");await A("Be Tukku's co-pilot, Buddy!",{pose:'wave'});
  ttl.animate([{opacity:1},{opacity:0}],{duration:350*TT,fill:'forwards'}).onfinish=()=>ttl.remove();
@@ -168,7 +171,7 @@ async function main(){
  /* ---- row 12: car wash ---- */
  /* load the muddy gears onto the truck, on screen */
  const PILE=[[0,0],[1,0],[2,0],[3,0],[.5,1],[1.5,1],[2.5,1],[1,2],[2,2],[1.5,3]].map(([c,r])=>[40+c*52,470*TS-26-r*46]);
- const mudAt=i=>GI(PILE[i][0],PILE[i][1],50,'mud');
+ const mudAt=i=>GI(PILE[i][0],PILE[i][1],50,'bluemud');
  const muddyL=A("Too muddy for Tukku's gear box!");
  bedG.innerHTML=mudAt(0)+mudAt(1);
  {const wr=W.getBoundingClientRect(),k=wr.width/1600;
@@ -183,7 +186,7 @@ async function main(){
  const wtruck=mk(`<image href="art/tukku/towtruck-body.webp" x="0" y="0" width="${TW}" height="${TH}"/>`,MID);
  const pile=mk('',MID);
  const pilePos=[[0,0],[1,0],[2,0],[3,0],[.5,1],[1.5,1],[2.5,1],[1,2],[2,2],[1.5,3]];
- pile.innerHTML=pilePos.map(([c,r])=>GI(40+c*52,470*TS-26-r*46,50,'mud')).join('');
+ pile.innerHTML=pilePos.map(([c,r])=>GI(40+c*52,470*TS-26-r*46,50,'bluemud')).join('');
  const grp=mk('',MID);grp.appendChild(wtruck);grp.appendChild(pile);grp.id='wt';
  const STOPX=540;grp.setAttribute('transform',`translate(-640 ${ROADY-TH})`);
  fx('engine');setTimeout(()=>fx('engine'),1100*TT);
@@ -193,7 +196,7 @@ async function main(){
  const WCX=WASHX-5,WCY=470;W.style.transformOrigin=`${WCX}px ${WCY}px`;await anim(W,[{scale:'1'},{scale:'2.15'}],{d:700});
  const gl2=[...pile.children];
  const CL=[0,1,2,3,4,5,6,7,8,9].map(i=>[WASHX-88+(i%5)*40,i<5?470:508]);
- const cg=CL.map(([x,y])=>{const g=mk(`<g>${GI(0,0,50,'blue')}<g class="mud">${GI(0,0,50,'mud')}</g></g>`,FG);T3(g,x,y,.72);g.style.opacity='0';return g});
+ const cg=CL.map(([x,y])=>{const g=mk(`<g>${GI(0,0,50,'blue')}<g class="mud">${GI(0,0,50,'bluemud')}</g></g>`,FG);T3(g,x,y,.72);g.style.opacity='0';return g});
  const bub=(n,big)=>{for(let k=0;k<n;k++){const bx=WASHX-95+Math.random()*170,by=532-Math.random()*80,r=(big?9:6)+Math.random()*(big?13:10);const b=mk(`<circle r="${r}" fill="#ffffffb0" stroke="#4fc3f7" stroke-width="2.5"/><circle cx="${-r*.3}" cy="${-r*.3}" r="${r*.25}" fill="#fff"/>`,FG);b.setAttribute('transform',`translate(${bx} ${by})`);
    anim(b,[{translate:'0px 0px',scale:'.4',opacity:0},{translate:`${(Math.random()-.5)*24}px -40px`,scale:'1',opacity:1,offset:.35},{translate:`${(Math.random()-.5)*34}px -70px`,scale:'1.2',opacity:0}],{d:1000+Math.random()*700,delay:Math.random()*500,e:'ease-out'}).then(()=>b.remove())}};
  for(let i=0;i<gl2.length;i++){const g=gl2[i];const bb=g.getBBox();const sx=STOPX+bb.x+bb.width/2,sy=ROADY-TH+bb.y+bb.height/2;g.style.transformBox='view-box';const [tx,ty]=CL[i];

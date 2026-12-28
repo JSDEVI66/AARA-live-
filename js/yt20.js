@@ -33,7 +33,7 @@ async function say(who,text,o={}){
  if(!ms&&who==='a'&&!o.file){parts=splitA(text);const ds=[];for(const p of parts)ds.push(await dur(DIR.a+fnv(p)+'.mp3'));if(ds.every(x=>x>0)){files=parts.map(p=>[DIR.a+fnv(p)+'.mp3']);ms=-1;var dss=ds}}
  else if(!ms){if(!PREV)LG('MISSING',{who,text})}
  const shown=o.capt||text;const chunks=capChunks(shown);const capT=[];if(!o.nocap){cap(chunks[0]);const D=ms===-1?dss.reduce((x,y)=>x+y,0):(ms||600);const tot=chunks.reduce((x,y)=>x+y.length,0);let cum=chunks[0].length;for(let k=1;k<chunks.length;k++){const c=chunks[k],at=cum/tot*D;capT.push(setTimeout(()=>cap(c),at*TT));cum+=c.length}}
- const base=o.pose||'talk';let on=true;const tid=setInterval(()=>{if(o.mute)return;setPose(who,on?base:'neutral');on=!on},230*Math.max(TT,.05));
+ const base=o.pose||'talk';let on=true;const tid=setInterval(()=>{if(o.mute)return;setPose(who,on?base:(o.alt||'neutral'));on=!on},230*Math.max(TT,.05));
  if(ms===-1){for(let i=0;i<files.length;i++){LG('voice',{f:files[i][0],ms:dss[i]});await sleep(dss[i]+(i===files.length-1?(o.gap??120):40))}}
  else{LG('voice',{f:files[0][0],ms});await sleep((ms||600)+(o.gap??120))}
  clearInterval(tid);capT.forEach(clearTimeout);setPose(who,o.rest||'neutral');if(o.keep!==true&&!o.nocap)cap('');
@@ -123,13 +123,13 @@ function buildBank(opts={}){bgBank();clear(MID);clear(FG);
  TX=opts.tx??1145;setTruck(TX);hookXY=hookRest();drawCables()}
 function setTruck(x){TX=x;T3(truckG,TX,TY,1);truckG.querySelector('image').setAttribute('x',0);const dx=TX;truckG.setAttribute('transform',`translate(${TX} ${TY})`);bedG.setAttribute('transform',`translate(${TX} ${TY})`)}
 const BEDXY=[[200*TS,470*TS-GD/2+2],[425*TS,470*TS-GD/2+2]];
-function bedGears(n=2){bedG.innerHTML=BEDXY.slice(0,n).map(([x,y])=>GI(x,y,GD,'blue')).join('')}
+function bedGears(n=2){bedG.innerHTML=BEDXY.slice(0,n).map(([x,y])=>GI(x,y,GD,'bluemud')).join('')}
 /* lift one pair: dest = [[x,y],[x,y]] gear CENTRES where the pair ends up. Hooks hang 34 px above the gear centres. */
 const HOFF=40;
 async function liftPair(pid,dest,opt={}){const gs=gearEls[pid];const xy=PAIRS[pid].map(a=>a.slice());
  const mv=(from,to,ms,carry)=>{const f=from.map(a=>a.slice());return tween(ms,u=>{hookXY=f.map((a,i)=>[a[0]+(to[i][0]-a[0])*u,a[1]+(to[i][1]-a[1])*u]);if(carry)gs.forEach((g,i)=>g.style.translate=`${hookXY[i][0]-carry[i][0]}px ${hookXY[i][1]-carry[i][1]}px`);drawCables()})};
  const hooksAt=(c,dy=0)=>c.map(([x,y])=>[x,y-HOFF+dy]);
- const level=()=>gs.forEach(g=>{const p=g.querySelector('.lip');if(p)p.remove();const r=g.querySelector('.rot');if(r)r.setAttribute('transform','')});
+ const level=()=>gs.forEach(g=>{const im=g.querySelector('image');if(im)im.setAttribute('href','art/tukku/gear-bluemud-hd.webp');const p=g.querySelector('.lip');if(p)p.remove();const r=g.querySelector('.rot');if(r)r.setAttribute('transform','')});
  gs.forEach(g=>MID.appendChild(g));[BM1,BM2,SPB,CB1,CB2,H1,H2].forEach(e=>MID.appendChild(e));
  const c0=hooksAt(xy);const hum=setInterval(()=>fx('crane'),1500*TT);fx('crane');const SL=opt.slow?1:0;
  if(opt.started){level();hookXY=hooksAt(xy,-30);gs.forEach((g,i)=>g.style.translate=`${hookXY[i][0]-c0[i][0]}px ${hookXY[i][1]-c0[i][1]}px`);drawCables();fx('whoosh');fx('squelch')}
