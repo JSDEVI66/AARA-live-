@@ -36,9 +36,9 @@ async function main(){
  a.style.display='none';t.style.display='none';
  /* ---- 0:00 big red race car zooms through town, the gear box pops open, gears fly out behind it ---- */
  const OS=1.45,OY=845;
- const car=carGroup(MID,-300,OY,OS,true);car.id='car';spin(car,true);fx('engine');
+ const car=carGroup(MID,250,OY,OS,true);car.id='car';spin(car,true);fx('engine');
  const v1=sleep(500).then(()=>Tk('Zoom, zoom!',{mute:true,gap:0}));let v2=Promise.resolve();
- await tween(1500,u=>placeCar(car,-300+u*720,OY,OS),x=>x);await cp('open-zoom');await tween(400,u=>placeCar(car,420+u*180,OY,OS),x=>x);
+ await tween(1500,u=>placeCar(car,250+u*170,OY,OS),x=>x);await cp('open-zoom');await tween(400,u=>placeCar(car,420+u*180,OY,OS),x=>x);
  spin(car,false);spin(car,true);
  v2=Tk('Oops, my gears!',{mute:true,gap:0});await tween(380,u=>placeCar(car,600+u*40,OY-Math.sin(u*3.14)*55,OS),x=>x);fx('bonk');
  car.querySelector('#carB').style.display='';fx('clank');
@@ -216,10 +216,10 @@ async function main(){
  await tween(1700,u=>grp.setAttribute('transform',`translate(${STOPX-(STOPX+700)*u} ${ROADY-TH})`),x=>x*x);grp.remove();
  /* ---- row 13: two rows of ten make twenty ---- */
  $('#bar').style.display='none';
- const rowR=[],rowB=[];for(let i=0;i<10;i++){const x=340+i*92;rowR.push([x,650]);rowB.push([x,752])}
+ const rowR=[],rowB=[];for(let i=0;i<10;i++){const x=300+i*80;rowR.push([x,650]);rowB.push([x,752])}
  const rg=[];
- for(let i=0;i<10;i++){const g=mk(GI(0,0,86,'red'),FG);T3(g,rowR[i][0],rowR[i][1],1,0);rg.push(g);popIn(g,200);fx('pop');await sleep(70)}
- for(let i=0;i<10;i++){const g=mk(GI(0,0,86,'blue'),FG);T3(g,rowB[i][0],rowB[i][1],1,0);rg.push(g);popIn(g,200);fx('pop');await sleep(70)}
+ for(let i=0;i<10;i++){const g=mk(GI(0,0,76,'red'),FG);T3(g,rowR[i][0],rowR[i][1],1,0);rg.push(g);popIn(g,200);fx('pop');await sleep(70)}
+ for(let i=0;i<10;i++){const g=mk(GI(0,0,76,'blue'),FG);T3(g,rowB[i][0],rowB[i][1],1,0);rg.push(g);popIn(g,200);fx('pop');await sleep(70)}
  await A('Ten red, ten blue.');await cp('two-rows');
  await A('How many gears is that?');
  await cards([10,20,30],20,3000);
@@ -289,7 +289,7 @@ async function songSlot(a,t){
  const AXs=600,TXs=1000,GY=845,K=1.2;
  setPose('a','neutral');setPose('t','neutral');
  const TP=[['wave','neutral'],['explain','neutral'],['wave','explain'],['explain','explain']],AP=[['wave','neutral'],['neutral','wave'],['wave','neutral'],['wave','wave']];
- const pose=(el,x,hop,sx,sy)=>el.setAttribute('transform',`translate(${x} ${GY-hop}) scale(${sx*K} ${sy*K})`);
+ const pose=(el,x,hop,rot,sy)=>el.setAttribute('transform',`translate(${x} ${GY-hop}) rotate(${rot}) scale(${K} ${sy*K})`);
  LG('music',{f:S.f,wait:false});
  let li=-1,bi=-99,bub=null,ics=[];const ev={};
  const mkIcon=(dx,html)=>{const g=mk(`<g transform="translate(${800+dx} 250)">${html}</g>`,HUD);g.style.opacity='0';return g};
@@ -306,8 +306,8 @@ async function songSlot(a,t){
   const on=beat>=0?1:0;
   const hopT=on*Math.abs(Math.sin(Math.PI*fr))*22,hopA=on*Math.abs(Math.sin(Math.PI*((fr+.5)%1)))*14;
   const syT=1+on*.035*Math.cos(2*Math.PI*fr),syA=1+on*.025*Math.cos(2*Math.PI*fr);
-  const turn=off=>{const m=beat+2+off,n=Math.floor(m/8),r=m%8;if(n<1)return 1;return Math.cos(Math.PI*((n-1)+Math.min(1,r)))};
-  pose(a,AXs,hopA,turn(0)*1,syA);pose(t,TXs,hopT,turn(2),syT)});
+  const lean=(off,amp)=>on*amp*Math.sin(Math.PI*(beat+off)/2);
+  pose(a,AXs,hopA,lean(0,6),syA);pose(t,TXs,hopT,lean(1,-7),syT)});
  cap('');[bub,...ics].forEach(e=>e&&e.parentNode&&e.remove());
  a.removeAttribute('transform');t.removeAttribute('transform');
  setPose('t','neutral');setPose('a','neutral');LG('musicstop',{});
