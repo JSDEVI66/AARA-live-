@@ -11,7 +11,7 @@
   const dx=to[0]-(r.left+r.width/2),dy=to[1]-(r.top+r.height/2);if(typeof sfx==='function')try{sfx('whoosh')}catch(e){}
   fx.animate([{transform:'translate(0,0) scale(1) rotate(-90deg)',opacity:1},{transform:`translate(${dx*.5}px,${dy*.5-70}px) scale(.7) rotate(-45deg)`,opacity:1,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.3) rotate(8deg)`,opacity:1}],{duration:1100,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>{fx.remove();res()}})}
  /* 1. the two feathers on the pond are picked up and fly to Pip, one after the other */
- A.pondfly=async function(){if(!isPip()||typeof getF!=='function'){return}
+ A.pondfly=async function(){if(!isPip()||typeof getF!=='function'){return}document.body.classList.add('pf87');
   const pf=Q('#pf');const vis=pf?[...pf.children].filter(c=>c.style.display!=='none'&&c.style.visibility!=='hidden'):[];
   const items=vis.slice(0,2).map(c=>{const r=c.getBoundingClientRect();return {c,r,fx:r.width?mkclone(r):null}});items.forEach(it=>{it.c.style.visibility='hidden'});
   await slp(500);
@@ -33,5 +33,5 @@
   if(typeof sfx==='function')try{sfx('chime')}catch(e){}
   return true};
  /* 3. numbers fade away after "Yes! Ten feathers!" */
- A.numsoff=async function(){document.body.classList.add('pfgone23');const L=Q('#tnum87');if(!L)return;L.animate([{opacity:1},{opacity:0}],{duration:600,fill:'forwards'}).onfinish=()=>L.remove();if(typeof burst==='function'){try{burst()}catch(e){}}await slp(500)};
+ A.numsoff=async function(){document.body.classList.remove('pf87');document.body.classList.add('pfgone23');const L=Q('#tnum87');if(!L)return;L.animate([{opacity:1},{opacity:0}],{duration:600,fill:'forwards'}).onfinish=()=>L.remove();if(typeof burst==='function'){try{burst()}catch(e){}}await slp(500)};
 })();

@@ -657,3 +657,4 @@ body.pipside27 #stage.listen:has(#board.onmix) #choices,body.pipside27:has(#boar
 /* v86: app preview in the watch video: caption stays sharp, phone about 1.4x bigger and clear of Aara, Pip and the badge */
 body.blur24 #cap{filter:none!important}
 body.blur24 #phone24{width:50%;right:28%;top:1.5%}
+body.pf87 #board.onpond{visibility:hidden!important}
