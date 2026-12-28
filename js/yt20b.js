@@ -211,14 +211,14 @@ async function main(){
  await flash(150,10,200,async()=>{});
  {const c3=carGroup(MID,1900,835,.9,false);c3.id='car';spin(c3,true);fx('engine');await tween(1100,u=>placeCar(c3,1900-(1900-1440)*u,835,.9),x=>1-(1-x)*(1-x));spin(c3,false);await toRobot(1440,835)}
  place(t,1440);
- await Tk('Look inside! My gears fit and turn!',{pose:'explain'});
+ const lookLine=Tk('Look inside! My gears fit and turn!',{pose:'explain'});
  const pn2=panel(940,470,330,150);popIn(pn2,400);fx('pop');
  const pg2=pn2.querySelector('#pgears');const D3=90,dst3=D3*.875;
  const chain=(y,col,n=10)=>Array.from({length:n},(_,i)=>{const g=mk(`<g>${GI(0,0,D3,col)}</g>`,pg2);const x=470-(n-1)/2*dst3+i*dst3;return {g,x,y,i}});
  const rowR=chain(150,'red'),rowB=chain(320,'blue');
  const setRow=(r,th)=>r.forEach(o=>T3(o.g,o.x,o.y,1,o.i%2===0?18+th:-th));
  setRow(rowR,0);setRow(rowB,0);
- const tr=tween(3600,u=>{setRow(rowR,200*u);setRow(rowB,-200*u)},x=>x);
+ const tr=tween(7600,u=>{setRow(rowR,420*u);setRow(rowB,-420*u)},x=>x);await cp('look-inside');await lookLine;
  const gbLine=Tk('Gear box closed! All twenty gears are home!',{pose:'cheer'});
  await sleep(1300);await cp('hatch-open');
  pn2.style.transformBox='fill-box';pn2.style.transformOrigin='center';fx('clank');await anim(pn2,[{scale:'1',opacity:1},{scale:'.04',opacity:1,offset:.85},{scale:'.02',opacity:0}],{d:600,e:'ease-in'});await cp('hatch-closed');
