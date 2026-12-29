@@ -38,7 +38,7 @@ async function load(tok,remember){$('out').textContent='Loading…';
    T('Setup to first game',[['Finished setup (new version)',d.setup||0],['Then started a first game',d.firstGame||0],['Started within 2 minutes',d.fgFast||0],['Average minutes from setup to first game',d.firstGame?(d.fgSec/d.firstGame/60).toFixed(1):'-'],['Tapped the email signup',d.mailTaps||0]])+
    T('Where they came from',sorted(d.src))+T('Country',sorted(d.country))+T('Region',sorted(d.region).slice(0,30))+T('Age range',sorted(d.age))+
    T('Games',[['Game','Started','Finished','Ended early (End pressed)','Closed or refreshed','Show error','High-fives','Avg sec to first answer','Ended with no answer','Avg min, finished','Avg min, quit early','Devices that replayed'],...Object.entries(d.ep).sort().map(([k,v])=>[k,v.start,v.finish,v.stop,v.left||0,v.err||0,v.hf,(v.faN?(v.faSec/v.faN).toFixed(0):'-'),v.noFa||0,avg(v.finSec,v.finN),avg(v.stopSec+0,v.stopN),v.repeatDevices])])+
-   '<p class="small">Quit early = End, closed or refreshed or error. Minutes count only time actually watching (pauses and hidden tab excluded). Data with scene info starts from the Dec 14 update; older stops have no scene.</p>'+
+   '<p class="small">Quit early = End, closed or refreshed (also screen locked or app switched; undone if the child comes back) or error. Minutes count only time actually watching (pauses and hidden tab excluded). Data with scene info starts from the Dec 14 update; older stops have no scene.</p>'+
    await where(d.stopAt||{})+
    printT(d.print||{})+
    T('Teachers interested ('+d.teachers.length+')',d.teachers.map(t=>[t.d,t.n,t.e,t.p,t.g,t.m]))
