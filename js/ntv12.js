@@ -1,8 +1,8 @@
-NTMETA['5g']={w:401,h:642};
+NTMETA['5g']={w:401,h:642};NTMETA['4g']={w:410,h:678};
 /* Number Town v12: walking-hands picture for the crossing */
 (()=>{
 const board=()=>document.getElementById('board');
-['van-in-a','van-in-w','van-in-b','walk5','hold5','bg-bdn','bg-bsing','bg-btwo5','van-in-s','1L','1R','3L','3R','4w','4L','5R','5w','1d','3d','4d','5d','2cheer','twob','4','5','bg-bdt','bg-bpops','bg-btwo','bg-swing','bg-run'].forEach(n=>{const i=new Image();i.src='art/nt/'+n+'.webp'});
+['van-in-a','van-in-w','van-in-b','walk5','hold5','bg-bdn','bg-bsing','bg-btwo5','van-in-s','1L','1R','3L','3R','4w','4L','5R','4g','5g','5w','1d','3d','4d','5d','2cheer','twob','4','5','bg-bdt','bg-bpops','bg-btwo','bg-swing','bg-run'].forEach(n=>{const i=new Image();i.src='art/nt/'+n+'.webp'});
 async function A_xwalk5(){const b=board();if(b)b.style.opacity='0';
  const g=inScene('tree','walkg','<g id="walkw"><g id="walkh"><image href="art/nt/walk5.webp" x="-380" y="-329" width="760" height="329"/></g></g>');if(!g)return;
  const w=g.querySelector('#walkw'),h=g.querySelector('#walkh');
@@ -142,12 +142,13 @@ async function A_vanleave(){const k=document.getElementById('kneelg');if(k)k.rem
 
 async function A_titlebanner(){const st=document.getElementById('stage');if(!st)return;const d=document.createElement('div');d.id='nttitle';d.textContent='Number Town: Park Day';d.style.cssText='position:absolute;left:50%;top:3.2%;transform:translateX(-50%);z-index:7;font:800 5.4vh/1 Quicksand,sans-serif;color:#fff;-webkit-text-stroke:1vh #d63a3a;paint-order:stroke fill;opacity:0;transition:opacity .5s;pointer-events:none;white-space:nowrap;text-shadow:0 .5vh 1vh #0006';st.appendChild(d);setTimeout(()=>d.style.opacity='1',2600);setTimeout(()=>d.style.opacity='0',8600);setTimeout(()=>d.remove(),9300)}
 async function A_townpush(){const g=document.getElementById('bgg');if(!g)return;g.style.transformOrigin='50% 60%';g.animate([{transform:'scale(1)'},{transform:'scale(1.3)'}],{duration:4200,easing:'ease-in-out',fill:'forwards'})}
-async function A_boardmh(){const b=document.getElementById('board');if(b)b.style.translate='5vw 17vh'}
+async function A_boardmh(){const b=document.getElementById('board');if(b)b.style.translate='5vw 26vh'}
 async function A_hid13(){document.body.classList.add('nthid13')}
 async function A_vis13(){document.body.classList.remove('nthid13')}
+async function A_hat4(){if(!NTMETA['4g'])return;const pv=NTX[4];NTX[4]='g';ntRepaint();sfx('pop');setTimeout(()=>{NTX[4]=pv;ntRepaint()},1800)}
 async function A_glasses5(){if(!NTMETA['5g'])return;const pv=NTX[5];NTX[5]='g';ntRepaint();sfx('pop');setTimeout(()=>{NTX[5]=pv;ntRepaint()},1400)}
 async function A_looksafe(){NTLOOK='';ntSetX('');setPose('cheer');sfx('ding');const b=board();if(b)[...b.querySelectorAll('.ntc')].forEach((c,k)=>{const t=getComputedStyle(c).translate;const base=(t&&t!=='none')?t.split(' '):['0px','0px'];const y=base[1]||'0px';c.animate([{translate:base[0]+' '+y},{translate:base[0]+' calc('+y+' - 3.5vh)'},{translate:base[0]+' '+y},{translate:base[0]+' calc('+y+' - 4.5vh)'},{translate:base[0]+' '+y}],{duration:1300,delay:(k%3)*70,easing:'ease-out'})});await new Promise(r=>setTimeout(r,250))}
-Object.assign(STAGE_ACTS,{boardmh:A_boardmh,u4place:A_u4place,hid13:A_hid13,vis13:A_vis13,glasses5:A_glasses5,townpush:A_townpush,titlebanner:A_titlebanner,looksafe:A_looksafe,cutnext:A_cutnext,vanopen:A_vanopen,vanleave:A_vanleave,leaveall:A_leaveall,leaveoff:A_leaveoff,wavebye:A_wavebye,wavebyeoff:A_wavebyeoff,halosp:A_halosp,wave3:A_wave3,wave3off:A_wave3off,dadoff:A_dadoff,dad0:A_dad0,dadgo:A_dadgo,vtags:A_vtags,kneepush:A_kneepush,dancepose:A_dance2,scnsing:A_sing2,vanin:A_vanin2,twosit:A_twosit2,demo:A_demo,demooff:A_demooff,wait:A_wait,democap:A_democap,hiw:A_hiw,xwalk5:A_xwalk5,dmoves:A_dmoves,dmoff:A_dmoff,icon:A_icon,iconoff:A_iconoff});
+Object.assign(STAGE_ACTS,{boardmh:A_boardmh,u4place:A_u4place,hid13:A_hid13,vis13:A_vis13,glasses5:A_glasses5,hat4:A_hat4,townpush:A_townpush,titlebanner:A_titlebanner,looksafe:A_looksafe,cutnext:A_cutnext,vanopen:A_vanopen,vanleave:A_vanleave,leaveall:A_leaveall,leaveoff:A_leaveoff,wavebye:A_wavebye,wavebyeoff:A_wavebyeoff,halosp:A_halosp,wave3:A_wave3,wave3off:A_wave3off,dadoff:A_dadoff,dad0:A_dad0,dadgo:A_dadgo,vtags:A_vtags,kneepush:A_kneepush,dancepose:A_dance2,scnsing:A_sing2,vanin:A_vanin2,twosit:A_twosit2,demo:A_demo,demooff:A_demooff,wait:A_wait,democap:A_democap,hiw:A_hiw,xwalk5:A_xwalk5,dmoves:A_dmoves,dmoff:A_dmoff,icon:A_icon,iconoff:A_iconoff});
 })();
 
 /* v12b: ice-pop close-up, quicker pauses, stop pose */

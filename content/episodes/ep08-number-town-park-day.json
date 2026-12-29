@@ -464,6 +464,10 @@
      "u4place"
     ],
     [
+     "act",
+     "hat4"
+    ],
+    [
      "a",
      "Next door live the uncles. This is Uncle Four, with his brown hat and mustache."
     ],
@@ -511,6 +515,13 @@
      "act",
      "cpos",
      "br"
+    ],
+    [
+     "wo",
+     [
+      "act",
+      "hat4"
+     ]
     ],
     [
      "choose",
@@ -995,6 +1006,13 @@
      ""
     ],
     [
+     "wo",
+     [
+      "act",
+      "hat4"
+     ]
+    ],
+    [
      "choose",
      {
       "key": "gate",
@@ -1068,6 +1086,10 @@
      "scnoff"
     ],
     [
+     "act",
+     "runbg"
+    ],
+    [
      "a",
      "Two wants to play too!"
     ]
@@ -1082,10 +1104,6 @@
     2
    ],
    "steps": [
-    [
-     "act",
-     "runbg"
-    ],
     [
      "act",
      "boardu"
@@ -1122,12 +1140,8 @@
     ],
     [
      "act",
-     "kneepush"
-    ],
-    [
-     "act",
      "wait",
-     2000
+     2200
     ]
    ],
    "showh": 84
@@ -1540,6 +1554,10 @@
    "steps": [
     [
      "act",
+     "runbg"
+    ],
+    [
+     "act",
      "boardl2"
     ],
     [
@@ -1565,6 +1583,10 @@
     [
      "act",
      "vanoff"
+    ],
+    [
+     "act",
+     "bgoff"
     ],
     [
      "act",
