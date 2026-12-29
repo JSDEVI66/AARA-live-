@@ -118,7 +118,7 @@ async function A_u4place(){const bd=document.getElementById('board');if(bd)bd.st
  if(c13!=null){bs.setProperty('--d0',(.86*W-c13)+'px');bs.setProperty('--d1',(.92*W-c13)+'px');bs.setProperty('--d2',(1.08*W-c13)+'px')}
  B.classList.add('ntu4');if(bd)bd.style.visibility=''}
 async function A_dad0(){document.body.classList.add('ntdad0')}
-async function A_dadoff(){document.body.classList.remove('ntdad0','ntdad1','ntdad2')}
+async function A_dadoff(){document.body.classList.remove('ntdad0','ntdad1','ntdad2','ntu4')}
 async function A_halosp(){const a=document.getElementById('aara');if(!a)return;setTimeout(()=>{const old=document.getElementById('hsp');if(old)old.remove();const NS='http://www.w3.org/2000/svg',g=document.createElementNS(NS,'g');g.id='hsp';g.setAttribute('pointer-events','none');
 g.innerHTML='<defs><filter id="hspb" x="-40%" y="-200%" width="180%" height="500%"><feGaussianBlur stdDeviation="3.2"/></filter></defs><ellipse cx="94.7" cy="15.4" rx="36" ry="11.5" fill="none" stroke="#ffc400" stroke-width="9" filter="url(#hspb)" opacity=".95"/><ellipse cx="94.7" cy="15.4" rx="35.5" ry="11" fill="none" stroke="#fff3a8" stroke-width="3.2" opacity=".9"/><image href="art/nt/halo-stars.png" x="22" y="-17" width="145" height="72.5"/>';
 a.appendChild(g);g.animate([{opacity:0},{opacity:1,offset:.12},{opacity:.65,offset:.3},{opacity:1,offset:.5},{opacity:.65,offset:.7},{opacity:1,offset:.85},{opacity:0}],{duration:2800});setTimeout(()=>g.remove(),2900)},850)}
