@@ -33,7 +33,7 @@ async function say(who,text,o={}){
  if(!ms&&who==='a'&&!o.file){parts=splitA(text);const ds=[];for(const p of parts)ds.push(await dur(DIR.a+fnv(p)+'.mp3'));if(ds.every(x=>x>0)){files=parts.map(p=>[DIR.a+fnv(p)+'.mp3']);ms=-1;var dss=ds}}
  else if(!ms){if(!PREV)LG('MISSING',{who,text})}
  const shown=o.capt||text;const chunks=capChunks(shown);const capT=[];if(!o.nocap){cap(chunks[0]);const D=ms===-1?dss.reduce((x,y)=>x+y,0):(ms||600);const tot=chunks.reduce((x,y)=>x+y.length,0);let cum=chunks[0].length;for(let k=1;k<chunks.length;k++){const c=chunks[k],at=cum/tot*D;capT.push(setTimeout(()=>cap(c),at*TT));cum+=c.length}}
- const base=o.pose||'talk';let on=true;const tid=setInterval(()=>{if(o.mute)return;setPose(who,on?base:(o.alt||'neutral'));on=!on},230*Math.max(TT,.05));
+ const base=o.pose||'talk';let on=true;const alt=o.alt||(base==='talk'?'neutral':base);if(base!=='talk'&&!o.mute)setPose(who,base);const tid=setInterval(()=>{if(o.mute)return;setPose(who,on?base:alt);on=!on},230*Math.max(TT,.05));
  if(ms===-1){for(let i=0;i<files.length;i++){LG('voice',{f:files[i][0],ms:dss[i]});await sleep(dss[i]+(i===files.length-1?(o.gap??120):40))}}
  else{LG('voice',{f:files[0][0],ms});await sleep((ms||600)+(o.gap??120))}
  clearInterval(tid);capT.forEach(clearTimeout);setPose(who,o.rest||'neutral');if(o.keep!==true&&!o.nocap)cap('');
@@ -87,14 +87,15 @@ const clickClack=async(el,x,y)=>{
  await anim(el,[{filter:'none',scale:'1 1'},{filter:GLOW,scale:'.8 1.07'}],{d:TRN.click});
  sparks(x,y-20,6,'#fff59d');
  await anim(el,[{filter:GLOW,scale:'.8 1.07',translate:'0px 0px'},{filter:GLOW,scale:'1.08 .9',translate:'0px -30px',offset:.5},{filter:GLOW,scale:'1 1',translate:'0px 0px'}],{d:TRN.clack,e:'ease-in-out'})};
-async function toCar(x,y,s,right=true,speedy=false){const t=tk();fx('transform');t.style.transformOrigin=`${x}px ${y-160}px`;
+const changeWords=()=>{(window.CHANGE_WORDS||[['Click!',0],['Clack!',550],['Spin!',1100],['BOING!',1750]]).forEach(([w,ms])=>setTimeout(()=>cap(w),ms*TT));setTimeout(()=>{const c=$('#cap');if(c&&c.textContent==='BOING!')cap('')},2500*TT)};
+async function toCar(x,y,s,right=true,speedy=false){const t=tk();fx('transform');changeWords();t.style.transformOrigin=`${x}px ${y-160}px`;
  await clickClack(t,x,y);
  await anim(t,[{filter:GLOW,scale:'1 1'},{filter:GLOW,scale:'0 1'}],{d:TRN.spin/2,e:'ease-in'});
  t.style.display='none';t.style.transformOrigin='';t.getAnimations().forEach(a=>a.cancel());
  const g=carGroup(MID,x,y,s,right);g.id='car';spin(g,false);const w=wrapG(g,x,y-CARH*s/2);
  await anim(w,[{filter:GLOW,scale:'0 1'},{filter:'none',scale:'1 1'}],{d:TRN.spin/2,e:'ease-out'});
  sparks(x,y-90,8);await boing(w,TRN.pop);w.getAnimations().forEach(a=>a.cancel());w.style.transformOrigin='';return g}
-async function toRobot(x,y){const g=$('#car');const t=tk();t.getAnimations().forEach(a=>a.cancel());t.style.filter='';fx('transform');
+async function toRobot(x,y){const g=$('#car');const t=tk();t.getAnimations().forEach(a=>a.cancel());t.style.filter='';fx('transform');changeWords();
  if(g){const sg=parseFloat((g.getAttribute('transform').match(/scale\(([\d.]+)/)||[0,.9])[1]);const w=wrapG(g,x,y-CARH*sg/2);
   await clickClack(w,x,y);
   await anim(w,[{filter:GLOW,scale:'1 1'},{filter:GLOW,scale:'0 1'}],{d:TRN.spin/2,e:'ease-in'});w.remove()}
@@ -111,8 +112,8 @@ const TILT=[-9,7,-5,10,-8,6,-11,4,8,-6,9,-4];
 const mudGear=(cx,cy,d)=>{const r=TILT[Math.abs(Math.round(cx*7+cy*3))%TILT.length];return `<g class="mg"><g class="rot" transform="rotate(${r} ${cx} ${cy})">${GI(cx,cy,d,'bluemud')}</g><path class="lip" d="M${cx-d*.7} ${cy+d*.52} Q${cx-d*.66} ${cy+d*.2} ${cx-d*.34} ${cy+d*.2} Q${cx-d*.12} ${cy+d*.1} ${cx+d*.08} ${cy+d*.22} Q${cx+d*.4} ${cy+d*.14} ${cx+d*.68} ${cy+d*.52}Z" fill="#c27846" filter="url(#soft)"/></g>`};
 /* positions inside the mud patch of the river bank picture (mud spans about x 150-1420, y 575-810) */
 const GD=76;
-const PAIRS={Q5:[[880,690],[960,690]],Q1:[[730,634],[810,634]],Q2:[[730,752],[810,752]],Q3:[[560,634],[640,634]],Q4:[[560,752],[640,752]]};
-const RINGS=[[330,515],[520,515],[710,515],[900,515],[1090,515]];
+const PAIRS={Q5:[[880,760],[960,760]],Q1:[[730,700],[810,700]],Q2:[[730,800],[810,800]],Q3:[[560,700],[640,700]],Q4:[[560,800],[640,800]]};
+const RINGS=[[330,598],[520,598],[710,598],[900,598],[1090,598]];
 /* truck geometry */
 const TS=.34,TW=1324*TS,TH=924*TS;let TX=1145,TY=880-TH;
 const ANC=()=>[[TX+70*TS,TY+232*TS],[TX+240*TS,TY+232*TS]];

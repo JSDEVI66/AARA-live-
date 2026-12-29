@@ -65,34 +65,38 @@ async function main(){
  /* ---- Aara arrives: hello, twenty lost, title ---- */
  halo();
  hop(a,1,22);await A('Hello, Buddy!',{pose:'wave',gap:40});await inA;await A("I'm Aara.",{gap:40});
- await A('Oh no!',{gap:40,pose:'think'});await A('Twenty gears are lost!',{gap:40,pose:'explain'});await cp('open-aara');
+ await A('Oh no!',{gap:40,pose:'think'});await A('Tukku has lost twenty gears!',{gap:40,pose:'explain'});await cp('open-aara');
  setPose('t','happy');hop(a,1,24,300);hop(t,1,20,300);await A("Let's help Tukku find all twenty!",{gap:0,pose:'cheer'});await gearsDone;
  const camP=camOff(350);
  t.getAnimations().forEach(x=>x.cancel());t.style.transformOrigin='';t.style.rotate='';
- const ttl=title();popIn(ttl,400);fx('ding');
-
- await A("Now let's play Tukku and the Lost Gears!",{gap:0,pose:'explain'});await camP;await A("Be Tukku's co-pilot, Buddy!",{pose:'wave',gap:0});
- ttl.animate([{opacity:1},{opacity:0}],{duration:300*TT,fill:'forwards'}).onfinish=()=>ttl.remove();
  gearBar(0,0,true,'Gears found');fx('pop');
- const walk=tween(4800,u=>{place(a,520+(100-520)*u);place(t,cx+(350-cx)*u)});
+ const walk=tween(7600,u=>{place(a,520+(100-520)*u);place(t,cx+(350-cx)*u)});
  await A("First, Tukku needs his red gears to go fast!",{gap:0,pose:'explain'});setPose('t','neutral');
- await A("Let's find them in town!",{gap:0});await walk;
+ {const LN="Let's look in the repair shed or the car wash to find the red gears!";const D=await dur(DIR.a+fnv(LN)+'.mp3');
+  const glow=id=>$(id).animate([{filter:'brightness(1)'},{filter:'brightness(1.2) drop-shadow(0 0 20px #ffd54f)'},{filter:'brightness(1)'}],{duration:1100*TT,easing:'ease-in-out'});
+  setTimeout(()=>glow('#shed'),(D||4000)*(LN.indexOf('repair')/LN.length)*TT);setTimeout(()=>glow('#wash'),(D||4000)*(LN.indexOf('car wash')/LN.length)*TT);
+  await A(LN,{gap:0});}await walk;
  /* ---- the choice ---- */
  const gl=mk(`<g transform="translate(${(SHEDX+WASHX)/2+20} 480)"><path d="M0 -26 L7 -8 L26 0 L7 8 L0 26 L-7 8 L-26 0 L-7 -8Z" fill="#ff5252" stroke="#fff" stroke-width="4"/></g>`,FG);
  anim(gl,[{scale:'.4',opacity:0},{scale:'1.3',opacity:1,offset:.4},{scale:'.8',opacity:.9,offset:.7},{scale:'1.2',opacity:1}],{d:1600,it:2});fx('clink');
- await A('Look, a red glint!');await A('Repair shed, or car wash?');
+ await A('Look, a red glint!');await A('Which one?');
  LG('music',{f:'audio/music/tukku-wait.mp3',wait:true});await sleep(3000);LG('musicstop',{});
  const wsh=$('#wash');wsh.animate([{filter:'brightness(1)'},{filter:'brightness(1.25) drop-shadow(0 0 20px #ffd54f)'}],{duration:500*TT,fill:'forwards'});fx('ding');
  await A('The car wash!');gl.remove();
  /* ---- row 8: six red gears, "are there more?", four more ---- */
- const RIN=[0,1,2,3,4,5,6,7,8,9].map(i=>[WASHX-88+(i%5)*44,i<5?478:520]);
- const inside=RIN.map(([x,y])=>{const g=mk(GI(0,0,50,'red'),FG);T3(g,x,y,.8);g.style.opacity='0';return g});
+ const camW=cam(1150,478,2.1,500);
+ const RIN=[0,1,2,3,4,5,6,7,8,9].map(i=>{const c=i<6?Math.floor(i/2):3+Math.floor((i-6)/2),r=i<6?i%2:(i-6)%2;return[WASHX-61+c*30.5,458+r*36]});
+ const wallG=mk(`<clipPath id="wclip"><rect x="${WASHX-76}" y="436" width="152" height="86" rx="8"/></clipPath>`,FG);const wallC=mk('',FG);wallC.setAttribute('clip-path','url(#wclip)');
+ const inside=RIN.map(([x,y])=>{const g=mk(`<circle r="14" fill="#000" fill-opacity=".3" transform="translate(3 4)" filter="url(#soft)"/>`+GI(0,0,50,'red'),wallC);T3(g,x,y,.56);g.style.opacity='0';return g});
  inside.slice(0,6).forEach((g,i)=>setTimeout(()=>{g.style.opacity='1';if(i%3===0)fx('pop')},(300+i*90)*TT));
  sparks(WASHX,500,6,'#ffd54f');await sleep(1000);await cp('wash-inside6');
- await A('Look! Red gears inside the car wash!');
+ await A('Look! Red gears inside the car wash!');await camW;await camOff(450);
+ {const ttl=title();popIn(ttl,400);fx('ding');$('#bar').style.display='none';
+  await A("Now let's play Tukku and the Lost Gears!",{gap:0,pose:'explain'});await A("Be Tukku's co-pilot, Buddy!",{pose:'wave',gap:0});
+  ttl.animate([{opacity:1},{opacity:0}],{duration:300*TT,fill:'forwards'}).onfinish=()=>ttl.remove()}
  const g10=[];
- const rollOut=async(i,fast)=>{const [x,y]=sumPos(i);const g=mk(GI(0,0,SD,'red'),FG);const [ix,iy]=RIN[i];inside[i].remove();T3(g,ix,iy,.8);g.style.opacity='0';g10.push(g);
-   fx('pop');tween(650,u=>{T3(g,ix+(x-ix)*u,iy+(y-iy)*u-Math.sin(u*3.14)*110,.8+.2*u,u*360);g.style.opacity='1'});await sleep(fast?200:260)};
+ const rollOut=async(i,fast)=>{const [x,y]=sumPos(i);const g=mk(GI(0,0,SD,'red'),FG);const [ix,iy]=RIN[i];inside[i].remove();T3(g,ix,iy,.56);g.style.opacity='0';g10.push(g);
+   fx('pop');tween(650,u=>{T3(g,ix+(x-ix)*u,iy+(y-iy)*u-Math.sin(u*3.14)*110,.56+.44*u,u*360);g.style.opacity='1'});await sleep(fast?200:260)};
  for(let i=0;i<6;i++)await rollOut(i,true);
  await sleep(500);
  const six=numDot(sumPos(2)[0]+49,SUMY-96,6,30,FG);gearBar(6,0,true,'Gears found');fx('ding');await cp('wash-six');
@@ -104,10 +108,7 @@ async function main(){
  const plus=mk(`<text x="${PLUSX}" y="${SUMY+34}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="104" fill="#d84315">+</text>`,FG);
  const eq=mk(`<g transform="translate(800 190)"><rect x="-230" y="-70" width="460" height="130" rx="40" fill="#fff8e1" stroke="#ff7043" stroke-width="8"/><text y="32" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="92" fill="#d84315">6 + 4 = ?</text></g>`,HUD);popIn(eq,400);
  await sleep(400);await cp('six-plus-four');
- setPose('t','think');await Tk('six gears, and four more rolled out! My robot brain says... a hundred?',{keep:true,capt:'Six gears, and four more rolled out! My robot brain says... a hundred?'});
- const hb=mk(`<g transform="translate(250 250)"><circle r="104" fill="#fff" stroke="#7e57c2" stroke-width="9"/><text y="30" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="92" fill="#5e35b1">100</text></g>`,HUD);popIn(hb,350);fx('pop');
- await sleep(900);await anim(hb,[{opacity:1,scale:'1'},{opacity:0,scale:'1.5'}],{d:350});hb.remove();
- await Tk("No wait, that's wrong. Help!");
+ setPose('t','think');await Tk('Six gears, and four more rolled out! How many is that? Count with me!',{pose:'explain'});
  await A('Six plus four, Buddy. How many?');
  eq.style.display='none';await cards([9,7,10],10,3000);
  await A('Ten! Six plus four makes ten.');await cardsOff();gearBar(10,0,true,'Gears found');fx('ding');
@@ -145,8 +146,9 @@ async function main(){
  const c2=carGroup(MID,-200,835,.9,true);c2.id='car';spin(c2,true);fx('engine');
  await tween(1300,u=>placeCar(c2,-200+(TXP+200)*u,835,.9),x=>1-(1-x)*(1-x));spin(c2,false);
  await cp('bank-muddy');
+ {const zm=cam(760,700,1.4,1000);await A('Look, the blue gears are stuck in the mud!',{pose:'explain',gap:0});await zm;await A("Let's get a tow truck to get the gears out!",{gap:0});camOff(600)}
  /* the tow truck drives in */
- fx('engine');await tween(1800,u=>{setTruck(1850+(1145-1850)*u);hookXY=hookRest();drawCables()},x=>1-(1-x)*(1-x));
+ fx('beep');setTimeout(()=>fx('beep'),380*TT);fx('engine');await tween(1800,u=>{setTruck(1850+(1145-1850)*u);hookXY=hookRest();drawCables()},x=>1-(1-x)*(1-x));
  await cp('truck-in');
  await A('This is the tow truck. It is strong!');
  /* ---- row 11: multiplication, five groups of two ---- */
@@ -291,7 +293,7 @@ async function main(){
  LG('end',1);window.__done=true;
 }
 /* song slot: audio/music/tukku-song.mp3 (tune C). Four caption lines; a simple dance on the beat with feet on the road (bounce, arms up, turn, zoom arms); a bubble shows race car, truck and rocket on their words; gear counter hidden. */
-window.TUKKU_SONG=window.TUKKU_SONG||{f:'audio/music/tukku-song.mp3',ms:28900,beat0:1400,beat:510,lines:[[1400,'Tukku, Tukku, shiny and bright!'],[8400,'Click, clack, spin, in a flash of light!'],[15400,'Race car, big truck, ship to the moon!'],[20760,'Our robot hero, zoom, zoom, zoom!']]};
+window.TUKKU_SONG=window.TUKKU_SONG||{f:'audio/music/tukku-song.mp3',ms:28900,beat0:1400,beat:510,lead:3800,bub:[15100,21000],icons:[15500,16250,17000],lines:[[1400,'Tukku, Tukku, shiny and bright!'],[8400,'Click, clack, spin, in a flash of light!'],[15400,'Race car, big truck, ship to the moon!'],[20760,'Our robot hero, zoom, zoom, zoom!']]};
 const ROCKET=`<path d="M0 -62 C26 -40 30 10 22 42 L-22 42 C-30 10 -26 -40 0 -62Z" fill="#eceff1" stroke="#90a4ae" stroke-width="4"/><path d="M0 -62 C10 -56 14 -50 16 -44 L-16 -44 C-14 -50 -10 -56 0 -62Z" fill="#e53935"/><circle cx="0" cy="-12" r="12" fill="#4fc3f7" stroke="#0288d1" stroke-width="4"/><path d="M-22 14 L-44 52 L-22 40Z" fill="#e53935"/><path d="M22 14 L44 52 L22 40Z" fill="#e53935"/><path d="M-14 46 Q0 90 14 46Z" fill="#ffb300"/>`;
 async function songSlot(a,t){
  const S=window.TUKKU_SONG;const ms=S.ms;$('#bar').style.display='none';
@@ -302,14 +304,16 @@ async function songSlot(a,t){
  LG('music',{f:S.f,wait:false});
  let li=-1,bi=-99,bub=null,ics=[];const ev={};
  const mkIcon=(dx,html)=>{const g=mk(`<g transform="translate(${800+dx} 250)">${html}</g>`,HUD);g.style.opacity='0';return g};
+ /* big caption: each word lights up as it is sung; word times follow S.lines (start) + S.lead (how long the lead voice takes), so a new song only needs new numbers */
+ const songCap=i=>{const c=$('#cap');const ws=S.lines[i][1].split(' ');c.className='song';c.innerHTML=ws.map(w=>`<span>${w}</span>`).join(' ');c.style.display='block';const per=(S.words&&S.words[i])||null;ws.forEach((w,k)=>setTimeout(()=>{const e=c.children[k];if(e&&c.className==='song')e.classList.add('on')},(per?per[k]:k*S.lead/ws.length)*TT))};
  const show=g=>anim(g,[{opacity:0,translate:'0px -26px'},{opacity:1,translate:'0px 0px'}],{d:300,e:'ease-out'});
  await tween(ms,(u)=>{const st=u*ms;
-  while(li+1<S.lines.length&&st>=S.lines[li+1][0]){li++;cap(S.lines[li][1])}
-  if(st>=15100&&!ev.b){ev.b=1;bub=mk(`<g transform="translate(800 250)"><rect x="-290" y="-98" width="580" height="196" rx="48" fill="#fff" stroke="#4fc3f7" stroke-width="10"/><path d="M-26 92 L0 150 L26 92Z" fill="#fff" stroke="#4fc3f7" stroke-width="10" stroke-linejoin="round"/><rect x="-22" y="84" width="44" height="18" fill="#fff"/></g>`,HUD);fx('pop')}
-  if(st>=15500&&!ev.c){ev.c=1;const g=mkIcon(-185,`<image href="art/tukku/racecar.webp" x="-80" y="-52" width="160" height="105"/>`);ics.push(g);show(g);fx('pop')}
-  if(st>=16250&&!ev.d){ev.d=1;const g=mkIcon(0,`<image href="art/tukku/towtruck-body.webp" x="-82" y="-58" width="164" height="114"/>`);ics.push(g);show(g);fx('pop')}
-  if(st>=17000&&!ev.e){ev.e=1;const g=mkIcon(185,ROCKET);ics.push(g);show(g);fx('pop')}
-  if(st>=21000&&bub&&!ev.x){ev.x=1;[bub,...ics].forEach(e=>e.remove())}
+  while(li+1<S.lines.length&&st>=S.lines[li+1][0]){li++;songCap(li)}
+  if(st>=S.bub[0]&&!ev.b){ev.b=1;bub=mk(`<g transform="translate(800 250)"><rect x="-290" y="-98" width="580" height="196" rx="48" fill="#fff" stroke="#4fc3f7" stroke-width="10"/><path d="M-26 92 L0 150 L26 92Z" fill="#fff" stroke="#4fc3f7" stroke-width="10" stroke-linejoin="round"/><rect x="-22" y="84" width="44" height="18" fill="#fff"/></g>`,HUD);fx('pop')}
+  if(st>=S.icons[0]&&!ev.c){ev.c=1;const g=mkIcon(-185,`<image href="art/tukku/racecar.webp" x="-80" y="-52" width="160" height="105"/>`);ics.push(g);show(g);fx('pop')}
+  if(st>=S.icons[1]&&!ev.d){ev.d=1;const g=mkIcon(0,`<image href="art/tukku/towtruck-body.webp" x="-82" y="-58" width="164" height="114"/>`);ics.push(g);show(g);fx('pop')}
+  if(st>=S.icons[2]&&!ev.e){ev.e=1;const g=mkIcon(185,ROCKET);ics.push(g);show(g);fx('pop')}
+  if(st>=S.bub[1]&&bub&&!ev.x){ev.x=1;[bub,...ics].forEach(e=>e.remove())}
   const beat=(st-S.beat0)/S.beat,b=Math.floor(beat),fr=beat-b;
   if(beat>=0&&b!==bi){bi=b;const L=Math.max(0,li);setPose('t',TP[L][b%2]);setPose('a',AP[L][b%2])}
   const on=beat>=0?1:0;
@@ -317,7 +321,7 @@ async function songSlot(a,t){
   const syT=1+on*.035*Math.cos(2*Math.PI*fr),syA=1+on*.025*Math.cos(2*Math.PI*fr);
   const lean=(off,amp)=>on*amp*Math.sin(Math.PI*(beat+off)/2);
   pose(a,AXs,hopA,lean(0,6),syA);pose(t,TXs,hopT,lean(1,-7),syT)});
- cap('');[bub,...ics].forEach(e=>e&&e.parentNode&&e.remove());
+ $('#cap').className='';cap('');[bub,...ics].forEach(e=>e&&e.parentNode&&e.remove());
  a.removeAttribute('transform');t.removeAttribute('transform');
  setPose('t','neutral');setPose('a','neutral');LG('musicstop',{});
 }
