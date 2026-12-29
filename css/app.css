@@ -437,3 +437,5 @@ body.ntdad1 #board .ntc[data-n="13"]{translate:26vw 0;transition:translate 1.5s 
 body.ntdad2 #board .ntc[data-n="13"]{translate:50vw 0;opacity:0;transition:translate 1.6s ease-in,opacity 1.2s .3s}
 .ntc.nthurtstill,#board .ntc.nthurtstill.speaking{animation:none!important;transform:none!important}
 body.nthurt #board .ntc,body.nthurt #board .ntc.speaking{animation:none!important;transform:none!important}
+
+body.ntwalk #aara{bottom:27%!important}body.ntwalk #padA{visibility:hidden!important}
