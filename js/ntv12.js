@@ -1,3 +1,4 @@
+NTMETA['5g']={w:401,h:642};
 /* Number Town v12: walking-hands picture for the crossing */
 (()=>{
 const board=()=>document.getElementById('board');
@@ -99,7 +100,7 @@ if(/watch=1/.test(location.search)){const st=document.createElement('style');st.
 
 
 async function A_kneepush(){const st=document.getElementById('stage');if(!st)return;const sr=st.getBoundingClientRect();
- const kx=sr.left+sr.width*.476,ky=sr.top+sr.height*.50,S=1.75,D=3400;
+ const kx=sr.left+sr.width*.476,ky=sr.top+sr.height*.55,S=1.5,D=3400;
  const kf=(s0,tx,ty)=>[{scale:String(s0),translate:'0px 0px'},{scale:String(s0*S),translate:tx+'px '+ty+'px',offset:.26},{scale:String(s0*S),translate:tx+'px '+ty+'px',offset:.62},{scale:String(s0),translate:'0px 0px'}];
  const g=document.getElementById('bgg');if(g){const sv=g.ownerSVGElement,m=sv.getScreenCTM(),f=m.a,Kx=(kx-m.e)/f,Ky=(ky-m.f)/f;
   g.animate(kf(1,(1-S)*Kx,(1-S)*Ky),{duration:D,easing:'ease-in-out'})}
@@ -134,8 +135,12 @@ async function A_vanleave(){const k=document.getElementById('kneelg');if(k)k.rem
 
 async function A_titlebanner(){const st=document.getElementById('stage');if(!st)return;const d=document.createElement('div');d.id='nttitle';d.textContent='Number Town: Park Day';d.style.cssText='position:absolute;left:50%;top:3.2%;transform:translateX(-50%);z-index:7;font:800 5.4vh/1 Quicksand,sans-serif;color:#fff;-webkit-text-stroke:1vh #d63a3a;paint-order:stroke fill;opacity:0;transition:opacity .5s;pointer-events:none;white-space:nowrap;text-shadow:0 .5vh 1vh #0006';st.appendChild(d);setTimeout(()=>d.style.opacity='1',2600);setTimeout(()=>d.style.opacity='0',8600);setTimeout(()=>d.remove(),9300)}
 async function A_townpush(){const g=document.getElementById('bgg');if(!g)return;g.style.transformOrigin='50% 60%';g.animate([{transform:'scale(1)'},{transform:'scale(1.3)'}],{duration:4200,easing:'ease-in-out',fill:'forwards'})}
+async function A_boardmh(){const b=document.getElementById('board');if(b)b.style.translate='5vw 17vh'}
+async function A_hid13(){document.body.classList.add('nthid13')}
+async function A_vis13(){document.body.classList.remove('nthid13')}
+async function A_glasses5(){if(!NTMETA['5g'])return;const pv=NTX[5];NTX[5]='g';ntRepaint();sfx('pop');setTimeout(()=>{NTX[5]=pv;ntRepaint()},1400)}
 async function A_looksafe(){NTLOOK='';ntSetX('');setPose('cheer');sfx('ding');const b=board();if(b)[...b.querySelectorAll('.ntc')].forEach((c,k)=>{const t=getComputedStyle(c).translate;const base=(t&&t!=='none')?t.split(' '):['0px','0px'];const y=base[1]||'0px';c.animate([{translate:base[0]+' '+y},{translate:base[0]+' calc('+y+' - 3.5vh)'},{translate:base[0]+' '+y},{translate:base[0]+' calc('+y+' - 4.5vh)'},{translate:base[0]+' '+y}],{duration:1300,delay:(k%3)*70,easing:'ease-out'})});await new Promise(r=>setTimeout(r,250))}
-Object.assign(STAGE_ACTS,{townpush:A_townpush,titlebanner:A_titlebanner,looksafe:A_looksafe,cutnext:A_cutnext,vanopen:A_vanopen,vanleave:A_vanleave,leaveall:A_leaveall,leaveoff:A_leaveoff,wavebye:A_wavebye,wavebyeoff:A_wavebyeoff,halosp:A_halosp,wave3:A_wave3,wave3off:A_wave3off,dadoff:A_dadoff,dad0:A_dad0,dadgo:A_dadgo,vtags:A_vtags,kneepush:A_kneepush,dancepose:A_dance2,scnsing:A_sing2,vanin:A_vanin2,twosit:A_twosit2,demo:A_demo,demooff:A_demooff,wait:A_wait,democap:A_democap,hiw:A_hiw,xwalk5:A_xwalk5,dmoves:A_dmoves,dmoff:A_dmoff,icon:A_icon,iconoff:A_iconoff});
+Object.assign(STAGE_ACTS,{boardmh:A_boardmh,hid13:A_hid13,vis13:A_vis13,glasses5:A_glasses5,townpush:A_townpush,titlebanner:A_titlebanner,looksafe:A_looksafe,cutnext:A_cutnext,vanopen:A_vanopen,vanleave:A_vanleave,leaveall:A_leaveall,leaveoff:A_leaveoff,wavebye:A_wavebye,wavebyeoff:A_wavebyeoff,halosp:A_halosp,wave3:A_wave3,wave3off:A_wave3off,dadoff:A_dadoff,dad0:A_dad0,dadgo:A_dadgo,vtags:A_vtags,kneepush:A_kneepush,dancepose:A_dance2,scnsing:A_sing2,vanin:A_vanin2,twosit:A_twosit2,demo:A_demo,demooff:A_demooff,wait:A_wait,democap:A_democap,hiw:A_hiw,xwalk5:A_xwalk5,dmoves:A_dmoves,dmoff:A_dmoff,icon:A_icon,iconoff:A_iconoff});
 })();
 
 /* v12b: ice-pop close-up, quicker pauses, stop pose */

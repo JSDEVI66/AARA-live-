@@ -15,7 +15,7 @@ async function actXCarShot(){const b=document.getElementById('board'),m=document
   const a=g.animate([{transform:'translateX(-520px)'},{transform:'translateX(1700px)'}],{duration:2800,easing:'linear',fill:'both'});await a.finished.catch(()=>{});g.remove()}
  [b,m,pb].forEach(e=>{if(e)e.style.opacity=''});if(pb)pb.style.visibility='';await sleep(400);[b,m,pb].forEach(e=>{if(e)e.style.transition=''})}
 async function actWalkSign(){inScene('tree','wsigng','<g><rect x="1172" y="236" width="85" height="98" rx="10" fill="#0b130d"/><g fill="#f2f2f2" stroke="#f2f2f2" stroke-linecap="round" stroke-linejoin="round"><circle cx="1215" cy="262" r="8" stroke="none"/><path d="M1215 272 L1213 302 M1213 302 L1201 324 M1213 302 L1225 324 M1215 280 L1198 296 M1215 280 L1231 292" stroke-width="7" fill="none"/></g></g>');sfx('ding')}
-async function actRun(){NTX[2]='run';ntRepaint();const b=document.getElementById('board');if(b)b.animate([{translate:'-30% 0'},{translate:'0 0'}],{duration:1500,easing:'ease-out'});sfx('whoosh')}
+async function actRun(){NTX[2]='run';ntRepaint();const b=document.getElementById('board');if(b){const e=(b.style.translate||'0 0').split(' '),y=e[1]||'0px',x=e[0]||'0px';b.animate([{translate:'calc(-30% + '+x+') '+y},{translate:x+' '+y}],{duration:1500,easing:'ease-out'})};sfx('whoosh')}
 async function actTwoBand(){NTX[2]='bnd';ntRepaint()}
 async function actUnc4Phone(){NTX[4]='p';ntRepaint();sfx('ding')}
 async function actUnc4Off(){delete NTX[4];ntRepaint()}
