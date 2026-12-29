@@ -311,17 +311,18 @@ async function songSlot(a,t){
  let li=-1,ei=-1,bi=-99,bub=null,ics=[];const ev={};
  const mkIcon=(dx,html)=>{const g=mk(`<g transform="translate(${800+dx} 250)">${html}</g>`,HUD);g.style.opacity='0';return g};
  /* big caption: each word lights up as it is sung; word times follow S.lines (start) + S.lead (how long the lead voice takes), so a new song only needs new numbers */
- const songCap=(i,echo)=>{const c=$('#cap');const ws=S.lines[i][1].split(' ');const tm=(echo?S.ewords:S.words)[i];
-  if(!echo){c.className='song';c.innerHTML=ws.map(w=>`<span>${w}</span>`).join(' ');c.style.display='block'}
-  else{[...c.children].forEach((e,k)=>{if(tm[k]!==null)e.classList.remove('on')})}
-  ws.forEach((w,k)=>{if(tm[k]===null)return;setTimeout(()=>{const e=c.children[k];if(e&&c.className==='song')e.classList.add('on')},tm[k]*TT)})};
+ const songCap=(i)=>{const c=$('#cap');const ws=S.lines[i][1].split(' ');c.className='song';c.innerHTML=ws.map(w=>`<span>${w}</span>`).join(' ');c.style.display='block'};
+ /* every frame: each word is on or off from the CURRENT tween time (no timers), so nothing is left lit when a line or an echo starts */
+ const capTick=st=>{const c=$('#cap');if(li<0||c.className!=='song')return;const ls=S.lines[li][0],es=S.echo[li];const lw=S.words[li],ew=S.ewords[li];
+  [...c.children].forEach((e,k)=>{const on=st<es?(lw[k]!==undefined&&st-ls>=lw[k]):(ew[k]===null?true:(ew[k]!==undefined&&st-es>=ew[k]));e.classList.toggle('on',on)})};
  /* three little zooms on the last "zoom, zoom, zoom": a short dash with speed lines, calm */
  const zoomDash=()=>{const g=mk(`<g><path d="M-190 -120 H-120 M-210 -90 H-110 M-190 -60 H-120" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".9"/></g>`,HUD);g.setAttribute('transform','translate(1000 835)');anim(g,[{opacity:0,translate:'0px 0px'},{opacity:.9,translate:'40px 0px',offset:.4},{opacity:0,translate:'70px 0px'}],{d:320}).then(()=>g.remove());
   t.animate([{translate:'0px 0px'},{translate:'46px 0px'},{translate:'0px 0px'}],{duration:320*TT,easing:'ease-out'});fx('whoosh')};
  const show=g=>anim(g,[{opacity:0,translate:'0px -26px'},{opacity:1,translate:'0px 0px'}],{d:300,e:'ease-out'});
  await tween(ms,(u)=>{const st=u*ms;
-  while(li+1<S.lines.length&&st>=S.lines[li+1][0]){li++;songCap(li,0)}
-  while(ei+1<S.echo.length&&st>=S.echo[ei+1]){ei++;songCap(ei,1)}
+  while(li+1<S.lines.length&&st>=S.lines[li+1][0]){li++;songCap(li)}
+  while(ei+1<S.echo.length&&st>=S.echo[ei+1]){ei++}
+  capTick(st);
   if(S.zooms)S.zooms.forEach((z,k)=>{if(st>=z&&!ev['z'+k]){ev['z'+k]=1;zoomDash()}});
   if(st>=S.sungEnd&&!ev.sx){ev.sx=1;$('#cap').className='';cap('')}
   if(st>=S.bub[0]&&!ev.b){ev.b=1;bub=mk(`<g transform="translate(800 250)"><rect x="-290" y="-98" width="580" height="196" rx="48" fill="#fff" stroke="#4fc3f7" stroke-width="10"/><path d="M-26 92 L0 150 L26 92Z" fill="#fff" stroke="#4fc3f7" stroke-width="10" stroke-linejoin="round"/><rect x="-22" y="84" width="44" height="18" fill="#fff"/></g>`,HUD);fx('pop')}
