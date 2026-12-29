@@ -41,8 +41,8 @@ async function A_vanin(){rm('wsigng');const g=inScene('tree','vang',`<g id="vanb
 const VX=170,VY=150,VW=1260,VH=688;
 function vanPic(n){return `<image href="art/nt/${n}.webp" x="${VX}" y="${VY}" width="${VW}" height="${VH}"/>`}
 const KX=VX+(390/1283)*VW,KY=VY+(440/700)*VH;
-async function A_vanon(){const b=board();if(b)b.style.opacity='0';rm('vang');document.body.classList.add('ntscn');
- const g=inScene('tree','kneelg',`<g id="vzoom">${vanPic('van-in-a')}</g>`);if(g)g.animate([{opacity:0},{opacity:1}],{duration:450,fill:'backwards'});sfx('pop')}
+async function A_vanon(){const b=board();document.body.classList.add('ntscn');
+ const g=inScene('tree','kneelg',`<g id="vzoom">${vanPic('van-in-a')}</g>`);if(g){const a=g.animate([{opacity:0},{opacity:1}],{duration:500,fill:'backwards'});const done=()=>{if(b)b.style.opacity='0';rm('vang')};a.finished.then(done,done)}else{if(b)b.style.opacity='0';rm('vang')}sfx('pop')}
 function zoom(k){const z=document.getElementById('vzoom');if(!z)return;z.style.transformOrigin=`${KX}px ${KY}px`;z.animate([{transform:z.style.transform||'scale(1)'},{transform:`scale(${k})`}],{duration:900,easing:'ease-in-out',fill:'forwards'});z.style.transform=`scale(${k})`}
 async function A_vanwipe(){const z=document.getElementById('vzoom');if(!z)return;z.innerHTML=vanPic('van-in-w');sfx('pop');zoom(2.1)}
 async function A_vanband(){const z=document.getElementById('vzoom');if(!z)return;z.innerHTML=vanPic('van-in-s');sfx('pop');zoom(2.1)}

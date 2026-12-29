@@ -1097,6 +1097,10 @@
    ],
    "steps": [
     [
+     "act",
+     "boardm"
+    ],
+    [
      "n",
      4,
      "You can run in the park, but you have to be watchful."
@@ -1190,6 +1194,10 @@
     [
      "a",
      "Here comes Eight, never late!"
+    ],
+    [
+     "act",
+     "vanopen"
     ],
     [
      "n",
@@ -1467,6 +1475,26 @@
      "n",
      2,
      "Thank you, Nurse Ten and Doctor Nine! It doesn't hurt anymore!"
+    ]
+   ]
+  },
+  {
+   "id": "vanleave",
+   "skill": null,
+   "scene": "tree",
+   "show": [
+    4,
+    2,
+    5
+   ],
+   "steps": [
+    [
+     "act",
+     "boardl2"
+    ],
+    [
+     "act",
+     "vanleave"
     ]
    ]
   },
