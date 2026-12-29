@@ -23,7 +23,7 @@ async function A_dance(){await scn('bdn');rm('dancers');
   e.animate([{transform:'translateY(0) rotate(-2deg)'},{transform:'translateY(-14px) rotate(2deg)'}],{duration:520,direction:'alternate',iterations:Infinity,easing:'ease-in-out',delay:(i++)*110})})}
 async function A_swings(){await scn('swing');rm('dancers');const g=document.getElementById('bgg');if(g){g.style.transformOrigin='45% 50%';g.animate([{transform:'scale(1)'},{transform:'scale(1.06)'}],{duration:11000,easing:'linear',fill:'forwards'})}}
 /* concrete path for Two's run */
-async function A_runbg(){const old=document.getElementById('bgg');if(old)old.id='bggold';const g=inScene('tree','bgg',BGI('run'));if(g){const a=g.animate([{opacity:0},{opacity:1}],{duration:450,fill:'backwards'});if(old)a.finished.then(()=>old.remove(),()=>old.remove())}}
+async function A_runbg(){document.body.classList.add('ntpave');const old=document.getElementById('bgg');if(old)old.id='bggold';const g=inScene('tree','bgg',BGI('run'));if(g){const a=g.animate([{opacity:0},{opacity:1}],{duration:450,fill:'backwards'});if(old)a.finished.then(()=>old.remove(),()=>old.remove())}}
 /* crosswalk: group starts on the near sidewalk, slowly walks across toward the park */
 async function A_xwalk(){const b=board();if(!b)return;ntSetX('w',[1,2,3,4,5]);b.style.transformOrigin='50% 100%';
  const a=b.animate([{translate:'-7vw 27vh',scale:'1'},{translate:'-7vw 3vh',scale:'.62'}],{duration:7000,easing:'linear',fill:'forwards'});await a.finished.catch(()=>{});
@@ -41,7 +41,7 @@ async function A_vanin(){rm('wsigng');const g=inScene('tree','vang',`<g id="vanb
 const VX=170,VY=150,VW=1260,VH=688;
 function vanPic(n){return `<image href="art/nt/${n}.webp" x="${VX}" y="${VY}" width="${VW}" height="${VH}"/>`}
 const KX=VX+(390/1283)*VW,KY=VY+(440/700)*VH;
-async function A_vanon(){const b=board();document.body.classList.add('ntscn');
+async function A_vanon(){const b=board();document.body.classList.add('ntscn');document.body.classList.remove('ntpave');
  const g=inScene('tree','kneelg',`<g id="vzoom">${vanPic('van-in-a')}</g>`);if(g){const a=g.animate([{opacity:0},{opacity:1}],{duration:500,fill:'backwards'});const done=()=>{if(b)b.style.opacity='0';rm('vang')};a.finished.then(done,done)}else{if(b)b.style.opacity='0';rm('vang')}sfx('pop')}
 function zoom(k){const z=document.getElementById('vzoom');if(!z)return;z.style.transformOrigin=`${KX}px ${KY}px`;z.animate([{transform:z.style.transform||'scale(1)'},{transform:`scale(${k})`}],{duration:900,easing:'ease-in-out',fill:'forwards'});z.style.transform=`scale(${k})`}
 async function A_vanwipe(){const z=document.getElementById('vzoom');if(!z)return;z.innerHTML=vanPic('van-in-w');sfx('pop');zoom(2.1)}

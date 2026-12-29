@@ -1475,6 +1475,10 @@
      "n",
      2,
      "Thank you, Nurse Ten and Doctor Nine! It doesn't hurt anymore!"
+    ],
+    [
+     "act",
+     "cutnext"
     ]
    ]
   },
@@ -1495,15 +1499,7 @@
     [
      "act",
      "vanleave"
-    ]
-   ]
-  },
-  {
-   "id": "brave",
-   "skill": null,
-   "scene": "tree",
-   "show": null,
-   "steps": [
+    ],
     [
      "act",
      "bravepose"
