@@ -439,4 +439,4 @@ body.ntdad2 #board .ntc[data-n="13"]{translate:50vw 0;opacity:0;transition:trans
 body.nthurt #board .ntc,body.nthurt #board .ntc.speaking{animation:none!important;transform:none!important}
 
 body.ntwalk #aara{bottom:27%!important}body.ntwalk #padA{visibility:hidden!important}
-body.ntpave #padA{visibility:hidden!important}
+body.ntpave #padA,body.ntscn #padA{visibility:hidden!important}
