@@ -7,11 +7,13 @@ const _finish11=finish;
 finish=async function(done){
  if(!done||finish.busy)return _finish11(done);finish.busy=1;
  try{
-  await say('a',["Did you like today's show? Give me a big high five! Tap the hand, or shout high five!","If you had fun, give the screen a big high five! Tap the hand, or say high five!"]);
+  await say('a',self.__watch?["Did you like today's show? Give me a big high five! Hold up your hand!","If you had fun, give me a big high five! Hold up your hand!"]:["Did you like today's show? Give me a big high five! Tap the hand, or shout high five!","If you had fun, give the screen a big high five! Tap the hand, or say high five!"]);
   $('#choices').classList.add('hi5');
   const r=await listen({right:['high five','highfive','high 5','hi five','five','yes','yay'],wrongw:[],choices:[{pic:'hi5',lab:'High five!',ok:true}]},12000);
   $('#choices').classList.remove('hi5');
-  if(r.kind==='right'){S.hi5=S.hi5||{};S.hi5[EPD.id]=(S.hi5[EPD.id]||0)+1;save();burst();sfx('ding');await say('a',['Hooray! High five! You made my halo sparkle!','What a high five! The best one ever!'])}
+  if(r.kind==='right'){S.hi5=S.hi5||{};S.hi5[EPD.id]=(S.hi5[EPD.id]||0)+1;save();burst();sfx('ding');if(EPD.id==='ep01'&&STAGE_ACTS.halostars)STAGE_ACTS.halostars();await say('a',['Hooray! High five! You made my halo sparkle!','What a high five! The best one ever!'])}
+  if(EPD.id==='ep01')await say('m','See you in the next story!');
+  if(EPD.id==='ep01'&&self.__watch&&window.__phoneDemo){await window.__phoneDemo('demo3');await say('a',"Parents, Pip's feather game is in the app. Tap, find, and hear Pip say thank you.");await window.__phoneDemo('demo3end')}
  }catch(e){}finally{finish.busy=0}
  _finish11(done);
  const n=(S.hi5||{})[EPD.id]||0;$('#sumBody').insertAdjacentHTML('beforeend',`<p class="small">High fives for this game on this device: <b>${n}</b></p>`);

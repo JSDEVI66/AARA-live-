@@ -23,7 +23,7 @@ async function crossAnim(id){const st=$('#stage');if(!st)return;
  const c=STEPPY[id];if(c){for(let i=0;i<c[0];i++){setTimeout(()=>sfx('pop'),i*600)}await sleep(c[0]*600+200)}
  else await sleep(id==='bridge'||id==='slide'?1600:300);
  const k=XMOVE[id]||'xhop';st.classList.add(k);await sleep(5200);st.classList.remove(k);
- st.classList.add('xback');await sleep(1300);st.classList.remove('xback')}
+ st.classList.add('xback');await sleep(1300);st.classList.remove('xback');const pg=$('#propg');if(pg)pg.remove()}
 function showProp(id){const p=$('#pond');if(!p)return;const old=$('#propg');if(old)old.parentNode.removeChild(old);
  if(!PROPS[id])return;p.insertAdjacentHTML('beforeend',`<g id="propg">${PROPS[id]}${numsFor(id)}</g>`)}
 // choose() runs the chosen option's steps; show the matching prop first

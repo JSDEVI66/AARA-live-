@@ -80,13 +80,15 @@ const SIDE={
   svg:`<ellipse cx="112" cy="264" rx="46" ry="6" fill="#0005"/><g id="tail"></g><ellipse cx="112" cy="190" rx="44" ry="50" fill="#90a4ae"/><g id="mhead"><circle cx="112" cy="96" r="40" fill="#90a4ae"/><g class="eyes"><circle cx="98" cy="92" r="7" fill="#222"/><circle cx="126" cy="92" r="7" fill="#222"/></g></g>`}
 };
 let SK=SIDE.pip,GOAL=10;
-const itemSVG=(c,i=0)=>svgw(ITEM[SK.item](c||SK.col(i)),'0 0 40 120');
+const FEATHER_IMGS=['green','purple','orange','red','blue','pink','yellow'];
+const featherImg=hx=>{let n='green';try{n=Object.keys(COLS).find(k=>COLS[k].hex===hx)||'green'}catch(e){}if(!FEATHER_IMGS.includes(n))n='green';return `<svg viewBox="0 0 40 120" aria-hidden="true"><image href="art/friends/feather-${n}.webp" x="0" y="0" width="40" height="120" preserveAspectRatio="xMidYMid meet"/></svg>`};
+const itemSVG=(c,i=0)=>SK.item==='feather'?featherImg(c||SK.col(i)):svgw(ITEM[SK.item](c||SK.col(i)),'0 0 40 120');
 const itemOf=i=>ITEM[SK.item](SK.col(i));
 function sideSVG(k){return `<svg viewBox="0 0 220 272" aria-hidden="true">${SIDE[k].svg.replace(/ id="\w+"/g,"")}</svg>`}
 function useSide(k){SK=SIDE[k]||SIDE.pip;const m=$('#mayil');if(m)m.innerHTML=SK.svg}
 /* The meter shows what the friend has collected: Pip's tail fan, a pile at the friend's feet, or a bunch of balloons. */
 function tail(n){const g=$("#mayil #tail");if(!g)return;
- if(SK.meter==='fan'){g.innerHTML=Array.from({length:n},(_,i)=>{const a=-70+i*(140/9);return `<use href="#fe" x="-20" y="-120" width="40" height="120" transform="translate(112 178) rotate(${n>1?a:0}) scale(1.05)" style="color:#2ec4b6"/>`}).join('');return}
+ if(SK.meter==='fan'){g.innerHTML=Array.from({length:n},(_,i)=>{const a=-70+i*(140/9);return `<image href="art/friends/feather-green.webp" x="-20" y="-120" width="40" height="120" transform="translate(112 178) rotate(${n>1?a:0}) scale(1.05)"/>`}).join('');return}
  if(SK.meter==='float'){const span=Math.max(GOAL,2)-1;g.innerHTML=Array.from({length:n},(_,i)=>{const a=(-62+i*(124/span))*Math.PI/180,r=i%2?92:118,x=112+r*Math.sin(a),y=168-r*1.15*Math.cos(a);
   return `<g>${SK.nostring?'':`<path d="M${x} ${y+16} Q${(x+124)/2} ${y+60} 124 172" stroke="#666" stroke-width="1.4" fill="none"/>`}<g transform="translate(${x} ${y}) scale(.55) translate(-20 -30)">${itemOf(i)}</g></g>`}).join('');return}
  g.innerHTML=Array.from({length:n},(_,i)=>{const x=34+(i%7)*26+(Math.floor(i/7)%2)*12,y=258-Math.floor(i/7)*15;
