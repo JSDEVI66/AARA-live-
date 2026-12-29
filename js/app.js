@@ -179,6 +179,7 @@ const EPS=[
  {lv:'3-4',file:'ep08-number-town-park-day.json',title:'Number Town: Park Day',sk:'pip',about:'The numbers are people! Meet the number kids, go to the park, help a friend with a scrape, and sing the Number Town song.'},
  {lv:'5-6',file:'ep03-ziggys-banana-hunt.json',title:"Ziggy's Banana Hunt",sk:'ziggy',about:'Counting to 20, adding and taking away, patterns, rhymes. Jokes!'},
  {lv:'5-6',file:'ep05-lunas-lost-stars.json',title:"Luna's Lost Stars",sk:'luna',about:'Counting to 20, adding, patterns, rhymes, letter sounds. Magic!'},
+ {lv:'6-7',file:'ep11-treasure-hunt.json',title:'Treasure Hunt with Luna and Tukku',sk:'luna',about:'Follow the map from a snowy mountain, past a waterfall and down a river to the sea. Solve word clues, spell, and answer geography questions. Tap the answers.'},
  {lv:'6-7',file:'ep04-jumbos-balloon-party.json',title:"Jumbo and the Balloon Bandit",sk:'jumbo',about:'Adding to 20, ten frames, story problems, reading words, counting by twos.'},
  {lv:'6-7',file:'ep06-rustys-big-rescue.json',title:"Rusty and the Missing Badges",sk:'rusty',about:'Taking away, telling time, patterns, bigger numbers, reading words, counting by fives.'},
  {lv:'6-7',file:'ep07-tukkus-road-trip.json',title:"Tukku and the Mystery Magnet",sk:'tukku',about:'Adding to 20, left and right, spelling, counting by tens, reading words. Transform!'}];

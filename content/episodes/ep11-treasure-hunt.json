@@ -1,0 +1,450 @@
+{
+ "id": "ep11",
+ "kind": "treasure",
+ "title": "Treasure Hunt with Luna and Tukku",
+ "ages": "6-7",
+ "sidekick": "luna",
+ "minutes": 7,
+ "theme": "jungle",
+ "level": {
+  "goal": 0,
+  "choices": 3,
+  "wait": 9000
+ },
+ "steps": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "pic": "art/treasure/s01-tree.webp",
+   "lines": [
+    [
+     "l",
+     "Oh no, my horn is stuck!"
+    ],
+    [
+     "l",
+     "Pop! A map!"
+    ]
+   ]
+  },
+  {
+   "id": "s2",
+   "pic": "art/treasure/s02-map.webp",
+   "lines": [
+    [
+     "a",
+     "Hi Buddy, I am Aara! A treasure map! Let's find the treasure! Tap the first X!"
+    ]
+   ],
+   "act": {
+    "type": "tapx",
+    "x": 0,
+    "help": "Tap the glowing X!"
+   },
+   "map": 0,
+   "mapsize": "big"
+  },
+  {
+   "id": "s3",
+   "pic": "art/treasure/s03-mountain.webp",
+   "lines": [
+    [
+     "a",
+     "I am very tall. I wear a white hat of snow. I touch the clouds. What am I? Tap it!"
+    ]
+   ],
+   "act": {
+    "type": "choice",
+    "choices": [
+     "a mountain",
+     "a tree",
+     "a house"
+    ],
+    "ok": 0,
+    "h1": "Tall, snowy and touching the clouds. Look again.",
+    "h2": "It is the mountain. Tap it!",
+    "right": "Mountain! The map says mountain!",
+    "help": "Tap the one you think!",
+    "word": "MOUNTAIN",
+    "sparkle": true
+   },
+   "map": 1,
+   "mapsize": "small"
+  },
+  {
+   "id": "s4",
+   "pic": "art/treasure/s04-gate.webp",
+   "lines": [
+    [
+     "l",
+     "Mountains are cold. Time for snow gear!"
+    ],
+    [
+     "a",
+     "To open the mountain gate, answer this. Which is the tallest mountain on Earth, above the sea? Tap it!"
+    ]
+   ],
+   "act": {
+    "type": "choice",
+    "choices": [
+     "Mount Everest",
+     "Mount Fuji",
+     "Mount Rainier"
+    ],
+    "ok": 0,
+    "h1": "Good try! Think of the highest peak in the whole world. Try again!",
+    "h2": "Mount Everest is the tallest above the sea. Tap Everest!",
+    "right": "Mount Everest! The gate opens!"
+   },
+   "map": 1
+  },
+  {
+   "id": "s5",
+   "pic": "art/treasure/s05-melt.webp",
+   "lines": [
+    [
+     "l",
+     "The sun is warm. The snow will melt, drip, drip, drip!"
+    ],
+    [
+     "l",
+     "Look at the water!"
+    ],
+    [
+     "t",
+     "We are very high up. The map has a new clue!"
+    ]
+   ],
+   "map": 2
+  },
+  {
+   "id": "s6",
+   "pic": "art/treasure/s06-waterfall.webp",
+   "lines": [
+    [
+     "a",
+     "Unscramble the letters to find the next word. Tap them in order!"
+    ]
+   ],
+   "act": {
+    "type": "letters",
+    "word": "WATERFALL",
+    "pre": 1,
+    "extras": "",
+    "h1": "Almost! Look at the picture. Say its name slowly and listen for the next sound. Try another letter.",
+    "right": "Waterfall!",
+    "sparkle": true
+   },
+   "map": 2
+  },
+  {
+   "id": "s7",
+   "pic": "art/treasure/s07-gondola.webp",
+   "lines": [
+    [
+     "t",
+     "Look, a gondola!"
+    ],
+    [
+     "a",
+     "The gondola can take us down. Answer this to open the doors. Why does snow melt? Tap it!"
+    ]
+   ],
+   "act": {
+    "type": "choice",
+    "choices": [
+     "the air gets warm",
+     "the mountain gets taller",
+     "the snow gets colder"
+    ],
+    "ok": 0,
+    "h1": "Good try! Think about the sun. What does the sun do to the air? Try again!",
+    "h2": "When the sun warms the air, snow melts. Tap it!",
+    "right": "When the sun warms the air, the snow melts."
+   },
+   "map": 2
+  },
+  {
+   "id": "s8",
+   "pic": "art/treasure/s08-ride.webp",
+   "lines": [
+    [
+     "l",
+     "Wow, look at the waterfall!"
+    ],
+    [
+     "t",
+     "A garden! And lots of water! It's warm here! Hats off!"
+    ],
+    [
+     "t",
+     "The map has a new clue!"
+    ]
+   ],
+   "map": 3
+  },
+  {
+   "id": "s9",
+   "pic": "art/treasure/s09-river.webp",
+   "lines": [
+    [
+     "a",
+     "I start high in the mountains. I run all the way to the sea. I have banks, but no money. What am I? Tap it!"
+    ]
+   ],
+   "act": {
+    "type": "choice",
+    "choices": [
+     "a river",
+     "a road",
+     "a lake"
+    ],
+    "ok": 0,
+    "h1": "It runs downhill from the mountains to the sea. Look again.",
+    "h2": "It is the river. Tap it!",
+    "right": "River! The map says river!",
+    "word": "RIVER",
+    "sparkle": true
+   },
+   "map": 3
+  },
+  {
+   "id": "s10",
+   "pic": "art/treasure/s10-hedge.webp",
+   "lines": [
+    [
+     "a",
+     "To open the gate, answer this. Which of these three rivers is the longest? Tap it!"
+    ]
+   ],
+   "act": {
+    "type": "choice",
+    "choices": [
+     "the Nile",
+     "the Danube",
+     "the Mississippi"
+    ],
+    "ok": 0,
+    "h1": "Good try! Look at the pictures again. One river is very, very long. Try again!",
+    "h2": "Of these three, the Nile is the longest. Tap the Nile!",
+    "right": "The Nile! Of these three, the Nile is the longest. The gate opens!"
+   },
+   "map": 3
+  },
+  {
+   "id": "s11",
+   "pic": "art/treasure/s11-raft.webp",
+   "lines": [
+    [
+     "t",
+     "Let's row down the river!"
+    ],
+    [
+     "t",
+     "The sun is warm. Life jackets and sun hats on!"
+    ],
+    [
+     "t",
+     "Oars ready? Untying the rope!"
+    ],
+    [
+     "a",
+     "Now row, row, row! Move your arms like rowing, Buddy!"
+    ]
+   ],
+   "act": {
+    "type": "row",
+    "secs": 5
+   },
+   "map": 3,
+   "rowAfter": 3,
+   "pic2": "art/treasure/s11b-rowing.webp"
+  },
+  {
+   "id": "s11b",
+   "pic": "art/treasure/s11c-wider.webp",
+   "lines": [
+    [
+     "l",
+     "The river is getting wider!"
+    ]
+   ],
+   "map": 3
+  },
+  {
+   "id": "s12",
+   "pic": "art/treasure/s12-sea.webp",
+   "lines": [
+    [
+     "a",
+     "My halo can show us from high up!"
+    ],
+    [
+     "a",
+     "Where does the river end? Which word matches the picture? Tap it!"
+    ]
+   ],
+   "act": {
+    "type": "choice",
+    "choices": [
+     "SEA",
+     "SKY",
+     "SAND"
+    ],
+    "ok": 0,
+    "h1": "Look at the blue water at the end of the river. Tap the word.",
+    "h2": "It says SEA. Tap SEA!",
+    "right": "Sea!",
+    "word": "SEA"
+   },
+   "map": 4
+  },
+  {
+   "id": "s13",
+   "pic": "art/treasure/s13-delta.webp",
+   "lines": [
+    [
+     "a",
+     "Look from high up, Buddy! The river spreads out like fingers before it reaches the sea. To find the right stream to the beach, answer this. What is this spreading place called? Tap it!"
+    ]
+   ],
+   "act": {
+    "type": "choice",
+    "choices": [
+     "a delta",
+     "a dam",
+     "a lake"
+    ],
+    "ok": 0,
+    "h1": "Good try! The river spreads out like fingers. What is that place called? Try again!",
+    "h2": "That is a delta. Tap delta!",
+    "right": "A delta! It is made of mud and sand that the river carries."
+   },
+   "map": 4
+  },
+  {
+   "id": "s14",
+   "pic": "art/treasure/s14-beach.webp",
+   "lines": [
+    [
+     "l",
+     "Dolphins!"
+    ],
+    [
+     "a",
+     "Dolphins breathe air, just like people. Dolphins and whales are mammals, just like people. The last X is on that island! The boat will take us. To lower the ramp, answer this. Which is the biggest mammal on Earth? Tap it!"
+    ]
+   ],
+   "act": {
+    "type": "choice",
+    "choices": [
+     "the blue whale",
+     "the elephant",
+     "the dolphin"
+    ],
+    "ok": 0,
+    "h1": "Good try! Think big! Which animal lives in the sea and is bigger than a bus? Try again!",
+    "h2": "The blue whale is the biggest animal alive today. Tap the blue whale!",
+    "right": "The blue whale! It is the biggest animal alive today. The ramp comes down!"
+   },
+   "map": 4
+  },
+  {
+   "id": "s14b",
+   "pic": "art/treasure/s14b-jackets.webp",
+   "lines": [
+    [
+     "a",
+     "Life jackets on!"
+    ]
+   ],
+   "map": 4
+  },
+  {
+   "id": "s15",
+   "pic": "art/treasure/s15-island.webp",
+   "lines": [
+    [
+     "a",
+     "The last X! The lock needs a secret word. What have we been hunting for all day? Spell it! Tap the letters in order!"
+    ]
+   ],
+   "act": {
+    "type": "letters",
+    "word": "TREASURE",
+    "pre": 0,
+    "extras": "OL",
+    "h1": "Almost! Say it slowly: trea-sure. Try another letter.",
+    "right": "Treasure!"
+   },
+   "map": 5
+  },
+  {
+   "id": "s16",
+   "pic": "art/treasure/s16-chest.webp",
+   "lines": [
+    [
+     "l",
+     "We found the treasure!"
+    ],
+    [
+     "t",
+     "Great job, explorer!"
+    ],
+    [
+     "t",
+     "Let's leave the rest for the next explorer!"
+    ]
+   ],
+   "map": 5
+  },
+  {
+   "id": "s17",
+   "pic": "art/treasure/s17-dance.webp",
+   "lines": [
+    [
+     "a",
+     "Great exploring, Buddy! Dance with us!"
+    ]
+   ],
+   "act": {
+    "type": "dance",
+    "secs": 8
+   },
+   "map": 5
+  },
+  {
+   "id": "s18",
+   "pic": "art/treasure/s18-sail.webp",
+   "lines": [
+    [
+     "a",
+     "High five, Buddy!"
+    ]
+   ],
+   "act": {
+    "type": "hi5"
+   },
+   "map": 5,
+   "after": [
+    [
+     "l",
+     "Let's go home and show everyone!"
+    ],
+    [
+     "l",
+     "Bye!"
+    ],
+    [
+     "t",
+     "Bye!"
+    ],
+    [
+     "a",
+     "Bye, Buddy!"
+    ]
+   ]
+  }
+ ],
+ "parents": "Ask your child to name a mountain and a river, and to tell you where a river begins and where it ends."
+}

@@ -500,3 +500,39 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 .zsb:disabled{cursor:default}
 .zspop{position:absolute;transform:translate(-50%,-50%);width:min(14vh,12vw);height:min(14vh,12vw);border-radius:50%;background:#fff;border:6px solid #ffa53c;color:#e0861e;font-size:min(9vh,8vw);font-weight:800;display:flex;align-items:center;justify-content:center;animation:zspopin .5s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes zspopin{from{transform:translate(-50%,-50%) scale(0)}to{transform:translate(-50%,-50%) scale(1)}}
+
+/* Treasure Hunt (ep11) */
+#tz{position:absolute;inset:0;z-index:2;background:#0e0e12;display:flex;align-items:center;justify-content:center}
+#tzbox{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:linear-gradient(#bfe3ff,#e9d8a6)}
+#tzbox[data-missing]:not([data-missing=""])::after{content:attr(data-missing);position:absolute;left:50%;top:40%;transform:translateX(-50%);color:#7a5a20;font:700 3vh Quicksand,sans-serif;text-align:center}
+#tzpic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#tzpic:not([src]){visibility:hidden}
+#tzmap{position:absolute;z-index:3;transition:all .8s ease;filter:drop-shadow(0 6px 12px #0006)}
+#tzmap img{width:100%;display:block;border-radius:10px}
+#tzmap.big{left:24%;top:8%;width:52%}
+#tzmap.small{right:1.5%;top:2%;width:19%}
+#tzmap.pop img{animation:tzpop .6s ease-out}
+@keyframes tzpop{from{transform:scale(.85)}to{transform:none}}
+#tzask{position:absolute;inset:0;pointer-events:none;z-index:4}
+.tzc{position:absolute;left:4%;right:4%;bottom:27%;display:flex;gap:3%;justify-content:center}
+.tzb{pointer-events:auto;flex:1;max-width:30%;padding:2.2vh 1vw;border:5px solid #fff;border-radius:24px;background:#ffb347;box-shadow:0 0 0 4px #e0861e,0 8px 18px #0006;color:#fff;font:800 min(4.4vh,4vw) Quicksand,sans-serif;text-shadow:0 2px 0 #c46d0e;cursor:pointer}
+.tzb.hint{box-shadow:0 0 0 8px #ffd54f,0 0 24px 10px #ffd54f88;animation:zspulse 1s ease-in-out infinite}
+.tzb.yes{background:#7ed957;box-shadow:0 0 0 6px #fff,0 0 26px 8px #7ed957aa;animation:none}
+.tzb.no{opacity:.45}
+.tzbx{position:absolute;left:0;right:0;top:12%;display:flex;gap:1.2%;justify-content:center}
+.tzbox{width:min(7vh,6vw);aspect-ratio:1;border:4px solid #fff;border-radius:12px;background:#ffffffaa;display:flex;align-items:center;justify-content:center;font:800 min(5vh,4.4vw) Quicksand,sans-serif;color:#5a3a10}
+.tzbox.on{background:#7ed957;color:#fff}
+.tzbox.ghost{color:#5a3a1066}
+.tzt{position:absolute;left:6%;right:6%;bottom:26%;display:flex;flex-wrap:wrap;gap:1.4%;justify-content:center}
+.tzl{pointer-events:auto;width:min(8.5vh,7.5vw);aspect-ratio:1;border:4px solid #fff;border-radius:50%;background:#ffb347;box-shadow:0 0 0 3px #e0861e,0 6px 12px #0006;color:#fff;font:800 min(5vh,4.4vw) Quicksand,sans-serif;cursor:pointer}
+.tzl.hint{box-shadow:0 0 0 7px #ffd54f,0 0 22px 9px #ffd54f88;animation:zspulse 1s ease-in-out infinite}
+.tzl.used{visibility:hidden}
+.tzx{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);width:9vh;height:9vh;border-radius:50%;border:6px solid #fff;background:#e04040;color:#fff;font:800 5vh Quicksand,sans-serif;box-shadow:0 0 0 8px #ffd54f,0 0 24px 10px #ffd54f88;animation:zspulse 1s ease-in-out infinite}
+.tzh{pointer-events:auto;position:absolute;right:8%;bottom:24%;width:14vh;height:14vh;border-radius:50%;border:6px solid #fff;background:#ffb347;font-size:8vh;animation:zspulse 1s ease-in-out infinite}
+#tzword{position:absolute;left:0;right:0;top:34%;text-align:center;z-index:5;font:800 12vh Quicksand,sans-serif;color:#fff;letter-spacing:.06em;text-shadow:0 4px 0 #e0861e,0 0 30px #ffd54f;opacity:0;transform:scale(.6);transition:all .4s;pointer-events:none}
+#tzword.on{opacity:1;transform:none}
+#tzbox.rowing #tzpic{animation:tzrow 1.2s ease-in-out infinite}
+#tzbox.dancing #tzpic{animation:tzdance .6s ease-in-out infinite}
+@keyframes tzrow{50%{transform:translateY(-.8%) rotate(.4deg)}}
+@keyframes tzdance{50%{transform:scale(1.015) translateY(-.6%)}}
+#stage.jg #cap{pointer-events:none}
