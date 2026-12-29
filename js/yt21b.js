@@ -319,7 +319,7 @@ async function songSlot(a,t){
  const zoomDash=()=>{const g=mk(`<g><path d="M-190 -120 H-120 M-210 -90 H-110 M-190 -60 H-120" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".9"/></g>`,HUD);g.setAttribute('transform','translate(1000 835)');anim(g,[{opacity:0,translate:'0px 0px'},{opacity:.9,translate:'40px 0px',offset:.4},{opacity:0,translate:'70px 0px'}],{d:320}).then(()=>g.remove());
   t.animate([{translate:'0px 0px'},{translate:'46px 0px'},{translate:'0px 0px'}],{duration:320*TT,easing:'ease-out'});fx('whoosh')};
  const show=g=>anim(g,[{opacity:0,translate:'0px -26px'},{opacity:1,translate:'0px 0px'}],{d:300,e:'ease-out'});
- await tween(ms,(u)=>{const st=u*ms;
+ await tween(ms,(u)=>{const st=u*ms*1.016+450;
   while(li+1<S.lines.length&&st>=S.lines[li+1][0]){li++;songCap(li)}
   while(ei+1<S.echo.length&&st>=S.echo[ei+1]){ei++}
   capTick(st);
@@ -336,7 +336,7 @@ async function songSlot(a,t){
   const hopT=on*Math.abs(Math.sin(Math.PI*fr))*11,hopA=on*Math.abs(Math.sin(Math.PI*((fr+.5)%1)))*7;
   const syT=1+on*.035*Math.cos(2*Math.PI*fr),syA=1+on*.025*Math.cos(2*Math.PI*fr);
   const lean=(off,amp)=>on*amp*Math.sin(Math.PI*(beat+off)/2);
-  pose(a,AXs,hopA,lean(0,6),syA);pose(t,TXs,hopT,lean(1,-7),syT)});
+  pose(a,AXs,hopA,lean(0,6),syA);pose(t,TXs,hopT,lean(1,-7),syT)},x=>x);
  $('#cap').className='';cap('');[bub,...ics].forEach(e=>e&&e.parentNode&&e.remove());
  a.removeAttribute('transform');t.removeAttribute('transform');
  setPose('t','neutral');setPose('a','neutral');LG('musicstop',{});
