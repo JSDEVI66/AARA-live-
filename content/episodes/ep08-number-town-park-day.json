@@ -115,19 +115,12 @@
      "hiw"
     ],
     [
+     "act",
+     "townpush"
+    ],
+    [
      "a",
      "Hi Buddy, I am Aara. This is Number Town."
-    ],
-    [
-     "act",
-     "zoomin"
-    ],
-    [
-     "a",
-     "Numbers live here as families. Come, let's meet them!"
-    ],
-    [
-     "enter"
     ]
    ],
    "wonly": 1
@@ -230,6 +223,13 @@
     [
      "act",
      "boardh"
+    ],
+    [
+     "wo",
+     [
+      "a",
+      "Numbers live here as families. Come, let's meet them!"
+     ]
     ],
     [
      "a",
