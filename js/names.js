@@ -5,6 +5,8 @@
    If the name has no clip (yet), Aara says the lead-in and the name only shows on screen: the child never hears the device voice say it.
    Classic script, loaded right after voices.js. */
 'use strict';
+/* ONE SWITCH for the whole names feature (Aara says the name, the "Teach Aara a name" box, the longer privacy text). OFF = nothing is fetched, sent or stored for names; the live privacy text stays. Flip to true only after the owner approves it. */
+const NAMES_ON=false;
 const NAMEEPS=['ep01','ep02','ep03','ep04','ep05','ep06','ep07','ep08','ep10'];                       // games that use name clips (more are added once the clips are checked)
 const NC={key:'',u:null,p:null};              // NC.u = {h,p,b} blob URLs for the current child, or null
 const firstOf=n=>String(n||'').split(/\s*(?:&|,|\/|\band\b)\s*/i)[0].trim().split(/\s+/)[0]||'';
@@ -20,6 +22,7 @@ const getBuf=url=>fetch(url).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
 const NCACHE={};
 /* Public: getNameClips('Mia') -> Promise of {h,p,b} blob URLs (hello "Hi there, Mia!", well done "You did it, Mia!", thank you "Thank you, Mia!") or null if Aara has no clip for that first name. */
 function getNameClips(first){
+  if(!NAMES_ON)return Promise.resolve(null);
   const key=nameKey(firstOf(first));if(!key||key==='friend')return Promise.resolve(null);
   if(NCACHE[key])return NCACHE[key];
   const b3=nameBundle(key);
@@ -35,14 +38,16 @@ function loadNameClips(){
 const nameReady=()=>Promise.race([loadNameClips(),sleep(3000)]);
 /* lead-in text before {name} -> which name moment it is. The clip says the same words ("Hi there, Mia!"). */
 const NAMELEAD={'Hi there,':'h','Hello hello,':'h','Good to see you,':'h','Hi,':'h','Hello,':'h','Hey,':'h','You did it,':'p','Thank you,':'b','Bye,':'b','Bye-bye,':'b','See you tomorrow,':'b','See you soon,':'b'};
-function nameOn(){return typeof EPD!=='undefined'&&EPD&&NAMEEPS.includes(EPD.id)}
+function nameOn(){return NAMES_ON&&typeof EPD!=='undefined'&&EPD&&NAMEEPS.includes(EPD.id)}
 
 /* ---- "Teach Aara this name": optional, in Parents settings (already behind the parent check). Sends ONLY the first name, only after a clear yes. ---- */
 window.TEACH_ON=false;
-fetch('/api/teach').then(r=>r.ok?r.json():{}).then(j=>{window.TEACH_ON=!!j.on}).catch(()=>{});
+/* privacy paragraph in Parent settings: the longer names wording shows only when the switch is on */
+document.addEventListener('DOMContentLoaded',()=>{const a=document.getElementById('privOld'),b=document.getElementById('privNames');if(a&&b){a.hidden=NAMES_ON;b.hidden=!NAMES_ON}});
+if(NAMES_ON)fetch('/api/teach').then(r=>r.ok?r.json():{}).then(j=>{window.TEACH_ON=!!j.on}).catch(()=>{});
 const teachFirst=()=>{const t=firstOf(typeof S!=='undefined'?S.name:'');return /^[\p{L}][\p{L}'\u2019-]{1,19}$/u.test(t)&&nameKey(t).length>=2?t:''};
 async function paintTeach(){
-  const box=document.getElementById('setTeach');if(!box)return;box.hidden=true;
+  const box=document.getElementById('setTeach');if(!box)return;box.hidden=true;if(!NAMES_ON)return;
   const first=teachFirst();if(!window.TEACH_ON||!first)return;
   await loadNameClips();if(NC.u)return;                                   // Aara already knows this name
   const sent=(()=>{try{return localStorage.getItem('aara.taught')===nameKey(first)}catch(e){return false}})();

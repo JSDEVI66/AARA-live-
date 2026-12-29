@@ -2,6 +2,10 @@
 
 Newest first. Every change gets a line here.
 
+## Dec 29 (Pip app, preview only)
+- Pip app: if the child picks the bushes, the recap now says "We counted five in the bushes" (it said "tree"). New Aara clip, same voice.
+- Names in Aara's voice, the "Teach Aara a name" box and the longer privacy text are behind one switch (NAMES_ON in js/names.js), OFF. While off nothing is fetched, sent or stored for names, and the live privacy text stays.
+
 ## Dec 28 (Play fix)
 - Fix: a game never started if setup picked "Microphone, on this device only" and Chrome still had to download the speech language pack (blank stage, nothing played). The game now waits at most 2.5 s per step for the pack, then carries on with taps (sw v122).
 

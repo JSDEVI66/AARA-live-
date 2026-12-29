@@ -24,7 +24,7 @@ say=async function(who,text){
     await playClip(NC.u[mom]);if(mom==='b'&&/^(Bye|See you)/.test(m[1])&&!interrupted)await playClip(`audio/${v2('aara-'+(S.g==='boy'?'boy':'girl'))}/${fnv('Bye-bye!')}.mp3`)}while(interrupted);await sleep(250);return}}}
  let k=who==='g'?(($('#guest')||{dataset:{}}).dataset.k||''):who==='m'?skKey():who==='a'?`aara-${S.g==='boy'?'boy':'girl'}`:'';k=v2(k);await clipsReady(k);const C=CLIPS[k];
  if(!C||!Object.keys(C).length)return _say9(who,text);
- let raw=alt(text);raw=raw.replace(/\{name\*\}/g,self.__watch?"Buddy":"{name}");const parts=raw.split(/(\{name\}|\{praise\})/).map(p=>p==='{praise}'?{praise:alt(PRAISE)}:p==='{name}'?{name:1}:{t:p.trim()}).filter(p=>p.name||p.praise||(p.t&&/[A-Za-z0-9]/.test(p.t)));
+ let raw=alt(text);raw=raw.replace(/\{name\*\}/g,self.__watch?"Buddy":"{name}");raw=raw.replace(/\{hunt\}/g,()=>(typeof ROUTE!=="undefined"&&ROUTE.hunt==="bush")?"bushes":"tree");const parts=raw.split(/(\{name\}|\{praise\})/).map(p=>p==='{praise}'?{praise:alt(PRAISE)}:p==='{name}'?{name:1}:{t:p.trim()}).filter(p=>p.name||p.praise||(p.t&&/[A-Za-z0-9]/.test(p.t)));
  // a piece may be recorded whole, or sentence by sentence (Aara's lines are recorded per sentence)
  const chop=x=>(/, or /.test(x)||(x.match(/,/g)||[]).length>=3)?x.split(/(?<=,)\s+/).map(c=>c.trim()):[x];
  const sents=t=>t.split(/(?<=[.!?])\s+/).map(x=>x.trim()).flatMap(chop).filter(x=>/[A-Za-z0-9]/.test(x));
