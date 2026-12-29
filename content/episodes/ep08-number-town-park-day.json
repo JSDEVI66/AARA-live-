@@ -94,6 +94,10 @@
     [
      "act",
      "looksafe"
+    ],
+    [
+     "a",
+     "Yay! We stopped, and we looked left, right, left!"
     ]
    ],
    "showh": 60,
@@ -888,6 +892,10 @@
     [
      "act",
      "xwalk5"
+    ],
+    [
+     "a",
+     "Now we know how to cross the road safely!"
     ],
     [
      "act",
