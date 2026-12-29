@@ -20,7 +20,7 @@ async function actTwoBand(){NTX[2]='bnd';ntRepaint()}
 async function actUnc4Phone(){NTX[4]='p';ntRepaint();sfx('ding')}
 async function actUnc4Off(){delete NTX[4];ntRepaint()}
 async function actMomWave(){NTX[7]='v';ntRepaint()}
-async function actHoldH(){const b=document.getElementById('board');if(b)b.style.opacity='0';const g=inScene('tree','holdg',`<image href="art/nt/hold5.webp" x="360" y="350" width="786" height="337"/>`);sfx('pop')}
+async function actHoldH(){const b=document.getElementById('board');if(b)b.style.opacity='0';const g=inScene('tree','holdg',`<image href="art/nt/hold5.webp" x="360" y="${document.body.classList.contains('ntwalk')?305:350}" width="786" height="337"/>`);sfx('pop')}
 async function actHoldOff(){const g=document.getElementById('holdg');if(g)g.remove();const b=document.getElementById('board');if(b)b.style.opacity=''}
 async function actWalk4(){ntSetX('w',[1,2,3,4,5]);const b=document.getElementById('board');if(b)b.animate([{translate:'-24% 0'},{translate:'0 0'}],{duration:3400,easing:'ease-out'});sfx('pop')}
 const VANI=(two)=>`${BG('van')}${NTI('9',370,350,235,425)}${two}${NTI('10',900,365,280,410)}`;
@@ -35,12 +35,13 @@ async function actBoardD(){const b=document.getElementById('board');if(b)b.style
 async function actBoardH(){const b=document.getElementById('board');if(b)b.style.translate='0 5vh'}
 async function actBoardL(){const b=document.getElementById('board');if(b)b.style.translate='-7vw 0'}
 async function actBoardM(){const b=document.getElementById('board');if(b)b.style.translate='5vw 0'}
-async function actBoardU(){const b=document.getElementById('board');if(b)b.style.translate='';document.body.classList.remove('ntup')}
+async function actBoardU(){const b=document.getElementById('board');if(b)b.style.translate='';document.body.classList.remove('ntup','ntwalk')}
+async function actWalkUp(){const b=document.getElementById('board');if(b)b.style.translate='-7vw 22vh';document.body.classList.add('ntwalk')}
 async function actAaraOff(){NTLOOK='';setPose('neutral')}
 async function actAaraRe(){NTLOOK='happy';setPose('happy')}
 async function actBoardR(){const b=document.getElementById('board');if(b)b.style.translate='20% 0'}
 async function actHi(){await say('a',window.NTWATCH?'Hi Buddy! I am Aara. Nice to meet you! Today we visit Number Town!':(S.name.trim()?'Hi {name}! I am Aara. Nice to meet you! Today we visit Number Town!':'Hi there! I am Aara. Nice to meet you! Today we visit Number Town!'))}
-Object.assign(STAGE_ACTS,{boardd:actBoardD,boardm:actBoardM,boardl:actBoardL,xcarshot:actXCarShot,walksign:actWalkSign,boardh:actBoardH,boardu:actBoardU,aaraoff:actAaraOff,aaraco:actAaraCo,aarare:actAaraRe,holdh:actHoldH,holdoff:actHoldOff,hi:actHi,boardr:actBoardR,bg:actBg,bgoff:actBgOff,zoomin:actZoomIn,xcar:actXCar,xcarstart:()=>{actXCar();},tworun:actRun,twoband:actTwoBand,unc4phone:actUnc4Phone,unc4off:actUnc4Off,momwave:actMomWave,walk4:actWalk4,vanon:actVanOn,vanband:actVanBand});
+Object.assign(STAGE_ACTS,{walkup:actWalkUp,boardd:actBoardD,boardm:actBoardM,boardl:actBoardL,xcarshot:actXCarShot,walksign:actWalkSign,boardh:actBoardH,boardu:actBoardU,aaraoff:actAaraOff,aaraco:actAaraCo,aarare:actAaraRe,holdh:actHoldH,holdoff:actHoldOff,hi:actHi,boardr:actBoardR,bg:actBg,bgoff:actBgOff,zoomin:actZoomIn,xcar:actXCar,xcarstart:()=>{actXCar();},tworun:actRun,twoband:actTwoBand,unc4phone:actUnc4Phone,unc4off:actUnc4Off,momwave:actMomWave,walk4:actWalk4,vanon:actVanOn,vanband:actVanBand});
 /* cleanup: backgrounds and cars go away with the other scene props */
 const _rb=ntBoardReset;ntBoardReset=function(){_rb();const g=document.getElementById('bgg');if(g)g.remove();const _o=document.getElementById('bggold');if(_o)_o.remove();const c=document.getElementById('carsg');if(c)c.remove();const _w=document.getElementById('wsigng');if(_w)_w.remove();const hg=document.getElementById('holdg');if(hg)hg.remove();document.body.classList.remove('ntup')};
 /* pictures for the new tap cards */

@@ -636,6 +636,10 @@
      "boardd"
     ],
     [
+     "act",
+     "walkup"
+    ],
+    [
      "a",
      "Uncle Four takes the kids to the park!"
     ],
@@ -1847,6 +1851,15 @@
      "Come on, kids. Time to go home. Wave goodbye!"
     ],
     [
+     "n",
+     3,
+     "Bye! Come play with us again!"
+    ],
+    [
+     "act",
+     "leaveall"
+    ],
+    [
      "act",
      "wavebyeoff"
     ]
@@ -1857,12 +1870,12 @@
    "id": "bye",
    "skill": null,
    "scene": "tree",
-   "show": [
-    1,
-    2,
-    3
-   ],
+   "show": [],
    "steps": [
+    [
+     "act",
+     "leaveoff"
+    ],
     [
      "wo",
      [
@@ -1919,19 +1932,6 @@
       "act",
       "iconoff"
      ]
-    ],
-    [
-     "act",
-     "wave3"
-    ],
-    [
-     "n",
-     3,
-     "Bye! Come play with us again!"
-    ],
-    [
-     "act",
-     "wave3off"
     ],
     [
      "a",
