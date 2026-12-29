@@ -426,18 +426,20 @@ body[data-theme=ntpark] #stage #choices button{width:clamp(84px,9vw,120px);heigh
 body[data-theme=ntpark][data-cp=br] #stage #choices{left:auto;right:4%;top:auto;bottom:18%;transform:none}
 body[data-theme=ntpark][data-cp=tr] #stage #choices{left:auto!important;right:3%!important;top:3%!important;bottom:auto!important;transform:none}
 body.nthid5 #board .ntc[data-n="5"]{opacity:0}
-body.nthid13 #board .ntc[data-n="13"]{opacity:0;position:relative;left:35vw}
+body.nthid13 #board .ntc[data-n="13"]{opacity:0;position:relative;left:var(--d2,35vw)}
 body[data-theme=ntpark] #board .ntc{transition:opacity .7s}
 body[data-theme=ntpark] #board:has(.ntc[data-n="4"]):has(.ntc[data-n="13"]):has(.ntc[data-n="5"])>div{gap:0!important;translate:0 5.5vh}
 body[data-theme=ntpark] #board:has(.ntc[data-n="4"]):has(.ntc[data-n="13"]):has(.ntc[data-n="5"]) .ntc{margin:0 1.6%;position:relative;z-index:1}
 body[data-theme=ntpark] #board:has(.ntc[data-n="4"]):has(.ntc[data-n="13"]):has(.ntc[data-n="5"]) .ntc:is([data-n="1"],[data-n="2"],[data-n="3"]){z-index:3;translate:0 2.5vh}
 body[data-theme=ntpark] #board:has(.ntc[data-n="4"]):has(.ntc[data-n="13"]):has(.ntc[data-n="5"]) .ntc:is([data-n="7"],[data-n="13"],[data-n="4"],[data-n="5"]){translate:0 -1vh}
 
-body.ntdad0 #board .ntc[data-n="13"]{position:relative;left:12vw;transition:left 1.4s ease-out,opacity .4s}
-body.ntdad1 #board .ntc[data-n="13"]{position:relative;left:17vw;transition:left 1.5s ease-in-out}
-body.ntdad2 #board .ntc[data-n="13"]{position:relative;left:35vw;opacity:0;transition:left 1.6s ease-in,opacity 1.2s .3s}
+body.ntdad0 #board .ntc[data-n="13"]{position:relative;left:var(--d0,12vw);transition:left 1.4s ease-out,opacity .4s}
+body.ntdad1 #board .ntc[data-n="13"]{position:relative;left:var(--d1,17vw);transition:left 1.5s ease-in-out}
+body.ntdad2 #board .ntc[data-n="13"]{position:relative;left:var(--d2,35vw);opacity:0;transition:left 1.6s ease-in,opacity 1.2s .3s}
 .ntc.nthurtstill,#board .ntc.nthurtstill.speaking{animation:none!important;transform:none!important}
 body.nthurt #board .ntc,body.nthurt #board .ntc.speaking{animation:none!important;transform:none!important}
 
 body.ntwalk #aara{bottom:27%!important}body.ntwalk #padA{visibility:hidden!important}
 body.ntpave #padA,body.ntscn #padA{visibility:hidden!important}
+
+body.ntu4 #board .ntc[data-n="4"]{position:relative;left:var(--p4,0)}body.ntu4 #board .ntc[data-n="5"]{position:relative;left:var(--p5,0)}

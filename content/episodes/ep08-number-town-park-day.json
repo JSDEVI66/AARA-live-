@@ -460,6 +460,10 @@
      "vis5"
     ],
     [
+     "act",
+     "u4place"
+    ],
+    [
      "a",
      "Next door live the uncles. This is Uncle Four, with his brown hat and mustache."
     ],
@@ -571,6 +575,10 @@
     5
    ],
    "steps": [
+    [
+     "act",
+     "u4place"
+    ],
     [
      "act",
      "cpos",
