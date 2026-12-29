@@ -78,7 +78,11 @@ const spin=(g,on)=>{const c=g.querySelector('.carart');c.getAnimations().forEach
 function sparks(x,y,n=10,col='#fff59d'){for(let i=0;i<n;i++){const a=i*6.283/n;const s=mk(`<path d="M0 -14 L4 -4 L14 0 L4 4 L0 14 L-4 4 L-14 0 L-4 -4Z" fill="${col}" stroke="#f9a825" stroke-width="2"/>`,FG);s.setAttribute('transform',`translate(${x} ${y})`);anim(s,[{translate:'0px 0px',scale:'.3',opacity:1},{translate:`${Math.cos(a)*110}px ${Math.sin(a)*90}px`,scale:'1.1',opacity:1,offset:.6},{translate:`${Math.cos(a)*150}px ${Math.sin(a)*120}px`,scale:'.2',opacity:0}],{d:700,e:'ease-out'}).then(()=>s.remove())}}
 /* robot -> car in place */
 /* Tukku's own transform: click (flash), clack (squash), spin, pop. About 2 s with his voice sound "Click! Clack! Spin!" (fx 'transform'). */
-const TRN={click:550,clack:550,spin:650,pop:450};
+/* tukku-change-A6b.mp3 (5.25 s): Click 0, Clack .5, Spin 1.15, Don 1.7, Tay 2.5, Day 3.2, in 4.0-4.3. To swap the sound change these numbers (A6a 4.05 s: click 500, clack 650, spin 500, pop 2000, soundMs 4050, words Dontadein at 1650) */
+/* A7 = A3a at 0.8 speed, 4.78 s: Click 0, Clack .61, Spin 1.3, Dontadein 2.4 (hits 2.4/2.75/2.95), tail to 4.6. A6b numbers: click:500,clack:650,spin:550,pop:2600,soundMs:5250,words 0/500/1150/1700 */
+window.CHG=window.CHG||{click:600,clack:700,spin:1100,pop:2200,giggle:0,soundMs:4780,words:[['Click!',0],['Clack!',600],['Spin!',1300],['Dontadein!',2350]]};
+const TRN=window.CHG;let lastChangeAt=0;
+const soundTail=async()=>{const rem=TRN.soundMs-(performance.now()-lastChangeAt)/TT;if(rem>0)await sleep(rem)};/* matches tukku-change-excited-A5a: Click 0, Clack .42, Spin .90, Don 1.6, Ta 1.84, Dein 2.06, giggle 2.6-3.3 */
 const GLOW='brightness(1.9) drop-shadow(0 0 24px #fff59d)';
 /* Tukku stays on screen on the same spot: Click (arms fold), Clack (wheels pop), Spin (turns with a glow at full size), BOING (lands big with a bounce). */
 const wrapG=(g,ox,oy)=>{const w=document.createElementNS(NS,'g');g.parentNode.insertBefore(w,g);w.appendChild(g);w.style.transformBox='view-box';w.style.transformOrigin=`${ox}px ${oy}px`;return w};
@@ -87,22 +91,24 @@ const clickClack=async(el,x,y)=>{
  await anim(el,[{filter:'none',scale:'1 1'},{filter:GLOW,scale:'.8 1.07'}],{d:TRN.click});
  sparks(x,y-20,6,'#fff59d');
  await anim(el,[{filter:GLOW,scale:'.8 1.07',translate:'0px 0px'},{filter:GLOW,scale:'1.08 .9',translate:'0px -30px',offset:.5},{filter:GLOW,scale:'1 1',translate:'0px 0px'}],{d:TRN.clack,e:'ease-in-out'})};
-const changeWords=()=>{(window.CHANGE_WORDS||[['Click!',0],['Clack!',550],['Spin!',1100],['BOING!',1750]]).forEach(([w,ms])=>setTimeout(()=>cap(w),ms*TT));setTimeout(()=>{const c=$('#cap');if(c&&c.textContent==='BOING!')cap('')},2500*TT)};
-async function toCar(x,y,s,right=true,speedy=false){const t=tk();fx('transform');changeWords();t.style.transformOrigin=`${x}px ${y-160}px`;
+const CHW=()=>TRN.words;
+const changeWords=()=>{lastChangeAt=performance.now();const L=CHW();L.forEach(([w,ms])=>setTimeout(()=>cap(w),ms*TT));const last=L[L.length-1][0];setTimeout(()=>{const c=$('#cap');if(c&&c.textContent===last)cap('')},(TRN.soundMs-200)*TT)};
+const giggle=el=>!TRN.giggle?Promise.resolve():anim(el,[{rotate:'0deg'},{rotate:'-3deg'},{rotate:'3deg'},{rotate:'0deg'}],{d:TRN.giggle/3,it:3});
+async function toCar(x,y,s,right=true,speedy=false,wait=true){const t=tk();fx('transform');changeWords();t.style.transformOrigin=`${x}px ${y-160}px`;
  await clickClack(t,x,y);
  await anim(t,[{filter:GLOW,scale:'1 1'},{filter:GLOW,scale:'0 1'}],{d:TRN.spin/2,e:'ease-in'});
  t.style.display='none';t.style.transformOrigin='';t.getAnimations().forEach(a=>a.cancel());
  const g=carGroup(MID,x,y,s,right);g.id='car';spin(g,false);const w=wrapG(g,x,y-CARH*s/2);
  await anim(w,[{filter:GLOW,scale:'0 1'},{filter:'none',scale:'1 1'}],{d:TRN.spin/2,e:'ease-out'});
- sparks(x,y-90,8);await boing(w,TRN.pop);w.getAnimations().forEach(a=>a.cancel());w.style.transformOrigin='';return g}
-async function toRobot(x,y){const g=$('#car');const t=tk();t.getAnimations().forEach(a=>a.cancel());t.style.filter='';fx('transform');changeWords();
+ sparks(x,y-90,8);await boing(w,TRN.pop);await giggle(w);w.getAnimations().forEach(a=>a.cancel());w.style.transformOrigin='';if(wait)await soundTail();return g}
+async function toRobot(x,y,wait=true,sad=false){const g=$('#car');const t=tk();t.getAnimations().forEach(a=>a.cancel());t.style.filter='';fx('transform');changeWords();
  if(g){const sg=parseFloat((g.getAttribute('transform').match(/scale\(([\d.]+)/)||[0,.9])[1]);const w=wrapG(g,x,y-CARH*sg/2);
   await clickClack(w,x,y);
   await anim(w,[{filter:GLOW,scale:'1 1'},{filter:GLOW,scale:'0 1'}],{d:TRN.spin/2,e:'ease-in'});w.remove()}
  T3(t,x,y);t.style.display='';t.style.transformOrigin=`${x}px ${y-160}px`;
  await anim(t,[{filter:GLOW,scale:'0 1'},{filter:'none',scale:'1 1'}],{d:TRN.spin/2,e:'ease-out'});
- sparks(x,y-200,8);await boing(t,TRN.pop);
- t.getAnimations().forEach(a=>a.cancel());t.style.transformOrigin='';t.style.filter='';t.style.scale='1';t.style.rotate='';t.style.translate='';t.style.opacity='1'}
+ sparks(x,y-200,8);setTimeout(()=>setPose('t',sad?'worrytalk':'cheer'),TRN.pop*.58*TT);await boing(t,TRN.pop);await giggle(t);setPose('t',sad?'worry':'neutral');
+ t.getAnimations().forEach(a=>a.cancel());t.style.transformOrigin='';t.style.filter='';t.style.scale='1';t.style.rotate='';t.style.translate='';t.style.opacity='1';if(wait)await soundTail()}
 /* ---------- backgrounds (ChatGPT 3D art) ---------- */
 const bgImg=n=>`<image href="art/tukku/bg-${n}.webp" x="0" y="0" width="1600" height="900"/>`;
 const SIGN=(x,y,t,w=300)=>`<g transform="translate(${x} ${y})"><rect x="-8" y="0" width="16" height="70" fill="#8d6e63" stroke="#5d4037" stroke-width="3"/><rect x="${-w/2}" y="-56" width="${w}" height="64" rx="14" fill="#fff8e1" stroke="#6d4c41" stroke-width="6"/><text y="-8" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="38" letter-spacing="4" fill="#5d4037">${t}</text></g>`;
