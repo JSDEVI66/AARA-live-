@@ -18,7 +18,7 @@ const GI=(cx,cy,d,k='blue')=>img(`tukku/gear-${k==='bluemud'?'mudthick':k}-hd.we
 const GR=1.0;/* gear size multiplier */
 /* ---------- voices ---------- */
 const DIR={a:'audio/aara-girl-v2/',t:'audio/tukku-v2/'};
-const dur=f=>new Promise(r=>{const a=new Audio(f);a.preload='metadata';a.onloadedmetadata=()=>r((a.duration||1)*1000);a.onerror=()=>r(0);setTimeout(()=>r(0),2500)});
+const DUR={};const dur=f=>DUR[f]||(DUR[f]=new Promise(r=>{const a=new Audio(f);a.preload='metadata';a.onloadedmetadata=()=>r((a.duration||1)*1000);a.onerror=()=>r(0);setTimeout(()=>r(0),2500)}));
 let speaker=null;
 const poses={a:'aara/girl-',t:'friends/tukku-'};
 const setPose=(w,p)=>{const e=$('#'+(w==='a'?'aaraimg':'tkimg'));if(e)e.setAttribute('href',`art/${poses[w]}${p}.webp`)};

@@ -2,6 +2,8 @@
 'use strict';
 const resetT=t=>{t.getAnimations().forEach(a=>a.cancel());t.style.filter='';t.style.scale='1';t.style.opacity='1'};
 const cam=async(x,y,s,ms=600)=>{W.style.transformOrigin=`${x}px ${y}px`;await anim(W,[{scale:'1'},{scale:String(s)}],{d:ms})};
+const hop=(el,n=2,amp=26,d=260)=>{el.animate([{translate:'0px 0px'},{translate:`0px -${amp}px`},{translate:'0px 0px'}],{duration:d*TT,iterations:n,easing:'ease-out'})};
+const idle=(el,amp=7,d=700)=>el.animate([{translate:'0px 0px'},{translate:`0px -${amp}px`},{translate:'0px 0px'}],{duration:d*TT,iterations:Infinity,easing:'ease-in-out'});
 const camOff=async(ms=450)=>{await anim(W,[{scale:getComputedStyle(W).scale||'1'},{scale:'1'}],{d:ms});W.getAnimations().forEach(a=>a.cancel());W.style.scale=''};
 const AX=90,TXP=325;/* Aara and Tukku standing spots */
 /* ---------- town ---------- */
@@ -35,6 +37,7 @@ async function main(){
  bgTown();townProps();gearBar(0,0,false);$('#bar').style.display='none';
  a.style.display='none';t.style.display='none';
  /* ---- 0:00 big red race car zooms through town, the gear box pops open, gears fly out behind it ---- */
+ ['Hello, Buddy!',"I'm Aara.",'Oh no!','Twenty gears are lost!',"Let's help Tukku find all twenty!","Now let's play Tukku and the Lost Gears!","Be Tukku's co-pilot, Buddy!",'First, Tukku needs his red gears to go fast!',"Let's find them in town!",'Look, a red glint!','Repair shed, or car wash?','Repair shed,','or car wash?','The car wash!'].forEach(x=>dur(DIR.a+fnv(x)+'.mp3'));
  const OS=1.45,OY=845;
  const car=carGroup(MID,250,OY,OS,true);car.id='car';spin(car,true);fx('engine');
  const v1=sleep(500).then(()=>Tk('Zoom, zoom!',{mute:true,gap:0}));let v2=Promise.resolve();
@@ -46,31 +49,34 @@ async function main(){
  const doorAt=x=>[x-CW*OS/2+.47*CW*OS,OY-CARH*OS*.34];
  const REDS=[],BLUES=[];let cx=640;
  const enterWash=g=>{fx('pop');return tween(500,u=>{const x=g._x+(WASHX-g._x)*u,y=g._y+(540-g._y)*u-Math.sin(u*3.14)*70;T3(g,x,y,1-.6*u,u*260);g.style.opacity=String(1-.85*u)}).then(()=>g.remove())};
- const drive=tween(2300,u=>{cx=640+u*300;placeCar(car,cx,OY,OS)},x=>x);
+ const drive=tween(1800,u=>{cx=640+u*300;placeCar(car,cx,OY,OS)},x=>x);
  for(let i=0;i<10;i++){const [dx,dy]=doorAt(cx);const lx=dx-330-(i%5)*38,ly=770+(i%3)*18;
-   REDS.push(rollGear('red',dx,dy-30,lx,ly,700,74,430,SP).then(async g=>{g._x=lx;g._y=ly;await tween(1300,u=>T3(g,lx+(WASHX-70-lx)*u*(.55+.45*u),ly-Math.abs(Math.sin(u*9))*34*(1-u),1,u*500),x=>x);g._x=WASHX-70;g._y=ly-0;enterWash(g);return g}));
-   BLUES.push(rollGear('blue',dx,dy-30,dx-380-(i%4)*40,790+(i%3)*14,760,70,430,SP).then(async g=>{const x0=dx-380-(i%4)*40;await tween(1500,u=>T3(g,x0-u*(x0+220),790+(i%3)*14-Math.abs(Math.sin(u*8))*30*(1-u),1,-u*500),x=>x);g.remove();return g}));
+   REDS.push(rollGear('red',dx,dy-30,lx,ly,700,74,95,SP).then(async g=>{g._x=lx;g._y=ly;await tween(1300,u=>T3(g,lx+(WASHX-70-lx)*u*(.55+.45*u),ly-Math.abs(Math.sin(u*9))*34*(1-u),1,u*500),x=>x);g._x=WASHX-70;g._y=ly-0;enterWash(g);return g}));
+   BLUES.push(rollGear('blue',dx,dy-30,dx-380-(i%4)*40,790+(i%3)*14,760,70,95,SP).then(async g=>{const x0=dx-380-(i%4)*40;await tween(1500,u=>T3(g,x0-u*(x0+220),790+(i%3)*14-Math.abs(Math.sin(u*8))*30*(1-u),1,-u*500),x=>x);g.remove();return g}));
    if(i===5)await cp('open-spill');
    await sleep(170)}
  const gearsDone=Promise.all([...REDS,...BLUES]);await drive;
  await v1;await v2;spin(car,false);
  /* ---- he turns back into the robot, wobbly ---- */
+ a.style.display='';const inA=slideX(a,-260,520,1200);
  setPose('t','worry');await toRobot(cx,835);setPose('t','worry');
- t.style.transformOrigin=`${cx}px 835px`;const wob=anim(t,[{rotate:'-3deg'},{rotate:'3deg'},{rotate:'-3deg'}],{d:700,it:6});
+ t.style.transformOrigin=`${cx}px 835px`;const wob=anim(t,[{rotate:'-3deg'},{rotate:'3deg'},{rotate:'-3deg'}],{d:700,it:3});
  await cp('open-robot');await cam(730,590,1.25,500);
  /* ---- Aara arrives: hello, twenty lost, title ---- */
- a.style.display='';const inA=slideX(a,-260,520,1200);await sleep(200);halo();
- await A('Hello, Buddy!',{pose:'wave',gap:40});await inA;await A("I'm Aara.",{gap:40});
- await A('Oh no! Twenty gears are lost!',{gap:40});await cp('open-aara');
- await A("Let's help Tukku find all twenty!",{gap:0});await gearsDone;
+ halo();
+ hop(a,1,22);await A('Hello, Buddy!',{pose:'wave',gap:40});await inA;await A("I'm Aara.",{gap:40});
+ await A('Oh no!',{gap:40,pose:'think'});await A('Twenty gears are lost!',{gap:40,pose:'explain'});await cp('open-aara');
+ setPose('t','happy');hop(a,1,24,300);hop(t,1,20,300);await A("Let's help Tukku find all twenty!",{gap:0,pose:'cheer'});await gearsDone;
  const camP=camOff(350);
  t.getAnimations().forEach(x=>x.cancel());t.style.transformOrigin='';t.style.rotate='';
  const ttl=title();popIn(ttl,400);fx('ding');
- await A("Now let's play Tukku and the Lost Gears!",{gap:0});await camP;await A("Be Tukku's co-pilot, Buddy!",{pose:'wave',gap:0});
+
+ await A("Now let's play Tukku and the Lost Gears!",{gap:0,pose:'explain'});await camP;await A("Be Tukku's co-pilot, Buddy!",{pose:'wave',gap:0});
  ttl.animate([{opacity:1},{opacity:0}],{duration:300*TT,fill:'forwards'}).onfinish=()=>ttl.remove();
  gearBar(0,0,true,'Gears found');fx('pop');
- await A("First, Tukku needs his red gears to go fast!",{gap:0});setPose('t','neutral');
- await Promise.all([A("Let's find them in town!",{gap:0}),tween(1500,u=>{place(a,520+(100-520)*u);place(t,cx+(350-cx)*u)})]);
+ const walk=tween(4800,u=>{place(a,520+(100-520)*u);place(t,cx+(350-cx)*u)});
+ await A("First, Tukku needs his red gears to go fast!",{gap:0,pose:'explain'});setPose('t','neutral');
+ await A("Let's find them in town!",{gap:0});await walk;
  /* ---- the choice ---- */
  const gl=mk(`<g transform="translate(${(SHEDX+WASHX)/2+20} 480)"><path d="M0 -26 L7 -8 L26 0 L7 8 L0 26 L-7 8 L-26 0 L-7 -8Z" fill="#ff5252" stroke="#fff" stroke-width="4"/></g>`,FG);
  anim(gl,[{scale:'.4',opacity:0},{scale:'1.3',opacity:1,offset:.4},{scale:'.8',opacity:.9,offset:.7},{scale:'1.2',opacity:1}],{d:1600,it:2});fx('clink');
@@ -181,14 +187,14 @@ async function main(){
  fx('engine');await Promise.all([tween(1500,u=>placeCar(c2,TXP+u*1700,835,.9),x=>x*x),tween(1500,u=>{setTruck(1145+u*900);hookXY=hookRest();drawCables()},x=>x*x)]);
  /* ---- town: the car wash, muddy going in ---- */
  const ROADY=822,TKX=1350,STOPX=540;
- await flash(260,40,300,async()=>{c2.remove();bgTown();townProps();gearBar(10,10,true,'Gears found');a.style.display='none';t.style.display='none';place(a,100)});
+ await flash(260,40,300,async()=>{c2.remove();bgTown();townProps();gearBar(10,10,true,'Gears found');t.style.display='none';place(a,100);a.style.display=''});
  const wtruck=mk(`<image href="art/tukku/towtruck-body.webp" x="0" y="0" width="${TW}" height="${TH}"/>`,MID);
  const pile=mk('',MID);
  pile.innerHTML=PILE.map(([x,y])=>GI(x,y,50,'bluemud')).join('');
  const grp=mk('',MID);grp.insertAdjacentHTML('beforeend',`<ellipse cx="${TW*.5}" cy="${TH-4}" rx="${TW*.46}" ry="16" fill="#000" fill-opacity=".28"/>`);grp.appendChild(wtruck);grp.appendChild(pile);grp.id='wt';
  grp.setAttribute('transform',`translate(-640 ${ROADY-TH})`);
  const car3=carGroup(MID,-100,835,.9,true);car3.id='car';spin(car3,true);
- fx('engine');setTimeout(()=>fx('engine'),1100*TT);setTimeout(()=>{a.style.display=''},2300*TT);
+ fx('engine');setTimeout(()=>fx('engine'),1100*TT);
  await Promise.all([tween(3000,u=>{grp.setAttribute('transform',`translate(${-1000+(STOPX+1000)*u} ${ROADY-TH})`);placeCar(car3,-100+(TKX+100)*u,835,.9)},x=>1-(1-x)*(1-x))]);
  spin(car3,false);await cp('wash-arrive');
  /* close view: muddy gears hop in, bubbles, brown turns blue (shiny) */
