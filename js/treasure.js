@@ -141,6 +141,7 @@ play=function(){if(EPD&&EPD.kind==='treasure'){
   $('#stage').classList.add('jg');show('stage');
   try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
   $('#micmode').textContent='Taps only';$('#micbtn').style.display='none';
+  try{loadClips(v2('aara-'+(S.g==='boy'?'boy':'girl')));clipList('treasure-luna');clipList('treasure-tukku')}catch(e){} /* start loading the voice lists now so the first line is never read by the device voice */
   return runT()}
  return _playT.apply(this,arguments)};
 const _finT=finish;

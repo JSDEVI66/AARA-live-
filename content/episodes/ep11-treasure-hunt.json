@@ -323,6 +323,29 @@
    "map": 4
   },
   {
+   "id": "s13b",
+   "pic": "art/treasure/s13b-tent.webp",
+   "lines": [
+    [
+     "t",
+     "We made it to the beach! Time for beach clothes."
+    ],
+    [
+     "l",
+     "Me first! No peeking!"
+    ],
+    [
+     "t",
+     "Okay, I will wait and watch the sea."
+    ],
+    [
+     "l",
+     "Ta-da! Now you, Tukku!"
+    ]
+   ],
+   "map": 4
+  },
+  {
    "id": "s14",
    "pic": "art/treasure/s14-beach.webp",
    "lines": [
