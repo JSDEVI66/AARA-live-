@@ -33,7 +33,7 @@
    "lines": [
     [
      "a",
-     "Hi Buddy, I am Aara! A treasure map! Let's find the treasure! Tap the first X!"
+     "Hi {name}, I am Aara! A treasure map! Let's find the treasure! Tap the first X!"
     ]
    ],
    "act": {
@@ -245,11 +245,11 @@
     ],
     [
      "t",
-     "Oars ready? Untying the rope!"
+     "Are the oars ready? Untying the rope!"
     ],
     [
      "a",
-     "Now row, row, row! Move your arms like rowing, Buddy!"
+     "Now row, row, row! Move your arms like rowing, {name}!"
     ]
    ],
    "act": {
@@ -293,7 +293,7 @@
     ],
     "ok": 0,
     "h1": "Look at the blue water at the end of the river. Tap the word.",
-    "h2": "It says SEA. Tap SEA!",
+    "h2": "It says sea. Tap sea!",
     "right": "Sea!",
     "word": "SEA"
    },
@@ -305,7 +305,7 @@
    "lines": [
     [
      "a",
-     "Look from high up, Buddy! The river spreads out like fingers before it reaches the sea. To find the right stream to the beach, answer this. What is this spreading place called? Tap it!"
+     "Look from high up, {name}! The river spreads out like fingers before it reaches the sea. To find the right stream to the beach, answer this. What is this spreading place called? Tap it!"
     ]
    ],
    "act": {
@@ -374,7 +374,7 @@
     "word": "TREASURE",
     "pre": 0,
     "extras": "OL",
-    "h1": "Almost! Say it slowly: trea-sure. Try another letter.",
+    "h1": "Almost! Say it slowly: treasure. Try another letter.",
     "right": "Treasure!"
    },
    "map": 5
@@ -404,7 +404,7 @@
    "lines": [
     [
      "a",
-     "Great exploring, Buddy! Dance with us!"
+     "Great exploring, {name}! Dance with us!"
     ]
    ],
    "act": {
@@ -419,7 +419,7 @@
    "lines": [
     [
      "a",
-     "High five, Buddy!"
+     "High five, {name}!"
     ]
    ],
    "act": {
@@ -441,7 +441,7 @@
     ],
     [
      "a",
-     "Bye, Buddy!"
+     "Bye, {name}!"
     ]
    ]
   }
