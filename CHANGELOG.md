@@ -2,6 +2,9 @@
 
 Newest first. Every change gets a line here.
 
+## Dec 30 (Treasure Hunt with Luna and Tukku, not live yet)
+- New game ep11 on the branch only (not merged): geography hunt from a mountain to a treasure island, five map Xs, help ladder on every question, spelling lock. Voices for Luna, Tukku and Aara, 21 story pictures and 6 map pictures. Long Aara lines no longer cover the answer cards. Robot tester passes all 6 modes.
+
 ## Dec 28 (Play fix)
 - Fix: a game never started if setup picked "Microphone, on this device only" and Chrome still had to download the speech language pack (blank stage, nothing played). The game now waits at most 2.5 s per step for the pack, then carries on with taps (sw v122).
 

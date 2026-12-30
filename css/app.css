@@ -536,3 +536,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 @keyframes tzrow{50%{transform:translateY(-.8%) rotate(.4deg)}}
 @keyframes tzdance{50%{transform:scale(1.015) translateY(-.6%)}}
 #stage.jg #cap{pointer-events:none}
+/* Treasure Hunt: long lines stay below the answer cards (wide, smaller, pill) */
+#stage:has(#tz) #cap{width:min(96%,1180px);font-size:clamp(14px,1.9vw,25px);background:#2b1b5acc;border-radius:20px;padding:.3em .9em;min-height:0;text-shadow:none;bottom:2%}
+#stage:has(#tz) #cap:empty{display:none}
