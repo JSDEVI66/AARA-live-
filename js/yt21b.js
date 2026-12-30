@@ -69,6 +69,9 @@ async function main(){
  setPose('t','happy');hop(a,1,24,300);hop(t,1,20,300);await A("Let's help Tukku find all twenty!",{gap:0,pose:'cheer'});await gearsDone;
  const camP=camOff(350);
  t.getAnimations().forEach(x=>x.cancel());t.style.transformOrigin='';t.style.rotate='';
+ {const ttl=title();popIn(ttl,400);fx('ding');
+  await A("Now let's play Tukku and the Lost Gears!",{gap:0,pose:'explain'});await camP;await A("Be Tukku's co-pilot, Buddy!",{pose:'wave',gap:0});
+  ttl.animate([{opacity:1},{opacity:0}],{duration:300*TT,fill:'forwards'}).onfinish=()=>ttl.remove()}
  gearBar(0,0,true,'Gears found');fx('pop');
  const walk=tween(5200,u=>{place(a,520+(100-520)*u);place(t,cx+(350-cx)*u)});
  setPose('t','neutral');
@@ -91,9 +94,7 @@ async function main(){
  inside.slice(0,6).forEach((g,i)=>setTimeout(()=>{g.style.opacity='1';if(i%3===0)fx('pop')},(300+i*90)*TT));
  sparks(WASHX,500,6,'#ffd54f');await sleep(700);await cp('wash-inside6');
  await A('Look! Red gears inside the car wash!');await camW;await A("First, Tukku needs his red gears to go fast!",{gap:0,pose:'explain'});await camOff(450);
- {const ttl=title();popIn(ttl,400);fx('ding');$('#bar').style.display='none';
-  await A("Now let's play Tukku and the Lost Gears!",{gap:0,pose:'explain'});await A("Be Tukku's co-pilot, Buddy!",{pose:'wave',gap:0});
-  ttl.animate([{opacity:1},{opacity:0}],{duration:300*TT,fill:'forwards'}).onfinish=()=>ttl.remove()}
+ $('#bar').style.display='none';
  const g10=[];
  const rollOut=async(i,fast)=>{const [x,y]=sumPos(i);const g=mk(GI(0,0,SD,'red'),FG);const [ix,iy]=RIN[i];inside[i].remove();T3(g,ix,iy,.56);g.style.opacity='0';g10.push(g);
    fx('pop');tween(650,u=>{T3(g,ix+(x-ix)*u,iy+(y-iy)*u-Math.sin(u*3.14)*110,.56+.44*u,u*360);g.style.opacity='1'});await sleep(fast?200:260)};
@@ -317,7 +318,7 @@ async function songSlot(a,t){
   [...c.children].forEach((e,k)=>{const on=st<es?(lw[k]!==undefined&&st-ls>=lw[k]):(ew[k]===null?true:(ew[k]!==undefined&&st-es>=ew[k]));e.classList.toggle('on',on)})};
  /* three little zooms on the last "zoom, zoom, zoom": a short dash with speed lines, calm */
  const zoomDash=()=>{const g=mk(`<g><path d="M-190 -120 H-120 M-210 -90 H-110 M-190 -60 H-120" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".9"/></g>`,HUD);g.setAttribute('transform','translate(1000 835)');anim(g,[{opacity:0,translate:'0px 0px'},{opacity:.9,translate:'40px 0px',offset:.4},{opacity:0,translate:'70px 0px'}],{d:320}).then(()=>g.remove());
-  t.animate([{translate:'0px 0px'},{translate:'46px 0px'},{translate:'0px 0px'}],{duration:320*TT,easing:'ease-out'});fx('whoosh')};
+  t.animate([{translate:'0px 0px'},{translate:'46px 0px'},{translate:'0px 0px'}],{duration:320*TT,easing:'ease-out'})};
  const show=g=>anim(g,[{opacity:0,translate:'0px -26px'},{opacity:1,translate:'0px 0px'}],{d:300,e:'ease-out'});
  await tween(ms,(u)=>{const st=u*ms*1.016+450;
   while(li+1<S.lines.length&&st>=S.lines[li+1][0]){li++;songCap(li)}
