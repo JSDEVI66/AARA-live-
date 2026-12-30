@@ -66,7 +66,7 @@ async function choice(a){
    if(wrongs>=9){glow();await say('a',a.h2);await sl(600);bs.forEach(b=>b.disabled=true);break}
    bs[got].classList.add('yes');bs.forEach(b=>b.disabled=true);sfx('ding');try{burst()}catch(x){}
    if(a.word)await showWord(a.word);else await sl(700);
-   await say('a',wrongs?(a.right||''):a.right);break}
+   if(a.picRight)setPic(a.picRight);await say('a',wrongs?(a.right||''):a.right);break}
   wrongs++;bs[got].classList.add('no');bs[got].disabled=true;if(wrongs===1){await say('a',a.h1)}
   else{glow();await say('a',a.h2);const rb=bs.find((b,i)=>right(i));
    // the right card glows; one tap, or the story goes on after 9 s

@@ -126,7 +126,8 @@
     "ok": 0,
     "h1": "Good try! Think of the highest peak in the whole world. Try again!",
     "h2": "Mount Everest is the tallest above the sea. Tap Everest!",
-    "right": "Mount Everest! The gate opens!"
+    "right": "Mount Everest! The gate opens!",
+    "picRight": "art/treasure/s04b-open.webp"
    },
    "map": 1,
    "badge": true
@@ -362,7 +363,7 @@
   },
   {
    "id": "s13b",
-   "pic": "art/treasure/s13b-tent.webp",
+   "pic": "art/treasure/s13a-tent-closed.webp",
    "lines": [
     [
      "t",
@@ -382,7 +383,9 @@
     ]
    ],
    "map": 4,
-   "badge": "t"
+   "badge": "t",
+   "pic2": "art/treasure/s13c-stepout.webp",
+   "rowAfter": 3
   },
   {
    "id": "s14",
@@ -479,7 +482,7 @@
   },
   {
    "id": "s18",
-   "pic": "art/treasure/s18-sail.webp",
+   "pic": "art/treasure/s18b-sail.webp",
    "lines": [
     [
      "a",
