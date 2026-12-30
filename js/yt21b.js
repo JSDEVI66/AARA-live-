@@ -259,7 +259,7 @@ async function main(){
  setRow(rowR2,0);setRow(rowB2,0);
  const tr=tween(7600,u=>{setRow(rowR2,420*u);setRow(rowB2,-420*u)},x=>x);await cp('look-inside');await lookLine;
  const gbLine=Tk('Gear box closed! All twenty gears are home!',{pose:'cheer'});
- await sleep(1300);await cp('hatch-open');
+ await sleep(150);await cp('hatch-open');
  if(pn2._tail)pn2._tail.style.display='none';pn2.style.transformBox='fill-box';pn2.style.transformOrigin='center';fx('clank');await anim(pn2,[{scale:'1',opacity:1},{scale:'.04',opacity:1,offset:.85},{scale:'.02',opacity:0}],{d:600,e:'ease-in'});await cp('hatch-closed');
  await gbLine;await tr;
  pn2.remove();
