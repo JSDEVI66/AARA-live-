@@ -23,7 +23,7 @@ async function tsay(who,text){
  $('#cap').innerHTML=`<span class="who">${NAMES[who]}:</span> ${esc(text)}`;
  const c=$(who==='l'?'#tzluna':'#tztukku');if(c)c.classList.add('talk');
  try{if(list.includes(h))await playClip(`audio/${k}/${h}.mp3`);else await speakName(text,'m')}finally{if(c)c.classList.remove('talk')}
- await sl(250);
+ await sl(0);
 }
 function sparkleAt(x,y){const box=$('#tzbox');if(!box)return;
  const g=document.createElement('div');g.className='tzglow';g.style.left=x*100+'%';g.style.top=y*100+'%';box.appendChild(g);setTimeout(()=>g.remove(),1700);
@@ -115,7 +115,7 @@ async function hi5(){
  const ask=$('#tzask');ask.innerHTML='';const b=document.createElement('button');b.type='button';b.className='tzh';b.textContent='✋';ask.appendChild(b);
  let got=false,t=0;b.addEventListener('pointerdown',e=>{e.stopPropagation();got=true});
  while(!got&&t<3000){await chk();await sl(100);if(!paused)t+=100}
- if(got)sfx('pop');ask.innerHTML=''
+ if(got){sfx('pop');await sl(600)}ask.innerHTML=''
 }
 async function scene(s){
  setPic(s.pic);if(s.map!=null||s.mapsize)setMap(s.map==null?undefined:s.map,s.mapsize);
@@ -123,7 +123,7 @@ async function scene(s){
  const L=s.lines,ra=s.rowAfter;
  for(let i=0;i<L.length;i++){await chk();if(ra!=null&&i===ra&&s.pic2)setPic(s.pic2);
   if(s.spark&&s.spark.lines.includes(i))sparkleAt(s.spark.at[0],s.spark.at[1]);
-  if(s.badge)badge(L[i][0]);
+  if(s.badge)badge(s.badge==='t'&&L[i][0]!=='t'?'a':L[i][0]);
   await tsay(L[i][0],L[i][1])}
  if(s.badge)badge('a');
  const a=s.act;
@@ -134,13 +134,14 @@ async function scene(s){
   else if(a.type==='row')await timed(a.secs||5,'rowing');
   else if(a.type==='dance')await timed(a.secs||8,'dancing');
   else if(a.type==='hi5')await hi5()}
+ if(s.picAfter)setPic(s.picAfter);
  for(const l of (s.after||[])){await chk();await tsay(l[0],l[1])}
  $('#cap').innerHTML='';
 }
 async function runT(){
  const my=++runId,E=EPD;build();$('#tzmap').style.display='none';
  try{
-  await sl(300);
+  await sl(100);
   for(const s of E.scenes){if(my!==runId||quit)throw 'quit';await scene(s)}
   if(my!==runId)return;finish(true);
  }catch(e){if(my!==runId)return;if(e!=='quit')console.error(e);finish(false)}

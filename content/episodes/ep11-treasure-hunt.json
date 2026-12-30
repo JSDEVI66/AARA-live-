@@ -25,7 +25,9 @@
      "l",
      "Pop! A map!"
     ]
-   ]
+   ],
+   "pic2": "art/treasure/s01b-free.webp",
+   "rowAfter": 1
   },
   {
    "id": "s2",
@@ -170,7 +172,7 @@
   },
   {
    "id": "s7",
-   "pic": "art/treasure/s07-gondola.webp",
+   "pic": "art/treasure/s06-waterfall.webp",
    "lines": [
     [
      "t",
@@ -193,11 +195,13 @@
     "h2": "When the sun warms the air, snow melts. Tap it!",
     "right": "When the sun warms the air, the snow melts."
    },
-   "map": 2
+   "map": 2,
+   "picAfter": "art/treasure/s07-gondola.webp",
+   "badge": "t"
   },
   {
    "id": "s8",
-   "pic": "art/treasure/s08b-ride.webp",
+   "pic": "art/treasure/s07-gondola.webp",
    "lines": [
     [
      "l",
@@ -212,7 +216,9 @@
      "The map has a new clue!"
     ]
    ],
-   "map": 3
+   "map": 3,
+   "pic2": "art/treasure/s08b-ride.webp",
+   "rowAfter": 1
   },
   {
    "id": "s9",
@@ -260,7 +266,8 @@
     "h2": "Of these three, the Nile is the longest. Tap the Nile!",
     "right": "The Nile! Of these three, the Nile is the longest. The gate opens!"
    },
-   "map": 3
+   "map": 3,
+   "picAfter": "art/treasure/s10b-open.webp"
   },
   {
    "id": "s11",
@@ -374,7 +381,8 @@
      "Ta-da! Now you, Tukku!"
     ]
    ],
-   "map": 4
+   "map": 4,
+   "badge": "t"
   },
   {
    "id": "s14",
@@ -401,7 +409,9 @@
     "h2": "The blue whale is the biggest animal alive today. Tap the blue whale!",
     "right": "The blue whale! It is the biggest animal alive today. The ramp comes down!"
    },
-   "map": 4
+   "map": 4,
+   "pic2": "art/treasure/s14b-jackets.webp",
+   "rowAfter": 1
   },
   {
    "id": "s14b",
