@@ -121,7 +121,7 @@ async function scene(s){
  setPic(s.pic);if(s.map!=null||s.mapsize)setMap(s.map==null?undefined:s.map,s.mapsize);
  else if(s.map==null&&s.id==='s1')$('#tzmap').style.display='none';
  const L=s.lines,ra=s.rowAfter;
- for(let i=0;i<L.length;i++){await chk();if(ra!=null&&i===ra&&s.pic2)setPic(s.pic2);
+ for(let i=0;i<L.length;i++){await chk();if(ra!=null&&i===ra&&s.pic2){if(s.rowDelay){const pp=s.pic2;setTimeout(()=>setPic(pp),s.rowDelay)}else setPic(s.pic2)}
   if(s.spark&&s.spark.lines.includes(i))sparkleAt(s.spark.at[0],s.spark.at[1]);
   if(s.badge)badge(s.badge==='t'&&L[i][0]!=='t'?'a':L[i][0]);
   await tsay(L[i][0],L[i][1])}

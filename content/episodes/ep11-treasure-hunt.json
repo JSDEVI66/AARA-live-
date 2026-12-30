@@ -219,7 +219,8 @@
    ],
    "map": 3,
    "pic2": "art/treasure/s08b-ride.webp",
-   "rowAfter": 1
+   "rowAfter": 1,
+   "rowDelay": 3800
   },
   {
    "id": "s9",
@@ -265,10 +266,10 @@
     "ok": 0,
     "h1": "Good try! Look at the pictures again. One river is very, very long. Try again!",
     "h2": "Of these three, the Nile is the longest. Tap the Nile!",
-    "right": "The Nile! Of these three, the Nile is the longest. The gate opens!"
+    "right": "The Nile! Of these three, the Nile is the longest. The gate opens!",
+    "picRight": "art/treasure/s10b-open.webp"
    },
-   "map": 3,
-   "picAfter": "art/treasure/s10b-open.webp"
+   "map": 3
   },
   {
    "id": "s11",
@@ -410,22 +411,26 @@
     "ok": 0,
     "h1": "Good try! Think big! Which animal lives in the sea and is bigger than a bus? Try again!",
     "h2": "The blue whale is the biggest animal alive today. Tap the blue whale!",
-    "right": "The blue whale! It is the biggest animal alive today. The ramp comes down!"
+    "right": "The blue whale! It is the biggest animal alive today. The ramp comes down!",
+    "picRight": "art/treasure/s14d-rampdown.webp"
    },
    "map": 4,
-   "pic2": "art/treasure/s14b-jackets.webp",
+   "pic2": "art/treasure/s14c-rampup.webp",
    "rowAfter": 1
   },
   {
    "id": "s14b",
-   "pic": "art/treasure/s14b-jackets.webp",
+   "pic": "art/treasure/s14d-rampdown.webp",
    "lines": [
     [
      "a",
      "Life jackets on!"
     ]
    ],
-   "map": 4
+   "map": 4,
+   "pic2": "art/treasure/s14b-jackets.webp",
+   "rowAfter": 0,
+   "rowDelay": 800
   },
   {
    "id": "s15",
