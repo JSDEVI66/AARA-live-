@@ -33,16 +33,46 @@
    "lines": [
     [
      "a",
-     "Hi {name}, I am Aara! A treasure map! Let's find the treasure! Tap the first X!"
+     "Hi {name}, I am Aara!"
+    ],
+    [
+     "a",
+     "See my halo sparkle?"
+    ],
+    [
+     "a",
+     "It sparkles when you answer!"
+    ],
+    [
+     "t",
+     "Help us find the treasure!"
+    ],
+    [
+     "a",
+     "Tap the first X!"
     ]
    ],
    "act": {
     "type": "tapx",
     "x": 0,
-    "help": "Tap the glowing X!"
+    "help": "Tap the glowing X!",
+    "pos": [
+     0.066,
+     0.069
+    ]
    },
    "map": 0,
-   "mapsize": "big"
+   "mapsize": "tl",
+   "spark": {
+    "lines": [
+     1,
+     2
+    ],
+    "at": [
+     0.711,
+     0.21
+    ]
+   }
   },
   {
    "id": "s3",
@@ -96,7 +126,8 @@
     "h2": "Mount Everest is the tallest above the sea. Tap Everest!",
     "right": "Mount Everest! The gate opens!"
    },
-   "map": 1
+   "map": 1,
+   "badge": true
   },
   {
    "id": "s5",
@@ -166,7 +197,7 @@
   },
   {
    "id": "s8",
-   "pic": "art/treasure/s08-ride.webp",
+   "pic": "art/treasure/s08b-ride.webp",
    "lines": [
     [
      "l",
@@ -262,7 +293,7 @@
   },
   {
    "id": "s11b",
-   "pic": "art/treasure/s11c-wider.webp",
+   "pic": "art/treasure/s11b-rowing.webp",
    "lines": [
     [
      "l",

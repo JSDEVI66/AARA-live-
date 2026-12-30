@@ -25,6 +25,13 @@ async function tsay(who,text){
  try{if(list.includes(h))await playClip(`audio/${k}/${h}.mp3`);else await speakName(text,'m')}finally{if(c)c.classList.remove('talk')}
  await sl(250);
 }
+function sparkleAt(x,y){const box=$('#tzbox');if(!box)return;
+ const g=document.createElement('div');g.className='tzglow';g.style.left=x*100+'%';g.style.top=y*100+'%';box.appendChild(g);setTimeout(()=>g.remove(),1700);
+ for(let i=0;i<14;i++){const e=document.createElement('span');e.className='tzsp';e.textContent='\u2726';const ang=i/14*6.283;
+  e.style.left=(x*100+Math.cos(ang)*6.5)+'%';e.style.top=(y*100+Math.sin(ang)*2.2)+'%';
+  e.style.setProperty('--dx',Math.cos(ang)*5+'vh');e.style.setProperty('--dy',(Math.sin(ang)*3-4)+'vh');e.style.animationDelay=(i%4)*.1+'s';box.appendChild(e);setTimeout(()=>e.remove(),2000)}}
+function badge(who){let b=$('#tzbadge');if(!b){b=document.createElement('img');b.id='tzbadge';b.alt='';$('#tzbox').appendChild(b)}
+ if(who==='l'||who==='t'){b.src=who==='l'?'art/friends/luna-neutral.webp':'art/friends/tukku-neutral.webp';b.classList.add('on')}else b.classList.remove('on')}
 function build(){
  if(tz)tz.remove();
  tz=document.createElement('div');tz.id='tz';
@@ -32,7 +39,7 @@ function build(){
  $('#stage').appendChild(tz);
  const p=$('#tzpic');p.onerror=()=>{p.removeAttribute('src');$('#tzbox').dataset.missing=p.dataset.want||''};p.onload=()=>{$('#tzbox').dataset.missing=''};
 }
-const setPic=src=>{const p=$('#tzpic');p.dataset.want=src;p.src=src};
+const setPic=src=>{const p=$('#tzpic');p.dataset.want=src;p.src=src;p.style.animation='none';void p.offsetWidth;p.style.animation=''};
 function setMap(n,size){
  const m=$('#tzmap');if(n==null)return;
  m.style.display='block';m.firstChild.src=n===0?'art/treasure/start-map.webp':`art/treasure/mapi-state-${n}.webp`;
@@ -58,13 +65,13 @@ async function choice(a){
   if(wrongs>=9||got>=0&&right(got)){
    if(wrongs>=9){glow();await say('a',a.h2);await sl(600);bs.forEach(b=>b.disabled=true);break}
    bs[got].classList.add('yes');bs.forEach(b=>b.disabled=true);sfx('ding');try{burst()}catch(x){}
-   if(a.word)await showWord(a.word);
+   if(a.word)await showWord(a.word);else await sl(700);
    await say('a',wrongs?(a.right||''):a.right);break}
   wrongs++;bs[got].classList.add('no');bs[got].disabled=true;if(wrongs===1){await say('a',a.h1)}
   else{glow();await say('a',a.h2);const rb=bs.find((b,i)=>right(i));
    // the right card glows; one tap, or the story goes on after 9 s
    let t=0;got=-1;rb.addEventListener('pointerdown',()=>{got=1},{once:true});while(got<0&&t<9000){await chk();await sl(100);if(!paused)t+=100}
-   bs.forEach(b=>b.disabled=true);rb.classList.add('yes');sfx('ding');break}
+   bs.forEach(b=>b.disabled=true);rb.classList.add('yes');sfx('ding');await sl(700);break}
  }
  ask.innerHTML='';
 }
@@ -93,7 +100,7 @@ async function letters(a){
    else{need.forEach((c,i)=>{if(i>=n){bx[i].textContent=c;bx[i].classList.add('ghost')}});nextGlow();await say('a','Copy the word on the lock!')}}
  }
  await sl(300);sfx('ding');try{burst()}catch(x){}
- if(a.sparkle)await showWord(W);
+ if(a.sparkle)await showWord(W);else await sl(700);
  await say('a',a.right);ask.innerHTML=''
 }
 async function tapX(a){
@@ -101,7 +108,7 @@ async function tapX(a){
  const b=document.createElement('button');b.type='button';b.className='tzx';b.textContent='X';b.style.left=((a.pos||[.17,.24])[0]*100)+'%';b.style.top=((a.pos||[.17,.24])[1]*100)+'%';
  ask.appendChild(b);let got=false,t=0;b.addEventListener('pointerdown',e=>{e.stopPropagation();got=true});
  while(!got&&t<14000){await chk();await sl(100);if(paused)continue;t+=100;if(t===6000)await say('a',a.help)}
- sfx('ding');ask.innerHTML=''
+ sfx('ding');await sl(700);ask.innerHTML=''
 }
 async function timed(secs,cls){const b=$('#tzbox');b.classList.add(cls);let t=0;while(t<secs*1000){await chk();await sl(100);if(!paused)t+=100}b.classList.remove(cls)}
 async function hi5(){
@@ -114,7 +121,11 @@ async function scene(s){
  setPic(s.pic);if(s.map!=null||s.mapsize)setMap(s.map==null?undefined:s.map,s.mapsize);
  else if(s.map==null&&s.id==='s1')$('#tzmap').style.display='none';
  const L=s.lines,ra=s.rowAfter;
- for(let i=0;i<L.length;i++){await chk();if(ra!=null&&i===ra&&s.pic2)setPic(s.pic2);await tsay(L[i][0],L[i][1])}
+ for(let i=0;i<L.length;i++){await chk();if(ra!=null&&i===ra&&s.pic2)setPic(s.pic2);
+  if(s.spark&&s.spark.lines.includes(i))sparkleAt(s.spark.at[0],s.spark.at[1]);
+  if(s.badge)badge(L[i][0]);
+  await tsay(L[i][0],L[i][1])}
+ if(s.badge)badge('a');
  const a=s.act;
  if(a){await chk();
   if(a.type==='choice')await choice(a);

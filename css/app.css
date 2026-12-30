@@ -539,3 +539,16 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 /* Treasure Hunt: long lines stay below the answer cards (wide, smaller, pill) */
 #stage:has(#tz) #cap{width:min(96%,1180px);font-size:clamp(14px,1.9vw,25px);background:#2b1b5acc;border-radius:20px;padding:.3em .9em;min-height:0;text-shadow:none;bottom:2%}
 #stage:has(#tz) #cap:empty{display:none}
+
+/* Dec 30: gentle picture drift, sparkles, speaker badge, intro map top-left, high-five off the characters */
+#tzpic{animation:tzdrift 16s ease-in-out infinite alternate;transform-origin:50% 55%}
+@keyframes tzdrift{from{transform:scale(1) translate(0,0)}to{transform:scale(1.045) translate(-.8%,-.5%)}}
+#tzmap.tl{left:2%;top:2%;width:22%}
+.tzsp{position:absolute;z-index:6;color:#ffc928;font-size:6.5vh;text-shadow:0 0 12px #fff,0 0 4px #fff;pointer-events:none;transform:translate(-50%,-50%);animation:tzsp 1.6s ease-out forwards}
+@keyframes tzsp{from{opacity:1;transform:translate(-50%,-50%) scale(.4)}to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.3)}}
+#tzbadge{position:absolute;z-index:5;left:3%;bottom:11%;height:22vh;opacity:0;transition:opacity .3s;filter:drop-shadow(0 4px 10px #0007);pointer-events:none}
+#tzbadge.on{opacity:1}
+.tzh{right:auto!important;left:44%;top:5%;bottom:auto!important}
+.tzglow{position:absolute;z-index:5;width:26vh;height:12vh;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#fff6b8cc,#ffe27a55 45%,#ffe27a00 70%);pointer-events:none;animation:tzglow 1.6s ease-out forwards}@keyframes tzglow{0%{opacity:0;scale:.5}30%{opacity:1;scale:1}100%{opacity:0;scale:1.4}}
+/* Treasure hunt: end-of-game high-five card sits in the sky, off the characters */
+#stage:has(#tz) #choices.hi5{top:4%!important;bottom:auto!important;left:64%!important}
