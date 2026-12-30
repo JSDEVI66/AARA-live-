@@ -25,7 +25,8 @@ async function tsay(who,text){
  try{if(list.includes(h))await playClip(`audio/${k}/${h}.mp3`);else await speakName(text,'m')}finally{if(c)c.classList.remove('talk')}
  await sl(0);
 }
-function sparkleAt(x,y){const box=$('#tzbox');if(!box)return;
+function sparkleAt(x,y,big){const box=$('#tzbox');if(!box)return;
+ if(big){sparkleAt(x,y);setTimeout(()=>sparkleAt(x,y),850);box.classList.add('halo');setTimeout(()=>box.classList.remove('halo'),1800)}
  const g=document.createElement('div');g.className='tzglow';g.style.left=x*100+'%';g.style.top=y*100+'%';box.appendChild(g);setTimeout(()=>g.remove(),1700);
  for(let i=0;i<14;i++){const e=document.createElement('span');e.className='tzsp';e.textContent='\u2726';const ang=i/14*6.283;
   e.style.left=(x*100+Math.cos(ang)*6.5)+'%';e.style.top=(y*100+Math.sin(ang)*2.2)+'%';
@@ -122,17 +123,18 @@ async function scene(s){
  else if(s.map==null&&s.id==='s1')$('#tzmap').style.display='none';
  const L=s.lines,ra=s.rowAfter;
  for(let i=0;i<L.length;i++){await chk();if(ra!=null&&i===ra&&s.pic2){if(s.rowDelay){const pp=s.pic2;setTimeout(()=>setPic(pp),s.rowDelay)}else setPic(s.pic2)}
-  if(s.spark&&s.spark.lines.includes(i))sparkleAt(s.spark.at[0],s.spark.at[1]);
+  if(s.pic3&&s.row3After===i)setPic(s.pic3);
+  if(s.spark&&s.spark.lines.includes(i))sparkleAt(s.spark.at[0],s.spark.at[1],s.spark.big);
   if(s.badge)badge(s.badge==='t'&&L[i][0]!=='t'?'a':L[i][0]);
-  await tsay(L[i][0],L[i][1])}
+  await tsay(L[i][0],L[i][1]);if(s.sfxAfter&&s.sfxAfter[i]){sfx(s.sfxAfter[i]);await sl(1100)}}
  if(s.badge)badge('a');
  const a=s.act;
  if(a){await chk();
   if(a.type==='choice')await choice(a);
   else if(a.type==='letters')await letters(a);
   else if(a.type==='tapx')await tapX(a);
-  else if(a.type==='row')await timed(a.secs||5,'rowing');
-  else if(a.type==='dance')await timed(a.secs||8,'dancing');
+  else if(a.type==='row'){if(a.pics){const T=setInterval(()=>{if(!paused){a._i=((a._i||0)+1)%a.pics.length;setPic(a.pics[a._i]);if(a.splash)sfx('splash')}},a.every||900);try{await timed(a.secs||5,'rowing')}finally{clearInterval(T)}}else await timed(a.secs||5,'rowing')}
+  else if(a.type==='dance'){if(a.pics){const T=setInterval(()=>{if(!paused){a._i=((a._i||0)+1)%a.pics.length;setPic(a.pics[a._i])}},a.every||1100);try{await timed(a.secs||8,'dancing')}finally{clearInterval(T)}}else await timed(a.secs||8,'dancing')}
   else if(a.type==='hi5')await hi5()}
  if(s.picAfter)setPic(s.picAfter);
  for(const l of (s.after||[])){await chk();await tsay(l[0],l[1])}

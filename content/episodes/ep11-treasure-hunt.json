@@ -71,9 +71,10 @@
      2
     ],
     "at": [
-     0.711,
-     0.21
-    ]
+     0.725,
+     0.205
+    ],
+    "big": true
    }
   },
   {
@@ -149,7 +150,10 @@
      "We are very high up. The map has a new clue!"
     ]
    ],
-   "map": 2
+   "map": 2,
+   "sfxAfter": {
+    "0": "drip"
+   }
   },
   {
    "id": "s6",
@@ -194,7 +198,8 @@
     "ok": 0,
     "h1": "Good try! Think about the sun. What does the sun do to the air? Try again!",
     "h2": "When the sun warms the air, snow melts. Tap it!",
-    "right": "When the sun warms the air, the snow melts."
+    "right": "When the sun warms the air, the snow melts.",
+    "picRight": "art/treasure/s07c-doors-open.webp"
    },
    "map": 2,
    "picAfter": "art/treasure/s07-gondola.webp",
@@ -294,11 +299,19 @@
    ],
    "act": {
     "type": "row",
-    "secs": 5
+    "secs": 6,
+    "pics": [
+     "art/treasure/s11c-row2.webp",
+     "art/treasure/s11b-rowing.webp"
+    ],
+    "every": 900,
+    "splash": true
    },
    "map": 3,
-   "rowAfter": 3,
-   "pic2": "art/treasure/s11b-rowing.webp"
+   "rowAfter": 2,
+   "pic2": "art/treasure/s11a-untie.webp",
+   "pic3": "art/treasure/s11b-rowing.webp",
+   "row3After": 3
   },
   {
    "id": "s11b",
@@ -433,6 +446,17 @@
    "rowDelay": 800
   },
   {
+   "id": "s14e",
+   "pic": "art/treasure/s14e-ride.webp",
+   "lines": [],
+   "act": {
+    "type": "row",
+    "secs": 4,
+    "splash": false
+   },
+   "map": 4
+  },
+  {
    "id": "s15",
    "pic": "art/treasure/s15-island.webp",
    "lines": [
@@ -481,7 +505,12 @@
    ],
    "act": {
     "type": "dance",
-    "secs": 8
+    "secs": 8,
+    "pics": [
+     "art/treasure/s17b-dance2.webp",
+     "art/treasure/s17-dance.webp"
+    ],
+    "every": 1100
    },
    "map": 5
   },

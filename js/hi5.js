@@ -7,10 +7,11 @@ const _finish11=finish;
 finish=async function(done){
  if(!done||finish.busy)return _finish11(done);finish.busy=1;
  try{
+  /* show the hand at the START of the line, not after it (r7 review); a tap during the line counts after the line ends */
+  let early=false;const ch=$('#choices');ch.innerHTML=`<button data-i="0" aria-label="High five!">${PIC.hi5}<span class="lab">High five!</span></button>`;ch.classList.add('hi5');ch.onclick=e=>{if(e.target.closest('button'))early=true};
   await say('a',["Did you like today's show? Give me a big high five! Tap the hand, or shout high five!","If you had fun, give the screen a big high five! Tap the hand, or say high five!"]);
-  $('#choices').classList.add('hi5');
-  const r=await listen({right:['high five','highfive','high 5','hi five','five','yes','yay'],wrongw:[],choices:[{pic:'hi5',lab:'High five!',ok:true}]},12000);
-  $('#choices').classList.remove('hi5');
+  const r=early?{kind:'right',tap:1}:await listen({right:['high five','highfive','high 5','hi five','five','yes','yay'],wrongw:[],choices:[{pic:'hi5',lab:'High five!',ok:true}]},12000);
+  $('#choices').classList.remove('hi5');if(early)ch.innerHTML='';
   if(r.kind==='right'){S.hi5=S.hi5||{};S.hi5[EPD.id]=(S.hi5[EPD.id]||0)+1;save();burst();sfx('ding');await say('a',['Hooray! High five! You made my halo sparkle!','What a high five! The best one ever!'])}
  }catch(e){}finally{finish.busy=0}
  _finish11(done);

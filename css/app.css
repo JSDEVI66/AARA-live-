@@ -553,3 +553,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 /* Treasure hunt: end-of-game high-five card sits in the sky, off the characters */
 #stage:has(#tz) #choices.hi5{top:4%!important;bottom:auto!important;left:64%!important}
 #tzbox.dancing #tzpic{animation:tzdance2 .6s ease-in-out infinite!important}@keyframes tzdance2{0%,100%{transform:scale(1.08) translateY(0) rotate(-1.6deg)}50%{transform:scale(1.12) translateY(-3%) rotate(1.6deg)}}
+
+/* r8: bigger halo sparkle in the intro */
+#tzbox.halo .tzsp{font-size:10vh!important}#tzbox.halo .tzglow{width:44vh;height:20vh}
