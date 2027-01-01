@@ -57,6 +57,7 @@ async function choice(a){
   b.addEventListener('pointerdown',e=>{e.stopPropagation();if(got<0&&!b.disabled)got=i});row.appendChild(b);return b});
  const right=i=>order[i].ok,glow=()=>bs.forEach((b,i)=>{if(right(i))b.classList.add('hint')});
  let idle=0,helped=0;
+ if(a.think!==0){sfx('soft');idle=-(a.think||6000)} /* 6 s of quiet soft music to think; taps still work */
  while(true){
   got=-1;
   while(got<0){await chk();await sl(100);if(paused)continue;idle+=100;
@@ -118,7 +119,12 @@ async function hi5(){
  while(!got&&t<3000){await chk();await sl(100);if(!paused)t+=100}
  if(got){sfx('pop');await sl(600)}ask.innerHTML=''
 }
+function clueOn(t){let c=$('#tzclue');if(!c){c=document.createElement('div');c.id='tzclue';$('#tzbox').appendChild(c)}c.textContent=t;c.classList.add('on')}
+function clueOff(){const c=$('#tzclue');if(c)c.classList.remove('on')}
+function poseOn(src){let p=$('#tzpose');if(!p){p=document.createElement('img');p.id='tzpose';p.alt='';$('#tzbox').appendChild(p)}p.src=src;p.style.display='block'}
+function poseOff(){const p=$('#tzpose');if(p)p.style.display='none'}
 async function scene(s){
+ if(s.clue)clueOn(s.clue);else clueOff();poseOff();
  setPic(s.pic);if(s.map!=null||s.mapsize)setMap(s.map==null?undefined:s.map,s.mapsize);
  else if(s.map==null&&s.id==='s1')$('#tzmap').style.display='none';
  const L=s.lines,ra=s.rowAfter;
@@ -134,8 +140,9 @@ async function scene(s){
   else if(a.type==='letters')await letters(a);
   else if(a.type==='tapx')await tapX(a);
   else if(a.type==='row'){if(a.pics){const T=setInterval(()=>{if(!paused){a._i=((a._i||0)+1)%a.pics.length;setPic(a.pics[a._i]);if(a.splash)sfx('splash')}},a.every||900);try{await timed(a.secs||5,'rowing')}finally{clearInterval(T)}}else await timed(a.secs||5,'rowing')}
-  else if(a.type==='dance'){if(a.pics){const T=setInterval(()=>{if(!paused){a._i=((a._i||0)+1)%a.pics.length;setPic(a.pics[a._i])}},a.every||1100);try{await timed(a.secs||8,'dancing')}finally{clearInterval(T)}}else await timed(a.secs||8,'dancing')}
+  else if(a.type==='dance'){if(a.bg&&a.poses){setPic(a.bg);poseOn(a.poses[0]);const T=setInterval(()=>{if(!paused){a._i=((a._i||0)+1)%a.poses.length;poseOn(a.poses[a._i])}},a.every||1100);try{await timed(a.secs||8,'dancing')}finally{clearInterval(T);poseOff()}}else if(a.pics){const T=setInterval(()=>{if(!paused){a._i=((a._i||0)+1)%a.pics.length;setPic(a.pics[a._i])}},a.every||1100);try{await timed(a.secs||8,'dancing')}finally{clearInterval(T)}}else await timed(a.secs||8,'dancing')}
   else if(a.type==='hi5')await hi5()}
+ clueOff();
  if(s.picAfter)setPic(s.picAfter);
  for(const l of (s.after||[])){await chk();await tsay(l[0],l[1])}
  $('#cap').innerHTML='';

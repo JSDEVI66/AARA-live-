@@ -52,7 +52,7 @@ async function run(name,opt){
   if(open.length){const key=st.cards.map(c=>c.t).sort().join('|'),sc=needs[key];if(!sc){bad(name,'unknown choice set '+key);break}
    const okT=sc.act.choices[sc.act.ok],id=sc.id;wr[id]=wr[id]||0;
    if(opt.ladder&&wr[id]<2&&open.length>1){const w=open.find(c=>c.t!==okT);wr[id]++;if(shots<12){shots++;await p.screenshot({path:`${OUT}/${name}-${id}-w${wr[id]}.png`})}
-     const before=await p.evaluate(()=>window.__say.length);await p.click(`.tzb:text-is("${w.t}")`,{force:true});await p.waitForTimeout(500);
+     const before=await p.evaluate(()=>window.__say.length);await p.click(`.tzb:text-is("${w.t}")`,{force:true});await p.waitForTimeout(1500);
      const said=await p.evaluate(b=>window.__say.slice(b),before);const want=wr[id]===1?sc.act.h1:sc.act.h2;
      if(!said.includes(want))bad(name,`${id} wrong tap ${wr[id]}: expected line "${want}" got ${JSON.stringify(said)}`);
      if(wr[id]===2){const s2=await p.evaluate(()=>[...document.querySelectorAll('.tzb')].map(e=>[e.textContent,e.classList.contains('hint')||e.classList.contains('yes')]));if(!s2.some(x=>x[0]===okT&&x[1]))bad(name,`${id} right card does not glow after 2nd wrong`)}}

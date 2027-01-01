@@ -556,3 +556,13 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 
 /* r8: bigger halo sparkle in the intro */
 #tzbox.halo .tzsp{font-size:10vh!important}#tzbox.halo .tzglow{width:44vh;height:20vh}
+
+/* v15: blue clue screen, fixed-background dance, bigger subtitles on navy band, navy answer pills, no whole-picture shaking */
+#tzclue{position:absolute;inset:0;z-index:2;pointer-events:none;display:none;align-items:center;justify-content:center;text-align:center;padding:6% 10% 30%;background:radial-gradient(#2a5fc4,#123a86);color:#fff;font:800 7vh/1.25 Quicksand,sans-serif;text-shadow:0 3px 0 #0a2258}
+#tzclue.on{display:flex}
+#tzpose{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;z-index:2;display:none;pointer-events:none}
+#tzbox.dancing #tzpic,#tzbox.rowing #tzpic{animation:none!important}
+#stage:has(#tz) #cap{font-size:max(4.2vh,16px);background:#14214dee;color:#fff;border-radius:18px;padding:.35em 1em;bottom:2%}
+.tzb{background:#1c2e6b;box-shadow:0 0 0 4px #ffd54f,0 8px 18px #0006;text-shadow:none}
+.tzb.yes{background:#2e8b3d}
+#tzask{z-index:6}

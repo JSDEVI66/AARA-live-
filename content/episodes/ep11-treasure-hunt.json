@@ -102,7 +102,8 @@
     "sparkle": true
    },
    "map": 1,
-   "mapsize": "small"
+   "mapsize": "small",
+   "clue": "I am very tall. I wear a white hat of snow. I touch the clouds. What am I?"
   },
   {
    "id": "s4",
@@ -377,7 +378,7 @@
   },
   {
    "id": "s13b",
-   "pic": "art/treasure/s13a-tent-closed.webp",
+   "pic": "art/treasure/v15-tent-big-closed-plain.webp",
    "lines": [
     [
      "t",
@@ -398,7 +399,7 @@
    ],
    "map": 4,
    "badge": "t",
-   "pic2": "art/treasure/s13c-stepout.webp",
+   "pic2": "art/treasure/v15-tent-big-both-out-v3.webp",
    "rowAfter": 3
   },
   {
@@ -425,15 +426,15 @@
     "h1": "Good try! Think big! Which animal lives in the sea and is bigger than a bus? Try again!",
     "h2": "The blue whale is the biggest animal alive today. Tap the blue whale!",
     "right": "The blue whale! It is the biggest animal alive today. The ramp comes down!",
-    "picRight": "art/treasure/s14d-rampdown.webp"
+    "picRight": "art/treasure/v15-catamaran-rampdown-v2.webp"
    },
    "map": 4,
-   "pic2": "art/treasure/s14c-rampup.webp",
+   "pic2": "art/treasure/v15-catamaran-rampup-v2.webp",
    "rowAfter": 1
   },
   {
    "id": "s14b",
-   "pic": "art/treasure/s14d-rampdown.webp",
+   "pic": "art/treasure/v15-catamaran-rampdown-v2.webp",
    "lines": [
     [
      "a",
@@ -458,7 +459,7 @@
   },
   {
    "id": "s15",
-   "pic": "art/treasure/s15-island.webp",
+   "pic": "art/treasure/v15-island-chest-closed-v3.webp",
    "lines": [
     [
      "a",
@@ -477,7 +478,7 @@
   },
   {
    "id": "s16",
-   "pic": "art/treasure/s16-chest.webp",
+   "pic": "art/treasure/v15-island-chest-open-v3.webp",
    "lines": [
     [
      "l",
@@ -496,7 +497,7 @@
   },
   {
    "id": "s17",
-   "pic": "art/treasure/s17-dance.webp",
+   "pic": "art/treasure/v15-dance-1.webp",
    "lines": [
     [
      "a",
@@ -507,10 +508,14 @@
     "type": "dance",
     "secs": 8,
     "pics": [
-     "art/treasure/s17b-dance2.webp",
-     "art/treasure/s17-dance.webp"
+     "art/treasure/v15-dance-1.webp",
+     "art/treasure/v15-dance-2.webp",
+     "art/treasure/v15-dance-3.webp",
+     "art/treasure/v15-dance-4.webp",
+     "art/treasure/v15-dance-3.webp",
+     "art/treasure/v15-dance-2.webp"
     ],
-    "every": 1100
+    "every": 1300
    },
    "map": 5
   },
