@@ -14,29 +14,68 @@
  "steps": [],
  "scenes": [
   {
-   "id": "s1",
-   "pic": "art/treasure/s01-tree.webp",
+   "id": "o1",
+   "pic": "art/treasure/v15-meadow-tukku-counting.webp",
+   "lines": [
+    [
+     "t",
+     "One... two... three... four... five! Ready or not, here I come!"
+    ]
+   ],
+   "hold": 500
+  },
+  {
+   "id": "o2",
+   "pic": "art/treasure/v15-hollow-luna-hiding.webp",
    "lines": [
     [
      "l",
-     "Oh no, my horn is stuck!"
+     "Shh... he can't see me in here."
+    ]
+   ],
+   "hold": 500
+  },
+  {
+   "id": "o3",
+   "pic": "art/treasure/v15-luna-finds-scroll.webp",
+   "lines": [
+    [
+     "l",
+     "Oh! What's this?"
+    ]
+   ],
+   "hold": 500
+  },
+  {
+   "id": "o4",
+   "pic": "art/treasure/v15-tukku-finds-luna.webp",
+   "lines": [
+    [
+     "t",
+     "Found you, Luna!"
     ],
     [
      "l",
-     "Pop! A map!"
+     "Look, Tukku! A treasure map!"
     ]
    ],
-   "pic2": "art/treasure/s01b-free.webp",
-   "rowAfter": 1
+   "hold": 500
   },
   {
-   "id": "s2",
-   "pic": "art/treasure/s02-map.webp",
+   "id": "a1",
+   "pic": "art/treasure/v15-aara-pops-in.webp",
    "lines": [
     [
      "a",
      "Hi {name}, I am Aara!"
-    ],
+    ]
+   ],
+   "hold": 500
+  },
+  {
+   "id": "a2",
+   "pic": "art/treasure/v15-aara-halo-closeup.webp",
+   "lines": [
     [
      "a",
      "See my halo sparkle?"
@@ -44,7 +83,25 @@
     [
      "a",
      "It sparkles when you answer!"
+    ]
+   ],
+   "spark": {
+    "lines": [
+     0,
+     1
     ],
+    "at": [
+     0.5,
+     0.22
+    ],
+    "big": false
+   },
+   "hold": 500
+  },
+  {
+   "id": "a3",
+   "pic": "art/treasure/v15-three-map-open.webp",
+   "lines": [
     [
      "t",
      "Help us find the treasure!"
@@ -56,7 +113,6 @@
    ],
    "act": {
     "type": "tapx",
-    "x": 0,
     "help": "Tap the glowing X!",
     "pos": [
      0.066,
@@ -65,17 +121,12 @@
    },
    "map": 0,
    "mapsize": "tl",
-   "spark": {
-    "lines": [
-     1,
-     2
-    ],
-    "at": [
-     0.725,
-     0.205
-    ],
-    "big": true
-   }
+   "after": [
+    [
+     "a",
+     "The first clue tells us where to start!"
+    ]
+   ]
   },
   {
    "id": "s3",
@@ -86,6 +137,7 @@
      "I am very tall. I wear a white hat of snow. I touch the clouds. What am I? Tap it!"
     ]
    ],
+   "clue": "I am very tall. I wear a white hat of snow. I touch the clouds. What am I?",
    "act": {
     "type": "choice",
     "choices": [
@@ -95,24 +147,45 @@
     ],
     "ok": 0,
     "h1": "Tall, snowy and touching the clouds. Look again.",
-    "h2": "It is the mountain. Tap it!",
+    "h2": "It's the mountain. Tap it!",
     "right": "Mountain! The map says mountain!",
     "help": "Tap the one you think!",
     "word": "MOUNTAIN",
     "sparkle": true
    },
-   "map": 1,
-   "mapsize": "small",
-   "clue": "I am very tall. I wear a white hat of snow. I touch the clouds. What am I?"
+   "mapAfter": 1,
+   "mapsize": "small"
   },
   {
-   "id": "s4",
-   "pic": "art/treasure/s04-gate.webp",
+   "id": "g1",
+   "pic": "art/treasure/v15-trail-foot-summer.webp",
    "lines": [
     [
-     "l",
-     "Mountains are cold. Time for snow gear!"
+     "t",
+     "We need to go up the mountain!"
     ],
+    [
+     "l",
+     "Brrr! It's cold up there! Let's dress up warm!"
+    ]
+   ],
+   "hold": 500
+  },
+  {
+   "id": "g2",
+   "pic": "art/treasure/v15-snow-gear-on.webp",
+   "lines": [
+    [
+     "t",
+     "Hats... scarves... snow boots... ready!"
+    ]
+   ],
+   "hold": 500
+  },
+  {
+   "id": "g3",
+   "pic": "art/treasure/v15-gate-closed-plain.webp",
+   "lines": [
     [
      "a",
      "To open the mountain gate, answer this. Which is the tallest mountain on Earth, above the sea? Tap it!"
@@ -129,56 +202,88 @@
     "h1": "Good try! Think of the highest peak in the whole world. Try again!",
     "h2": "Mount Everest is the tallest above the sea. Tap Everest!",
     "right": "Mount Everest! The gate opens!",
-    "picRight": "art/treasure/s04b-open.webp"
-   },
-   "map": 1,
-   "badge": true
-  },
-  {
-   "id": "s5",
-   "pic": "art/treasure/s05-melt.webp",
-   "lines": [
-    [
-     "l",
-     "The sun is warm. The snow will melt, drip, drip, drip!"
-    ],
-    [
-     "l",
-     "Look at the water!"
-    ],
-    [
-     "t",
-     "We are very high up. The map has a new clue!"
-    ]
-   ],
-   "map": 2,
-   "sfxAfter": {
-    "0": "drip"
+    "help": "Tap the one you think!",
+    "cmp": "art/treasure/v15-cmp-mountains.webp",
+    "picRight": "art/treasure/v15-gate-wide-open.webp"
    }
   },
   {
-   "id": "s6",
+   "id": "u1",
+   "pic": "art/treasure/v15-walk-uphill.webp",
+   "lines": [
+    [
+     "t",
+     "Up, up, up!"
+    ],
+    [
+     "l",
+     "We're almost at the top!"
+    ]
+   ],
+   "hold": 500
+  },
+  {
+   "id": "u2",
+   "pic": "art/treasure/v15-near-top-melting.webp",
+   "lines": [
+    [
+     "l",
+     "Look! The snow is melting!"
+    ],
+    [
+     "t",
+     "The sun is warm, so the snow melts!"
+    ]
+   ],
+   "hold": 500
+  },
+  {
+   "id": "u3",
+   "pic": "art/treasure/v15-melting-luna-asks.webp",
+   "lines": [
+    [
+     "l",
+     "What's next?"
+    ]
+   ],
+   "hold": 300
+  },
+  {
+   "id": "u4",
+   "pic": "art/treasure/v15-rock-scroll-tukku-points.webp",
+   "lines": [
+    [
+     "t",
+     "Let's look at the map. The next X!"
+    ]
+   ],
+   "hold": 700
+  },
+  {
+   "id": "w1",
    "pic": "art/treasure/s06-waterfall.webp",
    "lines": [
     [
      "a",
-     "Unscramble the letters to find the next word. Tap them in order!"
+     "Next clue! Water jumps off high rocks and lands with a big splash! Unscramble the letters to find the word! Tap them in order!"
     ]
    ],
+   "clue": "Water jumps off high rocks and lands with a big splash!",
    "act": {
     "type": "letters",
     "word": "WATERFALL",
-    "pre": 1,
+    "pre": 0,
     "extras": "",
-    "h1": "Almost! Look at the picture. Say its name slowly and listen for the next sound. Try another letter.",
+    "h1": "Almost! Say it slowly and listen for the next sound. Try another letter.",
     "right": "Waterfall!",
     "sparkle": true
    },
-   "map": 2
+   "mapAfter": 2,
+   "mapsize": "small"
   },
   {
-   "id": "s7",
-   "pic": "art/treasure/s06-waterfall.webp",
+   "id": "w2",
+   "pic": "art/treasure/v15-waterfall-station-closed.webp",
    "lines": [
     [
      "t",
@@ -186,57 +291,72 @@
     ],
     [
      "a",
-     "The gondola can take us down. Answer this to open the doors. Why does snow melt? Tap it!"
+     "To open the gondola doors, answer this. Which of these waterfalls is the tallest? Tap it!"
     ]
    ],
    "act": {
     "type": "choice",
     "choices": [
-     "the air gets warm",
-     "the mountain gets taller",
-     "the snow gets colder"
+     "Angel Falls",
+     "Niagara Falls",
+     "Victoria Falls"
     ],
     "ok": 0,
-    "h1": "Good try! Think about the sun. What does the sun do to the air? Try again!",
-    "h2": "When the sun warms the air, snow melts. Tap it!",
-    "right": "When the sun warms the air, the snow melts.",
-    "picRight": "art/treasure/s07c-doors-open.webp"
-   },
-   "map": 2,
-   "picAfter": "art/treasure/s07-gondola.webp",
-   "badge": "t"
+    "h1": "Tall means high up. Think of a waterfall that falls from a very high cliff. Try again!",
+    "h2": "Angel Falls falls from the highest cliff. Tap Angel Falls!",
+    "right": "Angel Falls! It's much, much taller than the other two. The doors open!",
+    "help": "Tap the one you think!",
+    "cmp": "art/treasure/v15-cmp-waterfalls.webp",
+    "picRight": "art/treasure/v15-gondola-doors-open.webp"
+   }
   },
   {
-   "id": "s8",
-   "pic": "art/treasure/s07-gondola.webp",
+   "id": "w3",
+   "pic": "art/treasure/v15-gondola-ride.webp",
    "lines": [
     [
      "l",
-     "Wow, look at the waterfall!"
-    ],
-    [
-     "t",
-     "A garden! And lots of water! It's warm here! Hats off!"
-    ],
-    [
-     "t",
-     "The map has a new clue!"
+     "Hop in! Wow, look at the waterfall!"
     ]
    ],
-   "map": 3,
-   "pic2": "art/treasure/s08b-ride.webp",
-   "rowAfter": 1,
-   "rowDelay": 3800
+   "hold": 1500
   },
   {
-   "id": "s9",
-   "pic": "art/treasure/s09-river.webp",
+   "id": "r1",
+   "pic": "art/treasure/v15-garden-step-out.webp",
+   "lines": [
+    [
+     "t",
+     "A garden! And lots of water!"
+    ],
+    [
+     "t",
+     "What's next?"
+    ]
+   ],
+   "hold": 300
+  },
+  {
+   "id": "r2",
+   "pic": "art/treasure/v15-luna-touches-next-x.webp",
+   "lines": [
+    [
+     "l",
+     "Here's the next X!"
+    ]
+   ],
+   "hold": 300
+  },
+  {
+   "id": "r3",
+   "pic": "art/treasure/v15-river-drone.webp",
    "lines": [
     [
      "a",
-     "I start high in the mountains. I run all the way to the sea. I have banks, but no money. What am I? Tap it!"
+     "The waterfall turns into me. I'm a long, long ribbon of water, and I flow through the land. What am I? Tap it!"
     ]
    ],
+   "clue": "The waterfall turns into me. I'm a long, long ribbon of water, and I flow through the land. What am I?",
    "act": {
     "type": "choice",
     "choices": [
@@ -245,17 +365,19 @@
      "a lake"
     ],
     "ok": 0,
-    "h1": "It runs downhill from the mountains to the sea. Look again.",
-    "h2": "It is the river. Tap it!",
+    "h1": "A road is not water, and a lake is not a long ribbon. Look again.",
+    "h2": "It's the river. Tap it!",
     "right": "River! The map says river!",
+    "help": "Tap the one you think!",
     "word": "RIVER",
     "sparkle": true
    },
-   "map": 3
+   "mapAfter": 3,
+   "mapsize": "small"
   },
   {
-   "id": "s10",
-   "pic": "art/treasure/s10-hedge.webp",
+   "id": "r4",
+   "pic": "art/treasure/v15-hedge-gate-closed.webp",
    "lines": [
     [
      "a",
@@ -270,15 +392,32 @@
      "the Mississippi"
     ],
     "ok": 0,
-    "h1": "Good try! Look at the pictures again. One river is very, very long. Try again!",
-    "h2": "Of these three, the Nile is the longest. Tap the Nile!",
+    "h1": "Good try! Look at the pictures. One river is much, much longer. Try again!",
+    "h2": "The Nile is the longest of these three. Tap the Nile!",
     "right": "The Nile! Of these three, the Nile is the longest. The gate opens!",
-    "picRight": "art/treasure/s10b-open.webp"
+    "help": "Tap the one you think!",
+    "cmp": "art/treasure/v15-cmp-rivers.webp",
+    "picRight": "art/treasure/v15-hedge-gate-wide-open.webp"
    },
-   "map": 3
+   "picAfter": "art/treasure/v15-walk-to-bank.webp"
   },
   {
-   "id": "s11",
+   "id": "j1",
+   "pic": "art/treasure/v15-bank-life-jackets.webp",
+   "lines": [
+    [
+     "l",
+     "Safety first! Life jackets on!"
+    ],
+    [
+     "t",
+     "Buckle up... click!"
+    ]
+   ],
+   "hold": 500
+  },
+  {
+   "id": "j2",
    "pic": "art/treasure/s11-raft.webp",
    "lines": [
     [
@@ -287,97 +426,101 @@
     ],
     [
      "t",
-     "The sun is warm. Life jackets and sun hats on!"
-    ],
-    [
-     "t",
      "Are the oars ready? Untying the rope!"
-    ],
+    ]
+   ],
+   "pic2": "art/treasure/s11a-untie.webp",
+   "rowAfter": 1,
+   "hold": 500
+  },
+  {
+   "id": "sg",
+   "pic": "art/treasure/s11b-rowing.webp",
+   "lines": [
     [
      "a",
-     "Now row, row, row! Move your arms like rowing, {name}!"
+     "Let's sing and row together!"
     ]
    ],
    "act": {
     "type": "row",
-    "secs": 6,
+    "secs": 16,
     "pics": [
      "art/treasure/s11c-row2.webp",
      "art/treasure/s11b-rowing.webp"
     ],
     "every": 900,
-    "splash": true
+    "splash": true,
+    "song": "audio/music/rowing-song.mp3"
    },
-   "map": 3,
-   "rowAfter": 2,
-   "pic2": "art/treasure/s11a-untie.webp",
-   "pic3": "art/treasure/s11b-rowing.webp",
-   "row3After": 3
-  },
-  {
-   "id": "s11b",
-   "pic": "art/treasure/s11b-rowing.webp",
-   "lines": [
+   "after": [
     [
      "l",
      "The river is getting wider!"
     ]
-   ],
-   "map": 3
+   ]
   },
   {
-   "id": "s12",
-   "pic": "art/treasure/s12-sea.webp",
+   "id": "b1",
+   "pic": "art/treasure/v15-raft-floating.webp",
+   "lines": [
+    [
+     "t",
+     "What's next?"
+    ],
+    [
+     "l",
+     "The next X!"
+    ]
+   ],
+   "hold": 300
+  },
+  {
+   "id": "b2",
+   "pic": "art/treasure/v15-beach-clue-screen.webp",
    "lines": [
     [
      "a",
-     "My halo can show us from high up!"
-    ],
-    [
-     "a",
-     "Where does the river end? Which word matches the picture? Tap it!"
+     "I have soft sand and splashy waves. You can build a sandcastle on me. Where are we going? Tap it!"
     ]
    ],
+   "clue": "I have soft sand and splashy waves. You can build a sandcastle on me. Where are we going?",
    "act": {
     "type": "choice",
     "choices": [
-     "SEA",
-     "SKY",
-     "SAND"
+     "a beach",
+     "a forest",
+     "a desert"
     ],
     "ok": 0,
-    "h1": "Look at the blue water at the end of the river. Tap the word.",
-    "h2": "It says sea. Tap sea!",
-    "right": "Sea!",
-    "word": "SEA"
+    "h1": "Soft sand and splashy waves. Think of the seaside. Look again.",
+    "h2": "It's the beach. Tap beach!",
+    "right": "Beach! The map says beach!",
+    "help": "Tap the one you think!",
+    "word": "BEACH",
+    "sparkle": true
    },
-   "map": 4
+   "mapAfter": 4,
+   "mapsize": "small"
   },
   {
-   "id": "s13",
-   "pic": "art/treasure/s13-delta.webp",
+   "id": "b3",
+   "pic": "art/treasure/v15-delta-from-raft.webp",
    "lines": [
     [
+     "l",
+     "Look! The river splits into lots of little rivers!"
+    ],
+    [
      "a",
-     "Look from high up, {name}! The river spreads out like fingers before it reaches the sea. To find the right stream to the beach, answer this. What is this spreading place called? Tap it!"
+     "That's a delta! The river spreads out here, just before it meets the sea."
     ]
    ],
-   "act": {
-    "type": "choice",
-    "choices": [
-     "a delta",
-     "a dam",
-     "a lake"
-    ],
-    "ok": 0,
-    "h1": "Good try! The river spreads out like fingers. What is that place called? Try again!",
-    "h2": "That is a delta. Tap delta!",
-    "right": "A delta! It is made of mud and sand that the river carries."
-   },
-   "map": 4
+   "picAfter": "art/treasure/v15-raft-at-beach.webp",
+   "hold": 500
   },
   {
-   "id": "s13b",
+   "id": "t1",
    "pic": "art/treasure/v15-tent-big-closed-plain.webp",
    "lines": [
     [
@@ -387,32 +530,119 @@
     [
      "l",
      "Me first! No peeking!"
-    ],
+    ]
+   ],
+   "picAfter": "art/treasure/v15-tent-big-luna-enters-plain.webp",
+   "hold": 600
+  },
+  {
+   "id": "t2",
+   "pic": "art/treasure/v15-tent-big-luna-inside-v3.webp",
+   "lines": [
     [
      "t",
-     "Okay, I will wait and watch the sea."
-    ],
+     "Okay, I'll wait and watch the sea."
+    ]
+   ],
+   "hold": 1200
+  },
+  {
+   "id": "t3",
+   "pic": "art/treasure/v15-tent-big-luna-out-v3.webp",
+   "lines": [
     [
      "l",
      "Ta-da! Now you, Tukku!"
     ]
    ],
-   "map": 4,
-   "badge": "t",
-   "pic2": "art/treasure/v15-tent-big-both-out-v3.webp",
-   "rowAfter": 3
+   "picAfter": "art/treasure/v15-tent-big-tukku-enters-v2.webp",
+   "hold": 600
   },
   {
-   "id": "s14",
-   "pic": "art/treasure/s14-beach.webp",
+   "id": "t4",
+   "pic": "art/treasure/v15-tent-big-tukku-inside.webp",
+   "lines": [],
+   "hold": 1500
+  },
+  {
+   "id": "t5",
+   "pic": "art/treasure/v15-tent-big-both-out-v3.webp",
+   "lines": [
+    [
+     "t",
+     "Ta-da! Beach time!"
+    ]
+   ],
+   "hold": 600
+  },
+  {
+   "id": "d1",
+   "pic": "art/treasure/v15-beach-both-look-out.webp",
+   "lines": [
+    [
+     "t",
+     "What's next?"
+    ]
+   ],
+   "hold": 300
+  },
+  {
+   "id": "d2",
+   "pic": "art/treasure/v15-luna-touches-last-x.webp",
    "lines": [
     [
      "l",
-     "Dolphins!"
+     "The last X! It's on that island!"
     ],
     [
+     "t",
+     "We need a boat!"
+    ]
+   ],
+   "map": 5,
+   "mapsize": "small",
+   "hold": 300
+  },
+  {
+   "id": "d3",
+   "pic": "art/treasure/v15-catamaran-rampup-v2.webp",
+   "lines": [
+    [
+     "l",
+     "Look, dolphins! Are they fish?"
+    ]
+   ],
+   "hold": 300
+  },
+  {
+   "id": "d4",
+   "pic": "art/treasure/v15-dolphin-blowhole.webp",
+   "lines": [
+    [
+     "t",
+     "They swim like fish. But look, they come up to breathe air!"
+    ]
+   ],
+   "hold": 300
+  },
+  {
+   "id": "d5",
+   "pic": "art/treasure/v15-dolphin-mother-baby.webp",
+   "lines": [
+    [
      "a",
-     "Dolphins breathe air, just like people. Dolphins and whales are mammals, just like people. The last X is on that island! The boat will take us. To lower the ramp, answer this. Which is the biggest mammal on Earth? Tap it!"
+     "Yes! Dolphins breathe air, and they feed their babies milk. They are mammals, just like us!"
+    ]
+   ],
+   "hold": 300
+  },
+  {
+   "id": "d6",
+   "pic": "art/treasure/v15-catamaran-rampup-v2.webp",
+   "lines": [
+    [
+     "a",
+     "Now, which is the biggest mammal on Earth? Tap it to lower the ramp!"
     ]
    ],
    "act": {
@@ -425,45 +655,44 @@
     "ok": 0,
     "h1": "Good try! Think big! Which animal lives in the sea and is bigger than a bus? Try again!",
     "h2": "The blue whale is the biggest animal alive today. Tap the blue whale!",
-    "right": "The blue whale! It is the biggest animal alive today. The ramp comes down!",
+    "right": "The blue whale! It's the biggest animal alive today. The ramp comes down!",
+    "help": "Tap the one you think!",
+    "cmp": "art/treasure/v15-cmp-animals.webp",
     "picRight": "art/treasure/v15-catamaran-rampdown-v2.webp"
-   },
-   "map": 4,
-   "pic2": "art/treasure/v15-catamaran-rampup-v2.webp",
-   "rowAfter": 1
+   }
   },
   {
-   "id": "s14b",
-   "pic": "art/treasure/v15-catamaran-rampdown-v2.webp",
+   "id": "d7",
+   "pic": "art/treasure/v15-catamaran-jackets-on.webp",
    "lines": [
     [
      "a",
      "Life jackets on!"
     ]
    ],
-   "map": 4,
-   "pic2": "art/treasure/s14b-jackets.webp",
-   "rowAfter": 0,
-   "rowDelay": 800
+   "hold": 500
   },
   {
-   "id": "s14e",
-   "pic": "art/treasure/s14e-ride.webp",
+   "id": "d8",
+   "pic": "art/treasure/v15-boat-ride.webp",
    "lines": [],
    "act": {
     "type": "row",
-    "secs": 4,
-    "splash": false
+    "secs": 5,
+    "pics": [
+     "art/treasure/v15-boat-ride.webp"
+    ],
+    "every": 900
    },
-   "map": 4
+   "hold": 300
   },
   {
-   "id": "s15",
+   "id": "i1",
    "pic": "art/treasure/v15-island-chest-closed-v3.webp",
    "lines": [
     [
      "a",
-     "The last X! The lock needs a secret word. What have we been hunting for all day? Spell it! Tap the letters in order!"
+     "The lock needs a secret word. What have we been hunting for all day? Spell it! Tap the letters in order!"
     ]
    ],
    "act": {
@@ -474,54 +703,61 @@
     "h1": "Almost! Say it slowly: treasure. Try another letter.",
     "right": "Treasure!"
    },
-   "map": 5
+   "map": 5,
+   "mapsize": "small"
   },
   {
-   "id": "s16",
+   "id": "i2",
    "pic": "art/treasure/v15-island-chest-open-v3.webp",
    "lines": [
     [
-     "l",
+     "t",
      "We found the treasure!"
     ],
     [
-     "t",
-     "Great job, explorer!"
-    ],
-    [
-     "t",
-     "Let's leave the rest for the next explorer!"
+     "l",
+     "Storybooks! A puzzle! A magic set! And binoculars!"
     ]
    ],
-   "map": 5
+   "hold": 300
   },
   {
-   "id": "s17",
-   "pic": "art/treasure/v15-dance-1.webp",
+   "id": "i3",
+   "pic": "art/treasure/v15-chest-goodies-closeup.webp",
+   "lines": [
+    [
+     "t",
+     "A kite! And yummy cookies, stickers, bubbles and party hats! Let's take them home and share with everyone!"
+    ]
+   ],
+   "hold": 300
+  },
+  {
+   "id": "i4",
+   "pic": "art/treasure/v15-dance-hats-1.webp",
    "lines": [
     [
      "a",
-     "Great exploring, {name}! Dance with us!"
+     "Great job, {name}! Dance with us!"
     ]
    ],
    "act": {
     "type": "dance",
-    "secs": 8,
+    "secs": 12,
     "pics": [
-     "art/treasure/v15-dance-1.webp",
-     "art/treasure/v15-dance-2.webp",
-     "art/treasure/v15-dance-3.webp",
-     "art/treasure/v15-dance-4.webp",
-     "art/treasure/v15-dance-3.webp",
-     "art/treasure/v15-dance-2.webp"
+     "art/treasure/v15-dance-hats-1.webp",
+     "art/treasure/v15-dance-hats-2.webp",
+     "art/treasure/v15-dance-hats-3.webp",
+     "art/treasure/v15-dance-hats-4.webp",
+     "art/treasure/v15-dance-hats-3.webp",
+     "art/treasure/v15-dance-hats-2.webp"
     ],
     "every": 1300
-   },
-   "map": 5
+   }
   },
   {
-   "id": "s18",
-   "pic": "art/treasure/s18b-sail.webp",
+   "id": "h1",
+   "pic": "art/treasure/v15-sail-home-sunset.webp",
    "lines": [
     [
      "a",
@@ -531,23 +767,10 @@
    "act": {
     "type": "hi5"
    },
-   "map": 5,
    "after": [
     [
-     "l",
-     "Let's go home and show everyone!"
-    ],
-    [
-     "l",
-     "Bye!"
-    ],
-    [
-     "t",
-     "Bye!"
-    ],
-    [
      "a",
-     "Bye, {name}!"
+     "Big shout-out to the parents, for choosing Aara Live!"
     ]
    ]
   }

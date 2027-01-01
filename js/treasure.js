@@ -65,15 +65,15 @@ async function choice(a){
    if(idle>=18000){wrongs=9;break}}
   idle=0;
   if(wrongs>=9||got>=0&&right(got)){
-   if(wrongs>=9){glow();await say('a',a.h2);await sl(600);bs.forEach(b=>b.disabled=true);break}
-   bs[got].classList.add('yes');bs.forEach(b=>b.disabled=true);sfx('ding');try{burst()}catch(x){}
+   if(wrongs>=9){clueOff();glow();await say('a',a.h2);await sl(600);bs.forEach(b=>b.disabled=true);break}
+   clueOff();bs[got].classList.add('yes');bs.forEach(b=>b.disabled=true);sfx('ding');try{burst()}catch(x){}
    if(a.word)await showWord(a.word);else await sl(700);
    if(a.picRight)setPic(a.picRight);await say('a',wrongs?(a.right||''):a.right);break}
-  wrongs++;bs[got].classList.add('no');bs[got].disabled=true;if(wrongs===1){await say('a',a.h1)}
-  else{glow();await say('a',a.h2);const rb=bs.find((b,i)=>right(i));
+  wrongs++;bs[got].classList.add('no');bs[got].disabled=true;if(wrongs===1){if(a.cmp)setPic(a.cmp);await say('a',a.h1)}
+  else{if(a.cmp)setPic(a.cmp);glow();await say('a',a.h2);const rb=bs.find((b,i)=>right(i));
    // the right card glows; one tap, or the story goes on after 9 s
    let t=0;got=-1;rb.addEventListener('pointerdown',()=>{got=1},{once:true});while(got<0&&t<9000){await chk();await sl(100);if(!paused)t+=100}
-   bs.forEach(b=>b.disabled=true);rb.classList.add('yes');sfx('ding');await sl(700);break}
+   bs.forEach(b=>b.disabled=true);clueOff();rb.classList.add('yes');sfx('ding');await sl(700);break}
  }
  ask.innerHTML='';
 }
@@ -101,7 +101,7 @@ async function letters(a){
    else if(wrongs===2){nextGlow();await say('a','Look at the glowing letter!')}
    else{need.forEach((c,i)=>{if(i>=n){bx[i].textContent=c;bx[i].classList.add('ghost')}});nextGlow();await say('a','Copy the word on the lock!')}}
  }
- await sl(300);sfx('ding');try{burst()}catch(x){}
+ clueOff();await sl(300);sfx('ding');try{burst()}catch(x){}
  if(a.sparkle)await showWord(W);else await sl(700);
  await say('a',a.right);ask.innerHTML=''
 }
@@ -139,11 +139,13 @@ async function scene(s){
   if(a.type==='choice')await choice(a);
   else if(a.type==='letters')await letters(a);
   else if(a.type==='tapx')await tapX(a);
-  else if(a.type==='row'){if(a.pics){const T=setInterval(()=>{if(!paused){a._i=((a._i||0)+1)%a.pics.length;setPic(a.pics[a._i]);if(a.splash)sfx('splash')}},a.every||900);try{await timed(a.secs||5,'rowing')}finally{clearInterval(T)}}else await timed(a.secs||5,'rowing')}
+  else if(a.type==='row'){if(a.song){fetch(a.song,{method:'HEAD'}).then(r=>{if(r.ok)playClip(a.song)}).catch(()=>{})}if(a.pics){const T=setInterval(()=>{if(!paused){a._i=((a._i||0)+1)%a.pics.length;setPic(a.pics[a._i]);if(a.splash)sfx('splash')}},a.every||900);try{await timed(a.secs||5,'rowing')}finally{clearInterval(T)}}else await timed(a.secs||5,'rowing')}
   else if(a.type==='dance'){if(a.bg&&a.poses){setPic(a.bg);poseOn(a.poses[0]);const T=setInterval(()=>{if(!paused){a._i=((a._i||0)+1)%a.poses.length;poseOn(a.poses[a._i])}},a.every||1100);try{await timed(a.secs||8,'dancing')}finally{clearInterval(T);poseOff()}}else if(a.pics){const T=setInterval(()=>{if(!paused){a._i=((a._i||0)+1)%a.pics.length;setPic(a.pics[a._i])}},a.every||1100);try{await timed(a.secs||8,'dancing')}finally{clearInterval(T)}}else await timed(a.secs||8,'dancing')}
   else if(a.type==='hi5')await hi5()}
  clueOff();
+ if(s.mapAfter!=null)setMap(s.mapAfter,s.mapsize);
  if(s.picAfter)setPic(s.picAfter);
+ if(s.hold)await sl(s.hold);
  for(const l of (s.after||[])){await chk();await tsay(l[0],l[1])}
  $('#cap').innerHTML='';
 }

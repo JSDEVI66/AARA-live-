@@ -86,7 +86,7 @@ async function run(name,opt){
  await R('right',{});
  await R('ladder',{ladder:1});
  await R('idle-question',{idle:1,only:['s3']});
- await R('idle-spelling',{idle:1,only:['s15']});
+ await R('idle-spelling',{idle:1,only:['i1']});
  await R('pause-continue',{pauseAt:6000});
  await R('pause-end',{pauseAt:6000,quit:1});
  srv.close();
