@@ -173,11 +173,21 @@
   },
   {
    "id": "g2",
-   "pic": "art/treasure/v15-snow-gear-on.webp",
+   "pic": "art/treasure/v15-gear-hats-on.webp",
    "lines": [
     [
      "t",
      "Hats... scarves... snow boots... ready!"
+    ]
+   ],
+   "seq": [
+    [
+     1100,
+     "art/treasure/v15-gear-scarves-on.webp"
+    ],
+    [
+     2200,
+     "art/treasure/v15-snow-gear-on.webp"
     ]
    ],
    "hold": 500

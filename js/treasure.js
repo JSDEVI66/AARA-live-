@@ -125,7 +125,7 @@ function poseOn(src){let p=$('#tzpose');if(!p){p=document.createElement('img');p
 function poseOff(){const p=$('#tzpose');if(p)p.style.display='none'}
 async function scene(s){
  if(s.clue)clueOn(s.clue);else clueOff();poseOff();
- setPic(s.pic);if(s.map!=null||s.mapsize)setMap(s.map==null?undefined:s.map,s.mapsize);
+ setPic(s.pic);if(s.seq){const my=window.__tzsc=(window.__tzsc||0)+1;s.seq.forEach(q=>setTimeout(()=>{if(window.__tzsc===my)setPic(q[1])},q[0]))}else window.__tzsc=(window.__tzsc||0)+1;if(s.map!=null||s.mapsize)setMap(s.map==null?undefined:s.map,s.mapsize);
  else if(s.map==null&&s.id==='s1')$('#tzmap').style.display='none';
  const L=s.lines,ra=s.rowAfter;
  for(let i=0;i<L.length;i++){await chk();if(ra!=null&&i===ra&&s.pic2){if(s.rowDelay){const pp=s.pic2;setTimeout(()=>setPic(pp),s.rowDelay)}else setPic(s.pic2)}
