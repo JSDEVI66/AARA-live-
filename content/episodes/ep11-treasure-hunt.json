@@ -734,7 +734,7 @@
   },
   {
    "id": "i4",
-   "pic": "art/treasure/v15-dance-hats-1.webp",
+   "pic": "art/treasure/v15-dance-bg.webp",
    "lines": [
     [
      "a",
@@ -744,15 +744,14 @@
    "act": {
     "type": "dance",
     "secs": 12,
-    "pics": [
-     "art/treasure/v15-dance-hats-1.webp",
-     "art/treasure/v15-dance-hats-2.webp",
-     "art/treasure/v15-dance-hats-3.webp",
-     "art/treasure/v15-dance-hats-4.webp",
-     "art/treasure/v15-dance-hats-3.webp",
-     "art/treasure/v15-dance-hats-2.webp"
+    "bg": "art/treasure/v15-dance-bg.webp",
+    "poses": [
+     "art/treasure/v15-dance-cut-1.webp",
+     "art/treasure/v15-dance-cut-2.webp",
+     "art/treasure/v15-dance-cut-1.webp",
+     "art/treasure/v15-dance-cut-2.webp"
     ],
-    "every": 1300
+    "every": 1100
    }
   },
   {
