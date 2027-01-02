@@ -139,7 +139,7 @@ async function scene(s){
   if(a.type==='choice')await choice(a);
   else if(a.type==='letters')await letters(a);
   else if(a.type==='tapx')await tapX(a);
-  else if(a.type==='row'){if(a.song){fetch(a.song,{method:'HEAD'}).then(r=>{if(r.ok)playClip(a.song)}).catch(()=>{})}if(a.pics){const T=setInterval(()=>{if(!paused){a._i=((a._i||0)+1)%a.pics.length;setPic(a.pics[a._i]);if(a.splash)sfx('splash')}},a.every||900);try{await timed(a.secs||5,'rowing')}finally{clearInterval(T)}}else await timed(a.secs||5,'rowing')}
+  else if(a.type==='row'){if(a.song){fetch(a.song,{method:'HEAD'}).then(r=>{if(r.ok)playClip(a.song)}).catch(()=>{})}if(a.bg&&a.poses){setPic(a.bg);poseOn(a.poses[0]);const T=setInterval(()=>{if(!paused){a._i=((a._i||0)+1)%a.poses.length;poseOn(a.poses[a._i]);if(a.splash)sfx('splash')}},a.every||900);try{await timed(a.secs||5,'rowing')}finally{clearInterval(T);poseOff()}}else if(a.pics){const T=setInterval(()=>{if(!paused){a._i=((a._i||0)+1)%a.pics.length;setPic(a.pics[a._i]);if(a.splash)sfx('splash')}},a.every||900);try{await timed(a.secs||5,'rowing')}finally{clearInterval(T)}}else await timed(a.secs||5,'rowing')}
   else if(a.type==='dance'){if(a.bg&&a.poses){setPic(a.bg);poseOn(a.poses[0]);const T=setInterval(()=>{if(!paused){a._i=((a._i||0)+1)%a.poses.length;poseOn(a.poses[a._i])}},a.every||1100);try{await timed(a.secs||8,'dancing')}finally{clearInterval(T);poseOff()}}else if(a.pics){const T=setInterval(()=>{if(!paused){a._i=((a._i||0)+1)%a.pics.length;setPic(a.pics[a._i])}},a.every||1100);try{await timed(a.secs||8,'dancing')}finally{clearInterval(T)}}else await timed(a.secs||8,'dancing')}
   else if(a.type==='hi5')await hi5()}
  clueOff();

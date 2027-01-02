@@ -445,7 +445,7 @@
   },
   {
    "id": "sg",
-   "pic": "art/treasure/s11b-rowing.webp",
+   "pic": "art/treasure/v15-row-start.webp",
    "lines": [
     [
      "a",
@@ -455,9 +455,10 @@
    "act": {
     "type": "row",
     "secs": 16,
-    "pics": [
-     "art/treasure/s11c-row2.webp",
-     "art/treasure/s11b-rowing.webp"
+    "bg": "art/treasure/v15-row-bg-empty.webp",
+    "poses": [
+     "art/treasure/v15-row-cut-1.webp",
+     "art/treasure/v15-row-cut-2.webp"
     ],
     "every": 900,
     "splash": true,
@@ -615,7 +616,7 @@
   },
   {
    "id": "d3",
-   "pic": "art/treasure/v15-catamaran-rampup-v2.webp",
+   "pic": "art/treasure/v15-catamaran-rampup-v3-logs.webp",
    "lines": [
     [
      "l",
@@ -648,7 +649,7 @@
   },
   {
    "id": "d6",
-   "pic": "art/treasure/v15-catamaran-rampup-v2.webp",
+   "pic": "art/treasure/v15-catamaran-rampup-v3-logs.webp",
    "lines": [
     [
      "a",
@@ -668,12 +669,12 @@
     "right": "The blue whale! It's the biggest animal alive today. The ramp comes down!",
     "help": "Tap the one you think!",
     "cmp": "art/treasure/v15-cmp-animals.webp",
-    "picRight": "art/treasure/v15-catamaran-rampdown-v2.webp"
+    "picRight": "art/treasure/v15-catamaran-rampdown-v3-logs.webp"
    }
   },
   {
    "id": "d7",
-   "pic": "art/treasure/v15-catamaran-jackets-on.webp",
+   "pic": "art/treasure/v15-catamaran-jackets-on-v3-logs.webp",
    "lines": [
     [
      "a",
