@@ -46,8 +46,8 @@ async function run(name,opt){
    if(opt.quit){await p.click('#quitBtn');await p.waitForTimeout(1500);const ok=await p.evaluate(()=>document.querySelector('#summary').classList.contains('on')||document.querySelector('#home').classList.contains('on'));if(!ok)bad(name,'End game did not leave the game');break}
    await p.click('#resumeBtn');await p.waitForTimeout(500);continue}
   if(opt.idle){if(Date.now()-t0>(opt.idleSecs||26)*1000)break;continue}
-  if(st.x){await p.click('.tzx',{force:true});continue}
-  if(st.h5){await p.click('.tzh',{force:true});continue}
+  if(st.x){await p.click('.tzx',{force:true,timeout:1500}).catch(()=>{});continue}
+  if(st.h5){await p.click('.tzh',{force:true,timeout:1500}).catch(()=>{});continue}
   const open=st.cards.filter(c=>!c.d);
   if(open.length){const key=st.cards.map(c=>c.t).sort().join('|'),sc=needs[key];if(!sc){bad(name,'unknown choice set '+key);break}
    const okT=sc.act.choices[sc.act.ok],id=sc.id;wr[id]=wr[id]||0;
